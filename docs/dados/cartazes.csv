@@ -1,0 +1,41 @@
+id,ano,slogan,tema,cor_dominante,tem_rosto,brilho
+CRT-05,1974,Abril sempre,liberdade,verde,0,0.49
+CRT-12,1974,A terra a quem a trabalha,trabalho,vermelho,1,0.72
+CRT-14,1974,O povo é quem mais ordena,liberdade,verde,0,0.79
+CRT-15,1974,Abril sempre,liberdade,vermelho,0,0.69
+CRT-21,1974,Emprego para todos,trabalho,vermelho,0,0.58
+CRT-27,1974,Liberdade já,liberdade,verde,1,0.59
+CRT-35,1974,Liberdade já,liberdade,vermelho,0,0.85
+CRT-37,1974,O povo é quem mais ordena,liberdade,verde,0,0.89
+CRT-34,1975,O povo é quem mais ordena,liberdade,vermelho,0,0.89
+CRT-38,1975,O povo é quem mais ordena,liberdade,verde,0,0.32
+CRT-24,1976,"Pão, paz, trabalho",trabalho,vermelho,0,0.85
+CRT-26,1976,A terra a quem a trabalha,trabalho,vermelho,0,0.64
+CRT-04,1977,Abril sempre,liberdade,vermelho,0,0.88
+CRT-11,1977,Abril sempre,liberdade,vermelho,0,0.55
+CRT-25,1977,"Pão, paz, trabalho",trabalho,vermelho,1,0.85
+CRT-36,1977,Abril sempre,liberdade,vermelho,1,0.47
+CRT-40,1977,A terra a quem a trabalha,trabalho,vermelho,0,0.56
+CRT-28,1978,Liberdade já,liberdade,verde,0,0.3
+CRT-29,1978,Emprego para todos,trabalho,vermelho,0,0.33
+CRT-22,1979,Abril sempre,liberdade,vermelho,0,0.73
+CRT-23,1979,Liberdade já,liberdade,vermelho,1,0.78
+CRT-30,1979,A terra a quem a trabalha,trabalho,vermelho,0,0.36
+CRT-01,1980,Portugal na Europa,Europa,azul,0,0.31
+CRT-33,1981,A terra a quem a trabalha,trabalho,vermelho,1,0.75
+CRT-03,1982,Um futuro europeu,Europa,azul,1,0.56
+CRT-19,1983,Um futuro europeu,Europa,azul,1,0.78
+CRT-32,1983,Emprego para todos,trabalho,vermelho,1,0.64
+CRT-02,1984,"Pão, paz, trabalho",trabalho,vermelho,1,0.57
+CRT-16,1984,Um futuro europeu,Europa,azul,1,0.84
+CRT-06,1985,"Pão, paz, trabalho",trabalho,vermelho,1,0.7
+CRT-09,1985,Modernizar o país,Europa,azul,0,0.63
+CRT-18,1985,Modernizar o país,Europa,azul,1,0.59
+CRT-07,1986,Emprego para todos,trabalho,vermelho,1,0.5
+CRT-13,1986,Modernizar o país,Europa,azul,1,0.33
+CRT-20,1986,Portugal na Europa,Europa,azul,0,0.54
+CRT-39,1986,Portugal na Europa,Europa,azul,1,0.62
+CRT-08,1987,Portugal na Europa,Europa,azul,1,0.8
+CRT-31,1989,Portugal na Europa,Europa,azul,1,0.35
+CRT-10,1990,Portugal na Europa,Europa,azul,1,0.88
+CRT-17,1990,Portugal na Europa,Europa,azul,1,0.85

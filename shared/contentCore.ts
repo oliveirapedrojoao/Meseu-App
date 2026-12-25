@@ -10,6 +10,7 @@ export function summarizeCourses(courses: Obj[]) {
       lessons: (lessons ?? []).map((l: Obj) => ({
         id: l.id,
         title: l.title,
+        method: l.method,
         question: l.question,
         duration: l.duration,
         skills: l.skills ?? [],

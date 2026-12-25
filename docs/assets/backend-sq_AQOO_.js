@@ -1,4 +1,4 @@
-import{n as b,r as e,t as ti}from"./index-DgpemdAN.js";var ni=Symbol.for(`yaml.alias`),i=Symbol.for(`yaml.document`),a=Symbol.for(`yaml.map`),o=Symbol.for(`yaml.pair`),s=Symbol.for(`yaml.scalar`),c=Symbol.for(`yaml.seq`),l=Symbol.for(`yaml.node.type`),u=e=>!!e&&typeof e==`object`&&e[l]===ni,d=e=>!!e&&typeof e==`object`&&e[l]===i,f=e=>!!e&&typeof e==`object`&&e[l]===a,p=e=>!!e&&typeof e==`object`&&e[l]===o,m=e=>!!e&&typeof e==`object`&&e[l]===s,h=e=>!!e&&typeof e==`object`&&e[l]===c;function g(e){if(e&&typeof e==`object`)switch(e[l]){case a:case c:return!0}return!1}function _(e){if(e&&typeof e==`object`)switch(e[l]){case ni:case a:case s:case c:return!0}return!1}var v=e=>(m(e)||g(e))&&!!e.anchor,y=Symbol(`break visit`),t=Symbol(`skip children`),x=Symbol(`remove node`);function S(e,t){let n=E(t);d(e)?C(null,e.contents,n,Object.freeze([e]))===x&&(e.contents=null):C(null,e,n,Object.freeze([]))}function C(e,t,n,r){let i=ee(e,t,n,r);if(_(i)||p(i))return te(e,r,i),C(e,i,n,r);if(typeof i!=`symbol`){if(g(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=C(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===y)return y;else i===x&&(t.items.splice(e,1),--e)}}else if(p(t)){r=Object.freeze(r.concat(t));let e=C(`key`,t.key,n,r);if(e===y)return y;e===x&&(t.key=null);let i=C(`value`,t.value,n,r);if(i===y)return y;i===x&&(t.value=null)}}return i}async function w(e,t){let n=E(t);d(e)?await T(null,e.contents,n,Object.freeze([e]))===x&&(e.contents=null):await T(null,e,n,Object.freeze([]))}S.BREAK=y,S.SKIP=t,S.REMOVE=x,w.BREAK=y,w.SKIP=t,w.REMOVE=x;async function T(e,t,n,r){let i=await ee(e,t,n,r);if(_(i)||p(i))return te(e,r,i),T(e,i,n,r);if(typeof i!=`symbol`){if(g(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=await T(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===y)return y;else i===x&&(t.items.splice(e,1),--e)}}else if(p(t)){r=Object.freeze(r.concat(t));let e=await T(`key`,t.key,n,r);if(e===y)return y;e===x&&(t.key=null);let i=await T(`value`,t.value,n,r);if(i===y)return y;i===x&&(t.value=null)}}return i}function E(e){return typeof e==`object`&&(e.Collection||e.Node||e.Value)?Object.assign({Alias:e.Node,Map:e.Node,Scalar:e.Node,Seq:e.Node},e.Value&&{Map:e.Value,Scalar:e.Value,Seq:e.Value},e.Collection&&{Map:e.Collection,Seq:e.Collection},e):e}function ee(e,t,n,r){if(typeof n==`function`)return n(e,t,r);if(f(t))return n.Map?.(e,t,r);if(h(t))return n.Seq?.(e,t,r);if(p(t))return n.Pair?.(e,t,r);if(m(t))return n.Scalar?.(e,t,r);if(u(t))return n.Alias?.(e,t,r)}function te(e,t,n){let r=t[t.length-1];if(g(r))r.items[e]=n;else if(p(r))e===`key`?r.key=n:r.value=n;else if(d(r))r.contents=n;else{let e=u(r)?`alias`:`scalar`;throw Error(`Cannot replace node with ${e} parent`)}}var ne={"!":`%21`,",":`%2C`,"[":`%5B`,"]":`%5D`,"{":`%7B`,"}":`%7D`},re=e=>e.replace(/[!,[\]{}]/g,e=>ne[e]),D=class e{constructor(t,n){this.docStart=null,this.docEnd=!1,this.yaml=Object.assign({},e.defaultYaml,t),this.tags=Object.assign({},e.defaultTags,n)}clone(){let t=new e(this.yaml,this.tags);return t.docStart=this.docStart,t}atDocument(){let t=new e(this.yaml,this.tags);switch(this.yaml.version){case`1.1`:this.atNextDocument=!0;break;case`1.2`:this.atNextDocument=!1,this.yaml={explicit:e.defaultYaml.explicit,version:`1.2`},this.tags=Object.assign({},e.defaultTags)}return t}add(t,n){this.atNextDocument&&=(this.yaml={explicit:e.defaultYaml.explicit,version:`1.1`},this.tags=Object.assign({},e.defaultTags),!1);let r=t.trim().split(/[ \t]+/),i=r.shift();switch(i){case`%TAG`:{if(r.length!==2&&(n(0,`%TAG directive should contain exactly two parts`),r.length<2))return!1;let[e,t]=r;return this.tags[e]=t,!0}case`%YAML`:{if(this.yaml.explicit=!0,r.length!==1)return n(0,`%YAML directive should contain exactly one part`),!1;let[e]=r;if(e===`1.1`||e===`1.2`)return this.yaml.version=e,!0;{let t=/^\d+\.\d+$/.test(e);return n(6,`Unsupported YAML version ${e}`,t),!1}}default:return n(0,`Unknown directive ${i}`,!0),!1}}tagName(e,t){if(e===`!`)return`!`;if(e[0]!==`!`)return t(`Not a valid tag: ${e}`),null;if(e[1]===`<`){let n=e.slice(2,-1);return n===`!`||n===`!!`?(t(`Verbatim tags aren't resolved, so ${e} is invalid.`),null):(e[e.length-1]!==`>`&&t(`Verbatim tags must end with a >`),n)}let[,n,r]=e.match(/^(.*!)([^!]*)$/s);r||t(`The ${e} tag has no suffix`);let i=this.tags[n];if(i)try{return i+decodeURIComponent(r)}catch(e){return t(String(e)),null}return n===`!`?e:(t(`Could not resolve tag: ${e}`),null)}tagString(e){for(let[t,n]of Object.entries(this.tags))if(e.startsWith(n))return t+re(e.substring(n.length));return e[0]===`!`?e:`!<${e}>`}toString(e){let t=this.yaml.explicit?[`%YAML ${this.yaml.version||`1.2`}`]:[],n=Object.entries(this.tags),r;if(e&&n.length>0&&_(e.contents)){let t={};S(e.contents,(e,n)=>{_(n)&&n.tag&&(t[n.tag]=!0)}),r=Object.keys(t)}else r=[];for(let[i,a]of n)i===`!!`&&a===`tag:yaml.org,2002:`||e&&!r.some(e=>e.startsWith(a))||t.push(`%TAG ${i} ${a}`);return t.join(`
+import{n as b,r as e,t as ti}from"./index-yz75af_E.js";var ni=Symbol.for(`yaml.alias`),i=Symbol.for(`yaml.document`),a=Symbol.for(`yaml.map`),o=Symbol.for(`yaml.pair`),s=Symbol.for(`yaml.scalar`),c=Symbol.for(`yaml.seq`),l=Symbol.for(`yaml.node.type`),u=e=>!!e&&typeof e==`object`&&e[l]===ni,d=e=>!!e&&typeof e==`object`&&e[l]===i,f=e=>!!e&&typeof e==`object`&&e[l]===a,p=e=>!!e&&typeof e==`object`&&e[l]===o,m=e=>!!e&&typeof e==`object`&&e[l]===s,h=e=>!!e&&typeof e==`object`&&e[l]===c;function g(e){if(e&&typeof e==`object`)switch(e[l]){case a:case c:return!0}return!1}function _(e){if(e&&typeof e==`object`)switch(e[l]){case ni:case a:case s:case c:return!0}return!1}var v=e=>(m(e)||g(e))&&!!e.anchor,y=Symbol(`break visit`),t=Symbol(`skip children`),x=Symbol(`remove node`);function S(e,t){let n=E(t);d(e)?C(null,e.contents,n,Object.freeze([e]))===x&&(e.contents=null):C(null,e,n,Object.freeze([]))}function C(e,t,n,r){let i=ee(e,t,n,r);if(_(i)||p(i))return te(e,r,i),C(e,i,n,r);if(typeof i!=`symbol`){if(g(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=C(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===y)return y;else i===x&&(t.items.splice(e,1),--e)}}else if(p(t)){r=Object.freeze(r.concat(t));let e=C(`key`,t.key,n,r);if(e===y)return y;e===x&&(t.key=null);let i=C(`value`,t.value,n,r);if(i===y)return y;i===x&&(t.value=null)}}return i}async function w(e,t){let n=E(t);d(e)?await T(null,e.contents,n,Object.freeze([e]))===x&&(e.contents=null):await T(null,e,n,Object.freeze([]))}S.BREAK=y,S.SKIP=t,S.REMOVE=x,w.BREAK=y,w.SKIP=t,w.REMOVE=x;async function T(e,t,n,r){let i=await ee(e,t,n,r);if(_(i)||p(i))return te(e,r,i),T(e,i,n,r);if(typeof i!=`symbol`){if(g(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=await T(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===y)return y;else i===x&&(t.items.splice(e,1),--e)}}else if(p(t)){r=Object.freeze(r.concat(t));let e=await T(`key`,t.key,n,r);if(e===y)return y;e===x&&(t.key=null);let i=await T(`value`,t.value,n,r);if(i===y)return y;i===x&&(t.value=null)}}return i}function E(e){return typeof e==`object`&&(e.Collection||e.Node||e.Value)?Object.assign({Alias:e.Node,Map:e.Node,Scalar:e.Node,Seq:e.Node},e.Value&&{Map:e.Value,Scalar:e.Value,Seq:e.Value},e.Collection&&{Map:e.Collection,Seq:e.Collection},e):e}function ee(e,t,n,r){if(typeof n==`function`)return n(e,t,r);if(f(t))return n.Map?.(e,t,r);if(h(t))return n.Seq?.(e,t,r);if(p(t))return n.Pair?.(e,t,r);if(m(t))return n.Scalar?.(e,t,r);if(u(t))return n.Alias?.(e,t,r)}function te(e,t,n){let r=t[t.length-1];if(g(r))r.items[e]=n;else if(p(r))e===`key`?r.key=n:r.value=n;else if(d(r))r.contents=n;else{let e=u(r)?`alias`:`scalar`;throw Error(`Cannot replace node with ${e} parent`)}}var ne={"!":`%21`,",":`%2C`,"[":`%5B`,"]":`%5D`,"{":`%7B`,"}":`%7D`},re=e=>e.replace(/[!,[\]{}]/g,e=>ne[e]),D=class e{constructor(t,n){this.docStart=null,this.docEnd=!1,this.yaml=Object.assign({},e.defaultYaml,t),this.tags=Object.assign({},e.defaultTags,n)}clone(){let t=new e(this.yaml,this.tags);return t.docStart=this.docStart,t}atDocument(){let t=new e(this.yaml,this.tags);switch(this.yaml.version){case`1.1`:this.atNextDocument=!0;break;case`1.2`:this.atNextDocument=!1,this.yaml={explicit:e.defaultYaml.explicit,version:`1.2`},this.tags=Object.assign({},e.defaultTags)}return t}add(t,n){this.atNextDocument&&=(this.yaml={explicit:e.defaultYaml.explicit,version:`1.1`},this.tags=Object.assign({},e.defaultTags),!1);let r=t.trim().split(/[ \t]+/),i=r.shift();switch(i){case`%TAG`:{if(r.length!==2&&(n(0,`%TAG directive should contain exactly two parts`),r.length<2))return!1;let[e,t]=r;return this.tags[e]=t,!0}case`%YAML`:{if(this.yaml.explicit=!0,r.length!==1)return n(0,`%YAML directive should contain exactly one part`),!1;let[e]=r;if(e===`1.1`||e===`1.2`)return this.yaml.version=e,!0;{let t=/^\d+\.\d+$/.test(e);return n(6,`Unsupported YAML version ${e}`,t),!1}}default:return n(0,`Unknown directive ${i}`,!0),!1}}tagName(e,t){if(e===`!`)return`!`;if(e[0]!==`!`)return t(`Not a valid tag: ${e}`),null;if(e[1]===`<`){let n=e.slice(2,-1);return n===`!`||n===`!!`?(t(`Verbatim tags aren't resolved, so ${e} is invalid.`),null):(e[e.length-1]!==`>`&&t(`Verbatim tags must end with a >`),n)}let[,n,r]=e.match(/^(.*!)([^!]*)$/s);r||t(`The ${e} tag has no suffix`);let i=this.tags[n];if(i)try{return i+decodeURIComponent(r)}catch(e){return t(String(e)),null}return n===`!`?e:(t(`Could not resolve tag: ${e}`),null)}tagString(e){for(let[t,n]of Object.entries(this.tags))if(e.startsWith(n))return t+re(e.substring(n.length));return e[0]===`!`?e:`!<${e}>`}toString(e){let t=this.yaml.explicit?[`%YAML ${this.yaml.version||`1.2`}`]:[],n=Object.entries(this.tags),r;if(e&&n.length>0&&_(e.contents)){let t={};S(e.contents,(e,n)=>{_(n)&&n.tag&&(t[n.tag]=!0)}),r=Object.keys(t)}else r=[];for(let[i,a]of n)i===`!!`&&a===`tag:yaml.org,2002:`||e&&!r.some(e=>e.startsWith(a))||t.push(`%TAG ${i} ${a}`);return t.join(`
 `)}};D.defaultYaml={explicit:!1,version:`1.2`},D.defaultTags={"!!":`tag:yaml.org,2002:`};function ie(e){if(/[\x00-\x19\s,[\]{}]/.test(e)){let t=`Anchor must not contain whitespace or control characters: ${JSON.stringify(e)}`;throw Error(t)}return!0}function ae(e){let t=new Set;return S(e,{Value(e,n){n.anchor&&t.add(n.anchor)}}),t}function oe(e,t){for(let n=1;;++n){let r=`${e}${n}`;if(!t.has(r))return r}}function O(e,t,n,r){if(r&&typeof r==`object`){if(Array.isArray(r))for(let t=0,n=r.length;t<n;++t){let n=r[t],i=O(e,r,String(t),n);i===void 0?delete r[t]:i!==n&&(r[t]=i)}else if(r instanceof Map)for(let t of Array.from(r.keys())){let n=r.get(t),i=O(e,r,t,n);i===void 0?r.delete(t):i!==n&&r.set(t,i)}else if(r instanceof Set)for(let t of Array.from(r)){let n=O(e,r,t,t);n===void 0?r.delete(t):n!==t&&(r.delete(t),r.add(n))}else for(let[t,n]of Object.entries(r)){let i=O(e,r,t,n);i===void 0?delete r[t]:i!==n&&(r[t]=i)}}return e.call(t,n,r)}function k(e,t,n){if(Array.isArray(e))return e.map((e,t)=>k(e,String(t),n));if(e&&typeof e.toJSON==`function`){if(!n||!v(e))return e.toJSON(t,n);let r={aliasCount:0,count:1,res:void 0};n.anchors.set(e,r),n.onCreate=e=>{r.res=e,delete n.onCreate};let i=e.toJSON(t,n);return n.onCreate&&n.onCreate(i),i}return typeof e==`bigint`&&!n?.keep?Number(e):e}var se=class{constructor(e){Object.defineProperty(this,l,{value:e})}clone(){let e=Object.create(Object.getPrototypeOf(this),Object.getOwnPropertyDescriptors(this));return this.range&&(e.range=this.range.slice()),e}toJS(e,{mapAsMap:t,maxAliasCount:n,onAnchor:r,reviver:i}={}){if(!d(e))throw TypeError(`A document argument is required`);let a={anchors:new Map,doc:e,keep:!0,mapAsMap:t===!0,mapKeyWarned:!1,maxAliasCount:typeof n==`number`?n:100},o=k(this,``,a);if(typeof r==`function`)for(let{count:e,res:t}of a.anchors.values())r(t,e);return typeof i==`function`?O(i,{"":o},``,o):o}},ce=class extends se{constructor(e){super(ni),this.source=e,Object.defineProperty(this,"tag",{set(){throw Error(`Alias nodes cannot have tags`)}})}resolve(e,t){if(t?.maxAliasCount===0)throw ReferenceError(`Alias resolution is disabled`);let n,r;t?.aliasResolveCache?n=t.aliasResolveCache:(n=[],S(e,{Node:(e,t)=>{(u(t)||v(t))&&n.push(t)}}),t&&(t.aliasResolveCache=n));for(let e of n){if(e===this)break;e.anchor===this.source&&(r=e)}if(r&&t){let{anchors:e,doc:n,maxAliasCount:i}=t,a=e.get(r);if((a||=(k(r,null,t),e.get(r)))?.res===void 0)throw ReferenceError(`This should not happen: Alias anchor was not resolved?`);if(i>=0&&(a.count+=1,a.aliasCount===0&&(a.aliasCount=le(n,r,e)),a.count*a.aliasCount>i))throw ReferenceError(`Excessive alias count indicates a resource exhaustion attack`)}return r}toJSON(e,t){if(!t)return{source:this.source};let n=this.resolve(t.doc,t);if(!n){let e=`Unresolved alias (the anchor must be set before the alias): ${this.source}`;throw ReferenceError(e)}return t.anchors.get(n).res}toString(e,t,n){let r=`*${this.source}`;if(e){if(ie(this.source),e.options.verifyAliasOrder&&!e.anchors.has(this.source)){let e=`Unresolved alias (the anchor must be set before the alias): ${this.source}`;throw Error(e)}if(e.implicitKey)return`${r} `}return r}};function le(e,t,n){if(u(t)){let r=t.resolve(e),i=n&&r&&n.get(r);return i?i.count*i.aliasCount:0}if(g(t)){let r=0;for(let i of t.items){let t=le(e,i,n);t>r&&(r=t)}return r}if(p(t)){let r=le(e,t.key,n),i=le(e,t.value,n);return Math.max(r,i)}return 1}var ue=e=>!e||typeof e!=`function`&&typeof e!=`object`,A=class extends se{constructor(e){super(s),this.value=e}toJSON(e,t){return t?.keep?this.value:k(this.value,e,t)}toString(){return String(this.value)}};A.BLOCK_FOLDED=`BLOCK_FOLDED`,A.BLOCK_LITERAL=`BLOCK_LITERAL`,A.PLAIN=`PLAIN`,A.QUOTE_DOUBLE=`QUOTE_DOUBLE`,A.QUOTE_SINGLE=`QUOTE_SINGLE`;var de=`tag:yaml.org,2002:`;function j(e,t,n){if(d(e)&&(e=e.contents),_(e))return e;if(p(e)){let t=n.schema[a].createNode?.(n.schema,null,n);return t.items.push(e),t}(e instanceof String||e instanceof Number||e instanceof Boolean||typeof BigInt<`u`&&e instanceof BigInt)&&(e=e.valueOf());let{aliasDuplicateObjects:r,onAnchor:i,onTagObj:o,schema:s,sourceObjects:l}=n,u;if(r&&e&&typeof e==`object`){if(u=l.get(e))return u.anchor??(u.anchor=i(e)),new ce(u.anchor);u={anchor:null,node:null},l.set(e,u)}t?.startsWith(`!!`)&&(t=de+t.slice(2));let f=function(e,t,n){if(t){let e=n.filter(e=>e.tag===t),r=e.find(e=>!e.format)??e[0];if(!r)throw Error(`Tag ${t} not found`);return r}return n.find(t=>t.identify?.(e)&&!t.format)}(e,t,s.tags);if(!f){if(e&&typeof e.toJSON==`function`&&(e=e.toJSON()),!e||typeof e!=`object`){let t=new A(e);return u&&(u.node=t),t}f=e instanceof Map?s[a]:Symbol.iterator in Object(e)?s[c]:s[a]}o&&(o(f),delete n.onTagObj);let m=f?.createNode?f.createNode(n.schema,e,n):typeof f?.nodeClass?.from==`function`?f.nodeClass.from(n.schema,e,n):new A(e);return t?m.tag=t:f.default||(m.tag=f.tag),u&&(u.node=m),m}function et(e,t,n){let r=n;for(let e=t.length-1;e>=0;--e){let n=t[e];if(typeof n==`number`&&Number.isInteger(n)&&n>=0){let e=[];e[n]=r,r=e}else r=new Map([[n,r]])}return j(r,void 0,{aliasDuplicateObjects:!1,keepUndefined:!1,onAnchor:()=>{throw Error(`This should not happen, please report a bug.`)},schema:e,sourceObjects:new Map})}var tt=e=>e==null||typeof e==`object`&&!!e[Symbol.iterator]().next().done,nt=class extends se{constructor(e,t){super(e),Object.defineProperty(this,"schema",{value:t,configurable:!0,enumerable:!1,writable:!0})}clone(e){let t=Object.create(Object.getPrototypeOf(this),Object.getOwnPropertyDescriptors(this));return e&&(t.schema=e),t.items=t.items.map(t=>_(t)||p(t)?t.clone(e):t),this.range&&(t.range=this.range.slice()),t}addIn(e,t){if(tt(e))this.add(t);else{let[n,...r]=e,i=this.get(n,!0);if(g(i))i.addIn(r,t);else if(i===void 0&&this.schema)this.set(n,et(this.schema,r,t));else throw Error(`Expected YAML collection at ${n}. Remaining path: ${r}`)}}deleteIn(e){let[t,...n]=e;if(n.length===0)return this.delete(t);let r=this.get(t,!0);if(g(r))return r.deleteIn(n);throw Error(`Expected YAML collection at ${t}. Remaining path: ${n}`)}getIn(e,t){let[n,...r]=e,i=this.get(n,!0);return r.length===0?!t&&m(i)?i.value:i:g(i)?i.getIn(r,t):void 0}hasAllNullValues(e){return this.items.every(t=>{if(!p(t))return!1;let n=t.value;return n==null||e&&m(n)&&n.value==null&&!n.commentBefore&&!n.comment&&!n.tag})}hasIn(e){let[t,...n]=e;if(n.length===0)return this.has(t);let r=this.get(t,!0);return g(r)?r.hasIn(n):!1}setIn(e,t){let[n,...r]=e;if(r.length===0)this.set(n,t);else{let e=this.get(n,!0);if(g(e))e.setIn(r,t);else if(e===void 0&&this.schema)this.set(n,et(this.schema,r,t));else throw Error(`Expected YAML collection at ${n}. Remaining path: ${r}`)}}},rt=e=>e.replace(/^(?!$)(?: $)?/gm,`#`);function M(e,t){return/^\n+$/.test(e)?e.substring(1):t?e.replace(/^(?! *$)/gm,t):e}var N=(e,t,n)=>e.endsWith(`
 `)?M(n,t):n.includes(`
 `)?`
@@ -134,7 +134,7 @@ ${t.comment}`:t.comment}this.doc.range[2]=t.offset;break}default:this.errors.pus
 `)+1;for(;e!==0;)this.onNewLine(this.offset+e),e=this.source.indexOf(`
 `,e)+1}yield*this.pop();break;default:yield*this.pop(),yield*this.step()}}*blockMap(e){let t=e.items[e.items.length-1];switch(this.type){case`newline`:if(this.onKeyLine=!1,t.value){let n=`end`in t.value?t.value.end:void 0;(Array.isArray(n)?n[n.length-1]:void 0)?.type===`comment`?n?.push(this.sourceToken):e.items.push({start:[this.sourceToken]})}else t.sep?t.sep.push(this.sourceToken):t.start.push(this.sourceToken);return;case`space`:case`comment`:if(t.value)e.items.push({start:[this.sourceToken]});else if(t.sep)t.sep.push(this.sourceToken);else{if(this.atIndentedComment(t.start,e.indent)){let n=e.items[e.items.length-2]?.value?.end;if(Array.isArray(n)){op(n,t.start),n.push(this.sourceToken),e.items.pop();return}}t.start.push(this.sourceToken)}return}if(this.indent>=e.indent){let n=!this.onKeyLine&&this.indent===e.indent,r=n&&(t.sep||t.explicitKey)&&this.type!==`seq-item-ind`,i=[];if(r&&t.sep&&!t.value){let n=[];for(let r=0;r<t.sep.length;++r){let i=t.sep[r];switch(i.type){case`newline`:n.push(r);break;case`space`:break;case`comment`:i.indent>e.indent&&(n.length=0);break;default:n.length=0}}n.length>=2&&(i=t.sep.splice(n[1]))}switch(this.type){case`anchor`:case`tag`:r||t.value?(i.push(this.sourceToken),e.items.push({start:i}),this.onKeyLine=!0):t.sep?t.sep.push(this.sourceToken):t.start.push(this.sourceToken);return;case`explicit-key-ind`:!t.sep&&!t.explicitKey?(t.start.push(this.sourceToken),t.explicitKey=!0):r||t.value?(i.push(this.sourceToken),e.items.push({start:i,explicitKey:!0})):this.stack.push({type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:[this.sourceToken],explicitKey:!0}]}),this.onKeyLine=!0;return;case`map-value-ind`:if(t.explicitKey){if(!t.sep){if(Y(t.start,`newline`))Object.assign(t,{key:null,sep:[this.sourceToken]});else{let e=X(t.start);this.stack.push({type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:e,key:null,sep:[this.sourceToken]}]})}}else if(t.value)e.items.push({start:[],key:null,sep:[this.sourceToken]});else if(Y(t.sep,`map-value-ind`))this.stack.push({type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:i,key:null,sep:[this.sourceToken]}]});else if(ip(t.key)&&!Y(t.sep,`newline`)){let e=X(t.start),n=t.key,r=t.sep;r.push(this.sourceToken),delete t.key,delete t.sep,this.stack.push({type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:e,key:n,sep:r}]})}else i.length>0?t.sep=t.sep.concat(i,this.sourceToken):t.sep.push(this.sourceToken)}else t.sep?t.value||r?e.items.push({start:i,key:null,sep:[this.sourceToken]}):Y(t.sep,`map-value-ind`)?this.stack.push({type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:[],key:null,sep:[this.sourceToken]}]}):t.sep.push(this.sourceToken):Object.assign(t,{key:null,sep:[this.sourceToken]});this.onKeyLine=!0;return;case`alias`:case`scalar`:case`single-quoted-scalar`:case`double-quoted-scalar`:{let n=this.flowScalar(this.type);r||t.value?(e.items.push({start:i,key:n,sep:[]}),this.onKeyLine=!0):t.sep?this.stack.push(n):(Object.assign(t,{key:n,sep:[]}),this.onKeyLine=!0);return}default:{let r=this.startBlockValue(e);if(r){if(r.type===`block-seq`){if(!t.explicitKey&&t.sep&&!Y(t.sep,`newline`)){yield*this.pop({type:`error`,offset:this.offset,message:`Unexpected block-seq-ind on same line with key`,source:this.source});return}}else n&&e.items.push({start:i});this.stack.push(r);return}}}}yield*this.pop(),yield*this.step()}*blockSequence(e){let t=e.items[e.items.length-1];switch(this.type){case`newline`:if(t.value){let n=`end`in t.value?t.value.end:void 0;(Array.isArray(n)?n[n.length-1]:void 0)?.type===`comment`?n?.push(this.sourceToken):e.items.push({start:[this.sourceToken]})}else t.start.push(this.sourceToken);return;case`space`:case`comment`:if(t.value)e.items.push({start:[this.sourceToken]});else{if(this.atIndentedComment(t.start,e.indent)){let n=e.items[e.items.length-2]?.value?.end;if(Array.isArray(n)){op(n,t.start),n.push(this.sourceToken),e.items.pop();return}}t.start.push(this.sourceToken)}return;case`anchor`:case`tag`:if(t.value||this.indent<=e.indent)break;t.start.push(this.sourceToken);return;case`seq-item-ind`:if(this.indent!==e.indent)break;t.value||Y(t.start,`seq-item-ind`)?e.items.push({start:[this.sourceToken]}):t.start.push(this.sourceToken);return}if(this.indent>e.indent){let t=this.startBlockValue(e);if(t){this.stack.push(t);return}}yield*this.pop(),yield*this.step()}*flowCollection(e){let t=e.items[e.items.length-1];if(this.type===`flow-error-end`){let e;do yield*this.pop(),e=this.peek(1);while(e?.type===`flow-collection`)}else if(e.end.length===0){switch(this.type){case`comma`:case`explicit-key-ind`:!t||t.sep?e.items.push({start:[this.sourceToken]}):t.start.push(this.sourceToken);return;case`map-value-ind`:!t||t.value?e.items.push({start:[],key:null,sep:[this.sourceToken]}):t.sep?t.sep.push(this.sourceToken):Object.assign(t,{key:null,sep:[this.sourceToken]});return;case`space`:case`comment`:case`newline`:case`anchor`:case`tag`:!t||t.value?e.items.push({start:[this.sourceToken]}):t.sep?t.sep.push(this.sourceToken):t.start.push(this.sourceToken);return;case`alias`:case`scalar`:case`single-quoted-scalar`:case`double-quoted-scalar`:{let n=this.flowScalar(this.type);!t||t.value?e.items.push({start:[],key:n,sep:[]}):t.sep?this.stack.push(n):Object.assign(t,{key:n,sep:[]});return}case`flow-map-end`:case`flow-seq-end`:e.end.push(this.sourceToken);return}let n=this.startBlockValue(e);n?this.stack.push(n):(yield*this.pop(),yield*this.step())}else{let t=this.peek(2);if(t.type===`block-map`&&(this.type===`map-value-ind`&&t.indent===e.indent||this.type===`newline`&&!t.items[t.items.length-1].sep))yield*this.pop(),yield*this.step();else if(this.type===`map-value-ind`&&t.type!==`flow-collection`){let n=X(ap(t));sp(e);let r=e.end.splice(1,e.end.length);r.push(this.sourceToken);let i={type:`block-map`,offset:e.offset,indent:e.indent,items:[{start:n,key:e,sep:r}]};this.onKeyLine=!0,this.stack[this.stack.length-1]=i}else yield*this.lineEnd(e)}}flowScalar(e){if(this.onNewLine){let e=this.source.indexOf(`
 `)+1;for(;e!==0;)this.onNewLine(this.offset+e),e=this.source.indexOf(`
-`,e)+1}return{type:e,offset:this.offset,indent:this.indent,source:this.source}}startBlockValue(e){switch(this.type){case`alias`:case`scalar`:case`single-quoted-scalar`:case`double-quoted-scalar`:return this.flowScalar(this.type);case`block-scalar-header`:return{type:`block-scalar`,offset:this.offset,indent:this.indent,props:[this.sourceToken],source:``};case`flow-map-start`:case`flow-seq-start`:return{type:`flow-collection`,offset:this.offset,indent:this.indent,start:this.sourceToken,items:[],end:[]};case`seq-item-ind`:return{type:`block-seq`,offset:this.offset,indent:this.indent,items:[{start:[this.sourceToken]}]};case`explicit-key-ind`:{this.onKeyLine=!0;let t=X(ap(e));return t.push(this.sourceToken),{type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:t,explicitKey:!0}]}}case`map-value-ind`:{this.onKeyLine=!0;let t=X(ap(e));return{type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:t,key:null,sep:[this.sourceToken]}]}}}return null}atIndentedComment(e,t){return this.type!==`comment`||this.indent<=t?!1:e.every(e=>e.type===`newline`||e.type===`space`)}*documentEnd(e){this.type!==`doc-mode`&&(e.end?e.end.push(this.sourceToken):e.end=[this.sourceToken],this.type===`newline`&&(yield*this.pop()))}*lineEnd(e){switch(this.type){case`comma`:case`doc-start`:case`doc-end`:case`flow-seq-end`:case`flow-map-end`:case`map-value-ind`:yield*this.pop(),yield*this.step();break;case`newline`:this.onKeyLine=!1;default:e.end?e.end.push(this.sourceToken):e.end=[this.sourceToken],this.type===`newline`&&(yield*this.pop())}}};function lp(e){let t=e.prettyErrors!==!1;return{lineCounter:e.lineCounter||t&&new np||null,prettyErrors:t}}function up(e,t={}){let{lineCounter:n,prettyErrors:r}=lp(t),i=new cp(n?.addNewLine),a=new ed(t),o=Array.from(a.compose(i.parse(e)));if(r&&n)for(let t of o)t.errors.forEach(ic(e,n)),t.warnings.forEach(ic(e,n));return o.length>0?o:Object.assign([],{empty:!0},a.streamInfo())}function dp(e,t={}){let{lineCounter:n,prettyErrors:r}=lp(t),i=new cp(n?.addNewLine),a=new ed(t),o=null;for(let t of a.compose(i.parse(e),!0,e.length))if(!o)o=t;else if(o.options.logLevel!==`silent`){o.errors.push(new G(t.range.slice(0,2),`MULTIPLE_DOCS`,`Source contains multiple documents; please use YAML.parseAllDocuments()`));break}return r&&n&&(o.errors.forEach(ic(e,n)),o.warnings.forEach(ic(e,n))),o}function em(e,t,n){let r;typeof t==`function`?r=t:n===void 0&&t&&typeof t==`object`&&(n=t);let i=dp(e,n);if(!i)return null;if(i.warnings.forEach(e=>ln(i.options.logLevel,e)),i.errors.length>0){if(i.options.logLevel!==`silent`)throw i.errors[0];i.errors=[]}return i.toJS(Object.assign({reviver:r},n))}function tm(e,t,n){let r=null;if(typeof t==`function`||Array.isArray(t)?r=t:n===void 0&&t&&(n=t),typeof n==`string`&&(n=n.length),typeof n==`number`){let e=Math.round(n);n=e<1?void 0:e>8?{indent:8}:{indent:e}}if(e===void 0){let{keepUndefined:e}=n??t??{};if(!e)return}return d(e)&&!r?e.toString(n):new tc(e,r,n).toString(n)}var nm=e({Alias:()=>ce,CST:()=>nf,Composer:()=>ed,Document:()=>tc,Lexer:()=>tp,LineCounter:()=>np,Pair:()=>L,Parser:()=>cp,Scalar:()=>A,Schema:()=>ec,YAMLError:()=>nc,YAMLMap:()=>z,YAMLParseError:()=>G,YAMLSeq:()=>V,YAMLWarning:()=>rc,isAlias:()=>u,isCollection:()=>g,isDocument:()=>d,isMap:()=>f,isNode:()=>_,isPair:()=>p,isScalar:()=>m,isSeq:()=>h,parse:()=>em,parseAllDocuments:()=>up,parseDocument:()=>dp,stringify:()=>tm,visit:()=>S,visitAsync:()=>w});function rm(e){return[...e].sort((e,t)=>(e.order??99)-(t.order??99)).map(({lessons:e,...t})=>({...t,lessons:(e??[]).map(e=>({id:e.id,title:e.title,question:e.question,duration:e.duration,skills:e.skills??[],exerciseIds:(e.apply??[]).map(e=>e.id)}))}))}function im(e){return[...e].sort((e,t)=>(e.order??99)-(t.order??99)).map(({steps:e,...t})=>({...t,stepIds:(e??[]).map(e=>e.id)}))}function am({daily:e,weekly:t},n=new Date){let r=function(e){let t=Date.UTC(e.getUTCFullYear(),0,0);return Math.floor((e.getTime()-t)/864e5)}(n),i=Math.floor(r/7);return{date:n.toISOString().slice(0,10),week:`${n.getUTCFullYear()}-S${String(i).padStart(2,`0`)}`,daily:e.length?e[r%e.length]:null,weekly:t.length?t[i%t.length]:null}}var om=`demo@humancode.app`,sm=`humancode`,cm=`Inês Demo`,lm={onboarded:!0,area:`Sociologia`,role:`Investigador/a`,experience:`none`,mathComfort:2,interests:[`texto`,`inqueritos`],goal:`Analisar respostas abertas de um inquérito sobre habitação`,diagnosticScore:2,recommendedStart:`pensamento-computacional`,level:`Iniciação`};function um(e=new Date().toISOString()){let t=[],n=(n,r)=>{for(let e of r)t.push({kind:`exercise`,key:`pensamento-computacional/${n}/${e}`,data:{passed:!0}});t.push({kind:`lesson`,key:`pensamento-computacional/${n}`,data:{status:`completed`,completedAt:e}})};return n(`o-que-e-programar`,[`quiz-programar`,`primeiro-print`]),n(`pensar-como-programador`,[`decompor`,`ordem-passos`]),t.push({kind:`reflection`,key:`pensamento-computacional/o-que-e-programar`,data:{text:`Programar obriga-me a tornar explícitas decisões que normalmente ficam implícitas na minha análise.`}}),t.push({kind:`lesson`,key:`pensamento-computacional/algoritmos`,data:{status:`started`}}),t}var dm=`
+`,e)+1}return{type:e,offset:this.offset,indent:this.indent,source:this.source}}startBlockValue(e){switch(this.type){case`alias`:case`scalar`:case`single-quoted-scalar`:case`double-quoted-scalar`:return this.flowScalar(this.type);case`block-scalar-header`:return{type:`block-scalar`,offset:this.offset,indent:this.indent,props:[this.sourceToken],source:``};case`flow-map-start`:case`flow-seq-start`:return{type:`flow-collection`,offset:this.offset,indent:this.indent,start:this.sourceToken,items:[],end:[]};case`seq-item-ind`:return{type:`block-seq`,offset:this.offset,indent:this.indent,items:[{start:[this.sourceToken]}]};case`explicit-key-ind`:{this.onKeyLine=!0;let t=X(ap(e));return t.push(this.sourceToken),{type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:t,explicitKey:!0}]}}case`map-value-ind`:{this.onKeyLine=!0;let t=X(ap(e));return{type:`block-map`,offset:this.offset,indent:this.indent,items:[{start:t,key:null,sep:[this.sourceToken]}]}}}return null}atIndentedComment(e,t){return this.type!==`comment`||this.indent<=t?!1:e.every(e=>e.type===`newline`||e.type===`space`)}*documentEnd(e){this.type!==`doc-mode`&&(e.end?e.end.push(this.sourceToken):e.end=[this.sourceToken],this.type===`newline`&&(yield*this.pop()))}*lineEnd(e){switch(this.type){case`comma`:case`doc-start`:case`doc-end`:case`flow-seq-end`:case`flow-map-end`:case`map-value-ind`:yield*this.pop(),yield*this.step();break;case`newline`:this.onKeyLine=!1;default:e.end?e.end.push(this.sourceToken):e.end=[this.sourceToken],this.type===`newline`&&(yield*this.pop())}}};function lp(e){let t=e.prettyErrors!==!1;return{lineCounter:e.lineCounter||t&&new np||null,prettyErrors:t}}function up(e,t={}){let{lineCounter:n,prettyErrors:r}=lp(t),i=new cp(n?.addNewLine),a=new ed(t),o=Array.from(a.compose(i.parse(e)));if(r&&n)for(let t of o)t.errors.forEach(ic(e,n)),t.warnings.forEach(ic(e,n));return o.length>0?o:Object.assign([],{empty:!0},a.streamInfo())}function dp(e,t={}){let{lineCounter:n,prettyErrors:r}=lp(t),i=new cp(n?.addNewLine),a=new ed(t),o=null;for(let t of a.compose(i.parse(e),!0,e.length))if(!o)o=t;else if(o.options.logLevel!==`silent`){o.errors.push(new G(t.range.slice(0,2),`MULTIPLE_DOCS`,`Source contains multiple documents; please use YAML.parseAllDocuments()`));break}return r&&n&&(o.errors.forEach(ic(e,n)),o.warnings.forEach(ic(e,n))),o}function em(e,t,n){let r;typeof t==`function`?r=t:n===void 0&&t&&typeof t==`object`&&(n=t);let i=dp(e,n);if(!i)return null;if(i.warnings.forEach(e=>ln(i.options.logLevel,e)),i.errors.length>0){if(i.options.logLevel!==`silent`)throw i.errors[0];i.errors=[]}return i.toJS(Object.assign({reviver:r},n))}function tm(e,t,n){let r=null;if(typeof t==`function`||Array.isArray(t)?r=t:n===void 0&&t&&(n=t),typeof n==`string`&&(n=n.length),typeof n==`number`){let e=Math.round(n);n=e<1?void 0:e>8?{indent:8}:{indent:e}}if(e===void 0){let{keepUndefined:e}=n??t??{};if(!e)return}return d(e)&&!r?e.toString(n):new tc(e,r,n).toString(n)}var nm=e({Alias:()=>ce,CST:()=>nf,Composer:()=>ed,Document:()=>tc,Lexer:()=>tp,LineCounter:()=>np,Pair:()=>L,Parser:()=>cp,Scalar:()=>A,Schema:()=>ec,YAMLError:()=>nc,YAMLMap:()=>z,YAMLParseError:()=>G,YAMLSeq:()=>V,YAMLWarning:()=>rc,isAlias:()=>u,isCollection:()=>g,isDocument:()=>d,isMap:()=>f,isNode:()=>_,isPair:()=>p,isScalar:()=>m,isSeq:()=>h,parse:()=>em,parseAllDocuments:()=>up,parseDocument:()=>dp,stringify:()=>tm,visit:()=>S,visitAsync:()=>w});function rm(e){return[...e].sort((e,t)=>(e.order??99)-(t.order??99)).map(({lessons:e,...t})=>({...t,lessons:(e??[]).map(e=>({id:e.id,title:e.title,method:e.method,question:e.question,duration:e.duration,skills:e.skills??[],exerciseIds:(e.apply??[]).map(e=>e.id)}))}))}function im(e){return[...e].sort((e,t)=>(e.order??99)-(t.order??99)).map(({steps:e,...t})=>({...t,stepIds:(e??[]).map(e=>e.id)}))}function am({daily:e,weekly:t},n=new Date){let r=function(e){let t=Date.UTC(e.getUTCFullYear(),0,0);return Math.floor((e.getTime()-t)/864e5)}(n),i=Math.floor(r/7);return{date:n.toISOString().slice(0,10),week:`${n.getUTCFullYear()}-S${String(i).padStart(2,`0`)}`,daily:e.length?e[r%e.length]:null,weekly:t.length?t[i%t.length]:null}}var om=`demo@humancode.app`,sm=`humancode`,cm=`Inês Demo`,lm={onboarded:!0,area:`Sociologia`,role:`Investigador/a`,experience:`none`,mathComfort:2,interests:[`texto`,`inqueritos`],goal:`Analisar respostas abertas de um inquérito sobre habitação`,diagnosticScore:2,recommendedStart:`pensamento-computacional`,level:`Iniciação`};function um(e=new Date().toISOString()){let t=[],n=(n,r)=>{for(let e of r)t.push({kind:`exercise`,key:`pensamento-computacional/${n}/${e}`,data:{passed:!0}});t.push({kind:`lesson`,key:`pensamento-computacional/${n}`,data:{status:`completed`,completedAt:e}})};return n(`o-que-e-programar`,[`quiz-programar`,`primeiro-print`]),n(`pensar-como-programador`,[`decompor`,`ordem-passos`]),t.push({kind:`reflection`,key:`pensamento-computacional/o-que-e-programar`,data:{text:`Programar obriga-me a tornar explícitas decisões que normalmente ficam implícitas na minha análise.`}}),t.push({kind:`lesson`,key:`pensamento-computacional/algoritmos`,data:{status:`started`}}),t}var dm=`
 
 ---
 _Tutor em modo offline: respostas baseadas em regras. Configura \`ANTHROPIC_API_KEY\` no servidor para ativar o tutor de IA completo._`,eh=[{keys:[`variável`,`variavel`,`variáveis`],text:'Uma **variável** é um nome que guarda um valor — como a etiqueta numa caixa de arquivo. `regiao = "Lisboa"` cria a etiqueta `regiao` e guarda lá o texto "Lisboa". Atenção: em programação, "variável" é um contentor; em estatística, é uma característica medida nos casos. As duas ideias cruzam-se quando cada coluna de um inquérito é guardada numa variável.'},{keys:[`lista`,`listas`],text:'Uma **lista** é uma sequência ordenada de valores: `respostas = ["sim", "não", "sim"]`. Pensa nela como uma coluna de uma folha de cálculo ou uma pasta de documentos numerados — a contagem começa em 0.'},{keys:[`dicionário`,`dicionario`,`dict`],text:'Um **dicionário** associa chaves a valores: `codigos = {"renda": "Custo", "bairro": "Comunidade"}`. É muito parecido com um livro de códigos (codebook) em análise qualitativa: a cada termo corresponde uma categoria.'},{keys:[`ciclo`,`for`,`loop`,`repetir`],text:'Um **ciclo `for`** repete instruções para cada elemento de uma coleção: `for resposta in respostas:` lê "para cada resposta na lista de respostas…". É o equivalente a percorrer, uma a uma, as fichas de um arquivo aplicando o mesmo procedimento.'},{keys:[`if`,`condição`,`condicao`,`condições`],text:"Uma **condição (`if`)** executa instruções apenas quando algo é verdadeiro: `if idade >= 65:`. É como um critério de inclusão num estudo: só os casos que o satisfazem entram nesta parte da análise."},{keys:[`função`,`funcao`,`funções`,`def`],text:"Uma **função** é um procedimento com nome que podes reutilizar: `def limpar(texto): ...`. Corresponde a um protocolo metodológico explícito — escrito uma vez, aplicado de forma consistente a todos os casos."},{keys:[`string`,`texto`,`str`],text:"Um **texto (string)** é uma sequência de caracteres entre aspas. Tem métodos úteis para investigação: `.lower()` (minúsculas), `.split()` (dividir em palavras), `.replace()`, `.count()`."},{keys:[`csv`],text:"Um ficheiro **CSV** é uma tabela em texto simples: cada linha é um caso e as colunas estão separadas por vírgulas. Em Python, `csv.DictReader` lê cada linha como um dicionário em que as chaves são os nomes das colunas."},{keys:[`counter`,`contar`,`frequência`,`frequencia`],text:"`collections.Counter` conta ocorrências: `Counter(palavras).most_common(10)` devolve as dez palavras mais frequentes. Lembra-te: frequência é um indício, não uma interpretação."},{keys:[`algoritmo`],text:`Um **algoritmo** é uma sequência finita e precisa de instruções para resolver um problema. Um protocolo de codificação de entrevistas, se for suficientemente explícito, já é um algoritmo.`}],th={python:`Python`,javascript:`JavaScript`,sql:`SQL`,xml:`XML`,xpath:`XPath`};function nh(e,t=`python`){let n=e.trim();if(!n)return null;if(t===`sql`)return function(e){let t=e.toUpperCase();return e.startsWith(`--`)?`Comentário: uma nota para humanos, ignorada pela base de dados.`:t.startsWith(`SELECT`)?`Escolhe as colunas a mostrar (${e.slice(6).replace(/;$/,``).trim()||`…`}). \`*\` significa todas.`:t.startsWith(`FROM`)?`Indica a tabela de onde vêm os registos: \`${e.slice(4).replace(/;$/,``).trim()}\`.`:/^(LEFT |INNER )?JOIN/.test(t)?`Junta outra tabela, emparelhando registos relacionados — como cruzar duas fichas de arquivo pelo mesmo número.`:t.startsWith(`ON`)?`Condição do cruzamento: que colunas devem coincidir entre as duas tabelas.`:t.startsWith(`WHERE`)?`Filtra: só ficam os registos em que \`${e.slice(5).replace(/;$/,``).trim()}\` é verdadeiro.`:t.startsWith(`GROUP BY`)?`Agrupa os registos com o mesmo valor, para contar ou somar por grupo (por exemplo, cartas por língua).`:t.startsWith(`HAVING`)?"Filtra os grupos depois de agregados (o `WHERE` dos grupos).":t.startsWith(`ORDER BY`)?`Ordena o resultado${/DESC/.test(t)?` por ordem decrescente`:``}.`:t.startsWith(`LIMIT`)?`Mostra apenas as primeiras linhas do resultado.`:/^(CREATE|INSERT|UPDATE|DELETE)/.test(t)?`Altera a estrutura ou o conteúdo da base de dados (aqui, numa cópia temporária).`:`Continua a instrução anterior.`}(n);if(t===`javascript`)return function(e){if(e.startsWith(`//`))return`Comentário: uma nota para humanos, ignorada pelo JavaScript.`;let t=e.match(/^(const|let|var)\s+(\w+)\s*=\s*(.+?);?$/);return t?`Cria a variável \`${t[2]}\`${t[1]===`const`?` (constante: não muda de valor)`:``} com o valor \`${t[3]}\`.`:/^function (\w+)/.test(e)?`Define a função \`${e.match(/^function (\w+)/)[1]}\`; o bloco entre chavetas é o procedimento.`:/^for\s*\(\s*(const|let)\s+(\w+)\s+of\s+(.+)\)/.test(e)?(t=e.match(/^for\s*\(\s*(const|let)\s+(\w+)\s+of\s+(.+)\)/),`Ciclo: para cada elemento de \`${t[3]}\`, guarda-o em \`${t[2]}\` e executa o bloco.`):/^if\s*\(/.test(e)?`Condição: executa o bloco só se a expressão entre parênteses for verdadeira.`:/^}?\s*else/.test(e)?`Caso contrário, executa este bloco.`:/^return\b/.test(e)?`Devolve o resultado da função.`:/console\.log\(/.test(e)?`Mostra um valor na área de resultado.`:/\.filter\(/.test(e)?"`filter` fica apenas com os elementos que cumprem a condição.":/\.map\(/.test(e)?"`map` transforma cada elemento e devolve uma lista nova.":/^}/.test(e)?`Fecha o bloco aberto acima.`:`Executa esta instrução.`}(n);if(t===`xpath`)return n.startsWith(`(:`)?null:"Expressão XPath: `//` procura em todo o documento, `/` desce um nível, `[…]` filtra e `@` lê um atributo.";if(t===`xml`)return null;if(n.startsWith(`#`))return`Comentário: uma nota para humanos, ignorada pelo Python. Boa prática para documentar decisões metodológicas.`;if(/^import |^from .* import /.test(n))return`Importa ferramentas de uma biblioteca (${n.replace(/^from |^import /,``).split(` `)[0]}) para usar no código.`;if(/^def (\w+)\((.*)\):/.test(n)){let e=n.match(/^def (\w+)\((.*)\):/);return`Define uma função chamada \`${e[1]}\`${e[2]?` que recebe ${e[2].split(`,`).map(e=>"`"+e.trim()+"`").join(`, `)}`:``}. O bloco recuado abaixo é o procedimento que ela executa.`}if(/^for (.+) in (.+):/.test(n)){let e=n.match(/^for (.+) in (.+):/);return`Ciclo: para cada elemento de \`${e[2]}\`, guarda-o em \`${e[1]}\` e executa o bloco recuado abaixo.`}if(/^while (.+):/.test(n))return"Ciclo `while`: repete o bloco enquanto a condição for verdadeira. Garante que ela muda, senão o ciclo nunca termina.";if(/^if (.+):/.test(n))return`Condição: executa o bloco seguinte apenas se \`${n.slice(3,-1).trim()}\` for verdadeiro.`;if(/^elif (.+):/.test(n))return`Caso contrário, testa uma nova condição.`;if(/^else:/.test(n))return`Caso nenhuma das condições anteriores seja verdadeira, executa este bloco.`;if(/^return\b/.test(n))return`Devolve o resultado da função: \`${n.slice(6).trim()||`nada`}\`.`;if(/^print\(/.test(n))return`Mostra um resultado na área de saída — útil para verificar o que o programa está a fazer.`;if(/^with open\(/.test(n))return`Abre um ficheiro de forma segura (é fechado automaticamente no fim do bloco).`;if(/^(\w+)\s*\+=/.test(n))return`Acrescenta ao valor atual de \`${n.split(`+=`)[0].trim()}\` (por exemplo, para ir somando uma contagem).`;if(/^(\w+)\.append\(/.test(n))return`Acrescenta um elemento ao fim da lista \`${n.split(`.`)[0]}\`.`;if(/^(\w+)\s*=[^=]/.test(n)){let[e,...t]=n.split(`=`);return`Cria (ou atualiza) a variável \`${e.trim()}\` com o valor \`${t.join(`=`).trim()}\`.`}return`Executa esta instrução.`}function rh(e,t=dm){let n=e.context??{},r=e.messages[e.messages.length-1]?.content??``;if(e.mode===`fix`){if(n.error){let e=b(n.error),r=ti(e.type,n.language),i=n.language??`python`,a=(n.code??``).split(`
@@ -177,7 +177,7 @@ ${n.code.split(`
 `).map((e,t)=>({n:t+1,l:e,e:nh(e,n.language)})).filter(e=>e.e).slice(0,25).map(e=>`${e.n}. \`${e.l.trim()}\` — ${e.e}`).join(`
 `)}
 
-**Na investigação:** cada linha corresponde a uma decisão explícita e verificável — é isso que torna uma análise computacional reprodutível.${t}`:a?`${a.text}${t}`:`Boa pergunta. Consigo explicar conceitos como variáveis, listas, dicionários, ciclos, condições, funções, texto, CSV e contagens, ou explicar o teu código linha a linha (escreve "explica o código"). O que queres compreender melhor?${t}`}var ih=[{id:`texto`,label:`Análise computacional de texto`,keywords:`entrevista.entrevistas.texto.textos.discurso.discursos.respostas abertas.resposta aberta.jornal.jornais.imprensa.notícia.notícias.narrativa.narrativas.corpus.palavra.palavras.conteúdo.tema.temas.carta.cartas.diário.diários.literatura.romance.poema.comentários.transcrição.transcrições.manifesto.parlamento`.split(`.`),reframing:`O teu material é sobretudo linguagem. Computacionalmente, isto torna-se um corpus: um conjunto de documentos que pode ser limpo, segmentado, contado e codificado — sem substituir a leitura interpretativa.`,languages:[`Python`],tools:[`Python (str, collections, re)`,`pandas`,`spaCy / NLTK para português`,`Voyant Tools para exploração rápida`],paths:[`pensamento-computacional`,`python-csh`,`humanidades-digitais`],steps:[`Reunir os documentos num formato legível por máquina (txt ou csv), com metadados (data, autor, contexto).`,`Anonimizar dados pessoais antes de qualquer análise.`,`Normalizar o texto (minúsculas, pontuação) e decidir o que conta como 'palavra'.`,`Explorar frequências e palavras-chave em contexto (concordâncias).`,`Construir um livro de códigos (codebook) e aplicar codificação assistida por computador.`,`Voltar aos excertos: validar qualitativamente o que os números sugerem.`],cautions:[`Frequência não é importância: um tema raro pode ser analiticamente central.`,`Listas de palavras (stopwords, dicionários) incorporam decisões teóricas — documenta-as.`,`Entrevistas exigem consentimento informado e anonimização rigorosa (RGPD).`]},{id:`inquerito`,label:`Análise de inquéritos e dados quantitativos`,keywords:`inquérito.inquéritos.questionário.questionários.estatística.percentagem.percentagens.amostra.desigualdade.desigualdades.rendimento.salário.censos.censo.indicador.indicadores.taxa.variável.variáveis.correlação.regressão.média.dados sociais.ine.pordata.eurostat.satisfação.escala`.split(`.`),reframing:`A tua pergunta envolve medir e comparar. Computacionalmente, trabalharás com uma tabela (casos × variáveis), produzindo distribuições, cruzamentos e visualizações — e interrogando sempre como as categorias foram construídas.`,languages:[`Python`,`R`],tools:[`pandas (Python) ou tidyverse (R)`,`statistics / scipy`,`ggplot2 ou matplotlib`,`Quarto para relatórios reproduzíveis`],paths:[`pensamento-computacional`,`python-csh`,`r-investigacao-social`],steps:[`Obter o ficheiro de dados e o respetivo dicionário de variáveis.`,`Limpar e recodificar categorias (valores em falta, 'NS/NR', escalas).`,`Descrever: frequências, percentagens, médias e medianas.`,`Cruzar variáveis (por exemplo, situação habitacional × região).`,`Visualizar com rigor: eixos honestos, bases de percentagem explícitas.`,`Só depois avançar para inferência ou modelos, conhecendo os seus pressupostos.`],cautions:[`Verifica a representatividade da amostra antes de generalizar.`,`Categorias como 'género' ou 'etnia' são construções sociais: discute como foram medidas.`,`Correlação não implica causalidade.`]},{id:`arquivo`,label:`Bases de dados e organização de arquivos`,keywords:[`arquivo`,`arquivos`,`coleção`,`coleções`,`acervo`,`registos`,`registo`,`catálogo`,`inventário`,`documentos históricos`,`paroquial`,`paroquiais`,`fontes`,`museu`,`biblioteca`,`fichas`,`metadados`,`base de dados`,`prosopografia`,`genealogia`,`notarial`],reframing:`Estás a lidar com muitas entidades relacionadas (pessoas, documentos, lugares, datas). Uma base de dados relacional permite organizá-las, interrogá-las e cruzá-las com precisão.`,languages:[`SQL`,`Python`],tools:[`SQLite / DB Browser for SQLite`,`SQL`,`OpenRefine para limpeza`,`Normas de metadados (Dublin Core)`],paths:[`pensamento-computacional`,`sql-bases-dados`,`patrimonio-digital`],steps:[`Identificar as entidades (pessoa, documento, lugar) e as relações entre elas.`,`Desenhar tabelas e definir identificadores únicos.`,`Transcrever/normalizar os registos (datas, nomes, grafias antigas).`,`Interrogar a base com consultas SQL (filtros, contagens, junções).`,`Exportar resultados para análise e visualização.`],cautions:[`Normalizar grafias históricas apaga variação que pode ser significativa: guarda sempre a forma original.`,`Os silêncios do arquivo (quem não foi registado) não aparecem nas consultas.`]},{id:`espaco`,label:`Cartografia e análise espacial`,keywords:[`mapa`,`mapas`,`território`,`territorial`,`territoriais`,`cidade`,`cidades`,`bairro`,`bairros`,`região`,`regiões`,`concelho`,`concelhos`,`freguesia`,`freguesias`,`espacial`,`geográfico`,`geografia`,`localização`,`urbano`,`urbana`,`segregação`,`gentrificação`,`mobilidade`],reframing:`A tua pergunta tem uma dimensão espacial. Ligarás dados a unidades territoriais (freguesias, concelhos) ou coordenadas e produzirás mapas que tornam visíveis padrões e desigualdades.`,languages:[`Python`,`R`,`JavaScript`],tools:[`QGIS`,`geopandas (Python) ou sf (R)`,`Leaflet (JavaScript) para mapas interativos`,`Dados abertos: INE, dados.gov.pt`],paths:[`pensamento-computacional`,`python-csh`,`humanidades-digitais`],steps:[`Obter limites administrativos (ex.: CAOP) e dados por unidade territorial.`,`Juntar dados e geometria através de um código comum.`,`Escolher classes e cores com cuidado (mapas coropléticos).`,`Interpretar padrões e testar se dependem da escala escolhida.`],cautions:[`O problema da unidade de área modificável: mudar a escala pode mudar as conclusões.`,`Mapas de pontos com moradas podem identificar pessoas — agrega ou desfoca.`]},{id:`redes`,label:`Análise de redes`,keywords:[`rede`,`redes`,`relação`,`relações`,`ligação`,`ligações`,`organizações`,`atores`,`actores`,`colaboração`,`parcerias`,`influência`,`elite`,`elites`,`comunidade`,`comunidades`,`correspondência`,`interlocking`,`conexões`],reframing:`O teu foco está nas relações. Representarás atores como nós e relações como arestas, o que permite medir centralidade, detetar comunidades e visualizar estruturas.`,languages:[`Python`,`R`],tools:[`networkx (Python)`,`igraph (R/Python)`,`Gephi para visualização`],paths:[`pensamento-computacional`,`python-csh`,`humanidades-digitais`],steps:[`Definir o que é um nó e o que conta como ligação (e com que peso).`,`Construir uma lista de arestas (quem — liga a — quem).`,`Calcular métricas (grau, intermediação) e detetar comunidades.`,`Visualizar e regressar ao contexto qualitativo das relações.`],cautions:[`As fronteiras da rede (quem incluis) determinam os resultados.`,`Uma ligação nos dados não equivale necessariamente a uma relação social significativa.`]},{id:`web`,label:`Recolha de dados digitais (web e plataformas)`,keywords:[`redes sociais`,`twitter`,`instagram`,`facebook`,`tiktok`,`youtube`,`website`,`websites`,`sites`,`online`,`scraping`,`plataforma`,`plataformas`,`fórum`,`fóruns`,`digital`,`internet`,`hashtag`,`influencers`,`reddit`],reframing:`Os teus dados estão na web. Aprenderás a recolhê-los de forma automatizada (APIs, web scraping), respeitando a lei, os termos de utilização e a ética de investigação.`,languages:[`Python`],tools:[`requests + BeautifulSoup`,`APIs oficiais das plataformas`,`pandas para organizar os dados recolhidos`],paths:[`pensamento-computacional`,`python-csh`],steps:[`Verificar os termos de utilização, o robots.txt e a existência de uma API oficial.`,`Avaliar implicações éticas e de proteção de dados (RGPD).`,`Recolher uma amostra pequena e documentar o processo.`,`Guardar os dados com metadados de recolha (data, consulta, versão).`],cautions:[`Dados públicos não são automaticamente dados eticamente utilizáveis.`,`As plataformas mudam algoritmos e acessos: a reprodutibilidade é frágil.`]},{id:`narrativa`,label:`Narrativas digitais e visualização interativa`,keywords:[`storytelling`,`narrativa digital`,`exposição`,`exposições`,`interativa`,`interativo`,`visualização interativa`,`website`,`público`,`divulgação`,`museu virtual`,`linha do tempo`,`cronologia`,`jornalismo de dados`,`multimédia`],reframing:`Queres comunicar resultados de forma interativa. JavaScript e ferramentas web permitem criar visualizações, cronologias e narrativas exploráveis pelo público.`,languages:[`JavaScript`,`HTML/CSS`],tools:[`HTML/CSS/JavaScript`,`D3.js ou Observable Plot`,`TimelineJS / StoryMapJS`,`Leaflet`],paths:[`pensamento-computacional`,`interfaces-web`,`humanidades-digitais`],steps:[`Definir a história e o público antes da tecnologia.`,`Preparar os dados num formato simples (CSV/JSON).`,`Prototipar a visualização e testá-la com leitores reais.`,`Garantir acessibilidade (texto alternativo, contraste, navegação por teclado).`],cautions:[`Toda a visualização é uma argumentação: torna explícitas as escolhas de enquadramento.`]},{id:`edicao`,label:`Edição digital e codificação de fontes textuais`,keywords:[`edição`,`edição crítica`,`edição digital`,`manuscrito`,`manuscritos`,`transcrever`,`tei`,`xml`,`codificação`,`codificar`,`anotar`,`anotação`,`epistolário`,`correspondência`,`fontes textuais`,`património textual`,`paleografia`,`variantes`,`testemunhos`,`abreviaturas`,`marginália`,`diplomática`],reframing:`Trabalhas com fontes textuais cuja forma importa. Codificá-las em XML/TEI torna explícitas as tuas decisões editoriais (abreviaturas, rasuras, entidades) e permite interrogar e publicar o texto sem perder a fidelidade à fonte.`,languages:[`XML/TEI`,`XPath`],tools:[`Diretrizes TEI P5`,`Oxygen XML Editor ou VS Code`,`XPath/XSLT`,`TEI Publisher ou EVT para publicação`],paths:[`pensamento-computacional`,`edicao-digital`,`sql-bases-dados`],steps:[`Definir os critérios de transcrição e edição (desdobrar abreviaturas? regularizar grafias?).`,`Codificar o cabeçalho TEI com a proveniência da fonte.`,`Marcar a estrutura do texto e os fenómenos relevantes (pessoas, lugares, datas, rasuras).`,`Interrogar o documento ou o corpus com XPath.`,`Publicar versões diplomática e interpretativa a partir do mesmo ficheiro.`],cautions:[`A marcação é interpretação: documenta os critérios para que outros possam discordar com conhecimento de causa.`,`Uma codificação inconsistente produz contagens silenciosamente erradas.`]},{id:`ia`,label:`Inteligência artificial e classificação automática`,keywords:[`inteligência artificial`,`ia`,`machine learning`,`aprendizagem automática`,`classificar`,`classificação`,`automatizar`,`automatização`,`modelo de linguagem`,`modelos de linguagem`,`chatgpt`,`llm`,`algoritmo`,`algoritmos`,`enviesamento`,`previsão`,`prever`],reframing:`A tua pergunta envolve automatizar julgamentos (classificar, prever, resumir). Aprenderás a usar modelos de IA como instrumentos — avaliando a sua validade, enviesamentos e transparência.`,languages:[`Python`],tools:[`Python`,`scikit-learn`,`APIs de modelos de linguagem`,`Anotação manual para validação`],paths:[`pensamento-computacional`,`python-csh`,`ia-metodos-computacionais`],steps:[`Definir categorias com clareza teórica e anotar manualmente uma amostra.`,`Testar a classificação automática contra essa anotação (validação).`,`Medir a concordância e analisar os erros sistemáticos.`,`Documentar o modelo, a versão e as instruções usadas (reprodutibilidade).`],cautions:[`Os modelos reproduzem enviesamentos dos dados de treino.`,`Sem validação humana, uma classificação automática não é um resultado científico.`]}],ah={"pensamento-computacional":`Pensamento Computacional`,"edicao-digital":`Edição Digital e Codificação de Texto`,"interfaces-web":`Interfaces Web e Visualização`,"patrimonio-digital":`Património Cultural e Tecnologias Digitais`,"python-csh":`Python para Ciências Sociais e Humanidades`,"r-investigacao-social":`R para Investigação Social`,"sql-bases-dados":`SQL e Bases de Dados`,"humanidades-digitais":`Humanidades Digitais`,"ia-metodos-computacionais":`Inteligência Artificial e Métodos Computacionais`},oh=new Set([`pensamento-computacional`,`python-csh`,`sql-bases-dados`,`edicao-digital`,`interfaces-web`]);function sh(e){let t=function(e){return` `+e.toLowerCase().replace(/[.,;:!?()"'«»]/g,` `).replace(/\s+/g,` `)+` `}(e),n=ih.map(e=>{let n=e.keywords.filter(e=>t.includes(` `+e+` `)||e.length>6&&t.includes(e));return{m:e,hits:n,score:n.length}}).filter(e=>e.score>0).sort((e,t)=>t.score-e.score),r=n.length?n.slice(0,2):[{m:ih[0],hits:[],score:0}],i=n.length===0,a=e.match(/(\d[\d.\s]*)\s*(entrevistas|respostas|documentos|textos|discursos|cartas|notícias|artigos|registos|casos|pessoas|inquiridos)/i),o=null;if(a){let e=parseInt(a[1].replace(/[.\s]/g,``),10),t=a[2].toLowerCase();o=e<30?`Com ${e} ${t}, a leitura integral continua viável. A programação ajuda sobretudo a organizar, pesquisar e documentar a análise.`:e<=1e3?`Com ${e} ${t}, a escala justifica apoio computacional (contagens, codificação assistida, pesquisa), mas uma leitura atenta de uma amostra continua essencial.`:`Com ${e} ${t}, a leitura integral torna-se impraticável: métodos computacionais (text mining, amostragem sistemática, classificação) passam a ser centrais — e a validação também.`}let s=[...new Set(r.flatMap(e=>e.m.paths))].map(e=>({id:e,title:ah[e]??e,available:oh.has(e)}));return{question:e,generic:i,methods:r.map(e=>({id:e.m.id,label:e.m.label,matched:e.hits,reframing:e.m.reframing})),scale:o,languages:[...new Set(r.flatMap(e=>e.m.languages))],tools:[...new Set(r.flatMap(e=>e.m.tools))],paths:s,steps:r[0].m.steps,cautions:[...new Set(r.flatMap(e=>e.m.cautions))],firstStep:s.find(e=>e.available)??s[0]}}var ch=e=>Object.keys(e).sort().map(t=>nm.parse(e[t])),lh=ch(Object.assign({"/content/courses/01-pensamento-computacional.yaml":`id: pensamento-computacional
+**Na investigação:** cada linha corresponde a uma decisão explícita e verificável — é isso que torna uma análise computacional reprodutível.${t}`:a?`${a.text}${t}`:`Boa pergunta. Consigo explicar conceitos como variáveis, listas, dicionários, ciclos, condições, funções, texto, CSV e contagens, ou explicar o teu código linha a linha (escreve "explica o código"). O que queres compreender melhor?${t}`}var ih=[{id:`texto`,label:`Análise computacional de texto`,keywords:`entrevista.entrevistas.texto.textos.discurso.discursos.respostas abertas.resposta aberta.jornal.jornais.imprensa.notícia.notícias.narrativa.narrativas.corpus.palavra.palavras.conteúdo.tema.temas.carta.cartas.diário.diários.literatura.romance.poema.comentários.transcrição.transcrições.manifesto.parlamento`.split(`.`),reframing:`O teu material é sobretudo linguagem. Computacionalmente, isto torna-se um corpus: um conjunto de documentos que pode ser limpo, segmentado, contado e codificado — sem substituir a leitura interpretativa.`,languages:[`Python`],tools:[`Python (str, collections, re)`,`pandas`,`spaCy / NLTK para português`,`Voyant Tools para exploração rápida`],paths:[`python-csh`,`texto-leitura-computacional`,`humanidades-digitais`],steps:[`Reunir os documentos num formato legível por máquina (txt ou csv), com metadados (data, autor, contexto).`,`Anonimizar dados pessoais antes de qualquer análise.`,`Normalizar o texto (minúsculas, pontuação) e decidir o que conta como 'palavra'.`,`Explorar frequências e palavras-chave em contexto (concordâncias).`,`Construir um livro de códigos (codebook) e aplicar codificação assistida por computador.`,`Voltar aos excertos: validar qualitativamente o que os números sugerem.`],cautions:[`Frequência não é importância: um tema raro pode ser analiticamente central.`,`Listas de palavras (stopwords, dicionários) incorporam decisões teóricas — documenta-as.`,`Entrevistas exigem consentimento informado e anonimização rigorosa (RGPD).`]},{id:`inquerito`,label:`Análise de inquéritos e dados quantitativos`,keywords:`inquérito.inquéritos.questionário.questionários.estatística.percentagem.percentagens.amostra.desigualdade.desigualdades.rendimento.salário.censos.censo.indicador.indicadores.taxa.variável.variáveis.correlação.regressão.média.dados sociais.ine.pordata.eurostat.satisfação.escala`.split(`.`),reframing:`A tua pergunta envolve medir e comparar. Computacionalmente, trabalharás com uma tabela (casos × variáveis), produzindo distribuições, cruzamentos e visualizações — e interrogando sempre como as categorias foram construídas.`,languages:[`Python`,`R`],tools:[`pandas (Python) ou tidyverse (R)`,`statistics / scipy`,`ggplot2 ou matplotlib`,`Quarto para relatórios reproduzíveis`],paths:[`python-csh`,`historia-quantitativa-modelacao`,`r-investigacao-social`],steps:[`Obter o ficheiro de dados e o respetivo dicionário de variáveis.`,`Limpar e recodificar categorias (valores em falta, 'NS/NR', escalas).`,`Descrever: frequências, percentagens, médias e medianas.`,`Cruzar variáveis (por exemplo, situação habitacional × região).`,`Visualizar com rigor: eixos honestos, bases de percentagem explícitas.`,`Só depois avançar para inferência ou modelos, conhecendo os seus pressupostos.`],cautions:[`Verifica a representatividade da amostra antes de generalizar.`,`Categorias como 'género' ou 'etnia' são construções sociais: discute como foram medidas.`,`Correlação não implica causalidade.`]},{id:`arquivo`,label:`Bases de dados e organização de arquivos`,keywords:[`arquivo`,`arquivos`,`coleção`,`coleções`,`acervo`,`registos`,`registo`,`catálogo`,`inventário`,`documentos históricos`,`paroquial`,`paroquiais`,`fontes`,`museu`,`biblioteca`,`fichas`,`metadados`,`base de dados`,`prosopografia`,`genealogia`,`notarial`],reframing:`Estás a lidar com muitas entidades relacionadas (pessoas, documentos, lugares, datas). Uma base de dados relacional permite organizá-las, interrogá-las e cruzá-las com precisão.`,languages:[`SQL`,`Python`],tools:[`SQLite / DB Browser for SQLite`,`SQL`,`OpenRefine para limpeza`,`Normas de metadados (Dublin Core)`],paths:[`sql-bases-dados`,`arquivos-preservacao-curadoria`,`patrimonio-digital`],steps:[`Identificar as entidades (pessoa, documento, lugar) e as relações entre elas.`,`Desenhar tabelas e definir identificadores únicos.`,`Transcrever/normalizar os registos (datas, nomes, grafias antigas).`,`Interrogar a base com consultas SQL (filtros, contagens, junções).`,`Exportar resultados para análise e visualização.`],cautions:[`Normalizar grafias históricas apaga variação que pode ser significativa: guarda sempre a forma original.`,`Os silêncios do arquivo (quem não foi registado) não aparecem nas consultas.`]},{id:`espaco`,label:`Cartografia e análise espacial`,keywords:[`mapa`,`mapas`,`território`,`territorial`,`territoriais`,`cidade`,`cidades`,`bairro`,`bairros`,`região`,`regiões`,`concelho`,`concelhos`,`freguesia`,`freguesias`,`espacial`,`geográfico`,`geografia`,`localização`,`urbano`,`urbana`,`segregação`,`gentrificação`,`mobilidade`],reframing:`A tua pergunta tem uma dimensão espacial. Ligarás dados a unidades territoriais (freguesias, concelhos) ou coordenadas e produzirás mapas que tornam visíveis padrões e desigualdades.`,languages:[`Python`,`R`,`JavaScript`],tools:[`QGIS`,`geopandas (Python) ou sf (R)`,`Leaflet (JavaScript) para mapas interativos`,`Dados abertos: INE, dados.gov.pt`],paths:[`python-csh`,`humanidades-espaciais`,`humanidades-digitais`],steps:[`Obter limites administrativos (ex.: CAOP) e dados por unidade territorial.`,`Juntar dados e geometria através de um código comum.`,`Escolher classes e cores com cuidado (mapas coropléticos).`,`Interpretar padrões e testar se dependem da escala escolhida.`],cautions:[`O problema da unidade de área modificável: mudar a escala pode mudar as conclusões.`,`Mapas de pontos com moradas podem identificar pessoas — agrega ou desfoca.`]},{id:`redes`,label:`Análise de redes`,keywords:[`rede`,`redes`,`relação`,`relações`,`ligação`,`ligações`,`organizações`,`atores`,`actores`,`colaboração`,`parcerias`,`influência`,`elite`,`elites`,`comunidade`,`comunidades`,`correspondência`,`interlocking`,`conexões`],reframing:`O teu foco está nas relações. Representarás atores como nós e relações como arestas, o que permite medir centralidade, detetar comunidades e visualizar estruturas.`,languages:[`Python`,`R`],tools:[`networkx (Python)`,`igraph (R/Python)`,`Gephi para visualização`],paths:[`python-csh`,`redes-visualizacao`,`sql-bases-dados`],steps:[`Definir o que é um nó e o que conta como ligação (e com que peso).`,`Construir uma lista de arestas (quem — liga a — quem).`,`Calcular métricas (grau, intermediação) e detetar comunidades.`,`Visualizar e regressar ao contexto qualitativo das relações.`],cautions:[`As fronteiras da rede (quem incluis) determinam os resultados.`,`Uma ligação nos dados não equivale necessariamente a uma relação social significativa.`]},{id:`web`,label:`Recolha de dados digitais (web e plataformas)`,keywords:[`redes sociais`,`twitter`,`instagram`,`facebook`,`tiktok`,`youtube`,`website`,`websites`,`sites`,`online`,`scraping`,`plataforma`,`plataformas`,`fórum`,`fóruns`,`digital`,`internet`,`hashtag`,`influencers`,`reddit`],reframing:`Os teus dados estão na web. Aprenderás a recolhê-los de forma automatizada (APIs, web scraping), respeitando a lei, os termos de utilização e a ética de investigação.`,languages:[`Python`],tools:[`requests + BeautifulSoup`,`APIs oficiais das plataformas`,`pandas para organizar os dados recolhidos`],paths:[`python-csh`,`humanidades-publicas-criticas`],steps:[`Verificar os termos de utilização, o robots.txt e a existência de uma API oficial.`,`Avaliar implicações éticas e de proteção de dados (RGPD).`,`Recolher uma amostra pequena e documentar o processo.`,`Guardar os dados com metadados de recolha (data, consulta, versão).`],cautions:[`Dados públicos não são automaticamente dados eticamente utilizáveis.`,`As plataformas mudam algoritmos e acessos: a reprodutibilidade é frágil.`]},{id:`narrativa`,label:`Narrativas digitais e visualização interativa`,keywords:[`storytelling`,`narrativa digital`,`exposição`,`exposições`,`interativa`,`interativo`,`visualização interativa`,`website`,`público`,`divulgação`,`museu virtual`,`linha do tempo`,`cronologia`,`jornalismo de dados`,`multimédia`],reframing:`Queres comunicar resultados de forma interativa. JavaScript e ferramentas web permitem criar visualizações, cronologias e narrativas exploráveis pelo público.`,languages:[`JavaScript`,`HTML/CSS`],tools:[`HTML/CSS/JavaScript`,`D3.js ou Observable Plot`,`TimelineJS / StoryMapJS`,`Leaflet`],paths:[`interfaces-web`,`humanidades-publicas-criticas`,`redes-visualizacao`],steps:[`Definir a história e o público antes da tecnologia.`,`Preparar os dados num formato simples (CSV/JSON).`,`Prototipar a visualização e testá-la com leitores reais.`,`Garantir acessibilidade (texto alternativo, contraste, navegação por teclado).`],cautions:[`Toda a visualização é uma argumentação: torna explícitas as escolhas de enquadramento.`]},{id:`edicao`,label:`Edição digital e codificação de fontes textuais`,keywords:[`edição`,`edição crítica`,`edição digital`,`manuscrito`,`manuscritos`,`transcrever`,`tei`,`xml`,`codificação`,`codificar`,`anotar`,`anotação`,`epistolário`,`correspondência`,`fontes textuais`,`património textual`,`paleografia`,`variantes`,`testemunhos`,`abreviaturas`,`marginália`,`diplomática`],reframing:`Trabalhas com fontes textuais cuja forma importa. Codificá-las em XML/TEI torna explícitas as tuas decisões editoriais (abreviaturas, rasuras, entidades) e permite interrogar e publicar o texto sem perder a fidelidade à fonte.`,languages:[`XML/TEI`,`XPath`],tools:[`Diretrizes TEI P5`,`Oxygen XML Editor ou VS Code`,`XPath/XSLT`,`TEI Publisher ou EVT para publicação`],paths:[`edicao-digital`,`edicao-conhecimento`,`sql-bases-dados`],steps:[`Definir os critérios de transcrição e edição (desdobrar abreviaturas? regularizar grafias?).`,`Codificar o cabeçalho TEI com a proveniência da fonte.`,`Marcar a estrutura do texto e os fenómenos relevantes (pessoas, lugares, datas, rasuras).`,`Interrogar o documento ou o corpus com XPath.`,`Publicar versões diplomática e interpretativa a partir do mesmo ficheiro.`],cautions:[`A marcação é interpretação: documenta os critérios para que outros possam discordar com conhecimento de causa.`,`Uma codificação inconsistente produz contagens silenciosamente erradas.`]},{id:`ia`,label:`Inteligência artificial e classificação automática`,keywords:[`inteligência artificial`,`ia`,`machine learning`,`aprendizagem automática`,`classificar`,`classificação`,`automatizar`,`automatização`,`modelo de linguagem`,`modelos de linguagem`,`chatgpt`,`llm`,`algoritmo`,`algoritmos`,`enviesamento`,`previsão`,`prever`],reframing:`A tua pergunta envolve automatizar julgamentos (classificar, prever, resumir). Aprenderás a usar modelos de IA como instrumentos — avaliando a sua validade, enviesamentos e transparência.`,languages:[`Python`],tools:[`Python`,`scikit-learn`,`APIs de modelos de linguagem`,`Anotação manual para validação`],paths:[`python-csh`,`historia-quantitativa-modelacao`,`imagem-reconhecimento`,`ia-metodos-computacionais`],steps:[`Definir categorias com clareza teórica e anotar manualmente uma amostra.`,`Testar a classificação automática contra essa anotação (validação).`,`Medir a concordância e analisar os erros sistemáticos.`,`Documentar o modelo, a versão e as instruções usadas (reprodutibilidade).`],cautions:[`Os modelos reproduzem enviesamentos dos dados de treino.`,`Sem validação humana, uma classificação automática não é um resultado científico.`]},{id:`imagem`,label:`Imagens, digitalização e reconhecimento automático`,keywords:[`imagem`,`imagens`,`fotografia`,`fotografias`,`ocr`,`htr`,`digitalizado`,`digitalizados`,`digitalização`,`pintura`,`pinturas`,`cartaz`,`cartazes`,`visual`,`visuais`,`manuscritos digitalizados`,`reconhecimento`,`ilustrações`,`postais`,`cinema`,`filme`,`filmes`,`multimodal`],reframing:`O teu material é visual ou está em imagens digitalizadas. Aprenderás a extrair texto (OCR/HTR), a medir propriedades visuais e a classificar imagens — avaliando sempre a qualidade do reconhecimento.`,languages:[`Python`],tools:[`Tesseract / Kraken (OCR)`,`Transkribus / eScriptorium (HTR)`,`Pillow, scikit-image ou OpenCV`,`Anotação manual para validação`],paths:[`imagem-reconhecimento`,`texto-leitura-computacional`],steps:[`Digitalizar com qualidade e registar metadados técnicos (resolução, formato).`,`Preparar as imagens: binarização, recorte, segmentação de linhas.`,`Reconhecer texto ou extrair medidas visuais.`,`Avaliar com uma amostra transcrita ou anotada (CER, WER, exatidão).`,`Só então analisar em escala, declarando a taxa de erro.`],cautions:[`Erros de OCR/HTR distorcem pesquisas e contagens: mede-os e reporta-os.`,`Classificar pessoas em imagens levanta problemas éticos sérios.`]},{id:`historia-quantitativa`,label:`Séries históricas, estatística e modelação`,keywords:[`série`,`séries`,`demografia`,`demográfico`,`mortalidade`,`natalidade`,`preços`,`epidemia`,`epidemias`,`peste`,`crise`,`crises`,`simulação`,`simular`,`modelo`,`modelos`,`modelar`,`agentes`,`evolução`,`tendência`,`tendências`,`longo prazo`,`conjuntura`,`quantitativa`,`quantitativo`],reframing:`A tua pergunta pede medir mudanças no tempo ou explorar cenários. Transformarás fontes seriais em séries numéricas e, se fizer sentido, construirás modelos que tornam explícitas as tuas hipóteses.`,languages:[`Python`,`R`],tools:[`Python (statistics, pandas)`,`statsmodels para séries temporais`,`Mesa ou NetLogo para modelos de agentes`],paths:[`historia-quantitativa-modelacao`,`python-csh`,`r-investigacao-social`],steps:[`Fazer a crítica da fonte serial (lacunas, mudanças de registo).`,`Construir a série e descrever tendência, sazonalidade e anomalias.`,`Medir relações com cuidado (correlação não é causalidade).`,`Se útil, modelar o processo e comparar o modelo com as fontes.`],cautions:[`Uma série reflete também a forma como a fonte foi produzida.`,`Um modelo explora hipóteses; não prova o que aconteceu.`]},{id:`conhecimento`,label:`Ontologias, grafos de conhecimento e dados ligados`,keywords:[`ontologia`,`ontologias`,`grafo`,`grafos`,`wikidata`,`linked data`,`dados ligados`,`dados abertos`,`web semântica`,`rdf`,`sparql`,`vocabulário`,`vocabulários`,`autoridades`,`interoperabilidade`,`cidoc`,`metadados ligados`],reframing:`Queres representar entidades e relações de forma explícita e reutilizável. Triplos, ontologias e URI permitem ligar os teus dados a autoridades como o Wikidata e fazer perguntas com vários saltos.`,languages:[`Python`,`RDF/SPARQL`],tools:[`rdflib (Python)`,`Wikidata e o seu serviço SPARQL`,`CIDOC CRM, FOAF, Dublin Core`,`OpenRefine (reconciliação)`],paths:[`edicao-conhecimento`,`arquivos-preservacao-curadoria`],steps:[`Escrever perguntas de competência.`,`Reutilizar vocabulários existentes antes de criar classes novas.`,`Converter os dados em triplos com URI estáveis.`,`Ligar entidades a autoridades externas e publicar com licença aberta.`],cautions:[`Abrir dados sobre pessoas exige cuidado com o RGPD e com as comunidades representadas.`]},{id:`participacao`,label:`Humanidades públicas, participativas e crowdsourcing`,keywords:[`participação`,`participativa`,`participativo`,`comunidade local`,`voluntários`,`crowdsourcing`,`memória`,`memórias`,`co-criação`,`cidadãos`,`transcrição colaborativa`,`etnografia`,`etnográfico`,`ativismo`,`moradores`],reframing:`A tua investigação envolve públicos ou comunidades. Computacionalmente, trabalharás com contributos de muitas pessoas — e com a responsabilidade de avaliar quem participa, como validar e como devolver resultados.`,languages:[`Python`,`JavaScript`],tools:[`Zooniverse / FromThePage`,`Omeka para exposições`,`Python para consenso e análise de participação`],paths:[`humanidades-publicas-criticas`,`interfaces-web`],steps:[`Definir com a comunidade as perguntas e os modos de participação.`,`Desenhar tarefas claras e redundantes (várias pessoas por tarefa).`,`Combinar contributos (consenso) e rever os casos difíceis.`,`Avaliar quem participou e quem ficou de fora.`,`Devolver e creditar os resultados.`],cautions:[`Participação não é trabalho gratuito: reconhece e compensa.`,`Dados de comunidades exigem consentimento e anonimização.`]}],ah={"pensamento-computacional":`Pensamento Computacional`,"edicao-digital":`Edição Digital e Codificação de Texto`,"interfaces-web":`Interfaces Web e Visualização`,"patrimonio-digital":`Património Cultural e Tecnologias Digitais`,"python-csh":`Python para Ciências Sociais e Humanidades`,"r-investigacao-social":`R para Investigação Social`,"sql-bases-dados":`SQL e Bases de Dados`,"humanidades-digitais":`Humanidades Digitais`,"ia-metodos-computacionais":`Inteligência Artificial e Métodos Computacionais`,"texto-leitura-computacional":`Texto, Linguagem e Leitura Computacional`,"imagem-reconhecimento":`Imagem, Reconhecimento e Análise Cultural`,"historia-quantitativa-modelacao":`História Quantitativa, Estatística e Modelação`,"redes-visualizacao":`Redes e Visualização`,"humanidades-espaciais":`Humanidades Espaciais e Cartografia Digital`,"edicao-conhecimento":`Edição Crítica, TEI e Representação do Conhecimento`,"arquivos-preservacao-curadoria":`Arquivística Digital, Preservação e Curadoria`,"humanidades-publicas-criticas":`Humanidades Públicas, Participativas e Críticas`},oh=new Set([`pensamento-computacional`,`python-csh`,`sql-bases-dados`,`edicao-digital`,`interfaces-web`,`texto-leitura-computacional`,`imagem-reconhecimento`,`historia-quantitativa-modelacao`,`redes-visualizacao`,`humanidades-espaciais`,`edicao-conhecimento`,`arquivos-preservacao-curadoria`,`humanidades-publicas-criticas`]);function sh(e){let t=function(e){return` `+e.toLowerCase().replace(/[.,;:!?()"'«»]/g,` `).replace(/\s+/g,` `)+` `}(e),n=ih.map(e=>{let n=e.keywords.filter(e=>t.includes(` `+e+` `)||e.length>6&&t.includes(e));return{m:e,hits:n,score:n.length}}).filter(e=>e.score>0).sort((e,t)=>t.score-e.score),r=n.length?n.slice(0,2):[{m:ih[0],hits:[],score:0}],i=n.length===0,a=e.match(/(\d[\d.\s]*)\s*(entrevistas|respostas|documentos|textos|discursos|cartas|notícias|artigos|registos|casos|pessoas|inquiridos)/i),o=null;if(a){let e=parseInt(a[1].replace(/[.\s]/g,``),10),t=a[2].toLowerCase();o=e<30?`Com ${e} ${t}, a leitura integral continua viável. A programação ajuda sobretudo a organizar, pesquisar e documentar a análise.`:e<=1e3?`Com ${e} ${t}, a escala justifica apoio computacional (contagens, codificação assistida, pesquisa), mas uma leitura atenta de uma amostra continua essencial.`:`Com ${e} ${t}, a leitura integral torna-se impraticável: métodos computacionais (text mining, amostragem sistemática, classificação) passam a ser centrais — e a validação também.`}let s=[...new Set(r.flatMap(e=>e.m.paths))].map(e=>({id:e,title:ah[e]??e,available:oh.has(e)}));return{question:e,generic:i,methods:r.map(e=>({id:e.m.id,label:e.m.label,matched:e.hits,reframing:e.m.reframing})),scale:o,languages:[...new Set(r.flatMap(e=>e.m.languages))],tools:[...new Set(r.flatMap(e=>e.m.tools))],paths:s,steps:r[0].m.steps,cautions:[...new Set(r.flatMap(e=>e.m.cautions))],firstStep:s.find(e=>e.available)??s[0]}}var ch=e=>Object.keys(e).sort().map(t=>nm.parse(e[t])),lh=ch(Object.assign({"/content/courses/01-pensamento-computacional.yaml":`id: pensamento-computacional
 order: 1
 title: Pensamento Computacional
 subtitle: Pensar como um programador sem deixar de pensar como cientista social
@@ -5061,6 +5061,6117 @@ lessons:
       question: >
         Que visualização dos teus dados seria mais útil para o teu público — e que
         decisões de agregação estariam escondidas nela?
+`,"/content/courses/06-texto-leitura-computacional.yaml":`id: texto-leitura-computacional
+order: 6
+title: Texto, Linguagem e Leitura Computacional
+subtitle: Da mineração de texto à hermenêutica digital — ler muitos textos e ler melhor um texto
+description: >
+  Oito metodologias para trabalhar com texto nas Ciências Sociais e Humanidades:
+  mineração de texto, processamento de linguagem natural, modelação de tópicos,
+  análise de sentimentos, análise de conteúdo, leitura distante, leitura
+  aprofundada e hermenêutica digital. Usamos um corpus fictício de 60 notícias
+  (1976–2023) e um conto curto, sempre com Python a correr no navegador.
+level: Intermédio
+language: Python
+runtime: python
+hours: 8
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: mineracao-texto
+    title: Mineração de texto
+    method: Text Mining (Mineração de Texto)
+    duration: 30
+    skills: [texto, dados]
+    question: >
+      Num arquivo de 60 notícias sobre a cidade, que palavras dominam os textos
+      sobre habitação — e o que é que essa contagem diz (e não diz)?
+    intro: >
+      A mineração de texto transforma textos em dados contáveis: divide-os em
+      palavras (tokens), retira o ruído e procura padrões de frequência e
+      coocorrência. É o primeiro passo de quase todos os métodos deste curso.
+    learn:
+      - type: text
+        md: |
+          ## Do texto à tabela de frequências
+
+          1. **Tokenizar**: partir o texto em unidades (normalmente palavras).
+          2. **Normalizar**: minúsculas, pontuação fora.
+          3. **Filtrar palavras vazias** (*stopwords*): "de", "que", "o"… são muito
+             frequentes e dizem pouco sobre o tema.
+          4. **Contar** com \`collections.Counter\`.
+
+          O ficheiro \`dados/corpus_imprensa.csv\` tem as colunas \`id\`, \`ano\`,
+          \`jornal\`, \`tema\`, \`titulo\` e \`texto\`. A lista de palavras vazias está em
+          \`dados/stopwords_pt.txt\`.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          def tokens(texto):
+              return re.findall(r"\\w+(?:-\\w+)*", texto.lower())
+
+          todas = Counter()
+          for a in artigos:
+              todas.update(p for p in tokens(a["texto"]) if p not in vazias)
+
+          print(len(artigos), "artigos;", sum(todas.values()), "palavras com conteúdo")
+          print(todas.most_common(10))
+      - type: callout
+        variant: method
+        title: A frequência não é o significado
+        md: |
+          Uma palavra frequente pode ser apenas um tique do género jornalístico.
+          A mineração de texto **gera pistas**, que depois têm de ser lidas no
+          contexto (ver *leitura aprofundada*).
+    experiment:
+      md: |
+        Muda o tema filtrado e compara as palavras mais frequentes. O que acontece
+        se não retirares as palavras vazias?
+      code: |
+        import csv, re
+        from collections import Counter
+        from humancode import grafico_barras
+
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            artigos = list(csv.DictReader(f))
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+        tema = "turismo"
+        c = Counter()
+        for a in artigos:
+            if a["tema"] == tema:
+                c.update(p for p in re.findall(r"\\w+", a["texto"].lower()) if p not in vazias)
+        grafico_barras(dict(c.most_common(12)), titulo=f"Palavras mais frequentes — {tema}", unidade="ocorrências")
+      suggestions:
+        - Troca o tema para "ambiente" ou "educação".
+        - Retira o filtro "if p not in vazias" e vê o resultado.
+    apply:
+      - id: top-habitacao
+        type: code
+        title: As palavras da habitação
+        prompt: |
+          Guarda em \`top_habitacao\` as **5 palavras mais frequentes** nos artigos
+          com \`tema\` igual a \`"habitação"\`, sem palavras vazias, como lista de pares
+          \`(palavra, contagem)\` — o resultado de \`Counter.most_common(5)\`.
+          Usa a mesma tokenização: \`re.findall(r"\\w+(?:-\\w+)*", texto.lower())\`.
+        starter: |
+          import csv, re
+          from collections import Counter
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+        tests: |
+          import csv, re
+          from collections import Counter
+          _c = Counter()
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              for a in csv.DictReader(f):
+                  if a["tema"] == "habitação":
+                      _c.update(p for p in re.findall(r"\\w+(?:-\\w+)*", a["texto"].lower()) if p not in vazias)
+          assert len(top_habitacao) == 5, "top_habitacao deve ter 5 pares (palavra, contagem)."
+          assert [n for _, n in top_habitacao] == [n for _, n in _c.most_common(5)], "As contagens não correspondem às 5 palavras mais frequentes. Filtraste pelo tema e retiraste as palavras vazias?"
+          assert all(_c[p] == n for p, n in top_habitacao), "Há uma palavra com a contagem errada."
+        hints:
+          - Filtra com if a["tema"] == "habitação".
+          - c.update(...) acrescenta as palavras de um artigo ao contador.
+          - c.most_common(5) devolve a lista pedida.
+        solution: |
+          import csv, re
+          from collections import Counter
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          c = Counter()
+          for a in artigos:
+              if a["tema"] == "habitação":
+                  c.update(p for p in re.findall(r"\\w+(?:-\\w+)*", a["texto"].lower()) if p not in vazias)
+          top_habitacao = c.most_common(5)
+          print(top_habitacao)
+      - id: quiz-stopwords
+        type: quiz
+        question: Porque se retiram as palavras vazias antes de contar?
+        options:
+          - text: Porque são tão frequentes em todos os textos que escondem as palavras que distinguem um tema.
+            correct: true
+            feedback: Exato. Mas atenção — em estudos de estilo (autoria, por exemplo) as palavras vazias são precisamente o que interessa.
+          - text: Porque estão erradas do ponto de vista gramatical.
+            feedback: Não estão erradas; são apenas pouco informativas para identificar temas.
+          - text: Porque o Python não as consegue contar.
+            feedback: O Python conta qualquer palavra. A decisão é metodológica.
+    reflection:
+      question: >
+        Que palavras vazias acrescentarias (ou retirarias) da lista se estudasses
+        um corpus da tua área? Porquê?
+
+  # -------------------------------------------------------------------------
+  - id: processamento-linguagem-natural
+    title: Processamento de linguagem natural
+    method: Natural Language Processing (Processamento de Linguagem Natural)
+    duration: 35
+    skills: [texto, logica]
+    question: >
+      Como ensinar um programa a dividir um texto em frases, reconhecer nomes
+      próprios e encontrar expressões que andam juntas, como "alojamento local"?
+    intro: >
+      O processamento de linguagem natural (PLN) é a área que modela a língua
+      com computadores. Bibliotecas como spaCy ou Stanza fazem isto com modelos
+      treinados; aqui construímos as peças à mão para perceber o que fazem.
+    learn:
+      - type: text
+        md: |
+          ## O pipeline clássico
+
+          | Etapa | O que faz | Exemplo |
+          |---|---|---|
+          | segmentação | divide em frases | "… rio. A Maria…" → 2 frases |
+          | tokenização | divide em palavras | "queixam-se" → 1 token |
+          | lematização | reduz à forma base | "rendas" → "renda" |
+          | etiquetagem | classe gramatical | "subiu" → verbo |
+          | entidades | nomes de pessoas, lugares | "Maria da Luz" → PESSOA |
+          | n-gramas | sequências de *n* palavras | "alojamento local" |
+
+          Os modelos reais aprendem estas regras com milhões de exemplos. As regras
+          simples abaixo erram — e é útil ver **onde** erram.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          from collections import Counter
+
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+          frases = [f.strip() for f in re.split(r"(?<=[.!?])\\s+", conto) if f.strip()]
+          print("Frases:", len(frases))
+          print("1.ª frase:", frases[1])
+
+          # Entidades (heurística): sequências de palavras com maiúscula que não estão no início da frase
+          entidades = Counter()
+          for f in frases:
+              palavras = f.split()
+              for m in re.finditer(r"(?:[A-ZÁÉÍÓÚ][a-záéíóúãõç]+)(?: (?:da|de|do) [A-ZÁÉÍÓÚ][a-záéíóúãõç]+)*", " ".join(palavras[1:])):
+                  entidades[m.group()] += 1
+          print("Possíveis entidades:", entidades.most_common(5))
+      - type: callout
+        variant: method
+        title: Avaliar antes de confiar
+        md: |
+          Um sistema de PLN mede-se com **precisão** (quantas das entidades
+          encontradas são verdadeiras) e **cobertura** (*recall*: quantas das
+          verdadeiras foram encontradas). Para o português histórico, com grafias
+          antigas, os modelos modernos erram bastante mais.
+    experiment:
+      md: |
+        Os **bigramas** (pares de palavras seguidas) revelam expressões fixas.
+        Muda o tema e vê que expressões aparecem.
+      code: |
+        import csv, re
+        from collections import Counter
+
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            artigos = [a for a in csv.DictReader(f) if a["tema"] == "turismo"]
+
+        bigramas = Counter()
+        for a in artigos:
+            p = re.findall(r"\\w+", a["texto"].lower())
+            bigramas.update((x, y) for x, y in zip(p, p[1:]) if x not in vazias and y not in vazias)
+        for (x, y), n in bigramas.most_common(8):
+            print(f"{x} {y}: {n}")
+      suggestions:
+        - Muda o tema para "trabalho".
+        - Experimenta trigramas com zip(p, p[1:], p[2:]).
+    apply:
+      - id: lematizar
+        type: code
+        title: Um lematizador mínimo
+        prompt: |
+          Escreve a função \`lema(palavra)\` com estas regras, por ordem:
+
+          - termina em \`"ões"\` → troca por \`"ão"\` (\`"habitações"\` → \`"habitação"\`);
+          - termina em \`"s"\` e tem mais de 3 letras → retira o \`"s"\` (\`"rendas"\` → \`"renda"\`);
+          - caso contrário, devolve a palavra igual.
+
+          Depois guarda em \`lemas\` a lista de lemas de \`["rendas", "habitações", "mas", "casas", "rio"]\`.
+        starter: |
+          def lema(palavra):
+              return palavra
+
+        tests: |
+          assert lema("habitações") == "habitação", "habitações deveria dar habitação."
+          assert lema("rendas") == "renda", "rendas deveria dar renda."
+          assert lema("mas") == "mas", "Palavras curtas (até 3 letras) não perdem o s."
+          assert lema("rio") == "rio"
+          assert lemas == ["renda", "habitação", "mas", "casa", "rio"], f"lemas está {lemas}."
+        hints:
+          - Usa palavra.endswith("ões").
+          - palavra[:-3] + "ão" troca o fim; palavra[:-1] retira a última letra.
+          - "Usa uma list comprehension: [lema(p) for p in ...]"
+        solution: |
+          def lema(palavra):
+              if palavra.endswith("ões"):
+                  return palavra[:-3] + "ão"
+              if palavra.endswith("s") and len(palavra) > 3:
+                  return palavra[:-1]
+              return palavra
+
+          lemas = [lema(p) for p in ["rendas", "habitações", "mas", "casas", "rio"]]
+          print(lemas)
+      - id: quiz-pln-avaliacao
+        type: quiz
+        question: Um extrator de nomes de pessoas encontrou 50 nomes; 40 estão certos, mas faltaram 20 nomes verdadeiros. Qual é a precisão?
+        options:
+          - text: 80% (40 de 50 encontrados estão certos).
+            correct: true
+            feedback: Certo. A cobertura (recall) é 40 de 60 verdadeiros, cerca de 67%.
+          - text: 67%.
+            feedback: Esse é o recall — 40 dos 60 nomes verdadeiros.
+          - text: 100%, porque não houve erros de execução.
+            feedback: Correr sem erros não significa acertar.
+    reflection:
+      question: >
+        Que características dos textos que estudas (grafia, oralidade, abreviaturas,
+        línguas misturadas) poderiam enganar um modelo de PLN treinado em notícias atuais?
+
+  # -------------------------------------------------------------------------
+  - id: modelacao-topicos
+    title: Modelação de tópicos
+    method: Topic Modeling (Modelação de Tópicos)
+    duration: 40
+    skills: [texto, metodo]
+    question: >
+      Sem ler os 60 artigos, é possível descobrir automaticamente de que grandes
+      temas fala o arquivo — e verificar se os temas encontrados fazem sentido?
+    intro: >
+      A modelação de tópicos (o modelo mais conhecido é o LDA — *Latent Dirichlet
+      Allocation*) supõe que cada documento é uma mistura de tópicos e que cada
+      tópico é uma distribuição de palavras que tendem a aparecer juntas.
+    learn:
+      - type: text
+        md: |
+          ## Como funciona (versão curta)
+
+          1. Escolhes o número de tópicos *K*.
+          2. O algoritmo atribui cada palavra, ao acaso, a um tópico.
+          3. Repete muitas vezes: reatribui cada palavra ao tópico que é mais
+             provável **dado** o documento onde está e as outras palavras desse tópico.
+          4. No fim, cada tópico é uma lista de palavras com pesos — e **és tu** que
+             lhe dás um nome.
+
+          O código abaixo é um LDA completo (amostragem de Gibbs) em 30 linhas.
+          Demora alguns segundos.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re, random
+          from collections import defaultdict
+
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              docs = [[p for p in re.findall(r"\\w+", a["texto"].lower()) if p not in vazias and len(p) > 3]
+                      for a in csv.DictReader(f)]
+
+          K, alfa, beta = 5, 0.1, 0.01
+          rnd = random.Random(7)
+          V = len({p for d in docs for p in d})
+          z = [[rnd.randrange(K) for _ in d] for d in docs]
+          ndk = [[0] * K for _ in docs]
+          nkw = [defaultdict(int) for _ in range(K)]
+          nk = [0] * K
+          for d, doc in enumerate(docs):
+              for i, w in enumerate(doc):
+                  k = z[d][i]; ndk[d][k] += 1; nkw[k][w] += 1; nk[k] += 1
+
+          for _ in range(40):
+              for d, doc in enumerate(docs):
+                  for i, w in enumerate(doc):
+                      k = z[d][i]; ndk[d][k] -= 1; nkw[k][w] -= 1; nk[k] -= 1
+                      pesos = [(ndk[d][t] + alfa) * (nkw[t][w] + beta) / (nk[t] + V * beta) for t in range(K)]
+                      k = rnd.choices(range(K), weights=pesos)[0]
+                      z[d][i] = k; ndk[d][k] += 1; nkw[k][w] += 1; nk[k] += 1
+
+          for k in range(K):
+              top = sorted(nkw[k], key=lambda w: -nkw[k][w])[:7]
+              print(f"Tópico {k + 1}: {', '.join(top)}")
+      - type: callout
+        variant: method
+        title: Os tópicos são construções
+        md: |
+          Mudar *K*, a semente aleatória ou as palavras vazias muda os tópicos.
+          Boas práticas: testar vários *K*, ler documentos representativos de cada
+          tópico e reportar todas as escolhas. Um tópico não é um "tema" até ser
+          validado por leitura humana.
+    experiment:
+      md: |
+        Depois de treinado o modelo, cada documento tem uma **proporção** de cada
+        tópico. Aqui simulamos as atribuições de um documento e calculamos essa mistura.
+      code: |
+        from collections import Counter
+        from humancode import grafico_barras
+
+        atribuicoes = ["habitação", "habitação", "turismo", "habitação", "turismo", "trabalho", "habitação", "turismo"]
+        c = Counter(atribuicoes)
+        proporcoes = {t: round(n / len(atribuicoes), 2) for t, n in c.items()}
+        print(proporcoes)
+        grafico_barras(proporcoes, titulo="Mistura de tópicos num documento", unidade="proporção")
+      suggestions:
+        - No código de cima, muda K para 3 ou 8 e compara os tópicos.
+        - Muda a semente random.Random(7) para outro número.
+    apply:
+      - id: topico-dominante
+        type: code
+        title: Mistura e tópico dominante
+        prompt: |
+          A lista \`palavras_topicos\` indica o tópico atribuído a cada palavra de um
+          artigo. Calcula:
+
+          - \`proporcoes\`: dicionário \`{tópico: proporção}\` arredondada a 2 casas;
+          - \`dominante\`: o tópico com maior proporção.
+        starter: |
+          palavras_topicos = ["trabalho", "trabalho", "habitação", "trabalho", "ambiente",
+                              "trabalho", "habitação", "trabalho", "trabalho", "habitação"]
+
+        tests: |
+          assert proporcoes == {"trabalho": 0.6, "habitação": 0.3, "ambiente": 0.1}, f"proporcoes está {proporcoes}."
+          assert dominante == "trabalho", "O tópico dominante é o de maior proporção."
+        hints:
+          - Counter(palavras_topicos) conta quantas palavras tem cada tópico.
+          - Divide cada contagem por len(palavras_topicos).
+          - max(proporcoes, key=proporcoes.get) devolve a chave com maior valor.
+        solution: |
+          from collections import Counter
+          palavras_topicos = ["trabalho", "trabalho", "habitação", "trabalho", "ambiente",
+                              "trabalho", "habitação", "trabalho", "trabalho", "habitação"]
+          c = Counter(palavras_topicos)
+          proporcoes = {t: round(n / len(palavras_topicos), 2) for t, n in c.items()}
+          dominante = max(proporcoes, key=proporcoes.get)
+          print(proporcoes, dominante)
+      - id: quiz-topicos
+        type: quiz
+        question: Um tópico tem as palavras "renda, casa, preço, bairro, salários". Qual é a interpretação mais prudente?
+        options:
+          - text: Provavelmente é sobre o custo da habitação, mas devo ler artigos com peso alto neste tópico antes de lhe dar nome.
+            correct: true
+            feedback: Exato. O nome do tópico é uma hipótese que se valida com leitura.
+          - text: O algoritmo descobriu que o tema é "crise da habitação".
+            feedback: O algoritmo só agrupa palavras; o nome e a interpretação são teus.
+          - text: É um erro, porque "salários" não pertence à habitação.
+            feedback: Os tópicos misturam vocabulários — às vezes é aí que estão as descobertas.
+    reflection:
+      question: >
+        Como explicarias, numa secção de metodologia, que os tópicos foram
+        validados? Que provas mostrarias?
+
+  # -------------------------------------------------------------------------
+  - id: analise-sentimentos
+    title: Análise de sentimentos
+    method: Sentiment Analysis (Análise de Sentimentos)
+    duration: 30
+    skills: [texto, metodo]
+    question: >
+      As notícias sobre turismo são mais positivas do que as notícias sobre
+      habitação? Como medir o "tom" de um texto — e com que limites?
+    intro: >
+      A análise de sentimentos atribui a um texto uma polaridade (positiva,
+      negativa, neutra). A forma mais transparente usa um léxico: uma lista de
+      palavras com valor +1 ou −1, que podes inspecionar e corrigir.
+    learn:
+      - type: text
+        md: |
+          ## Abordagem por léxico
+
+          \`dados/lexico_sentimento.csv\` tem as colunas \`palavra\` e \`polaridade\`.
+          A pontuação de um texto é a **soma** das polaridades das suas palavras.
+
+          Problemas clássicos:
+          - **negação**: "não é bom" contém "bom";
+          - **ironia** e **contexto**: "excelente, mais um despejo";
+          - **domínio**: "crescimento" é positivo na economia, negativo num tumor.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+
+          with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+              lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+
+          def polaridade(texto, negacao=True):
+              palavras = re.findall(r"\\w+(?:-\\w+)*", texto.lower())
+              total = 0
+              for i, p in enumerate(palavras):
+                  v = lexico.get(p, 0)
+                  if negacao and i > 0 and palavras[i - 1] == "não":
+                      v = -v
+                  total += v
+              return total
+
+          for frase in ["O turismo trouxe receitas recorde.",
+                        "A seca prolongada preocupa os agricultores.",
+                        "Os salários não são bons nem estáveis."]:
+              print(polaridade(frase), "←", frase)
+      - type: callout
+        variant: ethics
+        title: Sentimento não é opinião pública
+        md: |
+          O tom de um jornal diz algo sobre o jornal (e o léxico), não sobre o que
+          as pessoas sentem. Evita conclusões do tipo "a população está mais
+          negativa" a partir de imprensa.
+    experiment:
+      md: |
+        Compara a polaridade média por jornal. As diferenças são grandes ou estão
+        dentro do que o acaso explicaria com tão poucos artigos?
+      code: |
+        import csv, re
+        from collections import defaultdict
+        from humancode import grafico_barras
+
+        with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+            lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+        por_jornal = defaultdict(list)
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            for a in csv.DictReader(f):
+                s = sum(lexico.get(p, 0) for p in re.findall(r"\\w+(?:-\\w+)*", a["texto"].lower()))
+                por_jornal[a["jornal"]].append(s)
+        medias = {j: round(sum(v) / len(v), 2) for j, v in por_jornal.items()}
+        print(medias)
+        grafico_barras(medias, titulo="Polaridade média por jornal", unidade="pontos")
+      suggestions:
+        - Acrescenta ao léxico palavras que te parecem estar em falta.
+        - Conta também quantos artigos tem cada jornal.
+    apply:
+      - id: polaridade-tema
+        type: code
+        title: Tom médio por tema
+        prompt: |
+          Para cada artigo, a pontuação é a **soma** das polaridades do léxico (sem
+          tratar a negação). Calcula \`media_por_tema\`: dicionário \`{tema: média}\`
+          arredondada a 2 casas. Depois guarda em \`mais_negativo\` o tema com a
+          média mais baixa.
+        starter: |
+          import csv, re
+
+          with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+              lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+
+        tests: |
+          import re
+          from collections import defaultdict
+          _d = defaultdict(list)
+          for _a in artigos:
+              _d[_a["tema"]].append(sum(lexico.get(p, 0) for p in re.findall(r"\\w+(?:-\\w+)*", _a["texto"].lower())))
+          _m = {t: round(sum(v) / len(v), 2) for t, v in _d.items()}
+          assert set(media_por_tema) == set(_m), "Deve haver uma média para cada um dos 5 temas."
+          for t in _m:
+              assert abs(media_por_tema[t] - _m[t]) < 0.011, f"A média de {t} deveria ser {_m[t]}."
+          assert mais_negativo == min(_m, key=_m.get), "mais_negativo deve ser o tema com a média mais baixa."
+        hints:
+          - Usa um defaultdict(list) para juntar as pontuações de cada tema.
+          - "A pontuação: sum(lexico.get(p, 0) for p in palavras)"
+          - min(media_por_tema, key=media_por_tema.get)
+        solution: |
+          import csv, re
+          from collections import defaultdict
+
+          with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+              lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+
+          por_tema = defaultdict(list)
+          for a in artigos:
+              palavras = re.findall(r"\\w+(?:-\\w+)*", a["texto"].lower())
+              por_tema[a["tema"]].append(sum(lexico.get(p, 0) for p in palavras))
+          media_por_tema = {t: round(sum(v) / len(v), 2) for t, v in por_tema.items()}
+          mais_negativo = min(media_por_tema, key=media_por_tema.get)
+          print(media_por_tema, mais_negativo)
+      - id: quiz-negacao
+        type: quiz
+        question: Com o léxico, "Os salários não são justos" recebe +1 por causa de "justos". Que correção é mais adequada?
+        options:
+          - text: Inverter a polaridade de uma palavra precedida de "não".
+            correct: true
+            feedback: É a regra de negação mais simples. Não resolve tudo ("nem", "nunca", ironia), mas melhora.
+          - text: Retirar "justos" do léxico.
+            feedback: Perderias todos os usos positivos de "justos".
+          - text: Ignorar, porque os erros compensam-se.
+            feedback: Os erros podem ser sistemáticos (ex. um tema usa mais negações) e enviesar as comparações.
+    reflection:
+      question: >
+        Que palavras do teu campo mudam de polaridade conforme o contexto? Como as
+        tratarias num léxico próprio?
+
+  # -------------------------------------------------------------------------
+  - id: analise-conteudo-fiabilidade
+    title: Análise de conteúdo e fiabilidade
+    method: Content Analysis (Análise de Conteúdo)
+    duration: 35
+    skills: [texto, metodo]
+    question: >
+      Duas investigadoras codificaram os mesmos 20 excertos de discursos. Até que
+      ponto concordam — e a concordância é melhor do que o acaso?
+    intro: >
+      A análise de conteúdo (Krippendorff, Bardin) classifica unidades de texto
+      segundo um livro de códigos explícito. A sua força é a sistematicidade: as
+      regras devem permitir que outra pessoa chegue às mesmas categorias. Esta
+      lição complementa a análise de conteúdo do curso de Python com a medida da
+      **fiabilidade entre codificadores**.
+    learn:
+      - type: text
+        md: |
+          ## Do livro de códigos à concordância
+
+          | Código | Categoria | Indicadores |
+          |---|---|---|
+          | E | económico | preços, salários, emprego, mercado |
+          | S | social | família, vizinhança, saúde, educação |
+          | I | identitário | bairro como memória, pertença, "os de cá" |
+
+          - **Concordância observada** (*p_o*): proporção de unidades com o mesmo código.
+          - **Concordância esperada pelo acaso** (*p_e*): soma, para cada código, de
+            (proporção do codificador A) × (proporção do codificador B).
+          - **Kappa de Cohen**: κ = (*p_o* − *p_e*) / (1 − *p_e*).
+
+          Leitura habitual: κ > 0,8 muito bom; 0,6–0,8 bom; < 0,4 fraco.
+      - type: code
+        runnable: true
+        code: |
+          from collections import Counter
+
+          ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+          bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+          n = len(ana)
+          print("Desacordos:", [i + 1 for i in range(n) if ana[i] != bruno[i]])
+          print("Códigos da Ana:", Counter(ana))
+          print("Códigos do Bruno:", Counter(bruno))
+      - type: callout
+        variant: method
+        title: O desacordo é informação
+        md: |
+          Os excertos em desacordo mostram onde o livro de códigos é ambíguo.
+          Discutam-nos, reescrevam as definições e voltem a codificar uma nova amostra.
+    experiment:
+      md: |
+        Calcula a percentagem de concordância por código. Que categoria é mais difícil?
+      code: |
+        ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+        bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+        for codigo in "ESI":
+            casos = [i for i in range(len(ana)) if ana[i] == codigo or bruno[i] == codigo]
+            acordo = sum(ana[i] == bruno[i] for i in casos)
+            print(codigo, f"{acordo}/{len(casos)} em acordo")
+      suggestions:
+        - Muda dois códigos do Bruno e vê o efeito.
+    apply:
+      - id: kappa-cohen
+        type: code
+        title: Calcular o kappa de Cohen
+        prompt: |
+          Com as listas \`ana\` e \`bruno\`, calcula:
+
+          - \`concordancia\`: proporção de unidades com o mesmo código (0 a 1);
+          - \`kappa\`: o kappa de Cohen, arredondado a 3 casas decimais.
+        starter: |
+          from collections import Counter
+          ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+          bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+
+        tests: |
+          assert abs(concordancia - 0.8) < 1e-9, f"A concordância observada deveria ser 0.8 (16 de 20), mas é {concordancia}."
+          assert abs(kappa - 0.696) < 0.001, f"O kappa deveria ser 0.696, mas é {kappa}. Confirma o cálculo de p_e."
+        hints:
+          - "concordancia = sum(a == b for a, b in zip(ana, bruno)) / len(ana)"
+          - Para p_e, conta cada código com Counter(ana) e Counter(bruno).
+          - p_e = soma de (ca[k]/n) * (cb[k]/n) para cada código k.
+        solution: |
+          from collections import Counter
+          ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+          bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+          n = len(ana)
+          concordancia = sum(a == b for a, b in zip(ana, bruno)) / n
+          ca, cb = Counter(ana), Counter(bruno)
+          pe = sum((ca[k] / n) * (cb[k] / n) for k in set(ana) | set(bruno))
+          kappa = round((concordancia - pe) / (1 - pe), 3)
+          print(concordancia, kappa)
+      - id: quiz-kappa
+        type: quiz
+        question: Porque não basta reportar a percentagem de concordância?
+        options:
+          - text: Porque parte da concordância aconteceria por acaso, sobretudo se uma categoria é muito frequente.
+            correct: true
+            feedback: Certo. Se 90% dos excertos são "E", dois codificadores que digam sempre "E" concordam 90% sem pensar.
+          - text: Porque as percentagens não se podem calcular com texto.
+            feedback: Podem; o problema é que não descontam o acaso.
+          - text: Porque o kappa é sempre mais alto e fica melhor no relatório.
+            feedback: O kappa é normalmente mais baixo do que a concordância observada.
+    reflection:
+      question: >
+        Escreve a definição de um código da tua investigação de forma tão clara que
+        outra pessoa o aplicasse da mesma maneira. O que foi difícil?
+
+  # -------------------------------------------------------------------------
+  - id: leitura-distante
+    title: Leitura distante
+    method: Distant Reading (Leitura Distante)
+    duration: 30
+    skills: [texto, visualizacao]
+    question: >
+      Ao longo de cinco décadas de imprensa, quando é que o turismo se torna um
+      assunto — e como o mostrar sem ler cada artigo?
+    intro: >
+      Franco Moretti chamou leitura distante (*distant reading*) a estudar a
+      literatura através de padrões agregados em milhares de obras, em vez da
+      leitura atenta de poucas. A pergunta muda de "o que diz este texto?" para
+      "como muda o sistema de textos?".
+    learn:
+      - type: text
+        md: |
+          ## Frequência relativa no tempo
+
+          Se há mais artigos numa década, haverá mais ocorrências de quase tudo.
+          Por isso usamos **frequência relativa**: ocorrências por 1000 palavras
+          dessa década.
+
+          \`ocorrências da palavra na década / total de palavras da década × 1000\`
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+          from humancode import grafico_linhas
+
+          palavras_dec = Counter()
+          turismo_dec = Counter()
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              for a in csv.DictReader(f):
+                  dec = int(a["ano"]) // 10 * 10
+                  p = re.findall(r"\\w+", a["texto"].lower())
+                  palavras_dec[dec] += len(p)
+                  turismo_dec[dec] += sum(1 for x in p if x.startswith("turis"))
+
+          freq = {d: round(turismo_dec[d] / palavras_dec[d] * 1000, 1) for d in sorted(palavras_dec)}
+          print(freq)
+          grafico_linhas(freq, titulo="'turis*' por 1000 palavras, por década", unidade="por 1000 palavras")
+      - type: callout
+        variant: method
+        title: Cuidado com o corpus
+        md: |
+          Uma curva de frequências diz tanto sobre o **arquivo** (que jornais foram
+          digitalizados, de que anos) como sobre o mundo. Descreve sempre a
+          composição do corpus por período.
+    experiment:
+      md: |
+        Compara várias palavras na mesma figura. Muda a lista \`termos\`.
+      code: |
+        import csv, re
+        from collections import Counter, defaultdict
+        from humancode import grafico_linhas
+
+        termos = ["renda", "turismo", "fábrica"]
+        tot = Counter()
+        oc = defaultdict(Counter)
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            for a in csv.DictReader(f):
+                dec = int(a["ano"]) // 10 * 10
+                p = re.findall(r"\\w+", a["texto"].lower())
+                tot[dec] += len(p)
+                for t in termos:
+                    oc[t][dec] += p.count(t)
+        grafico_linhas({t: {d: round(oc[t][d] / tot[d] * 1000, 1) for d in sorted(tot)} for t in termos},
+                       titulo="Frequência relativa por década", unidade="por 1000 palavras")
+      suggestions:
+        - Acrescenta "seca" ou "professores" à lista.
+        - Mostra também quantos artigos há por década.
+    apply:
+      - id: artigos-por-decada
+        type: code
+        title: A composição do corpus
+        prompt: |
+          Antes de interpretar curvas, descreve o corpus. Cria \`artigos_por_decada\`:
+          dicionário \`{década: número de artigos}\` (década = \`ano // 10 * 10\`, como
+          inteiro). Depois guarda em \`decada_maior\` a década com mais artigos.
+        starter: |
+          import csv
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+
+        tests: |
+          from collections import Counter
+          _c = Counter(int(a["ano"]) // 10 * 10 for a in artigos)
+          assert dict(artigos_por_decada) == dict(_c), f"Esperava {dict(_c)}."
+          assert decada_maior == max(_c, key=_c.get), "decada_maior deve ser a década com mais artigos."
+          assert all(isinstance(k, int) for k in artigos_por_decada), "As décadas devem ser números inteiros (ex. 1990)."
+        hints:
+          - int(a["ano"]) converte o ano para número.
+          - Counter(...) conta quantas vezes aparece cada década.
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          artigos_por_decada = Counter(int(a["ano"]) // 10 * 10 for a in artigos)
+          decada_maior = max(artigos_por_decada, key=artigos_por_decada.get)
+          print(dict(sorted(artigos_por_decada.items())), decada_maior)
+      - id: quiz-frequencia-relativa
+        type: quiz
+        question: Porque se usa frequência relativa (por 1000 palavras) e não o número bruto de ocorrências?
+        options:
+          - text: Porque o número de palavras varia muito entre décadas e distorceria a comparação.
+            correct: true
+            feedback: Exato — sem normalizar, comparas sobretudo o tamanho do arquivo.
+          - text: Porque os números brutos são sempre pequenos.
+            feedback: O problema não é o tamanho, é a comparabilidade.
+          - text: Porque a leitura distante proíbe números absolutos.
+            feedback: Os números absolutos também se reportam; só não servem para comparar períodos desiguais.
+    reflection:
+      question: >
+        Que fenómeno da tua área só se torna visível olhando para centenas ou
+        milhares de textos? Que corpus usarias?
+
+  # -------------------------------------------------------------------------
+  - id: leitura-aprofundada
+    title: Leitura aprofundada assistida
+    method: Close Reading (Leitura Aprofundada)
+    duration: 30
+    skills: [texto, metodo]
+    question: >
+      Num conto de uma página, como pode o computador ajudar a ler melhor — a
+      ver repetições, ecos e mudanças de ritmo que escapam à primeira leitura?
+    intro: >
+      A leitura aprofundada (*close reading*) é a análise atenta de um texto curto:
+      palavras, imagens, estrutura. O computador não a substitui, mas pode
+      preparar o terreno com concordâncias (KWIC) e medidas de ritmo.
+    learn:
+      - type: text
+        md: |
+          ## Concordâncias: a palavra no seu contexto
+
+          Uma concordância **KWIC** (*keyword in context*) mostra cada ocorrência de
+          uma palavra com as palavras à esquerda e à direita. Em "A Cheia"
+          (\`dados/conto_a_cheia.txt\`), a palavra "silêncio" muda de sentido ao
+          longo do conto.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+          palavras = re.findall(r"\\w+", conto)
+
+          for i, p in enumerate(palavras):
+              if p.lower() == "silêncio":
+                  esquerda = " ".join(palavras[max(0, i - 5):i])
+                  direita = " ".join(palavras[i + 1:i + 6])
+                  print(f"{esquerda:>40} [{p}] {direita}")
+      - type: code
+        runnable: true
+        caption: Ritmo — comprimento das frases ao longo do conto
+        code: |
+          import re
+          from humancode import grafico_linhas
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+          frases = [f for f in re.split(r"(?<=[.!?])\\s+", conto.split("\\n", 1)[1]) if f.strip()]
+          grafico_linhas({i + 1: len(f.split()) for i, f in enumerate(frases)},
+                         titulo="Palavras por frase", unidade="palavras")
+      - type: callout
+        variant: tip
+        title: Voltar ao texto
+        md: |
+          Repara nas frases curtas ("Só não levantou a voz.") nos momentos de
+          tensão. O gráfico aponta; a interpretação faz-se a ler.
+    experiment:
+      md: |
+        Procura outras palavras que se repetem: "casa", "linha", "levantou".
+      code: |
+        import re
+        from collections import Counter
+        conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read().lower()
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        c = Counter(p for p in re.findall(r"\\w+", conto) if p not in vazias and len(p) > 3)
+        print(c.most_common(12))
+      suggestions:
+        - Faz uma concordância de "casa" com o código acima.
+    apply:
+      - id: funcao-kwic
+        type: code
+        title: Uma função de concordância
+        prompt: |
+          Escreve \`kwic(texto, palavra, janela=3)\` que devolve uma **lista de
+          strings**, uma por ocorrência (comparação em minúsculas), no formato
+          \`"esquerda [palavra] direita"\`, com até \`janela\` palavras de cada lado.
+          Usa \`re.findall(r"\\w+", texto)\` para obter as palavras.
+          Depois guarda em \`linhas_casa\` o resultado de \`kwic(conto, "casa")\`.
+        starter: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+        tests: |
+          import re
+          _p = re.findall(r"\\w+", conto)
+          _n = sum(1 for x in _p if x.lower() == "casa")
+          assert isinstance(linhas_casa, list) and len(linhas_casa) == _n, f"Há {_n} ocorrências de 'casa'; a lista tem {len(linhas_casa) if isinstance(linhas_casa, list) else '?'}."
+          assert all("[casa]" in l.lower() for l in linhas_casa), "Cada linha deve ter a palavra entre parênteses retos, ex. [casa]."
+          _r = kwic("um dois três quatro cinco seis sete", "quatro", 2)
+          assert _r == ["dois três [quatro] cinco seis"], f"kwic com janela=2 devolveu {_r}."
+        hints:
+          - Percorre as palavras com enumerate para saber a posição i.
+          - palavras[max(0, i - janela):i] dá a esquerda; palavras[i + 1:i + 1 + janela] a direita.
+          - 'Monta a linha com f"{esq} [{p}] {dir}"'
+        solution: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+          def kwic(texto, palavra, janela=3):
+              palavras = re.findall(r"\\w+", texto)
+              linhas = []
+              for i, p in enumerate(palavras):
+                  if p.lower() == palavra.lower():
+                      esq = " ".join(palavras[max(0, i - janela):i])
+                      dir = " ".join(palavras[i + 1:i + 1 + janela])
+                      linhas.append(f"{esq} [{p}] {dir}")
+              return linhas
+
+          linhas_casa = kwic(conto, "casa")
+          for l in linhas_casa:
+              print(l)
+      - id: quiz-close-reading
+        type: quiz
+        question: O que acrescenta o computador a uma leitura aprofundada?
+        options:
+          - text: Torna visíveis padrões (repetições, ritmo) que depois são interpretados pela leitura humana.
+            correct: true
+            feedback: Exato — é um instrumento de atenção, não um intérprete.
+          - text: Substitui a interpretação por números objetivos.
+            feedback: Os números não dizem o que significa a repetição de "silêncio".
+          - text: Nada; leitura aprofundada e computação são incompatíveis.
+            feedback: Muitos estudos combinam as duas escalas ("scalable reading").
+    reflection:
+      question: >
+        Escolhe um parágrafo de um texto que estudas. Que padrão gostarias de
+        verificar com uma concordância?
+
+  # -------------------------------------------------------------------------
+  - id: hermeneutica-digital
+    title: Hermenêutica digital
+    method: Digital Hermeneutics (Hermenêutica Digital)
+    duration: 30
+    skills: [metodo, texto]
+    question: >
+      Se duas decisões técnicas aparentemente neutras mudam o resultado, onde
+      está a interpretação: nos dados, no código ou em quem o escreve?
+    intro: >
+      A hermenêutica digital estuda a interpretação mediada por ferramentas
+      digitais: cada escolha de pré-processamento é um ato interpretativo. A
+      proposta é tornar essas escolhas visíveis, compará-las e documentá-las.
+    learn:
+      - type: text
+        md: |
+          ## O mesmo corpus, dois resultados
+
+          - **Pipeline A**: minúsculas + retirar palavras vazias.
+          - **Pipeline B**: A + reduzir cada palavra aos 5 primeiros carateres
+            (um "radical" grosseiro: "rendas" e "renda" passam a contar juntas).
+
+          Nenhuma é "a certa". O que interessa é saber **o que cada uma faz ver**.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+
+          def pipeline(texto, radical=False):
+              p = [x for x in re.findall(r"\\w+", texto.lower()) if x not in vazias]
+              return [x[:5] for x in p] if radical else p
+
+          a = Counter(w for t in textos for w in pipeline(t))
+          b = Counter(w for t in textos for w in pipeline(t, radical=True))
+          print("A:", a.most_common(6))
+          print("B:", b.most_common(6))
+      - type: callout
+        variant: method
+        title: Um diário de decisões
+        md: |
+          Regista cada escolha (corpus, limpeza, parâmetros), a alternativa que
+          rejeitaste e o efeito que observaste. É este diário que torna a
+          interpretação discutível — no bom sentido.
+    experiment:
+      md: |
+        Acrescenta uma terceira pipeline (por exemplo, retirar palavras com menos
+        de 5 letras) e compara.
+      code: |
+        import csv, re
+        from collections import Counter
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+        c = Counter(x for t in textos for x in re.findall(r"\\w+", t.lower()) if x not in vazias and len(x) >= 5)
+        print(c.most_common(8))
+      suggestions:
+        - Muda o tema e vê se as diferenças entre pipelines são maiores.
+    apply:
+      - id: posicao-renda
+        type: code
+        title: A posição de "renda" em duas pipelines
+        prompt: |
+          Usando a função \`pipeline\` dada e os textos de habitação, calcula a
+          **posição** (1 = mais frequente) de:
+
+          - \`"renda"\` na pipeline A → \`posicao_a\`;
+          - \`"renda"\` (os 5 primeiros carateres) na pipeline B → \`posicao_b\`.
+
+          A posição é o índice na lista \`Counter.most_common()\` mais 1.
+          Por fim, \`subiu = posicao_b < posicao_a\`.
+        starter: |
+          import csv, re
+          from collections import Counter
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+
+          def pipeline(texto, radical=False):
+              p = [x for x in re.findall(r"\\w+", texto.lower()) if x not in vazias]
+              return [x[:5] for x in p] if radical else p
+
+        tests: |
+          from collections import Counter
+          _a = [w for w, _ in Counter(w for t in textos for w in pipeline(t)).most_common()]
+          _b = [w for w, _ in Counter(w for t in textos for w in pipeline(t, True)).most_common()]
+          assert posicao_a == _a.index("renda") + 1, f"Na pipeline A, 'renda' está na posição {_a.index('renda') + 1}."
+          assert posicao_b == _b.index("renda") + 1, f"Na pipeline B, 'renda' está na posição {_b.index('renda') + 1}."
+          assert subiu == (posicao_b < posicao_a), "subiu deve comparar as duas posições."
+        hints:
+          - "ranking = [w for w, n in contador.most_common()] dá as palavras por ordem."
+          - ranking.index("renda") + 1 é a posição.
+        solution: |
+          import csv, re
+          from collections import Counter
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+
+          def pipeline(texto, radical=False):
+              p = [x for x in re.findall(r"\\w+", texto.lower()) if x not in vazias]
+              return [x[:5] for x in p] if radical else p
+
+          rank_a = [w for w, _ in Counter(w for t in textos for w in pipeline(t)).most_common()]
+          rank_b = [w for w, _ in Counter(w for t in textos for w in pipeline(t, True)).most_common()]
+          posicao_a = rank_a.index("renda") + 1
+          posicao_b = rank_b.index("renda") + 1
+          subiu = posicao_b < posicao_a
+          print(posicao_a, posicao_b, subiu)
+      - id: quiz-hermeneutica
+        type: quiz
+        question: Qual destas afirmações está mais próxima da hermenêutica digital?
+        options:
+          - text: As decisões de pré-processamento fazem parte da interpretação e devem ser explicitadas.
+            correct: true
+            feedback: Exato. O código é também um texto interpretativo.
+          - text: Os algoritmos são neutros; só os dados podem estar enviesados.
+            feedback: As escolhas de quem programa moldam o que os dados mostram.
+          - text: Quanto mais automático o método, menos interpretação existe.
+            feedback: A interpretação desloca-se para o desenho do método, não desaparece.
+    reflection:
+      question: >
+        Que decisão técnica de um trabalho teu (ou de um artigo que leste) poderia
+        ter mudado as conclusões? Como a documentarias?
+`,"/content/courses/07-imagem-reconhecimento.yaml":`id: imagem-reconhecimento
+order: 7
+title: Imagem, Reconhecimento e Análise Cultural
+subtitle: Do OCR à análise multimodal — como os computadores "leem" documentos e imagens
+description: >
+  Seis metodologias para trabalhar com imagens e documentos digitalizados:
+  reconhecimento ótico de carateres (OCR), reconhecimento de texto manuscrito
+  (HTR), visão computacional, análise computacional de imagens, análise
+  computacional da cultura e análise multimodal. As imagens são pequenas
+  matrizes de píxeis (fictícias) para que vejas cada passo por dentro.
+level: Intermédio
+language: Python
+runtime: python
+hours: 6
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: ocr
+    title: Reconhecimento ótico de carateres
+    method: Optical Character Recognition – OCR
+    duration: 35
+    skills: [imagem, logica]
+    question: >
+      Uma linha de um jornal digitalizado é só uma grelha de píxeis. Como é que
+      um programa descobre que ali está escrita a palavra "CARTAS"?
+    intro: >
+      O OCR converte imagens de texto impresso em texto editável e pesquisável.
+      Os motores atuais (Tesseract, ABBYY, Kraken) usam redes neuronais, mas a
+      ideia de base é a mesma: segmentar a imagem e comparar cada forma com
+      modelos de letras.
+    learn:
+      - type: text
+        md: |
+          ## Uma imagem é uma matriz
+
+          Em \`dados/imagens.json\`, \`linha_digitalizada\` é uma lista de 7 linhas de
+          píxeis com valores de 0 (preto) a 255 (branco). Cada letra ocupa 5
+          colunas, separadas por 1 coluna branca. \`glifos\` tem os modelos de cada
+          letra ("1" = tinta).
+
+          O OCR clássico faz três passos:
+          1. **binarizar** (tinta / papel) com um limiar;
+          2. **segmentar** as letras;
+          3. **classificar** cada letra pelo modelo mais parecido.
+      - type: code
+        runnable: true
+        code: |
+          import json
+          from humancode import mostrar_imagem
+
+          img = json.load(open("dados/imagens.json", encoding="utf-8"))
+          linha = img["linha_digitalizada"]
+          print(len(linha), "linhas ×", len(linha[0]), "colunas")
+          mostrar_imagem(linha, titulo="Linha digitalizada (com ruído)")
+
+          binaria = [["#" if v < 128 else "." for v in fila] for fila in linha]
+          for fila in binaria:
+              print("".join(fila))
+      - type: callout
+        variant: method
+        title: Mede a qualidade do OCR
+        md: |
+          A **taxa de erro de carateres** (CER) é o número mínimo de inserções,
+          eliminações e substituições para passar do texto reconhecido ao texto
+          verdadeiro, dividido pelo comprimento do verdadeiro. Um CER de 5% num
+          jornal do século XIX já obriga a cuidado nas pesquisas por palavra.
+    experiment:
+      md: |
+        Compara o texto reconhecido por um OCR (\`dados/ocr_jornal.txt\`) com a
+        transcrição verificada (\`dados/ocr_verdade.txt\`). Que confusões são típicas?
+      code: |
+        verdade = open("dados/ocr_verdade.txt", encoding="utf-8").read().split()
+        ocr = open("dados/ocr_jornal.txt", encoding="utf-8").read().split()
+        for v, o in zip(verdade, ocr):
+            if v != o:
+                print(f"{v:>12} → {o}")
+      suggestions:
+        - Repara nos pares m→rn, l→1, e→c. Porque são confundidos?
+    apply:
+      - id: reconhecer-palavra
+        type: code
+        title: Reconhecer a palavra
+        prompt: |
+          Completa o reconhecimento: para cada letra da \`linha\` (5 colunas a partir
+          de \`inicio = k * 6\`), compara-a com cada modelo de \`glifos\` usando a
+          função \`diferenca\` e escolhe a letra com **menor** diferença.
+          Guarda a palavra reconhecida (string) em \`reconhecido\`.
+        starter: |
+          import json
+          img = json.load(open("dados/imagens.json", encoding="utf-8"))
+          linha, glifos = img["linha_digitalizada"], img["glifos"]
+
+          def recorte(k):
+              inicio = k * 6
+              return [fila[inicio:inicio + 5] for fila in linha]
+
+          def diferenca(bloco, modelo):
+              # soma das diferenças entre o píxel e o valor ideal (tinta = 0, papel = 255)
+              return sum(abs(bloco[r][c] - (0 if modelo[r][c] == "1" else 255))
+                         for r in range(7) for c in range(5))
+
+          n_letras = (len(linha[0]) + 1) // 6
+
+        tests: |
+          assert reconhecido == img["palavra_verdadeira"], f"Reconheceste '{reconhecido}'; a palavra é {img['palavra_verdadeira']}."
+        hints:
+          - Percorre k em range(n_letras) e obtém o bloco com recorte(k).
+          - min(glifos, key=lambda letra: diferenca(bloco, glifos[letra])) dá a letra mais parecida.
+          - Junta as letras com "".join(...).
+        solution: |
+          import json
+          img = json.load(open("dados/imagens.json", encoding="utf-8"))
+          linha, glifos = img["linha_digitalizada"], img["glifos"]
+
+          def recorte(k):
+              inicio = k * 6
+              return [fila[inicio:inicio + 5] for fila in linha]
+
+          def diferenca(bloco, modelo):
+              return sum(abs(bloco[r][c] - (0 if modelo[r][c] == "1" else 255))
+                         for r in range(7) for c in range(5))
+
+          n_letras = (len(linha[0]) + 1) // 6
+          letras = []
+          for k in range(n_letras):
+              bloco = recorte(k)
+              letras.append(min(glifos, key=lambda letra: diferenca(bloco, glifos[letra])))
+          reconhecido = "".join(letras)
+          print(reconhecido)
+      - id: quiz-ocr-pesquisa
+        type: quiz
+        question: Num arquivo de jornais com OCR, pesquisas "Municipal" e obténs poucos resultados. Qual é a explicação mais provável?
+        options:
+          - text: O OCR transcreveu a palavra com erros (ex. "Municipa1") em muitas páginas.
+            correct: true
+            feedback: Exato. Por isso se usam pesquisas aproximadas e se reporta a qualidade do OCR.
+          - text: A palavra era pouco usada na época.
+            feedback: Pode ser, mas antes de concluir isso é preciso descartar os erros de reconhecimento.
+          - text: O motor de pesquisa não aceita maiúsculas.
+            feedback: Pouco provável; o problema típico está no texto reconhecido.
+    reflection:
+      question: >
+        Que fontes da tua área existem apenas como imagens? Que erros de OCR
+        poderiam distorcer uma análise feita sobre elas?
+
+  # -------------------------------------------------------------------------
+  - id: htr
+    title: Reconhecimento de texto manuscrito
+    method: Handwritten Text Recognition – HTR
+    duration: 30
+    skills: [imagem, metodo]
+    question: >
+      Um modelo de HTR transcreveu seis linhas de uma escritura notarial de 1755.
+      Está bom o suficiente para pesquisar nomes de pessoas?
+    intro: >
+      O HTR (Transkribus, eScriptorium/Kraken) aprende a ler uma "mão" a partir de
+      páginas transcritas por pessoas (o *ground truth*). Os resultados são
+      avaliados linha a linha, comparando a transcrição automática com a humana.
+    learn:
+      - type: text
+        md: |
+          ## Avaliar uma transcrição automática
+
+          - **CER** (*character error rate*): distância de edição entre carateres ÷
+            comprimento da verdade.
+          - **WER** (*word error rate*): o mesmo, mas palavra a palavra.
+
+          Atenção: diferenças de **normalização** ("villa" / "vila") contam como
+          erro, embora o modelo possa ter modernizado de propósito. Decide antes
+          se transcreves de forma diplomática (como está) ou normalizada.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+
+          def distancia(a, b):
+              """Distância de Levenshtein (programação dinâmica)."""
+              anterior = list(range(len(b) + 1))
+              for i, ca in enumerate(a, 1):
+                  atual = [i]
+                  for j, cb in enumerate(b, 1):
+                      atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                  anterior = atual
+              return anterior[-1]
+
+          with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          for l in linhas:
+              d = distancia(l["verdade"], l["htr"])
+              print(f"linha {l['linha']}: {d} edições — {l['htr']}")
+      - type: callout
+        variant: method
+        title: Ground truth é trabalho científico
+        md: |
+          As transcrições de treino devem seguir normas explícitas (abreviaturas,
+          maiúsculas, quebras de linha). Publicá-las permite que outros projetos
+          reutilizem o modelo e avaliem os resultados.
+    experiment:
+      md: |
+        Calcula o WER usando a mesma função \`distancia\` sobre listas de palavras.
+      code: |
+        import csv
+
+        def distancia(a, b):
+            anterior = list(range(len(b) + 1))
+            for i, ca in enumerate(a, 1):
+                atual = [i]
+                for j, cb in enumerate(b, 1):
+                    atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                anterior = atual
+            return anterior[-1]
+
+        with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+            for l in csv.DictReader(f):
+                v, h = l["verdade"].split(), l["htr"].split()
+                print(f"linha {l['linha']}: WER = {distancia(v, h) / len(v):.0%}")
+      suggestions:
+        - Porque é que o WER é sempre maior do que o CER?
+    apply:
+      - id: cer-htr
+        type: code
+        title: Taxa de erro por linha
+        prompt: |
+          Calcula, para cada linha, o CER = \`distancia(verdade, htr) / len(verdade)\`.
+          Guarda:
+
+          - \`cer_por_linha\`: dicionário \`{número da linha (int): CER arredondado a 3 casas}\`;
+          - \`cer_medio\`: média dos CER das 6 linhas, arredondada a 3 casas;
+          - \`pior_linha\`: o número (int) da linha com maior CER.
+        starter: |
+          import csv
+
+          def distancia(a, b):
+              anterior = list(range(len(b) + 1))
+              for i, ca in enumerate(a, 1):
+                  atual = [i]
+                  for j, cb in enumerate(b, 1):
+                      atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                  anterior = atual
+              return anterior[-1]
+
+          with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+        tests: |
+          _c = {int(l["linha"]): round(distancia(l["verdade"], l["htr"]) / len(l["verdade"]), 3) for l in linhas}
+          assert cer_por_linha == _c, f"cer_por_linha deveria ser {_c}."
+          assert abs(cer_medio - round(sum(_c.values()) / len(_c), 3)) < 0.0011, "cer_medio é a média dos 6 valores."
+          assert pior_linha == max(_c, key=_c.get), "pior_linha é a linha com maior CER."
+        hints:
+          - int(l["linha"]) converte o número da linha.
+          - sum(valores) / len(valores) dá a média.
+          - max(cer_por_linha, key=cer_por_linha.get)
+        solution: |
+          import csv
+
+          def distancia(a, b):
+              anterior = list(range(len(b) + 1))
+              for i, ca in enumerate(a, 1):
+                  atual = [i]
+                  for j, cb in enumerate(b, 1):
+                      atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                  anterior = atual
+              return anterior[-1]
+
+          with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          cer_por_linha = {int(l["linha"]): round(distancia(l["verdade"], l["htr"]) / len(l["verdade"]), 3) for l in linhas}
+          cer_medio = round(sum(cer_por_linha.values()) / len(cer_por_linha), 3)
+          pior_linha = max(cer_por_linha, key=cer_por_linha.get)
+          print(cer_por_linha, cer_medio, pior_linha)
+      - id: quiz-htr-normalizacao
+        type: quiz
+        question: O modelo escreveu "Barcelos" onde o manuscrito tem "Barcellos". Como tratar esta diferença na avaliação?
+        options:
+          - text: Depende da norma de transcrição; se a edição é diplomática, é um erro; se é normalizada, pode não ser.
+            correct: true
+            feedback: Exato — a métrica só faz sentido em relação a uma norma explícita.
+          - text: É sempre um erro grave do modelo.
+            feedback: Pode ser uma modernização consistente, aprendida com o ground truth.
+          - text: Não interessa, porque ninguém pesquisa nomes de lugares.
+            feedback: Os topónimos são das pesquisas mais comuns em arquivos.
+    reflection:
+      question: >
+        Se usasses HTR num fundo documental, que parte do orçamento de tempo
+        reservarias para corrigir e validar as transcrições?
+
+  # -------------------------------------------------------------------------
+  - id: visao-computacional
+    title: Visão computacional
+    method: Computer Vision (Visão Computacional)
+    duration: 35
+    skills: [imagem, modelacao]
+    question: >
+      Num arquivo de 16 fotografias sem descrição, consegue um programa separar
+      as paisagens dos retratos — e quantas vezes se engana?
+    intro: >
+      A visão computacional ensina computadores a extrair informação de imagens:
+      classificar, detetar objetos, segmentar. Os sistemas atuais usam redes
+      neuronais; aqui usamos **características** simples, desenhadas à mão, para
+      perceber a lógica da classificação e da avaliação.
+    learn:
+      - type: text
+        md: |
+          ## Características (features)
+
+          Cada fotografia em \`imagens.json → fotografias\` é uma matriz 10×10.
+          Duas características intuitivas:
+
+          - **céu**: brilho médio das 4 linhas de cima menos o das 4 de baixo
+            (paisagens têm céu claro e terra escura);
+          - **centro**: brilho médio do centro menos o das margens (retratos têm o
+            rosto claro ao centro).
+      - type: code
+        runnable: true
+        code: |
+          import json
+          from humancode import mostrar_imagem
+
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          media = lambda vals: sum(vals) / len(vals)
+
+          def ceu(px):
+              return media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+
+          for f in fotos[:4]:
+              print(f["id"], f["rotulo"], "céu =", round(ceu(f["pixels"])))
+          mostrar_imagem(fotos[0]["pixels"], titulo=f"{fotos[0]['id']} ({fotos[0]['rotulo']})")
+          mostrar_imagem(fotos[1]["pixels"], titulo=f"{fotos[1]['id']} ({fotos[1]['rotulo']})")
+      - type: callout
+        variant: ethics
+        title: Classificar pessoas
+        md: |
+          Sistemas de visão que classificam rostos (género, "etnia", emoções)
+          reproduzem enviesamentos dos dados de treino e levantam problemas
+          éticos e legais sérios. Em arquivos, prefere tarefas descritivas
+          (ex. "há pessoas na imagem") e valida com amostras.
+    experiment:
+      md: |
+        Vê a distribuição da característica "céu" por rótulo num gráfico de pontos.
+      code: |
+        import json
+        from humancode import grafico_pontos
+        fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+        media = lambda vals: sum(vals) / len(vals)
+        pontos = []
+        for f in fotos:
+            px = f["pixels"]
+            ceu = media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+            centro = media([px[r][c] for r in range(3, 7) for c in range(3, 7)]) - media([px[0][c] for c in range(10)])
+            pontos.append((ceu, centro, f["id"], f["rotulo"]))
+        grafico_pontos(pontos, titulo="Duas características por fotografia", eixo_x="céu", eixo_y="centro")
+      suggestions:
+        - Os dois grupos separam-se bem? Onde traçarias a fronteira?
+    apply:
+      - id: classificar-fotos
+        type: code
+        title: Um classificador por regra
+        prompt: |
+          Escreve \`classificar(px)\` que devolve \`"paisagem"\` se \`ceu(px) > 50\` e
+          \`"retrato"\` caso contrário. Aplica-a a todas as fotografias e guarda em
+          \`exatidao\` a proporção de fotografias bem classificadas (0 a 1).
+        starter: |
+          import json
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          media = lambda vals: sum(vals) / len(vals)
+
+          def ceu(px):
+              return media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+
+        tests: |
+          assert classificar(fotos[0]["pixels"]) in ("paisagem", "retrato"), "classificar deve devolver 'paisagem' ou 'retrato'."
+          _e = sum(("paisagem" if ceu(f["pixels"]) > 50 else "retrato") == f["rotulo"] for f in fotos) / len(fotos)
+          assert abs(exatidao - _e) < 1e-9, f"A exatidão deveria ser {_e}."
+        hints:
+          - Uma condição if/else dentro da função chega.
+          - Conta os acertos com sum(classificar(f["pixels"]) == f["rotulo"] for f in fotos).
+        solution: |
+          import json
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          media = lambda vals: sum(vals) / len(vals)
+
+          def ceu(px):
+              return media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+
+          def classificar(px):
+              return "paisagem" if ceu(px) > 50 else "retrato"
+
+          acertos = sum(classificar(f["pixels"]) == f["rotulo"] for f in fotos)
+          exatidao = acertos / len(fotos)
+          print(f"Exatidão: {exatidao:.0%}")
+      - id: quiz-visao-treino
+        type: quiz
+        question: Um classificador acerta 100% nas 16 fotografias com que foi afinado. O que falta saber?
+        options:
+          - text: Como se comporta em fotografias novas, que não foram usadas para o afinar.
+            correct: true
+            feedback: Exato. Avalia-se sempre num conjunto de teste separado.
+          - text: Nada; 100% é a prova de que funciona.
+            feedback: Pode ter decorado as particularidades destas 16 imagens.
+          - text: Quanto tempo demorou a correr.
+            feedback: A eficiência importa, mas não diz se o classificador generaliza.
+    reflection:
+      question: >
+        Que pergunta sobre um acervo visual da tua área poderia ser respondida
+        com classificação automática? Que erros seriam aceitáveis?
+
+  # -------------------------------------------------------------------------
+  - id: analise-imagem
+    title: Análise computacional de imagens
+    method: Image Analysis (Análise Computacional de Imagens)
+    duration: 30
+    skills: [imagem, visualizacao]
+    question: >
+      Numa página digitalizada com manchas, onde estão as linhas de texto? Como
+      separar a tinta do papel envelhecido?
+    intro: >
+      A análise de imagem mede propriedades dos píxeis: histogramas de brilho,
+      limiares, contornos, perfis de projeção. São os passos que preparam uma
+      página para OCR ou que permitem estudar características visuais em série.
+    learn:
+      - type: text
+        md: |
+          ## Histograma e limiar
+
+          O **histograma** conta quantos píxeis há em cada intervalo de brilho. Numa
+          página, costuma ter dois "montes": tinta (escuro) e papel (claro). Um
+          bom **limiar** fica no vale entre eles.
+
+          O **perfil de projeção horizontal** conta, linha a linha, quantos píxeis
+          de tinta existem: os picos são linhas de texto.
+      - type: code
+        runnable: true
+        code: |
+          import json
+          from collections import Counter
+          from humancode import mostrar_imagem, grafico_barras
+
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+          mostrar_imagem(doc, titulo="Página digitalizada (24 × 40 píxeis)")
+
+          hist = Counter(v // 32 * 32 for fila in doc for v in fila)
+          grafico_barras({f"{k}–{k + 31}": hist[k] for k in sorted(hist)}, titulo="Histograma de brilho", unidade="píxeis", ordenar=False)
+      - type: code
+        runnable: true
+        caption: Binarizar com um limiar
+        code: |
+          import json
+          from humancode import mostrar_imagem
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+          limiar = 120
+          mostrar_imagem([[0 if v < limiar else 255 for v in fila] for fila in doc], titulo=f"Binarizada (limiar {limiar})")
+      - type: callout
+        variant: tip
+        title: Na prática
+        md: |
+          Bibliotecas como Pillow, scikit-image ou OpenCV fazem estes passos em
+          imagens reais (com o método de Otsu para escolher o limiar). A lógica é
+          exatamente esta.
+    experiment:
+      md: |
+        Muda o limiar. Com 180, a mancha (em baixo, à direita) passa a contar como
+        tinta. Com 60, perdes letras.
+      code: |
+        import json
+        from humancode import mostrar_imagem
+        doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+        for limiar in (60, 180):
+            mostrar_imagem([[0 if v < limiar else 255 for v in fila] for fila in doc], titulo=f"Limiar {limiar}")
+      suggestions:
+        - Experimenta 100 e 140.
+    apply:
+      - id: perfil-projecao
+        type: code
+        title: Encontrar as linhas de texto
+        prompt: |
+          Calcula o perfil de projeção: \`tinta_por_linha\` = lista com o número de
+          píxeis com valor **abaixo de 120** em cada linha da imagem \`doc\`.
+          Depois guarda em \`linhas_texto\` a lista dos índices das linhas com
+          **mais de 10** píxeis de tinta.
+        starter: |
+          import json
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+
+        tests: |
+          _t = [sum(1 for v in fila if v < 120) for fila in doc]
+          assert tinta_por_linha == _t, "tinta_por_linha deve ter, para cada linha, o número de píxeis < 120."
+          assert linhas_texto == [i for i, n in enumerate(_t) if n > 10], f"Esperava {[i for i, n in enumerate(_t) if n > 10]}."
+          assert linhas_texto == [4, 5, 11, 12, 18, 19], "As linhas de texto da página são 4–5, 11–12 e 18–19."
+        hints:
+          - "sum(1 for v in fila if v < 120) conta a tinta de uma linha."
+          - enumerate(tinta_por_linha) dá o índice e o valor.
+        solution: |
+          import json
+          from humancode import grafico_barras
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+          tinta_por_linha = [sum(1 for v in fila if v < 120) for fila in doc]
+          linhas_texto = [i for i, n in enumerate(tinta_por_linha) if n > 10]
+          print(linhas_texto)
+          grafico_barras({str(i): n for i, n in enumerate(tinta_por_linha)}, titulo="Perfil de projeção", unidade="píxeis de tinta", ordenar=False)
+      - id: quiz-limiar
+        type: quiz
+        question: Numa página com o papel muito manchado, um limiar fixo para toda a imagem falha. Que alternativa faz sentido?
+        options:
+          - text: Um limiar adaptativo, calculado por zonas da página.
+            correct: true
+            feedback: Exato — cada zona tem o seu próprio "papel" e a sua "tinta".
+          - text: Converter a imagem para cores mais vivas.
+            feedback: Não resolve a variação de fundo.
+          - text: Desistir da digitalização.
+            feedback: Há técnicas próprias para documentos degradados.
+    reflection:
+      question: >
+        Que propriedades visuais (cor, brilho, composição) de um conjunto de
+        imagens da tua área gostarias de medir em série?
+
+  # -------------------------------------------------------------------------
+  - id: analise-cultural
+    title: Análise computacional da cultura
+    method: Cultural Analytics (Análise Computacional da Cultura)
+    duration: 30
+    skills: [imagem, visualizacao]
+    question: >
+      Em 120 pinturas de 1800 a 1939, as telas ficam mais claras e mais saturadas
+      depois do impressionismo? Como ver tendências em milhares de imagens?
+    intro: >
+      Lev Manovich chamou *cultural analytics* ao estudo de grandes coleções de
+      artefactos culturais através de medidas visuais e da sua visualização em
+      larga escala. Em vez de escolher obras-primas, olhamos para o conjunto.
+    learn:
+      - type: text
+        md: |
+          ## Medidas visuais
+
+          \`dados/pinturas.csv\` tem, para cada pintura (fictícia): \`ano\`, \`genero\`,
+          \`brilho\` (0–1), \`saturacao\` (0–1) e \`matiz\` (graus no círculo cromático).
+          Estas medidas obtêm-se automaticamente dos píxeis de cada imagem.
+
+          Um gráfico de pontos com **ano × brilho** mostra o conjunto inteiro.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_pontos
+
+          with open("dados/pinturas.csv", encoding="utf-8") as f:
+              pinturas = list(csv.DictReader(f))
+          grafico_pontos([(int(p["ano"]), float(p["brilho"]), p["id"], p["genero"]) for p in pinturas],
+                         titulo="Brilho das pinturas ao longo do tempo", eixo_x="ano", eixo_y="brilho")
+      - type: callout
+        variant: method
+        title: O que a coleção representa
+        md: |
+          Uma tendência numa coleção digitalizada pode refletir o que o museu
+          comprou e digitalizou, e não a história da pintura. Descreve sempre a
+          origem e os critérios da coleção.
+    experiment:
+      md: |
+        Média de saturação por década. A mudança é gradual ou abrupta?
+      code: |
+        import csv
+        from collections import defaultdict
+        from humancode import grafico_linhas
+        por_dec = defaultdict(list)
+        with open("dados/pinturas.csv", encoding="utf-8") as f:
+            for p in csv.DictReader(f):
+                por_dec[int(p["ano"]) // 10 * 10].append(float(p["saturacao"]))
+        grafico_linhas({d: round(sum(v) / len(v), 3) for d, v in sorted(por_dec.items())}, titulo="Saturação média por década", unidade="0–1")
+      suggestions:
+        - Troca "saturacao" por "brilho".
+        - Separa a série por género.
+    apply:
+      - id: brilho-periodos
+        type: code
+        title: Antes e depois de 1870
+        prompt: |
+          Calcula o brilho médio das pinturas com \`ano <= 1870\` (\`brilho_antes\`) e
+          com \`ano > 1870\` (\`brilho_depois\`), ambos arredondados a 3 casas. Guarda
+          em \`diferenca\` o valor \`brilho_depois - brilho_antes\`, arredondado a 3 casas.
+        starter: |
+          import csv
+          with open("dados/pinturas.csv", encoding="utf-8") as f:
+              pinturas = list(csv.DictReader(f))
+
+        tests: |
+          _a = [float(p["brilho"]) for p in pinturas if int(p["ano"]) <= 1870]
+          _d = [float(p["brilho"]) for p in pinturas if int(p["ano"]) > 1870]
+          _ma, _md = round(sum(_a) / len(_a), 3), round(sum(_d) / len(_d), 3)
+          assert abs(brilho_antes - _ma) < 0.0011, f"brilho_antes deveria ser {_ma}."
+          assert abs(brilho_depois - _md) < 0.0011, f"brilho_depois deveria ser {_md}."
+          assert abs(diferenca - round(_md - _ma, 3)) < 0.0021, "diferenca = brilho_depois - brilho_antes."
+        hints:
+          - Converte com int(p["ano"]) e float(p["brilho"]).
+          - Cria duas listas com list comprehensions e calcula as médias.
+        solution: |
+          import csv
+          with open("dados/pinturas.csv", encoding="utf-8") as f:
+              pinturas = list(csv.DictReader(f))
+          antes = [float(p["brilho"]) for p in pinturas if int(p["ano"]) <= 1870]
+          depois = [float(p["brilho"]) for p in pinturas if int(p["ano"]) > 1870]
+          brilho_antes = round(sum(antes) / len(antes), 3)
+          brilho_depois = round(sum(depois) / len(depois), 3)
+          diferenca = round(brilho_depois - brilho_antes, 3)
+          print(brilho_antes, brilho_depois, diferenca)
+      - id: quiz-cultural-analytics
+        type: quiz
+        question: O brilho médio sobe depois de 1870. Que conclusão é mais cautelosa?
+        options:
+          - text: Nesta coleção, as pinturas posteriores a 1870 são mais claras; falta verificar se a composição por géneros mudou.
+            correct: true
+            feedback: Exato — se houver mais paisagens depois de 1870, o efeito pode vir do género e não da época.
+          - text: O impressionismo tornou toda a pintura mais clara.
+            feedback: É uma generalização para além dos dados.
+          - text: As medidas de brilho não servem para estudar pintura.
+            feedback: Servem, desde que se reconheçam os seus limites.
+    reflection:
+      question: >
+        Que coleção visual (fotografias, cartazes, capas de livros, frames de
+        filmes) gostarias de analisar em conjunto? Que medida usarias?
+
+  # -------------------------------------------------------------------------
+  - id: analise-multimodal
+    title: Análise multimodal
+    method: Multimodal Analysis (Análise Multimodal)
+    duration: 30
+    skills: [imagem, texto]
+    question: >
+      Nos cartazes políticos de 1974 a 1990, como mudam juntos as palavras, as
+      cores e a presença de rostos?
+    intro: >
+      A análise multimodal estuda como diferentes modos — texto, imagem, cor, som,
+      gesto — constroem significado em conjunto. Computacionalmente, significa
+      juntar características de várias modalidades na mesma análise.
+    learn:
+      - type: text
+        md: |
+          ## Uma tabela, várias modalidades
+
+          \`dados/cartazes.csv\` combina, para 40 cartazes fictícios:
+
+          | modalidade | coluna |
+          |---|---|
+          | texto | \`slogan\`, \`tema\` |
+          | cor | \`cor_dominante\`, \`brilho\` |
+          | figura humana | \`tem_rosto\` (0/1) |
+
+          Uma **tabela cruzada** mostra como duas modalidades se combinam.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import tabela
+
+          with open("dados/cartazes.csv", encoding="utf-8") as f:
+              cartazes = list(csv.DictReader(f))
+          cruz = Counter((c["tema"], c["cor_dominante"]) for c in cartazes)
+          cores = sorted({c["cor_dominante"] for c in cartazes})
+          tabela([[t] + [cruz[(t, cor)] for cor in cores] for t in sorted({c["tema"] for c in cartazes})],
+                 colunas=["tema"] + cores, titulo="Tema do slogan × cor dominante")
+      - type: callout
+        variant: method
+        title: Codificar a imagem também é interpretar
+        md: |
+          "Cor dominante" ou "tem rosto" podem vir de visão computacional ou de
+          codificação manual. Em ambos os casos, define critérios e verifica a
+          concordância, como na análise de conteúdo.
+    experiment:
+      md: |
+        Lista os slogans por cor. Há palavras associadas a cada cor?
+      code: |
+        import csv
+        from collections import defaultdict
+        por_cor = defaultdict(set)
+        with open("dados/cartazes.csv", encoding="utf-8") as f:
+            for c in csv.DictReader(f):
+                por_cor[c["cor_dominante"]].add(c["slogan"])
+        for cor, s in por_cor.items():
+            print(cor, "→", "; ".join(sorted(s)))
+      suggestions:
+        - Cruza tema com tem_rosto.
+    apply:
+      - id: rostos-periodo
+        type: code
+        title: Rostos antes e depois de 1980
+        prompt: |
+          Calcula a **percentagem** de cartazes com rosto (\`tem_rosto == "1"\`) em
+          dois períodos e guarda-a, arredondada a 1 casa, em
+          \`pct_rosto = {"1974-1979": ..., "1980-1990": ...}\`.
+        starter: |
+          import csv
+          with open("dados/cartazes.csv", encoding="utf-8") as f:
+              cartazes = list(csv.DictReader(f))
+
+        tests: |
+          def _p(lst):
+              return round(sum(c["tem_rosto"] == "1" for c in lst) / len(lst) * 100, 1)
+          _e = {"1974-1979": _p([c for c in cartazes if int(c["ano"]) < 1980]),
+                "1980-1990": _p([c for c in cartazes if int(c["ano"]) >= 1980])}
+          assert set(pct_rosto) == set(_e), "As chaves devem ser '1974-1979' e '1980-1990'."
+          for k in _e:
+              assert abs(pct_rosto[k] - _e[k]) < 0.06, f"Para {k} esperava {_e[k]}%."
+        hints:
+          - Divide os cartazes em duas listas pelo ano.
+          - Percentagem = cartazes com rosto / total do período * 100.
+        solution: |
+          import csv
+          with open("dados/cartazes.csv", encoding="utf-8") as f:
+              cartazes = list(csv.DictReader(f))
+
+          def pct(lista):
+              return round(sum(c["tem_rosto"] == "1" for c in lista) / len(lista) * 100, 1)
+
+          pct_rosto = {
+              "1974-1979": pct([c for c in cartazes if int(c["ano"]) < 1980]),
+              "1980-1990": pct([c for c in cartazes if int(c["ano"]) >= 1980]),
+          }
+          print(pct_rosto)
+      - id: quiz-multimodal
+        type: quiz
+        question: Porque analisar texto e imagem em conjunto, e não separadamente?
+        options:
+          - text: Porque o significado de um cartaz resulta da relação entre slogan, cor e figura — não de cada um isolado.
+            correct: true
+            feedback: Exato. O mesmo slogan pode ganhar sentidos diferentes com imagens diferentes.
+          - text: Porque assim há mais colunas e a análise parece mais completa.
+            feedback: Mais variáveis não é o objetivo; a relação entre modos é.
+          - text: Porque as imagens não podem ser analisadas sozinhas.
+            feedback: Podem; mas perde-se a interação com o texto.
+    reflection:
+      question: >
+        Que objetos multimodais (vídeos, publicações em redes sociais, manuais
+        escolares) estudas ou gostarias de estudar? Que modos combinarias?
+`,"/content/courses/08-historia-quantitativa-modelacao.yaml":`id: historia-quantitativa-modelacao
+order: 8
+title: História Quantitativa, Estatística e Modelação
+subtitle: Séries históricas, simulações e aprendizagem automática — contar, medir e modelar o passado e o social
+description: >
+  Sete metodologias quantitativas e computacionais: história quantitativa,
+  análise estatística, análise de séries temporais, modelação computacional,
+  modelação baseada em agentes, aprendizagem automática e aprendizagem profunda.
+  Trabalhamos com registos paroquiais fictícios de 1700–1850, uma epidemia
+  simulada, uma cidade de agentes e o corpus de imprensa.
+level: Intermédio
+language: Python
+runtime: python
+hours: 8
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: historia-quantitativa
+    title: História quantitativa
+    method: Quantitative History (História Quantitativa)
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Nos livros de uma paróquia entre 1700 e 1850, em que anos morreu mais gente
+      do que nasceu — e coincidem com fomes, guerras ou epidemias conhecidas?
+    intro: >
+      A história quantitativa (demografia histórica, história económica, história
+      serial) transforma fontes repetitivas — registos paroquiais, preços,
+      impostos — em séries numéricas que mostram estruturas e conjunturas.
+    learn:
+      - type: text
+        md: |
+          ## Da fonte à série
+
+          \`dados/registos_paroquiais.csv\` tem, por ano: \`batismos\`, \`casamentos\`,
+          \`obitos\` e \`preco_trigo\` (réis por alqueire, fictício).
+
+          - **Saldo natural** = batismos − óbitos.
+          - **Crise de mortalidade**: ano em que os óbitos ultrapassam muito a
+            média dos anos à volta (aqui: mais de 1,5 × a média dos 10 anos anteriores).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_linhas
+
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+
+          grafico_linhas({"batismos": {a["ano"]: a["batismos"] for a in anos},
+                          "óbitos": {a["ano"]: a["obitos"] for a in anos}},
+                         titulo="Batismos e óbitos por ano", unidade="registos")
+
+          for i in range(10, len(anos)):
+              media = sum(a["obitos"] for a in anos[i - 10:i]) / 10
+              if anos[i]["obitos"] > 1.5 * media:
+                  print(f"{anos[i]['ano']}: {anos[i]['obitos']} óbitos (média anterior {media:.0f})")
+      - type: callout
+        variant: method
+        title: A fonte tem lacunas
+        md: |
+          Os registos paroquiais sub-registam crianças que morriam antes do
+          batismo, mudam com o pároco e podem ter anos perdidos. Antes de calcular,
+          faz a **crítica da fonte**: o que ficou registado, por quem e porquê?
+    experiment:
+      md: |
+        Relaciona os preços do trigo com os óbitos. Os anos caros são anos de morte?
+      code: |
+        import csv
+        from humancode import grafico_pontos
+        with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+            anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+        grafico_pontos([(a["preco_trigo"], a["obitos"], str(a["ano"])) for a in anos],
+                       titulo="Preço do trigo × óbitos (1700–1850)", eixo_x="preço do trigo", eixo_y="óbitos")
+      suggestions:
+        - Faz o mesmo com os casamentos. Adiam-se casamentos em anos de crise?
+    apply:
+      - id: saldo-natural
+        type: code
+        title: Anos de saldo negativo
+        prompt: |
+          Cria \`saldo\`, um dicionário \`{ano: batismos - obitos}\`, e \`anos_negativos\`,
+          a lista (por ordem cronológica) dos anos com saldo **negativo**.
+        starter: |
+          import csv
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+
+        tests: |
+          _s = {a["ano"]: a["batismos"] - a["obitos"] for a in anos}
+          assert saldo == _s, "saldo deve ter batismos - óbitos para cada ano."
+          assert anos_negativos == sorted(a for a, v in _s.items() if v < 0), f"Esperava {sorted(a for a, v in _s.items() if v < 0)}."
+          assert 1755 in anos_negativos and 1810 in anos_negativos
+        hints:
+          - "Uma dict comprehension: {a['ano']: ... for a in anos}"
+          - Filtra os anos com valor < 0 e ordena com sorted().
+        solution: |
+          import csv
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+          saldo = {a["ano"]: a["batismos"] - a["obitos"] for a in anos}
+          anos_negativos = sorted(ano for ano, v in saldo.items() if v < 0)
+          print(anos_negativos)
+      - id: quiz-fonte-serial
+        type: quiz
+        question: Em 1810 o número de batismos cai para metade. Antes de falar numa quebra de natalidade, o que verificas?
+        options:
+          - text: Se houve perda de registos, mudança de pároco ou fuga da população (as invasões francesas são de 1809–1811).
+            correct: true
+            feedback: Exato — a crítica da fonte vem antes da interpretação demográfica.
+          - text: Nada; os números falam por si.
+            feedback: Uma série histórica é sempre mediada pela forma como foi produzida.
+          - text: Se o gráfico usa a cor certa.
+            feedback: A apresentação vem depois da crítica da fonte.
+    reflection:
+      question: >
+        Que fonte serial da tua área (registos, inventários, matrículas, atas)
+        poderia ser transformada numa série? Que lacunas terias de declarar?
+
+  # -------------------------------------------------------------------------
+  - id: analise-estatistica
+    title: Análise estatística
+    method: Statistical Analysis (Análise Estatística)
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Os anos de trigo caro são também anos de mais óbitos? Quão forte é essa
+      relação — e o que não podemos concluir dela?
+    intro: >
+      A análise estatística descreve dados (média, desvio-padrão), mede relações
+      (correlação, regressão) e avalia se um padrão podia ter surgido por acaso.
+      O módulo \`statistics\` do Python cobre o essencial.
+    learn:
+      - type: text
+        md: |
+          ## Medidas essenciais
+
+          | Medida | Função | Pergunta |
+          |---|---|---|
+          | média | \`statistics.mean\` | valor típico |
+          | mediana | \`statistics.median\` | valor central, robusto a extremos |
+          | desvio-padrão | \`statistics.stdev\` | dispersão |
+          | correlação de Pearson | \`statistics.correlation\` | relação linear (−1 a 1) |
+          | regressão linear | \`statistics.linear_regression\` | quanto muda *y* quando *x* sobe 1 |
+      - type: code
+        runnable: true
+        code: |
+          import csv, statistics as st
+
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+          obitos = [a["obitos"] for a in anos]
+          preco = [a["preco_trigo"] for a in anos]
+
+          print("Óbitos — média:", round(st.mean(obitos), 1), "| mediana:", st.median(obitos), "| desvio-padrão:", round(st.stdev(obitos), 1))
+          r = st.correlation(preco, obitos)
+          print("Correlação preço × óbitos:", round(r, 2))
+          reg = st.linear_regression(preco, obitos)
+          print(f"Cada 100 réis a mais ↔ {reg.slope * 100:.1f} óbitos a mais (em média)")
+      - type: callout
+        variant: method
+        title: Correlação não é causalidade
+        md: |
+          Preço e óbitos podem subir juntos porque ambos respondem a uma terceira
+          causa (más colheitas, guerra) — ou porque a população cresce no período.
+          A estatística mede associações; a explicação exige teoria e fontes.
+    experiment:
+      md: |
+        Retira a tendência: compara apenas anos vizinhos (variação de um ano para
+        o seguinte). A correlação mantém-se?
+      code: |
+        import csv, statistics as st
+        with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+            anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+        dp = [b["preco_trigo"] - a["preco_trigo"] for a, b in zip(anos, anos[1:])]
+        do = [b["obitos"] - a["obitos"] for a, b in zip(anos, anos[1:])]
+        print("Correlação das variações anuais:", round(st.correlation(dp, do), 2))
+      suggestions:
+        - Calcula a correlação entre preço e casamentos.
+    apply:
+      - id: correlacao-casamentos
+        type: code
+        title: Preço e casamentos
+        prompt: |
+          Calcula \`r_casamentos\`, a correlação de Pearson entre \`preco_trigo\` e
+          \`casamentos\`, arredondada a 2 casas. Guarda em \`sentido\` a string
+          \`"negativa"\` se \`r_casamentos < 0\`, ou \`"positiva"\` caso contrário.
+        starter: |
+          import csv, statistics as st
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+
+        tests: |
+          import statistics as _st
+          _r = round(_st.correlation([a["preco_trigo"] for a in anos], [a["casamentos"] for a in anos]), 2)
+          assert abs(r_casamentos - _r) < 0.006, f"A correlação deveria ser {_r}."
+          assert sentido == ("negativa" if _r < 0 else "positiva"), "sentido deve corresponder ao sinal da correlação."
+        hints:
+          - Cria as duas listas com list comprehensions.
+          - st.correlation(x, y) calcula o r de Pearson.
+        solution: |
+          import csv, statistics as st
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+          r_casamentos = round(st.correlation([a["preco_trigo"] for a in anos], [a["casamentos"] for a in anos]), 2)
+          sentido = "negativa" if r_casamentos < 0 else "positiva"
+          print(r_casamentos, sentido)
+      - id: quiz-mediana
+        type: quiz
+        question: Num ano de crise, os óbitos triplicam. Que medida do "valor típico" é menos afetada por esse ano?
+        options:
+          - text: A mediana.
+            correct: true
+            feedback: Certo — a mediana só depende da posição central, não dos valores extremos.
+          - text: A média.
+            feedback: A média é puxada pelos valores extremos.
+          - text: O máximo.
+            feedback: O máximo é precisamente o ano de crise.
+    reflection:
+      question: >
+        Que relação entre duas variáveis da tua área gostarias de medir? Que
+        terceira variável poderia explicar ambas?
+
+  # -------------------------------------------------------------------------
+  - id: series-temporais
+    title: Análise de séries temporais
+    method: Time Series Analysis (Análise de Séries Temporais)
+    duration: 35
+    skills: [dados, visualizacao]
+    question: >
+      Nos óbitos mensais de 1800 a 1809, o que é tendência, o que é estação do
+      ano e o que é acontecimento excecional?
+    intro: >
+      Uma série temporal é uma sequência de valores ordenados no tempo. A sua
+      análise separa três componentes: **tendência** (evolução de longo prazo),
+      **sazonalidade** (padrão que se repete) e **resíduo** (o inesperado).
+    learn:
+      - type: text
+        md: |
+          ## Média móvel e perfil sazonal
+
+          - A **média móvel de 12 meses** alisa a sazonalidade e revela a tendência.
+          - O **perfil sazonal** é a média de cada mês do ano ao longo de todos os anos.
+          - Os **resíduos** grandes (valor observado muito acima do esperado)
+            assinalam acontecimentos.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_linhas
+
+          with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+              serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+          valores = [v for _, _, v in serie]
+          t = list(range(1, len(valores) + 1))
+          movel = {i + 1: round(sum(valores[i - 11:i + 1]) / 12, 1) for i in range(11, len(valores))}
+          grafico_linhas({"observado": dict(zip(t, valores)), "média móvel (12 meses)": movel},
+                         titulo="Óbitos mensais, 1800–1809 (mês 1 = jan. 1800)", unidade="óbitos")
+      - type: callout
+        variant: tip
+        title: Ferramentas
+        md: |
+          Em projetos reais, *pandas* (\`rolling\`, \`resample\`) e *statsmodels*
+          (\`seasonal_decompose\`) fazem isto em poucas linhas. Perceber o cálculo à
+          mão ajuda a escolher os parâmetros.
+    experiment:
+      md: |
+        Procura os meses com valores muito acima da média móvel (resíduos).
+      code: |
+        import csv
+        with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+            serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+        valores = [v for _, _, v in serie]
+        for i in range(11, len(serie)):
+            media = sum(valores[i - 11:i + 1]) / 12
+            if valores[i] > 1.4 * media:
+                print(f"{serie[i][1]:02d}/{serie[i][0]}: {valores[i]} (média móvel {media:.1f})")
+      suggestions:
+        - Muda o fator 1.4 para 1.3. O que aparece?
+    apply:
+      - id: perfil-sazonal
+        type: code
+        title: O perfil sazonal
+        prompt: |
+          Calcula \`perfil\`: dicionário \`{mês (1–12): média dos óbitos desse mês nos 10 anos}\`,
+          arredondada a 1 casa. Guarda em \`mes_pico\` o mês com maior média.
+        starter: |
+          import csv
+          with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+              serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+
+        tests: |
+          _p = {m: round(sum(v for _, mm, v in serie if mm == m) / sum(1 for _, mm, _ in serie if mm == m), 1) for m in range(1, 13)}
+          assert set(perfil) == set(range(1, 13)), "perfil deve ter os 12 meses (números 1 a 12)."
+          for m in _p:
+              assert abs(perfil[m] - _p[m]) < 0.06, f"A média do mês {m} deveria ser {_p[m]}."
+          assert mes_pico == max(_p, key=_p.get), "mes_pico deve ser o mês com maior média."
+        hints:
+          - Agrupa os valores por mês com um defaultdict(list).
+          - Para cada mês, média = soma / número de anos.
+        solution: |
+          import csv
+          from collections import defaultdict
+          from humancode import grafico_barras
+          with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+              serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+          por_mes = defaultdict(list)
+          for _, mes, v in serie:
+              por_mes[mes].append(v)
+          perfil = {m: round(sum(v) / len(v), 1) for m, v in sorted(por_mes.items())}
+          mes_pico = max(perfil, key=perfil.get)
+          print(perfil, mes_pico)
+          grafico_barras({str(m): v for m, v in perfil.items()}, titulo="Perfil sazonal dos óbitos", unidade="óbitos/mês", ordenar=False)
+      - id: quiz-sazonalidade
+        type: quiz
+        question: Os óbitos de janeiro são sempre mais altos do que os de julho. Isto é…
+        options:
+          - text: Sazonalidade — um padrão que se repete todos os anos.
+            correct: true
+            feedback: Certo. Para comparar anos, compara-se janeiro com janeiro, ou usam-se séries dessazonalizadas.
+          - text: Uma tendência de longo prazo.
+            feedback: A tendência é a evolução de vários anos, não a diferença entre meses.
+          - text: Uma crise de mortalidade.
+            feedback: Uma crise é excecional; a sazonalidade é regular.
+    reflection:
+      question: >
+        Que fenómeno da tua área tem sazonalidade (calendário escolar, agrícola,
+        litúrgico, eleitoral)? Como a separarias da tendência?
+
+  # -------------------------------------------------------------------------
+  - id: modelacao-computacional
+    title: Modelação computacional
+    method: Computational Modeling (Modelação Computacional)
+    duration: 35
+    skills: [modelacao, logica]
+    question: >
+      Numa cidade de 10 000 habitantes, quando atingiria o pico uma epidemia —
+      e quanto o atrasaria reduzir os contactos?
+    intro: >
+      Um modelo computacional é uma representação simplificada de um sistema,
+      escrita como regras que o computador executa. Serve para explorar
+      cenários ("e se…?"), não para prever o futuro com certeza. O modelo SIR é
+      um clássico da epidemiologia histórica.
+    learn:
+      - type: text
+        md: |
+          ## O modelo SIR
+
+          A população divide-se em **S**uscetíveis, **I**nfetados e **R**ecuperados.
+          Em cada dia:
+
+          - novos infetados = β × S × I / N
+          - novos recuperados = γ × I
+
+          β (*beta*) é a taxa de contágio; γ (*gamma*) a taxa de recuperação
+          (1/γ = duração média da doença em dias).
+      - type: code
+        runnable: true
+        code: |
+          from humancode import grafico_linhas
+
+          def sir(N=10000, I0=1, beta=0.3, gamma=0.1, dias=160):
+              S, I, R = N - I0, I0, 0
+              hist = {"S": {}, "I": {}, "R": {}}
+              for d in range(dias):
+                  novos = beta * S * I / N
+                  recup = gamma * I
+                  S, I, R = S - novos, I + novos - recup, R + recup
+                  for k, v in zip("SIR", (S, I, R)):
+                      hist[k][d] = round(v)
+              return hist
+
+          h = sir()
+          pico = max(h["I"], key=h["I"].get)
+          print(f"Pico no dia {pico}, com {h['I'][pico]} pessoas infetadas ao mesmo tempo")
+          grafico_linhas({"Suscetíveis": h["S"], "Infetados": h["I"], "Recuperados": h["R"]},
+                         titulo="Modelo SIR (β = 0,3; γ = 0,1)", unidade="pessoas")
+      - type: callout
+        variant: method
+        title: Todos os modelos estão errados…
+        md: |
+          …mas alguns são úteis (George Box). Um modelo deve ser **explícito**
+          nos pressupostos (população homogénea, sem nascimentos, contactos ao
+          acaso) e **testado** contra dados históricos antes de servir de argumento.
+    experiment:
+      md: |
+        Compara cenários: reduz β (menos contactos) e vê o pico achatar-se e atrasar-se.
+      code: |
+        from humancode import grafico_linhas
+
+        def infetados(beta, gamma=0.1, N=10000, dias=200):
+            S, I = N - 1, 1
+            out = {}
+            for d in range(dias):
+                novos = beta * S * I / N
+                S, I = S - novos, I + novos - gamma * I
+                out[d] = round(I)
+            return out
+
+        grafico_linhas({f"β = {b}": infetados(b) for b in (0.3, 0.2, 0.15)},
+                       titulo="Infetados em três cenários", unidade="pessoas")
+      suggestions:
+        - Que valor de β faz a epidemia não arrancar? (Pista — β/γ < 1.)
+    apply:
+      - id: cenario-sir
+        type: code
+        title: Comparar dois cenários
+        prompt: |
+          Usa a função \`sir\` dada para dois cenários (β = 0.3 e β = 0.2, γ = 0.1).
+          Para cada um, encontra o **dia do pico** de infetados. Guarda
+          \`pico_03\`, \`pico_02\` e \`atraso = pico_02 - pico_03\`.
+        starter: |
+          def sir(beta, gamma=0.1, N=10000, I0=1, dias=200):
+              S, I, R = N - I0, I0, 0
+              infetados = {}
+              for d in range(dias):
+                  novos = beta * S * I / N
+                  recup = gamma * I
+                  S, I, R = S - novos, I + novos - recup, R + recup
+                  infetados[d] = I
+              return infetados
+
+        tests: |
+          _a, _b = sir(0.3), sir(0.2)
+          _pa, _pb = max(_a, key=_a.get), max(_b, key=_b.get)
+          assert pico_03 == _pa, f"O pico com β = 0.3 é no dia {_pa}."
+          assert pico_02 == _pb, f"O pico com β = 0.2 é no dia {_pb}."
+          assert atraso == _pb - _pa, "atraso = pico_02 - pico_03."
+        hints:
+          - i = sir(0.3) devolve um dicionário {dia: infetados}.
+          - max(i, key=i.get) devolve o dia com mais infetados.
+        solution: |
+          def sir(beta, gamma=0.1, N=10000, I0=1, dias=200):
+              S, I, R = N - I0, I0, 0
+              infetados = {}
+              for d in range(dias):
+                  novos = beta * S * I / N
+                  recup = gamma * I
+                  S, I, R = S - novos, I + novos - recup, R + recup
+                  infetados[d] = I
+              return infetados
+
+          a, b = sir(0.3), sir(0.2)
+          pico_03 = max(a, key=a.get)
+          pico_02 = max(b, key=b.get)
+          atraso = pico_02 - pico_03
+          print(pico_03, pico_02, atraso)
+      - id: quiz-modelo
+        type: quiz
+        question: Para que serve um modelo SIR numa investigação histórica sobre a peste de 1599?
+        options:
+          - text: Para testar se os padrões das fontes (ritmo das mortes, duração) são compatíveis com hipóteses de contágio.
+            correct: true
+            feedback: Exato — o modelo é um instrumento para pensar e confrontar hipóteses com as fontes.
+          - text: Para saber exatamente quantas pessoas morreram.
+            feedback: O modelo não substitui as fontes; depende de parâmetros que é preciso estimar.
+          - text: Para provar que a epidemia aconteceu.
+            feedback: A existência da epidemia prova-se com fontes, não com simulações.
+    reflection:
+      question: >
+        Que processo social ou histórico gostarias de modelar? Quais seriam as
+        regras mínimas do modelo e os pressupostos mais frágeis?
+
+  # -------------------------------------------------------------------------
+  - id: modelacao-agentes
+    title: Modelação baseada em agentes
+    method: Agent-Based Modeling (Modelação Baseada em Agentes)
+    duration: 40
+    skills: [modelacao, logica]
+    question: >
+      Se cada morador só quer que um terço dos vizinhos seja "como ele", que
+      cidade emerge ao fim de algumas rondas de mudanças de casa?
+    intro: >
+      Na modelação baseada em agentes, simulam-se indivíduos com regras simples e
+      observa-se o padrão coletivo que emerge. O modelo de segregação de Thomas
+      Schelling (1971) mostra que preferências moderadas podem gerar segregação
+      forte.
+    learn:
+      - type: text
+        md: |
+          ## O modelo de Schelling
+
+          - Uma grelha de casas: grupo A, grupo B ou casa vazia.
+          - Cada agente olha para os 8 vizinhos. Se a proporção de vizinhos do
+            seu grupo for menor do que o **limiar** (ex. 1/3), está insatisfeito.
+          - Os insatisfeitos mudam-se para uma casa vazia ao acaso.
+          - Repete-se até todos estarem satisfeitos (ou um número de rondas).
+
+          Medimos a **semelhança média**: a proporção média de vizinhos do mesmo grupo.
+      - type: code
+        runnable: true
+        code: |
+          import random
+          from humancode import mostrar_imagem, grafico_linhas
+
+          rnd = random.Random(3)
+          N, limiar = 20, 1 / 3
+          casas = ["A"] * 180 + ["B"] * 180 + ["."] * 40
+          rnd.shuffle(casas)
+          g = [casas[i * N:(i + 1) * N] for i in range(N)]
+
+          def vizinhos(g, r, c):
+              return [g[i][j] for i in range(r - 1, r + 2) for j in range(c - 1, c + 2)
+                      if (i, j) != (r, c) and 0 <= i < N and 0 <= j < N and g[i][j] != "."]
+
+          def semelhanca(g):
+              vals = []
+              for r in range(N):
+                  for c in range(N):
+                      if g[r][c] != ".":
+                          v = vizinhos(g, r, c)
+                          if v:
+                              vals.append(sum(x == g[r][c] for x in v) / len(v))
+              return sum(vals) / len(vals)
+
+          cor = {"A": 30, "B": 170, ".": 255}
+          mostrar_imagem([[cor[x] for x in fila] for fila in g], titulo="Ronda 0")
+          evolucao = {0: round(semelhanca(g), 3)}
+          for ronda in range(1, 9):
+              vazias = [(r, c) for r in range(N) for c in range(N) if g[r][c] == "."]
+              for r in range(N):
+                  for c in range(N):
+                      if g[r][c] != ".":
+                          v = vizinhos(g, r, c)
+                          if v and sum(x == g[r][c] for x in v) / len(v) < limiar:
+                              k = rnd.randrange(len(vazias))
+                              nr, nc = vazias[k]
+                              g[nr][nc], g[r][c] = g[r][c], "."
+                              vazias[k] = (r, c)
+              evolucao[ronda] = round(semelhanca(g), 3)
+          mostrar_imagem([[cor[x] for x in fila] for fila in g], titulo="Ronda 8")
+          grafico_linhas(evolucao, titulo="Semelhança média dos vizinhos", unidade="proporção")
+          print(evolucao)
+      - type: callout
+        variant: method
+        title: Emergência não é explicação completa
+        md: |
+          O modelo mostra que a segregação **pode** emergir sem racismo forte. Não
+          mostra que é assim que ela emerge numa cidade real — aí contam também o
+          mercado da habitação, as políticas públicas e a discriminação.
+    experiment:
+      md: |
+        Compara três limiares de tolerância. A segregação final cresce de forma
+        proporcional ao limiar?
+      code: |
+        import random
+        from humancode import grafico_linhas
+
+        def simular(limiar, rondas=8, N=20, semente=3):
+            rnd = random.Random(semente)
+            casas = ["A"] * 180 + ["B"] * 180 + ["."] * 40
+            rnd.shuffle(casas)
+            g = [casas[i * N:(i + 1) * N] for i in range(N)]
+            viz = lambda r, c: [g[i][j] for i in range(r - 1, r + 2) for j in range(c - 1, c + 2)
+                                if (i, j) != (r, c) and 0 <= i < N and 0 <= j < N and g[i][j] != "."]
+            def sem():
+                v = [sum(x == g[r][c] for x in viz(r, c)) / len(viz(r, c)) for r in range(N) for c in range(N) if g[r][c] != "." and viz(r, c)]
+                return round(sum(v) / len(v), 3)
+            hist = {0: sem()}
+            for k in range(1, rondas + 1):
+                vazias = [(r, c) for r in range(N) for c in range(N) if g[r][c] == "."]
+                for r in range(N):
+                    for c in range(N):
+                        v = viz(r, c) if g[r][c] != "." else []
+                        if v and sum(x == g[r][c] for x in v) / len(v) < limiar:
+                            i = rnd.randrange(len(vazias)); nr, nc = vazias[i]
+                            g[nr][nc], g[r][c] = g[r][c], "."; vazias[i] = (r, c)
+                hist[k] = sem()
+            return hist
+
+        grafico_linhas({f"limiar {l}": simular(l) for l in (0.2, 0.33, 0.5)},
+                       titulo="Semelhança média com diferentes limiares de tolerância", unidade="proporção")
+      suggestions:
+        - Acrescenta o limiar 0.6 à lista.
+        - Muda a semente (semente=3) para ver se o padrão se mantém.
+    apply:
+      - id: semelhanca-grelha
+        type: code
+        title: Medir a semelhança
+        prompt: |
+          Escreve \`semelhanca(g)\` para a pequena grelha \`bairro\`: para cada casa
+          ocupada com pelo menos um vizinho ocupado, calcula a proporção de
+          vizinhos (dos 8 à volta, dentro da grelha, sem contar casas vazias ".")
+          do mesmo grupo; devolve a **média** dessas proporções. Guarda em
+          \`valor\` o resultado para \`bairro\`, arredondado a 3 casas.
+        starter: |
+          bairro = [
+              list("AAB."),
+              list("AABB"),
+              list(".ABB"),
+          ]
+
+        tests: |
+          assert valor == 0.734, f"Para o bairro dado, a semelhança média é 0.734; obtiveste {valor}."
+          assert round(semelhanca([list("AB"), list("BA")]), 3) == 0.333, "Numa grelha AB/BA cada casa tem 1 igual em 3 vizinhos."
+        hints:
+          - Percorre linhas r e colunas c; ignora casas com ".".
+          - Os vizinhos são as casas (i, j) com i em r-1..r+1 e j em c-1..c+1, exceto (r, c), dentro dos limites.
+          - Calcula a proporção de iguais e guarda numa lista; no fim faz a média.
+        solution: |
+          bairro = [
+              list("AAB."),
+              list("AABB"),
+              list(".ABB"),
+          ]
+
+          def semelhanca(g):
+              linhas, colunas = len(g), len(g[0])
+              props = []
+              for r in range(linhas):
+                  for c in range(colunas):
+                      if g[r][c] == ".":
+                          continue
+                      viz = [g[i][j] for i in range(r - 1, r + 2) for j in range(c - 1, c + 2)
+                             if (i, j) != (r, c) and 0 <= i < linhas and 0 <= j < colunas and g[i][j] != "."]
+                      if viz:
+                          props.append(sum(v == g[r][c] for v in viz) / len(viz))
+              return sum(props) / len(props)
+
+          valor = round(semelhanca(bairro), 3)
+          print(valor)
+      - id: quiz-emergencia
+        type: quiz
+        question: O que significa dizer que a segregação é uma propriedade "emergente" no modelo de Schelling?
+        options:
+          - text: O padrão coletivo resulta das interações entre agentes e não está escrito nas regras individuais.
+            correct: true
+            feedback: Exato — nenhum agente quer viver num bairro segregado, mas é isso que acontece.
+          - text: Que a segregação aparece de repente, sem causa.
+            feedback: "Tem causa: a soma das decisões individuais."
+          - text: Que o modelo foi programado para produzir segregação.
+            feedback: As regras só falam de preferências locais moderadas.
+    reflection:
+      question: >
+        Que fenómeno coletivo da tua área poderia emergir de decisões individuais
+        simples? Que regra darias aos agentes?
+
+  # -------------------------------------------------------------------------
+  - id: aprendizagem-automatica
+    title: Aprendizagem automática
+    method: Machine Learning (Aprendizagem Automática)
+    duration: 40
+    skills: [modelacao, texto]
+    question: >
+      Pode um programa aprender, a partir de notícias já classificadas, a
+      atribuir o tema certo a notícias novas — e como sabemos se acerta?
+    intro: >
+      Em aprendizagem automática supervisionada, um modelo aprende com exemplos
+      rotulados (treino) e é avaliado em exemplos que nunca viu (teste). Usamos
+      um classificador **Naive Bayes**, simples e transparente, sobre o corpus
+      de imprensa.
+    learn:
+      - type: text
+        md: |
+          ## Treino, teste e avaliação
+
+          1. Dividir os dados: aqui, artigos com \`id\` par → treino; ímpar → teste.
+          2. **Treinar**: contar a frequência de cada palavra em cada tema.
+          3. **Prever**: para um artigo novo, escolher o tema em que as suas
+             palavras são mais prováveis.
+          4. **Avaliar**: exatidão e matriz de confusão (que temas se confundem).
+      - type: code
+        runnable: true
+        code: |
+          import csv, re, math
+          from collections import Counter, defaultdict
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          treino = [a for a in artigos if int(a["id"]) % 2 == 0]
+          teste = [a for a in artigos if int(a["id"]) % 2 == 1]
+          tok = lambda t: re.findall(r"\\w+", t.lower())
+
+          palavras = defaultdict(Counter)
+          docs_tema = Counter()
+          for a in treino:
+              palavras[a["tema"]].update(tok(a["texto"]))
+              docs_tema[a["tema"]] += 1
+          vocab = {w for c in palavras.values() for w in c}
+
+          def prever(texto):
+              def score(t):
+                  total = sum(palavras[t].values())
+                  s = math.log(docs_tema[t] / len(treino))
+                  for w in tok(texto):
+                      s += math.log((palavras[t][w] + 1) / (total + len(vocab)))
+                  return s
+              return max(palavras, key=score)
+
+          print(len(treino), "artigos de treino;", len(teste), "de teste")
+          print("Previsão:", prever("A renda da casa subiu e as famílias foram despejadas"))
+          print("Previsão:", prever("Os incêndios e a seca afetam a floresta"))
+      - type: callout
+        variant: ethics
+        title: Quem rotulou os dados?
+        md: |
+          O modelo aprende as categorias (e os enviesamentos) de quem rotulou os
+          exemplos. Documenta o processo de rotulagem e avalia os erros por
+          categoria, não só a exatidão global.
+    experiment:
+      md: |
+        Escreve frases tuas e vê o que o modelo prevê. Onde falha?
+      code: |
+        import csv, re, math
+        from collections import Counter, defaultdict
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            artigos = list(csv.DictReader(f))
+        tok = lambda t: re.findall(r"\\w+", t.lower())
+        palavras, docs = defaultdict(Counter), Counter()
+        for a in artigos:
+            palavras[a["tema"]].update(tok(a["texto"])); docs[a["tema"]] += 1
+        vocab = {w for c in palavras.values() for w in c}
+        def prever(texto):
+            return max(palavras, key=lambda t: math.log(docs[t]) + sum(math.log((palavras[t][w] + 1) / (sum(palavras[t].values()) + len(vocab))) for w in tok(texto)))
+        for frase in ["Os estudantes ocuparam a faculdade", "O hotel despediu os trabalhadores", "O rio voltou a transbordar"]:
+            print(prever(frase), "←", frase)
+      suggestions:
+        - Escreve uma frase ambígua entre trabalho e turismo.
+    apply:
+      - id: avaliar-classificador
+        type: code
+        title: Avaliar no conjunto de teste
+        prompt: |
+          Com a função \`prever\` já treinada, aplica-a a todos os artigos de \`teste\`.
+          Guarda:
+
+          - \`exatidao\`: proporção de previsões iguais ao \`tema\` verdadeiro;
+          - \`erros\`: lista de pares \`(tema verdadeiro, tema previsto)\` dos artigos mal classificados.
+        starter: |
+          import csv, re, math
+          from collections import Counter, defaultdict
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          treino = [a for a in artigos if int(a["id"]) % 2 == 0]
+          teste = [a for a in artigos if int(a["id"]) % 2 == 1]
+          tok = lambda t: re.findall(r"\\w+", t.lower())
+          palavras, docs_tema = defaultdict(Counter), Counter()
+          for a in treino:
+              palavras[a["tema"]].update(tok(a["texto"]))
+              docs_tema[a["tema"]] += 1
+          vocab = {w for c in palavras.values() for w in c}
+
+          def prever(texto):
+              def score(t):
+                  total = sum(palavras[t].values())
+                  return math.log(docs_tema[t] / len(treino)) + sum(math.log((palavras[t][w] + 1) / (total + len(vocab))) for w in tok(texto))
+              return max(palavras, key=score)
+
+        tests: |
+          _p = [(a["tema"], prever(a["texto"])) for a in teste]
+          _e = sum(v == p for v, p in _p) / len(_p)
+          assert abs(exatidao - _e) < 1e-9, f"A exatidão deveria ser {_e:.3f}."
+          assert sorted(erros) == sorted([(v, p) for v, p in _p if v != p]), "erros deve ter os pares (verdadeiro, previsto) dos artigos mal classificados."
+        hints:
+          - Percorre teste e chama prever(a["texto"]).
+          - Compara com a["tema"]; conta os acertos e guarda os erros numa lista.
+        solution: |
+          import csv, re, math
+          from collections import Counter, defaultdict
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          treino = [a for a in artigos if int(a["id"]) % 2 == 0]
+          teste = [a for a in artigos if int(a["id"]) % 2 == 1]
+          tok = lambda t: re.findall(r"\\w+", t.lower())
+          palavras, docs_tema = defaultdict(Counter), Counter()
+          for a in treino:
+              palavras[a["tema"]].update(tok(a["texto"]))
+              docs_tema[a["tema"]] += 1
+          vocab = {w for c in palavras.values() for w in c}
+
+          def prever(texto):
+              def score(t):
+                  total = sum(palavras[t].values())
+                  return math.log(docs_tema[t] / len(treino)) + sum(math.log((palavras[t][w] + 1) / (total + len(vocab))) for w in tok(texto))
+              return max(palavras, key=score)
+
+          acertos, erros = 0, []
+          for a in teste:
+              p = prever(a["texto"])
+              if p == a["tema"]:
+                  acertos += 1
+              else:
+                  erros.append((a["tema"], p))
+          exatidao = acertos / len(teste)
+          print(f"Exatidão: {exatidao:.0%}", erros)
+      - id: quiz-teste
+        type: quiz
+        question: Porque se avalia o modelo em artigos que não foram usados no treino?
+        options:
+          - text: Para estimar como se comportará com dados novos, e não apenas se "decorou" os exemplos.
+            correct: true
+            feedback: Exato — avaliar no treino dá resultados otimistas (sobreajustamento).
+          - text: Porque o treino demora demasiado tempo.
+            feedback: A razão é estatística, não de tempo.
+          - text: Para ter mais dados de treino.
+            feedback: Separar um teste reduz o treino; vale a pena pela avaliação honesta.
+    reflection:
+      question: >
+        Que classificação repetitiva da tua investigação poderia ser apoiada por
+        aprendizagem automática? Quantos exemplos rotulados conseguirias produzir?
+
+  # -------------------------------------------------------------------------
+  - id: aprendizagem-profunda
+    title: Aprendizagem profunda
+    method: Deep Learning (Aprendizagem Profunda)
+    duration: 40
+    skills: [modelacao, imagem]
+    question: >
+      O que acontece, por dentro, quando uma rede neuronal aprende a distinguir
+      paisagens de retratos a partir dos píxeis?
+    intro: >
+      A aprendizagem profunda usa redes neuronais com várias camadas que aprendem
+      as suas próprias características a partir dos dados brutos. É a tecnologia
+      por trás do HTR moderno, da visão computacional e dos grandes modelos de
+      linguagem. Aqui treinamos uma rede minúscula, à mão, para ver o mecanismo.
+    learn:
+      - type: text
+        md: |
+          ## Um neurónio
+
+          Um neurónio artificial faz uma **soma pesada** das entradas, junta um
+          **viés** e passa o resultado por uma função de ativação (aqui, a sigmoide,
+          que devolve um valor entre 0 e 1):
+
+          \`saída = sigmoide(w1·x1 + w2·x2 + … + viés)\`
+
+          Uma rede tem camadas de neurónios. **Treinar** é ajustar os pesos, pouco a
+          pouco, para reduzir o erro (descida do gradiente com retropropagação).
+      - type: code
+        runnable: true
+        code: |
+          import json, math, random
+
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          X = [[v / 255 for fila in f["pixels"] for v in fila] for f in fotos]   # 100 entradas
+          y = [1 if f["rotulo"] == "paisagem" else 0 for f in fotos]
+          treino, teste = list(range(12)), list(range(12, 16))
+
+          rnd = random.Random(0)
+          H = 3                                                       # neurónios escondidos
+          W1 = [[rnd.uniform(-0.1, 0.1) for _ in range(100)] for _ in range(H)]
+          b1 = [0.0] * H
+          W2 = [rnd.uniform(-0.1, 0.1) for _ in range(H)]
+          b2 = 0.0
+          sig = lambda z: 1 / (1 + math.exp(-z))
+
+          def frente(x):
+              h = [sig(sum(w * xi for w, xi in zip(W1[j], x)) + b1[j]) for j in range(H)]
+              return h, sig(sum(w * hj for w, hj in zip(W2, h)) + b2)
+
+          taxa = 0.5
+          for epoca in range(60):
+              erro = 0
+              for i in treino:
+                  h, out = frente(X[i])
+                  erro += (out - y[i]) ** 2
+                  d_out = (out - y[i]) * out * (1 - out)
+                  for j in range(H):
+                      d_h = d_out * W2[j] * h[j] * (1 - h[j])
+                      W2[j] -= taxa * d_out * h[j]
+                      for k in range(100):
+                          W1[j][k] -= taxa * d_h * X[i][k]
+                      b1[j] -= taxa * d_h
+                  b2 -= taxa * d_out
+              if epoca % 15 == 0:
+                  print(f"época {epoca:2d}: erro médio {erro / len(treino):.3f}")
+
+          for i in teste:
+              p = frente(X[i])[1]
+              print(fotos[i]["id"], fotos[i]["rotulo"], "→ prob. paisagem =", round(p, 2))
+      - type: callout
+        variant: ethics
+        title: Caixas-pretas e responsabilidade
+        md: |
+          Redes com milhões de pesos são difíceis de interpretar. Em investigação,
+          isso obriga a avaliar com cuidado, a documentar dados de treino e a não
+          delegar decisões sobre pessoas sem supervisão humana.
+    experiment:
+      md: |
+        Vê os pesos que um neurónio aprendeu como uma imagem: que zonas da
+        fotografia "olha" para decidir? (Este exemplo treina uma rede de um só
+        neurónio, para ser rápido.)
+      code: |
+        import json, math, random
+        from humancode import mostrar_imagem
+        fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+        X = [[v / 255 for fila in f["pixels"] for v in fila] for f in fotos]
+        y = [1 if f["rotulo"] == "paisagem" else 0 for f in fotos]
+        w, b = [0.0] * 100, 0.0
+        for _ in range(40):
+            for x, t in zip(X, y):
+                p = 1 / (1 + math.exp(-(sum(a * c for a, c in zip(w, x)) + b)))
+                w = [wi - 0.3 * (p - t) * xi for wi, xi in zip(w, x)]
+                b -= 0.3 * (p - t)
+        lo, hi = min(w), max(w)
+        mostrar_imagem([[int((w[r * 10 + c] - lo) / (hi - lo) * 255) for c in range(10)] for r in range(10)],
+                       titulo="Pesos aprendidos (claro = favorece 'paisagem')")
+      suggestions:
+        - Porque é que as linhas de cima ficam claras e o centro escuro?
+    apply:
+      - id: neuronio
+        type: code
+        title: Programar um neurónio
+        prompt: |
+          Escreve \`neuronio(entradas, pesos, vies)\` que devolve
+          \`sigmoide(soma de entrada × peso + vies)\`, com \`sigmoide(z) = 1 / (1 + e^-z)\`.
+          Guarda em \`saida\` o resultado para as entradas \`[0.9, 0.2, 0.1]\`, pesos
+          \`[2.0, -1.0, -1.0]\` e viés \`-0.5\`, arredondado a 3 casas.
+        starter: |
+          import math
+
+        tests: |
+          import math as _m
+          assert abs(neuronio([0, 0], [1, 1], 0) - 0.5) < 1e-9, "Com soma 0, a sigmoide dá 0.5."
+          assert abs(neuronio([1], [10], 0) - 1 / (1 + _m.exp(-10))) < 1e-9
+          assert saida == round(1 / (1 + _m.exp(-(0.9 * 2 - 0.2 - 0.1 - 0.5))), 3), f"saida deveria ser {round(1 / (1 + _m.exp(-1.0)), 3)}."
+        hints:
+          - "z = sum(e * p for e, p in zip(entradas, pesos)) + vies"
+          - math.exp(-z) calcula e elevado a -z.
+        solution: |
+          import math
+
+          def neuronio(entradas, pesos, vies):
+              z = sum(e * p for e, p in zip(entradas, pesos)) + vies
+              return 1 / (1 + math.exp(-z))
+
+          saida = round(neuronio([0.9, 0.2, 0.1], [2.0, -1.0, -1.0], -0.5), 3)
+          print(saida)
+      - id: quiz-profunda
+        type: quiz
+        question: O que distingue a aprendizagem profunda do classificador por regra da lição de visão computacional?
+        options:
+          - text: A rede aprende ela própria as características a partir dos píxeis, em vez de as recebermos desenhadas à mão.
+            correct: true
+            feedback: Exato — e é por isso que precisa de mais dados e é mais difícil de interpretar.
+          - text: A rede nunca se engana.
+            feedback: Engana-se, e por vezes de formas difíceis de prever.
+          - text: Não precisa de exemplos rotulados.
+            feedback: As redes da lição são supervisionadas — precisam de rótulos.
+    reflection:
+      question: >
+        Que ferramenta baseada em aprendizagem profunda já usaste (tradução, HTR,
+        transcrição de áudio)? Como verificaste a qualidade do resultado?
+`,"/content/courses/09-redes-visualizacao.yaml":`id: redes-visualizacao
+order: 9
+title: Redes e Visualização
+subtitle: Relações, estruturas e gráficos — mostrar ligações e comunicar dados com honestidade
+description: >
+  Quatro metodologias para estudar relações e comunicar resultados: análise de
+  redes, análise de redes sociais, visualização de dados e visualização de
+  informação. Usamos a correspondência do arquivo fictício (Amélia Sarmento e
+  correspondentes), as associações de um bairro operário do Porto e um inquérito
+  sobre habitação.
+level: Intermédio
+language: Python
+runtime: python
+hours: 5
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: analise-redes
+    title: Análise de redes
+    method: Network Analysis (Análise de Redes)
+    duration: 35
+    skills: [arquivos, visualizacao]
+    question: >
+      Na correspondência de um arquivo familiar, quem escreve a quem — e quem
+      ocupa o centro da rede de cartas?
+    intro: >
+      A análise de redes representa entidades como **nós** e relações como
+      **arestas**, e mede a posição de cada nó na estrutura. As arestas podem ter
+      **direção** (quem escreve a quem) e **peso** (quantas cartas).
+    learn:
+      - type: text
+        md: |
+          ## Medidas básicas
+
+          | Medida | Significado na correspondência |
+          |---|---|
+          | grau de saída | a quantas pessoas escreve |
+          | grau de entrada | de quantas pessoas recebe |
+          | grau ponderado | total de cartas enviadas + recebidas |
+          | densidade | ligações existentes ÷ ligações possíveis |
+
+          \`dados/rede_correspondencia.csv\` tem \`origem\`, \`destino\` e \`cartas\`
+          (gerado a partir da base de dados do curso de SQL).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_rede
+
+          with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+              arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+
+          nos = {x for o, d, _ in arestas for x in (o, d)}
+          n = len(nos)
+          print(n, "pessoas;", len(arestas), "ligações dirigidas")
+          print("Densidade:", round(len(arestas) / (n * (n - 1)), 3))
+
+          saida = Counter(o for o, _, _ in arestas)
+          print("Escreve a mais pessoas:", saida.most_common(3))
+          grafico_rede(arestas, titulo="Rede de correspondência (peso = número de cartas)", dirigida=True)
+      - type: callout
+        variant: method
+        title: A rede é a do arquivo
+        md: |
+          Só vemos as cartas que foram **conservadas**. Uma pessoa periférica na
+          rede pode apenas ter um arquivo que se perdeu. A rede descreve a fonte
+          antes de descrever as relações sociais.
+    experiment:
+      md: |
+        Filtra as ligações com pelo menos 3 cartas. A estrutura muda?
+      code: |
+        import csv
+        from humancode import grafico_rede
+        with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+            arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+        fortes = [a for a in arestas if a[2] >= 3]
+        print(len(fortes), "ligações fortes")
+        grafico_rede(fortes, titulo="Ligações com 3 ou mais cartas", dirigida=True)
+      suggestions:
+        - Muda o limiar para 2 ou 4.
+    apply:
+      - id: grau-entrada
+        type: code
+        title: Quem recebe mais cartas?
+        prompt: |
+          Calcula \`recebidas\`: dicionário \`{pessoa: total de cartas recebidas}\`
+          (soma da coluna \`cartas\` em que a pessoa é \`destino\`). Guarda em
+          \`quem_mais_recebe\` a pessoa com o maior total.
+        starter: |
+          import csv
+          with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+              arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+
+        tests: |
+          from collections import Counter
+          _r = Counter()
+          for o, d, n in arestas:
+              _r[d] += n
+          assert dict(recebidas) == dict(_r), "recebidas deve somar as cartas por destinatário."
+          assert _r[quem_mais_recebe] == max(_r.values()), "quem_mais_recebe deve ser a pessoa com mais cartas recebidas."
+        hints:
+          - Usa um Counter ou um dicionário com .get(d, 0).
+          - Para cada aresta (o, d, n), soma n a recebidas[d].
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+              arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+          recebidas = Counter()
+          for o, d, n in arestas:
+              recebidas[d] += n
+          quem_mais_recebe = max(recebidas, key=recebidas.get)
+          print(recebidas.most_common(3), quem_mais_recebe)
+      - id: quiz-densidade
+        type: quiz
+        question: Uma rede de 10 pessoas tem 18 ligações dirigidas. Qual é a densidade?
+        options:
+          - text: 0,2 (18 de 90 ligações possíveis).
+            correct: true
+            feedback: Certo — com direção, há n × (n − 1) = 90 ligações possíveis.
+          - text: 1,8.
+            feedback: A densidade está sempre entre 0 e 1.
+          - text: 0,4 (18 de 45).
+            feedback: 45 é o número de pares sem direção; aqui as ligações são dirigidas.
+    reflection:
+      question: >
+        Que relações da tua área poderiam ser representadas como rede? O que seria
+        um nó, o que seria uma aresta e o que seria o peso?
+
+  # -------------------------------------------------------------------------
+  - id: analise-redes-sociais
+    title: Análise de redes sociais
+    method: Social Network Analysis (Análise de Redes Sociais)
+    duration: 40
+    skills: [arquivos, metodo]
+    question: >
+      Num bairro operário, as associações (mútuas, sindicatos, escolas noturnas)
+      ligavam pessoas de profissões diferentes? Quem fazia a ponte entre grupos?
+    intro: >
+      A análise de redes sociais (ARS) estuda a estrutura das relações entre
+      atores e conceitos como **centralidade**, **intermediação** (*brokerage*) e
+      **homofilia** (tendência a ligar-se a semelhantes). Partimos de uma rede
+      **bipartida** pessoa–associação.
+    learn:
+      - type: text
+        md: |
+          ## Da afiliação à rede de pessoas
+
+          \`dados/rede_associacoes.csv\` diz a que associações pertence cada pessoa.
+          A **projeção** liga duas pessoas se pertencem a pelo menos uma associação
+          em comum.
+
+          A **centralidade de intermediação** de uma pessoa mede em quantos dos
+          caminhos mais curtos entre outras pessoas ela está: são os "corretores"
+          que ligam grupos.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import defaultdict
+          from itertools import combinations
+          from humancode import grafico_rede
+
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          profissao = {}
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+              profissao[l["pessoa"]] = l["profissao"]
+
+          pesos = defaultdict(int)
+          for assoc, pessoas in membros.items():
+              for a, b in combinations(sorted(pessoas), 2):
+                  pesos[(a, b)] += 1
+          arestas = [(a, b, w) for (a, b), w in pesos.items()]
+          print(len(profissao), "pessoas;", len(arestas), "laços de co-pertença")
+          grafico_rede(arestas, titulo="Pessoas ligadas por associações comuns",
+                       grupos={p: ("operária/o" if "operári" in prof else "outra profissão") for p, prof in profissao.items()})
+      - type: code
+        runnable: true
+        caption: Intermediação (caminhos mais curtos que passam por cada pessoa)
+        code: |
+          import csv
+          from collections import defaultdict, deque
+          from itertools import combinations
+
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+          viz = defaultdict(set)
+          for pessoas in membros.values():
+              for a, b in combinations(pessoas, 2):
+                  viz[a].add(b); viz[b].add(a)
+
+          def bfs(s):
+              dist, sigma, fila = {s: 0}, {s: 1}, deque([s])
+              while fila:
+                  v = fila.popleft()
+                  for w in viz[v]:
+                      if w not in dist:
+                          dist[w] = dist[v] + 1; sigma[w] = 0; fila.append(w)
+                      if dist[w] == dist[v] + 1:
+                          sigma[w] += sigma[v]
+              return dist, sigma
+
+          info = {s: bfs(s) for s in viz}
+          inter = defaultdict(float)
+          for s, t in combinations(viz, 2):
+              ds, ss = info[s]
+              if t not in ds:
+                  continue
+              for v in viz:
+                  if v in (s, t) or v not in ds:
+                      continue
+                  dv, sv = info[v]
+                  if ds[v] + dv.get(t, 99) == ds[t]:
+                      inter[v] += ss[v] * sv[t] / ss[t]
+          for p, val in sorted(inter.items(), key=lambda x: -x[1])[:4]:
+              print(f"{p}: {val:.1f}")
+      - type: callout
+        variant: ethics
+        title: Redes de pessoas reais
+        md: |
+          Em redes contemporâneas (redes sociais online, entrevistas), mostrar quem
+          se liga a quem pode expor pessoas. Anonimiza, agrega e pondera se a
+          visualização da rede é necessária para o argumento.
+    experiment:
+      md: |
+        **Homofilia**: que proporção dos laços liga pessoas do mesmo bairro?
+      code: |
+        import csv
+        from collections import defaultdict
+        from itertools import combinations
+        with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+        membros, bairro = defaultdict(set), {}
+        for l in linhas:
+            membros[l["associacao"]].add(l["pessoa"]); bairro[l["pessoa"]] = l["bairro"]
+        lacos = {tuple(sorted(p)) for ps in membros.values() for p in combinations(ps, 2)}
+        iguais = sum(bairro[a] == bairro[b] for a, b in lacos)
+        print(f"{iguais} de {len(lacos)} laços ({iguais / len(lacos):.0%}) ligam pessoas do mesmo bairro")
+      suggestions:
+        - Faz o mesmo com o género ou a profissão.
+    apply:
+      - id: contactos-distintos
+        type: code
+        title: Quem tem mais contactos?
+        prompt: |
+          Constrói \`contactos\`: dicionário \`{pessoa: conjunto das outras pessoas com quem partilha pelo menos uma associação}\`.
+          Guarda em \`mais_ligada\` uma pessoa com o **maior número** de contactos distintos.
+        starter: |
+          import csv
+          from collections import defaultdict
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+
+        tests: |
+          from collections import defaultdict as _dd
+          _c = _dd(set)
+          for _ps in membros.values():
+              for _a in _ps:
+                  _c[_a] |= _ps - {_a}
+          assert set(contactos) == set(_c), "contactos deve ter uma entrada para cada pessoa."
+          for _p in _c:
+              assert set(contactos[_p]) == _c[_p], f"Os contactos de {_p} não estão certos."
+          assert len(_c[mais_ligada]) == max(len(v) for v in _c.values()), "mais_ligada deve ter o número máximo de contactos."
+        hints:
+          - Para cada associação, cada membro liga-se a todos os outros membros.
+          - "contactos[a] |= pessoas - {a} junta os outros membros ao conjunto de a."
+          - "max(contactos, key=lambda p: len(contactos[p]))"
+        solution: |
+          import csv
+          from collections import defaultdict
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+
+          contactos = defaultdict(set)
+          for pessoas in membros.values():
+              for a in pessoas:
+                  contactos[a] |= pessoas - {a}
+          mais_ligada = max(contactos, key=lambda p: len(contactos[p]))
+          print(mais_ligada, len(contactos[mais_ligada]))
+      - id: quiz-intermediacao
+        type: quiz
+        question: Uma pessoa tem poucos contactos mas a intermediação mais alta da rede. O que isso sugere?
+        options:
+          - text: Que liga grupos que, sem ela, estariam desligados ou mais distantes — uma posição de corretora.
+            correct: true
+            feedback: Exato — popularidade (grau) e intermediação medem coisas diferentes.
+          - text: Que houve um erro no cálculo.
+            feedback: É uma situação comum e interessante em redes reais.
+          - text: Que é a pessoa mais popular.
+            feedback: A popularidade mede-se pelo grau; esta pessoa tem poucos contactos.
+    reflection:
+      question: >
+        Em que situação da tua investigação uma posição de "ponte" entre grupos
+        poderia ser mais importante do que ter muitas ligações?
+
+  # -------------------------------------------------------------------------
+  - id: visualizacao-dados
+    title: Visualização de dados
+    method: Data Visualization (Visualização de Dados)
+    duration: 30
+    skills: [visualizacao, metodo]
+    question: >
+      Como mostrar a situação habitacional de 60 inquiridos num gráfico que seja
+      honesto, legível e adequado à pergunta?
+    intro: >
+      Visualizar dados é escolher: que variável vai em que eixo, que tipo de
+      gráfico, que ordem, que escala. Esta lição complementa a visualização do
+      curso de Python com os princípios para escolher e verificar um gráfico.
+    learn:
+      - type: text
+        md: |
+          ## Que gráfico para que pergunta?
+
+          | Pergunta | Gráfico |
+          |---|---|
+          | comparar categorias | barras (ordenadas) |
+          | evolução no tempo | linhas |
+          | relação entre duas variáveis numéricas | pontos |
+          | partes de um todo (poucas) | barras empilhadas ou barras de percentagem |
+          | lugares | mapa |
+
+          Regras de honestidade: **eixo a partir de zero** nas barras, **unidade e
+          base (n)** sempre visíveis, **fonte** indicada, cores com significado.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              inq = list(csv.DictReader(f))
+          c = Counter(r["situacao"] for r in inq)
+          n = len(inq)
+          pct = {k: round(v / n * 100, 1) for k, v in c.items()}
+          grafico_barras(pct, titulo=f"Situação habitacional (n = {n})", unidade="% dos inquiridos")
+      - type: callout
+        variant: ethics
+        title: O gráfico que engana
+        md: |
+          Começar o eixo das barras em 40% faz uma diferença de 5 pontos parecer
+          enorme. Os gráficos do HumanCode começam sempre em zero; noutras
+          ferramentas, verifica.
+    experiment:
+      md: |
+        Compara a satisfação média por região num gráfico de barras ordenado.
+      code: |
+        import csv
+        from collections import defaultdict
+        from humancode import grafico_barras
+        por_regiao = defaultdict(list)
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                por_regiao[r["regiao"]].append(int(r["satisfacao"]))
+        grafico_barras({k: round(sum(v) / len(v), 2) for k, v in por_regiao.items()},
+                       titulo="Satisfação média com a habitação, por região", unidade="escala 1–5")
+        print({k: len(v) for k, v in por_regiao.items()})
+      suggestions:
+        - Mostra também o n de cada região no título ou numa tabela.
+    apply:
+      - id: rendimento-situacao
+        type: code
+        title: Preparar os dados para o gráfico certo
+        prompt: |
+          Queres comparar o **rendimento mediano** por situação habitacional.
+          Calcula \`mediana_por_situacao\`: dicionário \`{situação: mediana do rendimento}\`
+          (usa \`statistics.median\`; converte o rendimento para \`int\`). Desenha o
+          resultado com \`grafico_barras\`, com um título que indique a medida.
+        starter: |
+          import csv, statistics
+          from humancode import grafico_barras
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              inq = list(csv.DictReader(f))
+
+        tests: |
+          import statistics as _st
+          from collections import defaultdict as _dd
+          _g = _dd(list)
+          for r in inq:
+              _g[r["situacao"]].append(int(r["rendimento"]))
+          _m = {k: _st.median(v) for k, v in _g.items()}
+          assert dict(mediana_por_situacao) == _m, f"Esperava {_m}."
+          assert "grafico_barras" in __codigo__, "Desenha o resultado com grafico_barras."
+          assert "median" in __codigo__.lower() or "mediana" in __codigo__.lower(), "Indica a medida (mediana) no título do gráfico."
+        hints:
+          - Junta os rendimentos por situação com um defaultdict(list).
+          - statistics.median(lista) dá a mediana.
+          - 'grafico_barras(mediana_por_situacao, titulo="Rendimento mediano por situação", unidade="€")'
+        solution: |
+          import csv, statistics
+          from collections import defaultdict
+          from humancode import grafico_barras
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              inq = list(csv.DictReader(f))
+          por_sit = defaultdict(list)
+          for r in inq:
+              por_sit[r["situacao"]].append(int(r["rendimento"]))
+          mediana_por_situacao = {k: statistics.median(v) for k, v in por_sit.items()}
+          grafico_barras(mediana_por_situacao, titulo="Rendimento mediano por situação habitacional", unidade="€ por mês")
+      - id: quiz-grafico-certo
+        type: quiz
+        question: Queres mostrar como o número de artigos sobre turismo mudou de 1976 a 2023. Que gráfico escolhes?
+        options:
+          - text: Um gráfico de linhas, com o tempo no eixo horizontal.
+            correct: true
+            feedback: Certo — as linhas mostram a evolução e a continuidade temporal.
+          - text: Um gráfico circular com uma fatia por ano.
+            feedback: Com 48 fatias seria ilegível e não mostraria a evolução.
+          - text: Um mapa.
+            feedback: Os mapas servem para dados espaciais.
+    reflection:
+      question: >
+        Encontra um gráfico numa notícia recente. Ele respeita as regras de
+        honestidade? Como o melhorarias?
+
+  # -------------------------------------------------------------------------
+  - id: visualizacao-informacao
+    title: Visualização de informação
+    method: Information Visualization (Visualização de Informação)
+    duration: 30
+    skills: [visualizacao, arquivos]
+    question: >
+      Como dar a ver a estrutura de um fundo de arquivo — secções, séries,
+      documentos — a quem nunca o consultou?
+    intro: >
+      A visualização de informação representa estruturas abstratas, nem sempre
+      numéricas: hierarquias, redes, cronologias, coleções. O mantra de Ben
+      Shneiderman resume o desenho de interfaces: *visão geral primeiro, zoom e
+      filtro, depois detalhe a pedido*.
+    learn:
+      - type: text
+        md: |
+          ## Uma hierarquia arquivística
+
+          \`dados/inventario_fundo.csv\` descreve um fundo segundo a ISAD(G):
+          fundo → secção → série → documento. O **código de referência** já
+          contém a hierarquia: \`PT/CMS/A/01/0042\` é filho de \`PT/CMS/A/01\`.
+
+          Representações possíveis: árvore indentada, *treemap*, diagrama de
+          nós, ou blocos proporcionais ao número de documentos.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          raiz = inv[0]["codigo"].count("/")
+          for item in inv:
+              nivel = item["codigo"].count("/") - raiz
+              print("    " * nivel + f"▸ {item['titulo']} ({item['nivel']}, {item['datas']})")
+      - type: callout
+        variant: method
+        title: Visão geral, depois detalhe
+        md: |
+          Numa interface de arquivo, começa pela estrutura (quantas séries, que
+          datas), permite filtrar (por série, por data) e só depois mostra a
+          descrição do documento.
+    experiment:
+      md: |
+        Uma visão geral: quantos documentos tem cada série?
+      code: |
+        import csv
+        from collections import Counter
+        from humancode import grafico_barras
+        with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+            inv = list(csv.DictReader(f))
+        titulo = {i["codigo"]: i["titulo"] for i in inv}
+        docs = Counter(titulo[i["codigo"].rsplit("/", 1)[0]] for i in inv if i["nivel"] == "documento")
+        grafico_barras(docs, titulo="Documentos por série", unidade="documentos")
+      suggestions:
+        - Faz uma cronologia das séries pelas datas extremas.
+    apply:
+      - id: filhos-hierarquia
+        type: code
+        title: Reconstruir a árvore
+        prompt: |
+          O "pai" de um código é o código sem o último segmento
+          (\`"PT/CMS/A/01"\` → \`"PT/CMS/A"\`). Calcula:
+
+          - \`filhos\`: dicionário \`{código: número de filhos diretos}\` (só para códigos com pelo menos um filho);
+          - \`profundidade\`: o número de níveis abaixo do fundo do elemento mais profundo
+            (o fundo \`PT/CMS\` está no nível 0).
+        starter: |
+          import csv
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+          codigos = [i["codigo"] for i in inv]
+
+        tests: |
+          from collections import Counter as _C
+          _f = _C(c.rsplit("/", 1)[0] for c in codigos if c.rsplit("/", 1)[0] in codigos)
+          assert dict(filhos) == dict(_f), f"Esperava {dict(_f)}."
+          assert profundidade == 3, "O documento mais profundo está 3 níveis abaixo do fundo (secção, série, documento)."
+        hints:
+          - c.rsplit("/", 1)[0] dá o código do pai.
+          - Conta os pais com um Counter, ignorando o fundo (cujo pai não está na lista).
+          - A profundidade é o número de "/" do código menos o número de "/" de "PT/CMS".
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+          codigos = [i["codigo"] for i in inv]
+          filhos = Counter()
+          for c in codigos:
+              pai = c.rsplit("/", 1)[0]
+              if pai in codigos:
+                  filhos[pai] += 1
+          profundidade = max(c.count("/") for c in codigos) - codigos[0].count("/")
+          print(dict(filhos), profundidade)
+      - id: quiz-shneiderman
+        type: quiz
+        question: Qual é a ordem do mantra de Shneiderman para interfaces de informação?
+        options:
+          - text: Visão geral, zoom e filtro, detalhe a pedido.
+            correct: true
+            feedback: Exato — começar pelo todo evita que o utilizador se perca nos detalhes.
+          - text: Detalhe primeiro, visão geral no fim.
+            feedback: É a ordem inversa da recomendada.
+          - text: Mostrar tudo de uma vez.
+            feedback: Mostrar tudo de uma vez costuma esconder a estrutura.
+    reflection:
+      question: >
+        Que coleção ou conjunto de informação da tua área beneficiaria de uma
+        interface de exploração? Qual seria a visão geral?
+`,"/content/courses/10-humanidades-espaciais.yaml":`id: humanidades-espaciais
+order: 10
+title: Humanidades Espaciais e Cartografia Digital
+subtitle: Lugares, mapas antigos e distâncias — pensar o espaço com dados
+description: >
+  Cinco metodologias espaciais: humanidades espaciais, sistemas de informação
+  geográfica históricos (SIG histórico), análise espacial, georreferenciação e
+  cartografia digital. Trabalhamos com 20 lugares do Norte e Centro de Portugal
+  (coordenadas aproximadas), um mapa antigo fictício e uma epidemia simulada de
+  1599. As quatro primeiras lições usam Python; a última usa JavaScript.
+level: Intermédio
+language: Python · JavaScript
+runtime: python
+hours: 5
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: humanidades-espaciais
+    title: Humanidades espaciais
+    method: Spatial Humanities (Humanidades Espaciais)
+    duration: 30
+    skills: [espaco, metodo]
+    question: >
+      O que muda numa investigação histórica quando cada sé, castelo, mosteiro ou
+      porto deixa de ser só um nome e passa a ser um ponto num mapa?
+    intro: >
+      As humanidades espaciais (*spatial turn*) tratam o espaço como categoria de
+      análise: onde as coisas acontecem ajuda a explicar porque acontecem. O
+      ponto de partida é um **gazetteer** — uma lista de lugares com nomes,
+      coordenadas e atributos.
+    learn:
+      - type: text
+        md: |
+          ## Um gazetteer mínimo
+
+          \`dados/lugares_historicos.csv\` tem \`nome\`, \`latitude\`, \`longitude\`,
+          \`tipo\` (sé, castelo, mosteiro, porto, feira) e \`seculo_fundacao\`
+          (fictício).
+
+          Convenção: **longitude** é o eixo horizontal (negativa a oeste de
+          Greenwich), **latitude** o vertical.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_mapa
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          grafico_mapa([(float(l["longitude"]), float(l["latitude"]), l["nome"], l["tipo"]) for l in lugares],
+                       titulo="Lugares históricos por tipo")
+      - type: callout
+        variant: method
+        title: Espaço vivido, não só coordenadas
+        md: |
+          Um ponto esconde muito: fronteiras que mudaram, nomes antigos, lugares
+          que desapareceram, a experiência de quem lá vivia. Os projetos de
+          humanidades espaciais combinam coordenadas com fontes e narrativas.
+    experiment:
+      md: |
+        Mostra só um tipo de lugar. Há padrões de localização (costa, fronteira, interior)?
+      code: |
+        import csv
+        from humancode import grafico_mapa
+        tipo = "castelo"
+        with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+            sel = [l for l in csv.DictReader(f) if l["tipo"] == tipo]
+        grafico_mapa([(float(l["longitude"]), float(l["latitude"]), l["nome"]) for l in sel], titulo=f"Lugares do tipo {tipo}")
+      suggestions:
+        - Muda para "porto" ou "mosteiro".
+    apply:
+      - id: lugares-por-tipo
+        type: code
+        title: Contar e localizar
+        prompt: |
+          Calcula \`por_tipo\`: dicionário \`{tipo: número de lugares}\`. Depois guarda
+          em \`mais_ocidental\` o **nome** do lugar com a longitude mais baixa (mais a oeste).
+        starter: |
+          import csv
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+
+        tests: |
+          from collections import Counter as _C
+          assert dict(por_tipo) == dict(_C(l["tipo"] for l in lugares)), "por_tipo deve contar os lugares de cada tipo."
+          assert mais_ocidental == min(lugares, key=lambda l: float(l["longitude"]))["nome"], "mais_ocidental é o lugar com menor longitude (converte para float!)."
+        hints:
+          - Counter(l["tipo"] for l in lugares)
+          - 'min(lugares, key=lambda l: float(l["longitude"]))'
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          por_tipo = Counter(l["tipo"] for l in lugares)
+          mais_ocidental = min(lugares, key=lambda l: float(l["longitude"]))["nome"]
+          print(dict(por_tipo), mais_ocidental)
+      - id: quiz-coordenadas
+        type: quiz
+        question: Porque é que, em Portugal, as longitudes são negativas?
+        options:
+          - text: Porque Portugal fica a oeste do meridiano de Greenwich.
+            correct: true
+            feedback: Certo. As latitudes são positivas porque estamos a norte do Equador.
+          - text: Porque o mapa está ao contrário.
+            feedback: É apenas a convenção do sistema de coordenadas.
+          - text: Porque houve um erro no ficheiro.
+            feedback: Os valores estão corretos (aproximadamente).
+    reflection:
+      question: >
+        Que lugares da tua investigação gostarias de pôr num mapa? Que informação
+        perderias ao reduzi-los a pontos?
+
+  # -------------------------------------------------------------------------
+  - id: sig-historico
+    title: Sistemas de informação geográfica históricos
+    method: Historical GIS (Sistemas de Informação Geográfica Históricos)
+    duration: 35
+    skills: [espaco, dados]
+    question: >
+      Que lugares já existiam no século XII? E como cruzar a localização com os
+      casos de uma epidemia de 1599?
+    intro: >
+      Um SIG junta **geometria** (onde) e **atributos** (o quê) em camadas que se
+      podem cruzar. O SIG histórico acrescenta o **tempo**: os lugares, as
+      fronteiras e os nomes mudam, e cada camada tem uma data.
+    learn:
+      - type: text
+        md: |
+          ## Camadas e junções
+
+          - **Camada 1**: gazetteer (\`lugares_historicos.csv\`).
+          - **Camada 2**: epidemia de 1599 (\`epidemia_1599.csv\`: \`populacao\`, \`casos\`).
+          - **Junção por atributo**: as duas camadas partilham o nome do lugar.
+          - **Recorte temporal**: filtrar o que existia numa data.
+
+          Ferramentas como QGIS ou *geopandas* fazem isto com geometrias
+          complexas; a lógica é a mesma.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_mapa, tabela
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = {l["nome"]: l for l in csv.DictReader(f)}
+          with open("dados/epidemia_1599.csv", encoding="utf-8") as f:
+              epidemia = list(csv.DictReader(f))
+
+          linhas = []
+          for e in epidemia:
+              taxa = int(e["casos"]) / int(e["populacao"]) * 1000
+              linhas.append({"lugar": e["lugar"], "tipo": lugares[e["lugar"]]["tipo"], "casos por 1000": round(taxa, 1)})
+          linhas.sort(key=lambda l: -l["casos por 1000"])
+          tabela(linhas[:8], titulo="Taxa de casos por 1000 habitantes (1599)")
+          grafico_mapa([(float(e["longitude"]), float(e["latitude"]), e["lugar"],
+                         "mais de 20 por mil" if int(e["casos"]) / int(e["populacao"]) * 1000 > 20 else "até 20 por mil") for e in epidemia],
+                       titulo="Intensidade da epidemia de 1599")
+      - type: callout
+        variant: method
+        title: Incerteza espacial e temporal
+        md: |
+          Datas de fundação aproximadas, lugares com localização duvidosa,
+          fronteiras paroquiais desconhecidas: um SIG histórico deve registar a
+          **incerteza** (ex. uma coluna de precisão) em vez de a esconder.
+    experiment:
+      md: |
+        Vê a população de cada lugar em 1599. Usa a taxa, e não os casos
+        absolutos, para comparar lugares de tamanhos diferentes.
+      code: |
+        import csv
+        from humancode import grafico_barras
+        with open("dados/epidemia_1599.csv", encoding="utf-8") as f:
+            ep = list(csv.DictReader(f))
+        grafico_barras({e["lugar"]: int(e["casos"]) for e in ep}, titulo="Casos absolutos (enganador!)", unidade="casos")
+      suggestions:
+        - Compara com o gráfico de taxas. Que lugares mudam de posição?
+    apply:
+      - id: recorte-temporal
+        type: code
+        title: Um recorte temporal
+        prompt: |
+          Cria \`existentes_xii\`: lista **ordenada alfabeticamente** dos nomes dos
+          lugares com \`seculo_fundacao\` até 12 (inclusive). Desenha-os com
+          \`grafico_mapa\` e guarda em \`n_existentes\` quantos são.
+        starter: |
+          import csv
+          from humancode import grafico_mapa
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+
+        tests: |
+          _e = sorted(l["nome"] for l in lugares if int(l["seculo_fundacao"]) <= 12)
+          assert existentes_xii == _e, f"Esperava {_e}."
+          assert n_existentes == len(_e)
+          assert "grafico_mapa" in __codigo__, "Desenha os lugares com grafico_mapa."
+        hints:
+          - int(l["seculo_fundacao"]) <= 12
+          - sorted(...) ordena os nomes.
+        solution: |
+          import csv
+          from humancode import grafico_mapa
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          sel = [l for l in lugares if int(l["seculo_fundacao"]) <= 12]
+          existentes_xii = sorted(l["nome"] for l in sel)
+          n_existentes = len(existentes_xii)
+          grafico_mapa([(float(l["longitude"]), float(l["latitude"]), l["nome"], l["tipo"]) for l in sel],
+                       titulo="Lugares fundados até ao século XII")
+          print(n_existentes, existentes_xii)
+      - id: quiz-taxas
+        type: quiz
+        question: O Porto teve mais casos absolutos do que Arouca. Isso significa que a epidemia foi mais intensa no Porto?
+        options:
+          - text: Não necessariamente; é preciso comparar taxas (casos por habitante), porque o Porto tinha muito mais população.
+            correct: true
+            feedback: Exato — os mapas de valores absolutos tendem a mostrar apenas onde vive mais gente.
+          - text: Sim, mais casos significam sempre mais intensidade.
+            feedback: Sem dividir pela população, comparas sobretudo o tamanho dos lugares.
+          - text: Não se pode comparar lugares diferentes.
+            feedback: Pode, desde que com medidas comparáveis.
+    reflection:
+      question: >
+        Que camadas históricas (fronteiras, estradas, paróquias) precisarias para
+        a tua pergunta? Onde as encontrarias?
+
+  # -------------------------------------------------------------------------
+  - id: analise-espacial
+    title: Análise espacial
+    method: Spatial Analysis (Análise Espacial)
+    duration: 35
+    skills: [espaco, dados]
+    question: >
+      A epidemia de 1599 foi mais intensa perto do Porto? Como medir distâncias
+      sobre a superfície da Terra e relacioná-las com a intensidade?
+    intro: >
+      A análise espacial usa a localização como variável: distâncias, vizinhos
+      mais próximos, concentrações, padrões de difusão. A primeira lei da
+      geografia (Tobler) diz que tudo está relacionado, mas as coisas próximas
+      estão mais relacionadas.
+    learn:
+      - type: text
+        md: |
+          ## Distância de grande círculo
+
+          Graus de latitude e de longitude não medem o mesmo em quilómetros. A
+          **fórmula de haversine** calcula a distância sobre a esfera terrestre
+          (raio ≈ 6371 km).
+      - type: code
+        runnable: true
+        code: |
+          import csv, math, statistics as st
+          from humancode import grafico_pontos
+
+          def haversine(lat1, lon1, lat2, lon2):
+              p1, p2 = math.radians(lat1), math.radians(lat2)
+              dp, dl = p2 - p1, math.radians(lon2 - lon1)
+              a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+              return 2 * 6371 * math.asin(math.sqrt(a))
+
+          with open("dados/epidemia_1599.csv", encoding="utf-8") as f:
+              ep = list(csv.DictReader(f))
+          porto = next(e for e in ep if e["lugar"] == "Porto")
+          pts = []
+          for e in ep:
+              d = haversine(float(porto["latitude"]), float(porto["longitude"]), float(e["latitude"]), float(e["longitude"]))
+              pts.append((round(d, 1), round(int(e["casos"]) / int(e["populacao"]) * 1000, 1), e["lugar"]))
+          grafico_pontos(pts, titulo="Distância ao Porto × casos por 1000", eixo_x="km ao Porto", eixo_y="casos por 1000")
+          print("Correlação:", round(st.correlation([p[0] for p in pts], [p[1] for p in pts]), 2))
+      - type: callout
+        variant: method
+        title: Distância não é só quilómetros
+        md: |
+          Em 1599, um rio navegável ou uma estrada aproximavam lugares mais do que
+          a distância em linha reta. A análise espacial histórica usa também
+          distâncias por caminhos, tempos de viagem e redes de comunicação.
+    experiment:
+      md: |
+        Para cada lugar, qual é o vizinho mais próximo?
+      code: |
+        import csv, math
+        def haversine(lat1, lon1, lat2, lon2):
+            p1, p2 = math.radians(lat1), math.radians(lat2)
+            a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+            return 2 * 6371 * math.asin(math.sqrt(a))
+        with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+            L = [(l["nome"], float(l["latitude"]), float(l["longitude"])) for l in csv.DictReader(f)]
+        for nome, la, lo in L[:8]:
+            viz, d = min(((n2, haversine(la, lo, la2, lo2)) for n2, la2, lo2 in L if n2 != nome), key=lambda x: x[1])
+            print(f"{nome} → {viz} ({d:.0f} km)")
+      suggestions:
+        - Qual é a distância média ao vizinho mais próximo? Os lugares estão concentrados ou dispersos?
+    apply:
+      - id: distancias-braga
+        type: code
+        title: A que distância de Braga?
+        prompt: |
+          Usando \`haversine\`, calcula \`dist_braga\`: dicionário \`{nome: distância a Braga em km}\`
+          (arredondada a 1 casa) para todos os lugares **exceto** Braga. Guarda em
+          \`a_menos_de_30\` a lista ordenada alfabeticamente dos lugares a menos de 30 km.
+        starter: |
+          import csv, math
+
+          def haversine(lat1, lon1, lat2, lon2):
+              p1, p2 = math.radians(lat1), math.radians(lat2)
+              dp, dl = p2 - p1, math.radians(lon2 - lon1)
+              a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+              return 2 * 6371 * math.asin(math.sqrt(a))
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+
+        tests: |
+          _b = next(l for l in lugares if l["nome"] == "Braga")
+          _d = {l["nome"]: round(haversine(float(_b["latitude"]), float(_b["longitude"]), float(l["latitude"]), float(l["longitude"])), 1) for l in lugares if l["nome"] != "Braga"}
+          assert set(dist_braga) == set(_d), "dist_braga deve ter todos os lugares exceto Braga."
+          for k in _d:
+              assert abs(dist_braga[k] - _d[k]) < 0.11, f"A distância de {k} a Braga deveria ser {_d[k]} km."
+          assert a_menos_de_30 == sorted(k for k, v in _d.items() if v < 30), f"Esperava {sorted(k for k, v in _d.items() if v < 30)}."
+        hints:
+          - Encontra primeiro a linha de Braga (next(...) ou um ciclo).
+          - Converte latitude e longitude com float().
+          - sorted(n for n, d in dist_braga.items() if d < 30)
+        solution: |
+          import csv, math
+
+          def haversine(lat1, lon1, lat2, lon2):
+              p1, p2 = math.radians(lat1), math.radians(lat2)
+              dp, dl = p2 - p1, math.radians(lon2 - lon1)
+              a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+              return 2 * 6371 * math.asin(math.sqrt(a))
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          braga = next(l for l in lugares if l["nome"] == "Braga")
+          dist_braga = {}
+          for l in lugares:
+              if l["nome"] != "Braga":
+                  d = haversine(float(braga["latitude"]), float(braga["longitude"]), float(l["latitude"]), float(l["longitude"]))
+                  dist_braga[l["nome"]] = round(d, 1)
+          a_menos_de_30 = sorted(n for n, d in dist_braga.items() if d < 30)
+          print(a_menos_de_30)
+      - id: quiz-tobler
+        type: quiz
+        question: A correlação entre distância ao Porto e taxa de casos é fortemente negativa. Como a interpretas?
+        options:
+          - text: Quanto mais perto do Porto, maior a taxa — compatível com uma difusão a partir do Porto, a confirmar com datas dos primeiros casos.
+            correct: true
+            feedback: Exato — o padrão espacial sugere uma hipótese que as fontes devem testar.
+          - text: O Porto causou a epidemia.
+            feedback: A correlação espacial não identifica a causa nem a origem.
+          - text: Os lugares longe do Porto eram mais saudáveis por natureza.
+            feedback: É uma explicação possível, mas não decorre dos dados.
+    reflection:
+      question: >
+        Que fenómeno da tua área poderia ter um padrão de difusão espacial? Que
+        dados precisarias para o testar?
+
+  # -------------------------------------------------------------------------
+  - id: georreferenciacao
+    title: Georreferenciação
+    method: Georeferencing (Georreferenciação)
+    duration: 40
+    skills: [espaco, logica]
+    question: >
+      Num mapa antigo sem coordenadas, como transformar a posição de cada vila
+      (em píxeis da digitalização) em longitude e latitude?
+    intro: >
+      Georreferenciar é alinhar uma imagem (mapa antigo, planta, fotografia
+      aérea) com um sistema de coordenadas, usando **pontos de controlo**:
+      lugares que reconhecemos no mapa e cujas coordenadas reais conhecemos.
+      Ferramentas como QGIS ou Map Warper fazem-no com uma transformação.
+    learn:
+      - type: text
+        md: |
+          ## Transformação afim
+
+          Com pontos de controlo suficientes (pelo menos 3), estimamos
+
+          - longitude = a · px + b · py + c
+          - latitude = d · px + e · py + f
+
+          pelo método dos mínimos quadrados. \`dados/pontos_controlo.csv\` tem 6
+          lugares com píxeis e coordenadas reais; \`dados/mapa_antigo_lugares.csv\`
+          tem outros 6 só com píxeis.
+
+          O **erro residual** (RMSE) nos pontos de controlo indica a qualidade do ajuste.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+
+          with open("dados/pontos_controlo.csv", encoding="utf-8") as f:
+              pc = [{k: (v if k == "lugar" else float(v)) for k, v in l.items()} for l in csv.DictReader(f)]
+
+          def resolver(A, b):
+              """Eliminação de Gauss para um sistema pequeno A x = b."""
+              n = len(A)
+              M = [row[:] + [b[i]] for i, row in enumerate(A)]
+              for i in range(n):
+                  p = max(range(i, n), key=lambda r: abs(M[r][i]))
+                  M[i], M[p] = M[p], M[i]
+                  for r in range(n):
+                      if r != i:
+                          f = M[r][i] / M[i][i]
+                          M[r] = [x - f * y for x, y in zip(M[r], M[i])]
+              return [M[i][n] / M[i][i] for i in range(n)]
+
+          def ajustar(alvo):
+              X = [[p["px_x"], p["px_y"], 1.0] for p in pc]
+              y = [p[alvo] for p in pc]
+              XtX = [[sum(X[k][i] * X[k][j] for k in range(len(X))) for j in range(3)] for i in range(3)]
+              Xty = [sum(X[k][i] * y[k] for k in range(len(X))) for i in range(3)]
+              return resolver(XtX, Xty)
+
+          coef_lon, coef_lat = ajustar("longitude"), ajustar("latitude")
+          print("lon =", [round(c, 6) for c in coef_lon])
+          print("lat =", [round(c, 6) for c in coef_lat])
+          for p in pc:
+              lon = coef_lon[0] * p["px_x"] + coef_lon[1] * p["px_y"] + coef_lon[2]
+              lat = coef_lat[0] * p["px_x"] + coef_lat[1] * p["px_y"] + coef_lat[2]
+              print(f"{p['lugar']:>16}: erro {abs(lon - p['longitude']):.4f}° lon, {abs(lat - p['latitude']):.4f}° lat")
+      - type: callout
+        variant: method
+        title: Mapas antigos não são mapas modernos errados
+        md: |
+          Um mapa do século XVII pode ter outra projeção, outra orientação e
+          deformações intencionais. Uma transformação afim corrige escala, rotação
+          e translação; deformações locais pedem transformações polinomiais — e
+          reflexão sobre o que o mapa queria mostrar.
+    experiment:
+      md: |
+        Retira um ou dois pontos de controlo e vê como os coeficientes mudam.
+        Com menos de 3 pontos, o sistema deixa de ter solução única.
+      code: |
+        import csv
+        with open("dados/pontos_controlo.csv", encoding="utf-8") as f:
+            pc = list(csv.DictReader(f))
+        for p in pc:
+            print(f"{p['lugar']:>16}: ({p['px_x']}, {p['px_y']}) px → ({p['longitude']}, {p['latitude']})")
+      suggestions:
+        - No código de cima, usa pc[:3] em vez de pc e compara os erros.
+    apply:
+      - id: aplicar-transformacao
+        type: code
+        title: Georreferenciar as vilas do mapa antigo
+        prompt: |
+          Os coeficientes já estimados estão em \`coef_lon\` e \`coef_lat\`. Escreve
+          \`aplicar(px, py)\` que devolve o par \`(longitude, latitude)\` e cria
+          \`coordenadas\`: dicionário \`{lugar: (lon, lat)}\`, com valores arredondados
+          a 4 casas, para os lugares de \`mapa_antigo\`.
+        starter: |
+          import csv
+          coef_lon = [0.004776, 0.000152, -11.090016]
+          coef_lat = [-0.000098, -0.003794, 43.27522]
+          with open("dados/mapa_antigo_lugares.csv", encoding="utf-8") as f:
+              mapa_antigo = list(csv.DictReader(f))
+
+        tests: |
+          _c = {}
+          for _l in mapa_antigo:
+              _x, _y = float(_l["px_x"]), float(_l["px_y"])
+              _c[_l["lugar"]] = (round(coef_lon[0] * _x + coef_lon[1] * _y + coef_lon[2], 4), round(coef_lat[0] * _x + coef_lat[1] * _y + coef_lat[2], 4))
+          assert set(coordenadas) == set(_c), "coordenadas deve ter os 6 lugares do mapa antigo."
+          for k in _c:
+              assert all(abs(a - b) < 0.00011 for a, b in zip(coordenadas[k], _c[k])), f"As coordenadas de {k} deveriam ser {_c[k]}."
+          assert abs(coordenadas["Guimarães"][1] - 41.44) < 0.05, "Guimarães deve ficar perto da latitude 41,44."
+        hints:
+          - "lon = coef_lon[0] * px + coef_lon[1] * py + coef_lon[2]"
+          - Converte px_x e px_y com float().
+          - round(valor, 4) arredonda a 4 casas.
+        solution: |
+          import csv
+          from humancode import grafico_mapa
+          coef_lon = [0.004776, 0.000152, -11.090016]
+          coef_lat = [-0.000098, -0.003794, 43.27522]
+          with open("dados/mapa_antigo_lugares.csv", encoding="utf-8") as f:
+              mapa_antigo = list(csv.DictReader(f))
+
+          def aplicar(px, py):
+              lon = coef_lon[0] * px + coef_lon[1] * py + coef_lon[2]
+              lat = coef_lat[0] * px + coef_lat[1] * py + coef_lat[2]
+              return lon, lat
+
+          coordenadas = {}
+          for l in mapa_antigo:
+              lon, lat = aplicar(float(l["px_x"]), float(l["px_y"]))
+              coordenadas[l["lugar"]] = (round(lon, 4), round(lat, 4))
+          print(coordenadas)
+          grafico_mapa([(lon, lat, nome) for nome, (lon, lat) in coordenadas.items()], titulo="Vilas georreferenciadas a partir do mapa antigo")
+      - id: quiz-pontos-controlo
+        type: quiz
+        question: Que pontos de controlo dão uma georreferenciação mais fiável?
+        options:
+          - text: Lugares bem identificados e distribuídos por todo o mapa, não só num canto.
+            correct: true
+            feedback: Exato — pontos concentrados numa zona deixam o resto do mapa mal ajustado.
+          - text: Os três primeiros lugares que encontrares.
+            feedback: Três pontos próximos dão uma transformação instável fora dessa zona.
+          - text: Lugares que mudaram de sítio ao longo do tempo.
+            feedback: Esses são precisamente os que deves evitar como controlo.
+    reflection:
+      question: >
+        Que mapa, planta ou imagem antiga da tua área gostarias de
+        georreferenciar? Que pontos de controlo usarias?
+
+  # -------------------------------------------------------------------------
+  - id: cartografia-digital
+    title: Cartografia digital
+    method: Digital Mapping (Cartografia Digital)
+    duration: 35
+    skills: [espaco, web]
+    runtime: javascript
+    question: >
+      Como construir, para um público, um mapa interativo de lugares históricos,
+      com legenda e fichas — e que escolhas cartográficas comunicam melhor?
+    intro: >
+      A cartografia digital produz mapas para ecrã: interativos, ligados a dados
+      e a narrativas. Bibliotecas como Leaflet ou MapLibre fazem mapas com fundo
+      cartográfico; aqui usamos JavaScript com o mapa de pontos do HumanCode e
+      HTML para as fichas.
+    learn:
+      - type: text
+        md: |
+          ## Dos dados ao mapa
+
+          Em JavaScript:
+
+          - \`dados.csv("lugares_historicos.csv")\` lê o ficheiro como lista de objetos;
+          - \`grafico.mapa(lugares, titulo)\` desenha pontos \`[longitude, latitude, nome, grupo]\`;
+          - \`html(...)\` mostra uma pré-visualização de HTML (as fichas do mapa).
+
+          Escolhas cartográficas: **o que** mostrar (seleção), **como** distinguir
+          categorias (cor, forma), **que** legenda e fonte indicar.
+      - type: code
+        runnable: true
+        code: |
+          const lugares = dados.csv("lugares_historicos.csv");
+          const pontos = lugares.map((l) => [Number(l.longitude), Number(l.latitude), l.nome, l.tipo]);
+          grafico.mapa(pontos, "Lugares históricos do Norte e Centro");
+
+          const fichas = lugares
+            .filter((l) => l.tipo === "mosteiro")
+            .map((l) => \`<article><h3>\${l.nome}</h3><p>Mosteiro · século \${l.seculo_fundacao}</p></article>\`)
+            .join("");
+          html(\`<style>article{border-left:4px solid #1530e8;padding:4px 12px;margin:8px 0;font-family:sans-serif}</style>\${fichas}\`, "Fichas dos mosteiros");
+      - type: callout
+        variant: tip
+        title: Mapas acessíveis
+        md: |
+          Não uses só a cor para distinguir categorias (há quem não distinga
+          vermelho de verde); acompanha o mapa de uma lista ou tabela com a mesma
+          informação, legível por leitores de ecrã.
+    experiment:
+      md: |
+        Muda o critério dos grupos: em vez do tipo, agrupa por século de fundação.
+      code: |
+        const lugares = dados.csv("lugares_historicos.csv");
+        grafico.mapa(
+          lugares.map((l) => [Number(l.longitude), Number(l.latitude), l.nome, Number(l.seculo_fundacao) <= 12 ? "até ao séc. XII" : "depois do séc. XII"]),
+          "Lugares por época de fundação"
+        );
+      suggestions:
+        - Faz fichas HTML para os portos.
+    apply:
+      - id: mapa-portos
+        type: code
+        title: Um mapa dos portos
+        prompt: |
+          Cria \`portos\`: um array com os lugares de \`tipo\` \`"porto"\`, cada um no
+          formato \`[longitude, latitude, nome]\` (longitude e latitude como números).
+          Desenha-o com \`grafico.mapa(portos, "Portos")\`.
+        starter: |
+          const lugares = dados.csv("lugares_historicos.csv");
+
+        tests: |
+          const certos = dados.csv("lugares_historicos.csv").filter((l) => l.tipo === "porto");
+          assert(Array.isArray(portos) && portos.length === certos.length, \`Esperava \${certos.length} portos.\`);
+          assert(portos.every((p) => typeof p[0] === "number" && typeof p[1] === "number"), "Longitude e latitude devem ser números (usa Number()).");
+          assert(portos.every((p) => certos.some((c) => c.nome === p[2])), "O terceiro elemento deve ser o nome do lugar.");
+          assert(__graficos__.some((g) => g.kind === "scatter" && g.map), "Desenha o mapa com grafico.mapa.");
+        hints:
+          - lugares.filter((l) => l.tipo === "porto") seleciona os portos.
+          - .map((l) => [Number(l.longitude), Number(l.latitude), l.nome]) transforma cada um.
+        solution: |
+          const lugares = dados.csv("lugares_historicos.csv");
+          const portos = lugares
+            .filter((l) => l.tipo === "porto")
+            .map((l) => [Number(l.longitude), Number(l.latitude), l.nome]);
+          grafico.mapa(portos, "Portos");
+          console.log(portos.length, "portos");
+      - id: quiz-cartografia
+        type: quiz
+        question: Num mapa para o público, porque acompanhar os pontos com uma lista ou tabela?
+        options:
+          - text: Para que a informação seja acessível a quem não vê ou não distingue o mapa (leitores de ecrã, daltonismo).
+            correct: true
+            feedback: Exato — e uma tabela também permite ordenar e pesquisar.
+          - text: Porque os mapas digitais não mostram nomes.
+            feedback: Mostram; mas nem toda a gente os consegue ler.
+          - text: Para ocupar espaço na página.
+            feedback: A redundância aqui serve a acessibilidade.
+    reflection:
+      question: >
+        Para quem farias um mapa da tua investigação? Que escolhas (seleção,
+        cores, legenda) farias a pensar nesse público?
+`,"/content/courses/11-edicao-conhecimento.yaml":`id: edicao-conhecimento
+order: 11
+title: Edição Crítica, TEI e Representação do Conhecimento
+subtitle: Do texto com variantes ao grafo de conhecimento e aos dados abertos ligados
+description: >
+  Sete metodologias para editar textos e representar conhecimento de forma
+  explícita e reutilizável: edição crítica digital, codificação TEI-XML,
+  representação do conhecimento, engenharia de ontologias, grafos de
+  conhecimento, web semântica e dados abertos ligados. Continuamos com o
+  arquivo fictício da Casa-Museu Sarmento e o conto "A Cheia".
+level: Intermédio
+language: Python · XML/TEI
+runtime: python
+hours: 7
+prerequisite: edicao-digital-tei
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: edicao-critica-digital
+    title: Edição crítica digital
+    method: Digital Scholarly Editing (Edição Crítica Digital)
+    duration: 35
+    skills: [edicao, texto]
+    question: >
+      O início de "A Cheia" sobrevive em três testemunhos — manuscrito, primeira
+      edição e cópia tardia. Onde divergem, e como registar as variantes?
+    intro: >
+      A edição crítica estabelece um texto a partir de vários testemunhos e
+      documenta as suas diferenças num **aparato crítico**. A edição digital
+      permite mostrar todos os testemunhos lado a lado e gerar o aparato
+      automaticamente a partir da **colação** (comparação sistemática).
+    learn:
+      - type: text
+        md: |
+          ## Colação automática
+
+          \`dados/testemunhos.json\` tem três versões (A, B, C). O módulo \`difflib\`
+          compara duas sequências de palavras e devolve as operações que
+          transformam uma na outra: \`equal\`, \`replace\`, \`insert\`, \`delete\`.
+
+          Ferramentas como CollateX fazem colação de muitos testemunhos e exportam
+          o resultado em TEI (\`<app>\`, \`<lem>\`, \`<rdg wit="#B">\`).
+      - type: code
+        runnable: true
+        code: |
+          import json, difflib
+
+          t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+          a, b = t["A"].split(), t["B"].split()
+          sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+          for op, i1, i2, j1, j2 in sm.get_opcodes():
+              if op != "equal":
+                  print(f"{op:>8}: A «{' '.join(a[i1:i2])}» ] B «{' '.join(b[j1:j2])}»")
+          print("Semelhança A–B:", round(sm.ratio(), 3))
+      - type: callout
+        variant: method
+        title: Variante substantiva ou gráfica?
+        md: |
+          "quer" / "queria" muda o sentido (variante **substantiva**);
+          "Naquele" / "Naquelle" é só ortografia (variante **gráfica**). Muitas
+          edições registam só as primeiras no aparato — a decisão deve ser
+          explicada nos critérios de edição.
+    experiment:
+      md: |
+        Compara A com C. A cópia tardia é mais próxima do manuscrito ou da edição?
+      code: |
+        import json, difflib
+        t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+        for x, y in [("A", "B"), ("A", "C"), ("B", "C")]:
+            r = difflib.SequenceMatcher(a=t[x].split(), b=t[y].split(), autojunk=False).ratio()
+            print(f"{x}–{y}: {r:.3f}")
+      suggestions:
+        - Mostra as variantes entre B e C.
+    apply:
+      - id: aparato-ab
+        type: code
+        title: Gerar um aparato
+        prompt: |
+          Usa \`difflib.SequenceMatcher\` sobre as palavras de A e C. Guarda em
+          \`aparato\` a lista de strings, uma por operação diferente de \`equal\`, no
+          formato \`"texto de A ] texto de C"\` (palavras separadas por espaços; se
+          um dos lados estiver vazio, fica a string vazia).
+        starter: |
+          import json, difflib
+          t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+          a, c = t["A"].split(), t["C"].split()
+
+        tests: |
+          import difflib as _dl
+          _sm = _dl.SequenceMatcher(a=a, b=c, autojunk=False)
+          _e = [f"{' '.join(a[i1:i2])} ] {' '.join(c[j1:j2])}" for op, i1, i2, j1, j2 in _sm.get_opcodes() if op != "equal"]
+          assert aparato == _e, f"Esperava {_e}."
+          assert "Naquele ] Naquelle" in aparato
+        hints:
+          - sm = difflib.SequenceMatcher(a=a, b=c, autojunk=False)
+          - Percorre sm.get_opcodes() e ignora as operações "equal".
+          - "' '.join(a[i1:i2]) junta as palavras de A desse troço."
+        solution: |
+          import json, difflib
+          t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+          a, c = t["A"].split(), t["C"].split()
+          sm = difflib.SequenceMatcher(a=a, b=c, autojunk=False)
+          aparato = []
+          for op, i1, i2, j1, j2 in sm.get_opcodes():
+              if op != "equal":
+                  aparato.append(f"{' '.join(a[i1:i2])} ] {' '.join(c[j1:j2])}")
+          for linha in aparato:
+              print(linha)
+      - id: quiz-texto-base
+        type: quiz
+        question: Numa edição digital, porque se mantêm acessíveis todos os testemunhos e não apenas o texto crítico?
+        options:
+          - text: Para que o leitor possa verificar as escolhas do editor e estudar a história do texto.
+            correct: true
+            feedback: Exato — a edição digital torna o processo editorial transparente e reutilizável.
+          - text: Porque não existe texto crítico em edições digitais.
+            feedback: Existe; a diferença é que convive com os testemunhos.
+          - text: Para ocupar mais espaço no servidor.
+            feedback: O objetivo é científico, não técnico.
+    reflection:
+      question: >
+        Que texto da tua área existe em várias versões (rascunhos, edições,
+        traduções)? Que variantes interessaria registar?
+
+  # -------------------------------------------------------------------------
+  - id: codificacao-tei
+    title: Codificação e estruturação de textos com TEI
+    method: TEI-XML Encoding (Codificação e Estruturação de Textos)
+    duration: 35
+    skills: [edicao]
+    runtime: xml
+    question: >
+      Como codificar a estrutura de um conto — título, parágrafos, falas,
+      personagens — para que possa ser pesquisado, comparado e publicado?
+    intro: >
+      O curso de Edição Digital tratou cartas e manuscritos. Aqui codificamos a
+      **estrutura literária** de um texto narrativo com a TEI: divisões, títulos,
+      parágrafos, discurso direto (\`<said>\`) e referências a pessoas com
+      identificadores (\`ref\`), que ligam o texto a uma lista de personagens.
+    learn:
+      - type: text
+        md: |
+          ## Estrutura de um texto narrativo em TEI
+
+          \`\`\`xml
+          <text>
+            <body>
+              <div type="conto">
+                <head>A Cheia</head>
+                <p>… <persName ref="#mluz">Maria da Luz</persName> …</p>
+                <p><said who="#bombeiro">Venha, senhora, a casa fica.</said></p>
+              </div>
+            </body>
+          </text>
+          \`\`\`
+
+          - \`ref="#mluz"\` aponta para uma \`<person xml:id="mluz">\` declarada no cabeçalho.
+          - \`<said who="…">\` marca discurso direto e quem fala.
+      - type: code
+        runnable: true
+        code: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>A Cheia (conto, versão de demonstração)</title></titleStmt>
+                <publicationStmt><p>HumanCode — exemplo didático</p></publicationStmt>
+                <sourceDesc><p>Texto fictício.</p></sourceDesc>
+              </fileDesc>
+              <profileDesc>
+                <particDesc>
+                  <listPerson>
+                    <person xml:id="mluz"><persName>Maria da Luz</persName></person>
+                    <person xml:id="bombeiro"><persName>rapaz dos bombeiros</persName></person>
+                  </listPerson>
+                </particDesc>
+              </profileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <div type="conto">
+                  <head>A Cheia</head>
+                  <p>A <persName ref="#mluz">Maria da Luz</persName> viu a água chegar ao primeiro degrau.</p>
+                  <p><said who="#bombeiro">Venha, senhora, a casa fica.</said></p>
+                </div>
+              </body>
+            </text>
+          </TEI>
+      - type: callout
+        variant: method
+        title: Marcar é interpretar
+        md: |
+          Decidir que uma frase é discurso direto, ou que "a casa" é um lugar com
+          nome, são decisões interpretativas. Documenta-as nas normas de
+          codificação (\`<encodingDesc>\`), para que outros as possam discutir.
+    experiment:
+      md: |
+        Acrescenta um terceiro parágrafo com uma fala da Maria da Luz
+        (\`<said who="#mluz">A casa fica.</said>\`). O painel mostra os elementos usados.
+      code: |
+        <div type="conto">
+          <head>A Cheia</head>
+          <p>Ela olhou para a casa como quem olha para um filho.</p>
+          <p><said who="#mluz">A casa fica</said>, repetiu baixinho.</p>
+        </div>
+      suggestions:
+        - Marca "Maria da Luz" com persName e ref.
+    apply:
+      - id: codificar-conto
+        type: code
+        title: Codificar o final do conto
+        prompt: |
+          Codifica o excerto dentro do \`<body>\`:
+
+          - um \`<div type="conto">\` com um \`<head>\` cujo texto é \`A Cheia\`;
+          - dois \`<p>\`;
+          - no primeiro, "Maria da Luz" marcado com \`<persName ref="#mluz">\`;
+          - no segundo, a fala \`Esta casa já sobreviveu a uma cheia.\` marcada com
+            \`<said who="#mluz">\`.
+        starter: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>A Cheia — final</title></titleStmt>
+                <publicationStmt><p>HumanCode</p></publicationStmt>
+                <sourceDesc><p>Texto fictício.</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                A Cheia
+                Anos depois, a Maria da Luz foi à reunião.
+                Pousou a fotografia na mesa e disse apenas: Esta casa já sobreviveu a uma cheia.
+              </body>
+            </text>
+          </TEI>
+        tests: |
+          assert(existe("//tei:body/tei:div[@type='conto']"), "Falta <div type=\\"conto\\"> dentro do <body>.");
+          assert(texto("//tei:div[@type='conto']/tei:head") === "A Cheia", "O <head> deve conter exatamente 'A Cheia'.");
+          assert(contar("//tei:div[@type='conto']/tei:p") === 2, \`Esperava 2 parágrafos <p> dentro do <div>; encontrei \${contar("//tei:div[@type='conto']/tei:p")}.\`);
+          assert(texto("(//tei:div[@type='conto']/tei:p)[1]/tei:persName[@ref='#mluz']") === "Maria da Luz", "No primeiro <p>, marca 'Maria da Luz' com <persName ref=\\"#mluz\\">.");
+          assert(texto("(//tei:div[@type='conto']/tei:p)[2]/tei:said[@who='#mluz']").trim() === "Esta casa já sobreviveu a uma cheia.", "No segundo <p>, marca a fala com <said who=\\"#mluz\\">.");
+        hints:
+          - "Estrutura: \`<div type=\\"conto\\"><head>A Cheia</head><p>…</p><p>…</p></div>\`."
+          - "\`<persName ref=\\"#mluz\\">Maria da Luz</persName>\`"
+          - "\`<said who=\\"#mluz\\">Esta casa já sobreviveu a uma cheia.</said>\`"
+        solution: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>A Cheia — final</title></titleStmt>
+                <publicationStmt><p>HumanCode</p></publicationStmt>
+                <sourceDesc><p>Texto fictício.</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <div type="conto">
+                  <head>A Cheia</head>
+                  <p>Anos depois, a <persName ref="#mluz">Maria da Luz</persName> foi à reunião.</p>
+                  <p>Pousou a fotografia na mesa e disse apenas: <said who="#mluz">Esta casa já sobreviveu a uma cheia.</said></p>
+                </div>
+              </body>
+            </text>
+          </TEI>
+      - id: quiz-ref-tei
+        type: quiz
+        question: Para que serve o atributo ref="#mluz" num persName?
+        options:
+          - text: Liga cada menção à mesma pessoa, declarada uma vez, mesmo que o texto lhe chame "ela" ou "a senhora".
+            correct: true
+            feedback: Exato — permite contar menções, construir índices e ligar a fontes externas.
+          - text: Muda a cor do nome na publicação.
+            feedback: A apresentação é feita depois, com CSS ou XSLT.
+          - text: É obrigatório em todos os elementos TEI.
+            feedback: É opcional; usa-se quando interessa identificar entidades.
+    reflection:
+      question: >
+        Que elementos estruturais (falas, estrofes, notas, cenas) seriam
+        importantes codificar nos textos que estudas?
+
+  # -------------------------------------------------------------------------
+  - id: representacao-conhecimento
+    title: Representação do conhecimento
+    method: Knowledge Representation (Representação do Conhecimento)
+    duration: 30
+    skills: [edicao, logica]
+    question: >
+      "Amélia Sarmento, professora nascida em Braga, escreveu em 1891 a Rosa
+      Teixeira." Como dizer isto de forma que um computador possa raciocinar?
+    intro: >
+      Representar conhecimento é escolher **entidades**, **propriedades** e
+      **relações** e escrevê-las numa forma explícita. A forma mais simples e
+      flexível é o **triplo**: *sujeito — predicado — objeto*.
+    learn:
+      - type: text
+        md: |
+          ## Tabela vs. triplos
+
+          Numa tabela, as colunas fixam à partida o que se pode dizer. Com triplos,
+          qualquer afirmação nova é só mais uma linha:
+
+          | sujeito | predicado | objeto |
+          |---|---|---|
+          | AmeliaSarmento | profissao | "Professora" |
+          | AmeliaSarmento | nasceuEm | Braga |
+          | Carta42 | remetente | AmeliaSarmento |
+          | Carta42 | destinatario | RosaTeixeira |
+
+          Consultar é procurar triplos que encaixam num **padrão** (com lugares
+          "vazios" que funcionam como variáveis).
+      - type: code
+        runnable: true
+        code: |
+          triplos = [
+              ("AmeliaSarmento", "profissao", "Professora"),
+              ("AmeliaSarmento", "nasceuEm", "Braga"),
+              ("RosaTeixeira", "nasceuEm", "Lisboa"),
+              ("Carta42", "remetente", "AmeliaSarmento"),
+              ("Carta42", "destinatario", "RosaTeixeira"),
+              ("Carta42", "data", "1891-05-12"),
+              ("Carta17", "remetente", "JoaquimFerraz"),
+              ("Carta17", "destinatario", "AmeliaSarmento"),
+          ]
+          print("Quem nasceu onde?")
+          for s, p, o in triplos:
+              if p == "nasceuEm":
+                  print(" ", s, "→", o)
+          print("O que sabemos sobre a Carta42?")
+          for s, p, o in triplos:
+              if s == "Carta42":
+                  print(" ", p, "=", o)
+      - type: callout
+        variant: method
+        title: Afirmações têm fonte
+        md: |
+          "Nasceu em Braga" segundo quem? Em humanidades, é comum representar
+          também a **proveniência** e a **incerteza** de cada afirmação (por
+          exemplo, com modelos como CIDOC CRM ou com *named graphs*).
+    experiment:
+      md: |
+        Acrescenta triplos teus (uma nova carta, uma nova pessoa) e volta a consultar.
+      code: |
+        triplos = [("Carta42", "remetente", "AmeliaSarmento"), ("Carta42", "destinatario", "RosaTeixeira")]
+        triplos.append(("Carta99", "remetente", "RosaTeixeira"))
+        triplos.append(("Carta99", "destinatario", "AmeliaSarmento"))
+        enviadas = [s for s, p, o in triplos if p == "remetente" and o == "RosaTeixeira"]
+        print("Cartas enviadas por Rosa:", enviadas)
+      suggestions:
+        - Acrescenta a data da Carta99 e um lugar de escrita.
+    apply:
+      - id: consulta-padrao
+        type: code
+        title: Consultar por padrão
+        prompt: |
+          Escreve \`consultar(s=None, p=None, o=None)\` que devolve a lista dos triplos
+          em que cada valor dado é igual ao do triplo (\`None\` aceita qualquer valor).
+          Depois guarda em \`cartas_amelia\` a lista dos **sujeitos** dos triplos com
+          predicado \`"remetente"\` e objeto \`"AmeliaSarmento"\`.
+        starter: |
+          triplos = [
+              ("AmeliaSarmento", "profissao", "Professora"),
+              ("AmeliaSarmento", "nasceuEm", "Braga"),
+              ("Carta42", "remetente", "AmeliaSarmento"),
+              ("Carta42", "destinatario", "RosaTeixeira"),
+              ("Carta17", "remetente", "JoaquimFerraz"),
+              ("Carta17", "destinatario", "AmeliaSarmento"),
+              ("Carta51", "remetente", "AmeliaSarmento"),
+              ("Carta51", "destinatario", "JoaquimFerraz"),
+          ]
+
+        tests: |
+          assert consultar(s="AmeliaSarmento") == triplos[:2], "consultar(s='AmeliaSarmento') deve devolver os dois triplos sobre Amélia."
+          assert len(consultar()) == len(triplos), "Sem argumentos, consultar() devolve todos os triplos."
+          assert consultar(p="destinatario", o="AmeliaSarmento") == [("Carta17", "destinatario", "AmeliaSarmento")]
+          assert cartas_amelia == ["Carta42", "Carta51"], f"cartas_amelia deveria ser ['Carta42', 'Carta51']; é {cartas_amelia}."
+        hints:
+          - Um triplo encaixa se (s is None or s == ts) para cada uma das três posições.
+          - "[t[0] for t in consultar(p='remetente', o='AmeliaSarmento')]"
+        solution: |
+          triplos = [
+              ("AmeliaSarmento", "profissao", "Professora"),
+              ("AmeliaSarmento", "nasceuEm", "Braga"),
+              ("Carta42", "remetente", "AmeliaSarmento"),
+              ("Carta42", "destinatario", "RosaTeixeira"),
+              ("Carta17", "remetente", "JoaquimFerraz"),
+              ("Carta17", "destinatario", "AmeliaSarmento"),
+              ("Carta51", "remetente", "AmeliaSarmento"),
+              ("Carta51", "destinatario", "JoaquimFerraz"),
+          ]
+
+          def consultar(s=None, p=None, o=None):
+              return [t for t in triplos
+                      if (s is None or t[0] == s) and (p is None or t[1] == p) and (o is None or t[2] == o)]
+
+          cartas_amelia = [t[0] for t in consultar(p="remetente", o="AmeliaSarmento")]
+          print(cartas_amelia)
+      - id: quiz-triplos
+        type: quiz
+        question: Qual é a vantagem dos triplos em relação a uma tabela com colunas fixas?
+        options:
+          - text: Permitem acrescentar novos tipos de afirmação sem mudar a estrutura dos dados.
+            correct: true
+            feedback: Exato — é essa flexibilidade que os torna adequados a fontes heterogéneas.
+          - text: Ocupam sempre menos espaço.
+            feedback: Muitas vezes ocupam mais; a vantagem é a flexibilidade.
+          - text: Dispensam qualquer modelação.
+            feedback: Continua a ser preciso decidir entidades e predicados (ver ontologias).
+    reflection:
+      question: >
+        Escreve três afirmações da tua investigação como triplos. Que predicados
+        precisaste de inventar?
+
+  # -------------------------------------------------------------------------
+  - id: engenharia-ontologias
+    title: Engenharia de ontologias
+    method: Ontology Engineering (Engenharia de Ontologias)
+    duration: 35
+    skills: [edicao, logica]
+    question: >
+      Se toda a carta é um documento epistolar, e todo o documento epistolar é um
+      documento, como pode o computador concluir que a Carta42 é um documento
+      sem que ninguém o tenha escrito?
+    intro: >
+      Uma ontologia define formalmente as **classes** de um domínio, as suas
+      **hierarquias** (subclasses) e as **propriedades** que as ligam. Com ela,
+      um sistema pode fazer **inferências**. Em património, ontologias como o
+      CIDOC CRM permitem integrar dados de museus, arquivos e bibliotecas.
+    learn:
+      - type: text
+        md: |
+          ## Classes e subclasses
+
+          - \`Carta ⊑ DocumentoEpistolar\` (toda a carta é um documento epistolar)
+          - \`Bilhete ⊑ DocumentoEpistolar\`
+          - \`DocumentoEpistolar ⊑ Documento\`
+
+          A relação de subclasse é **transitiva**: se A ⊑ B e B ⊑ C, então A ⊑ C.
+          Se \`Carta42\` é uma \`Carta\`, é também um \`Documento\`.
+
+          Passos de engenharia de ontologias: definir o âmbito e as **perguntas de
+          competência** ("que documentos escreveu X?"), reutilizar ontologias
+          existentes, modelar, testar com dados reais.
+      - type: code
+        runnable: true
+        code: |
+          subclasse = {"Carta": "DocumentoEpistolar", "Bilhete": "DocumentoEpistolar",
+                       "DocumentoEpistolar": "Documento", "Cidade": "Lugar"}
+          tipo = {"Carta42": "Carta", "Carta17": "Carta", "Bilhete03": "Bilhete", "Braga": "Cidade"}
+
+          def superclasses(c):
+              res = []
+              while c in subclasse:
+                  c = subclasse[c]
+                  res.append(c)
+              return res
+
+          for inst, c in tipo.items():
+              print(f"{inst}: {c} → {' → '.join(superclasses(c)) or '(sem superclasse)'}")
+      - type: callout
+        variant: method
+        title: Reutilizar antes de inventar
+        md: |
+          Antes de criar classes novas, procura em vocabulários estabelecidos
+          (CIDOC CRM, FOAF, Dublin Core, schema.org). Uma ontologia própria só é
+          interoperável se se ligar às existentes.
+    experiment:
+      md: |
+        Acrescenta uma classe \`Postal\` subclasse de \`DocumentoEpistolar\` e uma
+        instância. A inferência funciona sem mais código?
+      code: |
+        subclasse = {"Carta": "DocumentoEpistolar", "DocumentoEpistolar": "Documento"}
+        subclasse["Postal"] = "DocumentoEpistolar"
+        tipo = {"Postal07": "Postal"}
+        c = tipo["Postal07"]
+        cadeia = [c]
+        while c in subclasse:
+            c = subclasse[c]; cadeia.append(c)
+        print(" ⊑ ".join(cadeia))
+      suggestions:
+        - Cria uma hierarquia para lugares (Freguesia ⊑ Concelho?). É uma boa modelação?
+    apply:
+      - id: instancias-inferidas
+        type: code
+        title: Inferir instâncias
+        prompt: |
+          Escreve \`instancias_de(classe)\` que devolve a lista **ordenada** das
+          instâncias cujo tipo é a classe **ou qualquer subclasse dela** (direta
+          ou indireta). Guarda em \`epistolares\` o resultado para
+          \`"DocumentoEpistolar"\` e em \`documentos\` o resultado para \`"Documento"\`.
+        starter: |
+          subclasse = {"Carta": "DocumentoEpistolar", "Bilhete": "DocumentoEpistolar",
+                       "DocumentoEpistolar": "Documento", "Livro": "Documento", "Cidade": "Lugar"}
+          tipo = {"Carta42": "Carta", "Carta17": "Carta", "Bilhete03": "Bilhete",
+                  "Almanaque1890": "Livro", "Braga": "Cidade"}
+
+        tests: |
+          assert epistolares == ["Bilhete03", "Carta17", "Carta42"], f"epistolares deveria ser ['Bilhete03', 'Carta17', 'Carta42']; é {epistolares}."
+          assert documentos == ["Almanaque1890", "Bilhete03", "Carta17", "Carta42"], f"documentos está {documentos}."
+          assert instancias_de("Lugar") == ["Braga"]
+        hints:
+          - Para cada instância, sobe a cadeia de superclasses do seu tipo (como em superclasses()).
+          - A instância pertence à classe se a classe for o tipo ou estiver na cadeia.
+          - sorted(...) ordena o resultado.
+        solution: |
+          subclasse = {"Carta": "DocumentoEpistolar", "Bilhete": "DocumentoEpistolar",
+                       "DocumentoEpistolar": "Documento", "Livro": "Documento", "Cidade": "Lugar"}
+          tipo = {"Carta42": "Carta", "Carta17": "Carta", "Bilhete03": "Bilhete",
+                  "Almanaque1890": "Livro", "Braga": "Cidade"}
+
+          def cadeia(c):
+              res = [c]
+              while c in subclasse:
+                  c = subclasse[c]
+                  res.append(c)
+              return res
+
+          def instancias_de(classe):
+              return sorted(i for i, c in tipo.items() if classe in cadeia(c))
+
+          epistolares = instancias_de("DocumentoEpistolar")
+          documentos = instancias_de("Documento")
+          print(epistolares, documentos)
+      - id: quiz-competencia
+        type: quiz
+        question: O que são "perguntas de competência" no desenho de uma ontologia?
+        options:
+          - text: Perguntas que a ontologia deve permitir responder, usadas para definir o âmbito e testar o modelo.
+            correct: true
+            feedback: Exato — por exemplo, "que cartas foram escritas em Braga antes de 1900?".
+          - text: Perguntas para avaliar a competência de quem programa.
+            feedback: Não; são requisitos do modelo.
+          - text: Perguntas que só um especialista em lógica entende.
+            feedback: Devem ser escritas na linguagem do domínio, pelos investigadores.
+    reflection:
+      question: >
+        Escreve três perguntas de competência para uma ontologia da tua área.
+        Que classes e propriedades seriam necessárias?
+
+  # -------------------------------------------------------------------------
+  - id: grafos-conhecimento
+    title: Grafos de conhecimento
+    method: Knowledge Graphs (Grafos de Conhecimento)
+    duration: 35
+    skills: [edicao, arquivos]
+    question: >
+      Num grafo com pessoas, cartas e cidades, quem é mencionado nas cartas
+      recebidas por Rosa Teixeira — e onde nasceram essas pessoas?
+    intro: >
+      Um grafo de conhecimento junta muitos triplos num grafo navegável: os nós
+      são entidades, as arestas são predicados. O Wikidata é o maior grafo de
+      conhecimento aberto e é muito usado em humanidades digitais.
+    learn:
+      - type: text
+        md: |
+          ## Ler um grafo em N-Triples
+
+          \`dados/grafo_correspondencia.nt\` usa o formato **N-Triples**: uma linha
+          por triplo, com identificadores entre \`<…>\` e textos entre aspas.
+
+          \`\`\`
+          <http://exemplo.org/hc/Carta42> <http://exemplo.org/hc/voc/remetente> <http://exemplo.org/hc/AmeliaSarmento> .
+          \`\`\`
+
+          Para ler mais facilmente, encurtamos cada identificador à sua última parte.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          def curto(t):
+              return t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+
+          triplos = []
+          for linha in open("dados/grafo_correspondencia.nt", encoding="utf-8"):
+              if linha.startswith("#") or not linha.strip():
+                  continue
+              m = re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', linha.strip())
+              triplos.append(tuple(curto(x) for x in m.groups()))
+          print(len(triplos), "triplos")
+
+          # Caminho em dois passos: carta → menciona → pessoa → nasceuEm → cidade
+          nasceu = {s: o for s, p, o in triplos if p == "nasceuEm"}
+          for s, p, o in triplos:
+              if p == "menciona":
+                  print(f"{s} menciona {o} (nascido/a em {nasceu.get(o, '?')})")
+      - type: callout
+        variant: tip
+        title: Na prática
+        md: |
+          A biblioteca *rdflib* (Python) lê RDF em vários formatos e executa
+          consultas SPARQL. Bases como Wikidata, Europeana ou o Arquivo.pt
+          disponibilizam pontos de acesso SPARQL ou APIs.
+    experiment:
+      md: |
+        Mostra o grafo das relações entre pessoas e cartas.
+      code: |
+        import re
+        from humancode import grafico_rede
+        curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+        T = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+             for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+        grafico_rede([(s, o) for s, p, o in T if p in ("remetente", "destinatario", "menciona")],
+                     titulo="Cartas, remetentes, destinatários e menções")
+      suggestions:
+        - Acrescenta o predicado nasceuEm ao filtro.
+    apply:
+      - id: remetentes-rosa
+        type: code
+        title: Quem escreveu a Rosa?
+        prompt: |
+          Com a lista \`triplos\` (já lida e encurtada), encontra as cartas cujo
+          \`destinatario\` é \`RosaTeixeira\` e, para cada uma, o seu \`remetente\`.
+          Guarda em \`remetentes_rosa\` a lista **ordenada e sem repetições** dos
+          **nomes** (\`name\`) desses remetentes.
+        starter: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+        tests: |
+          assert remetentes_rosa == ["Amélia Sarmento", "Marie Duval"], f"Esperava ['Amélia Sarmento', 'Marie Duval']; obtive {remetentes_rosa}."
+        hints:
+          - "Primeiro: cartas = [s for s, p, o in triplos if p == 'destinatario' and o == 'RosaTeixeira']"
+          - Depois, para cada carta, procura o triplo (carta, "remetente", pessoa).
+          - O nome está no triplo (pessoa, "name", "…"). Usa sorted(set(...)).
+        solution: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          cartas = {s for s, p, o in triplos if p == "destinatario" and o == "RosaTeixeira"}
+          pessoas = {o for s, p, o in triplos if p == "remetente" and s in cartas}
+          nomes = {s: o for s, p, o in triplos if p == "name"}
+          remetentes_rosa = sorted({nomes[p] for p in pessoas})
+          print(remetentes_rosa)
+      - id: quiz-grafo
+        type: quiz
+        question: Que pergunta é especialmente fácil num grafo de conhecimento e difícil numa tabela simples?
+        options:
+          - text: Perguntas com vários "saltos", como "onde nasceram as pessoas mencionadas nas cartas recebidas por Rosa?".
+            correct: true
+            feedback: Exato — percorrer relações encadeadas é o ponto forte dos grafos.
+          - text: Contar quantas linhas tem um ficheiro.
+            feedback: Isso é fácil em qualquer formato.
+          - text: Ordenar valores numéricos.
+            feedback: As tabelas fazem isso muito bem.
+    reflection:
+      question: >
+        Que perguntas "com vários saltos" gostarias de fazer às tuas fontes?
+
+  # -------------------------------------------------------------------------
+  - id: web-semantica
+    title: Web semântica
+    method: Semantic Web (Web Semântica)
+    duration: 35
+    skills: [edicao, logica]
+    question: >
+      Como escrever uma consulta que encontre "todas as cartas enviadas por
+      alguém nascido em Portugal, com a respetiva data" — à maneira do SPARQL?
+    intro: >
+      A web semântica, proposta por Tim Berners-Lee, é um conjunto de normas do
+      W3C para publicar dados que as máquinas entendem: **URI** para identificar
+      coisas, **RDF** para afirmar triplos, **RDFS/OWL** para ontologias e
+      **SPARQL** para consultar. Aqui implementamos o coração do SPARQL: padrões
+      de triplos com variáveis.
+    learn:
+      - type: text
+        md: |
+          ## Padrões com variáveis
+
+          Em SPARQL:
+
+          \`\`\`sparql
+          SELECT ?carta ?data WHERE {
+            ?carta ex:remetente ?pessoa .
+            ?pessoa ex:nasceuEm ?cidade .
+            ?cidade ex:pais ex:Portugal .
+            ?carta dc:date ?data .
+          }
+          \`\`\`
+
+          Cada linha é um padrão; os termos começados por \`?\` são **variáveis**. O
+          motor procura todas as combinações de valores que satisfazem todos os
+          padrões ao mesmo tempo.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          def consulta(padroes, ligacoes=None):
+              """Devolve todas as atribuições de variáveis que satisfazem os padrões."""
+              ligacoes = ligacoes or {}
+              if not padroes:
+                  return [ligacoes]
+              (s, p, o), resto = padroes[0], padroes[1:]
+              resultados = []
+              for t in triplos:
+                  nova = dict(ligacoes)
+                  ok = True
+                  for termo, valor in zip((s, p, o), t):
+                      if termo.startswith("?"):
+                          if nova.setdefault(termo, valor) != valor:
+                              ok = False
+                      elif termo != valor:
+                          ok = False
+                  if ok:
+                      resultados += consulta(resto, nova)
+              return resultados
+
+          for r in consulta([("?carta", "remetente", "?pessoa"), ("?pessoa", "nasceuEm", "?cidade"),
+                             ("?cidade", "pais", "Portugal"), ("?carta", "date", "?data")]):
+              print(r["?carta"], r["?data"], "—", r["?pessoa"], "de", r["?cidade"])
+      - type: callout
+        variant: method
+        title: URI em vez de nomes
+        md: |
+          "Porto" pode ser a cidade, o vinho ou um porto de mar. Na web semântica
+          cada coisa tem um **URI** único (por exemplo, a entrada do Wikidata), o
+          que elimina ambiguidades quando se juntam dados de fontes diferentes.
+    experiment:
+      md: |
+        Escreve outra consulta: que pessoas são mencionadas em cartas e qual a sua profissão?
+      code: |
+        import re
+        curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+        triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+                   for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+        def consulta(padroes, lig=None):
+            lig = lig or {}
+            if not padroes:
+                return [lig]
+            out = []
+            for t in triplos:
+                nova, ok = dict(lig), True
+                for termo, valor in zip(padroes[0], t):
+                    ok = ok and (nova.setdefault(termo, valor) == valor if termo.startswith("?") else termo == valor)
+                if ok:
+                    out += consulta(padroes[1:], nova)
+            return out
+
+        padroes = [("?carta", "menciona", "?p"), ("?p", "name", "?nome")]
+        for r in consulta(padroes):
+            print(r["?carta"], "menciona", r["?nome"])
+      suggestions:
+        - Junta o padrão ("?p", "nasceuEm", "?cidade").
+    apply:
+      - id: padroes-sparql
+        type: code
+        title: Escrever os padrões
+        prompt: |
+          A função \`consulta\` já está definida. Escreve a lista \`padroes\` para
+          obter as cartas (\`?carta\`) **recebidas** por pessoas nascidas em
+          **Braga** e a sua data (\`?data\`). Guarda em \`resultado\` a lista
+          **ordenada** de pares \`(carta, data)\`.
+        starter: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          def consulta(padroes, ligacoes=None):
+              ligacoes = ligacoes or {}
+              if not padroes:
+                  return [ligacoes]
+              (s, p, o), resto = padroes[0], padroes[1:]
+              out = []
+              for t in triplos:
+                  nova, ok = dict(ligacoes), True
+                  for termo, valor in zip((s, p, o), t):
+                      if termo.startswith("?"):
+                          ok = ok and nova.setdefault(termo, valor) == valor
+                      else:
+                          ok = ok and termo == valor
+                  if ok:
+                      out += consulta(resto, nova)
+              return out
+
+        tests: |
+          assert resultado == [("Bilhete03", "1895-01-08"), ("Carta17", "1884-03-02")], f"Esperava [('Bilhete03', '1895-01-08'), ('Carta17', '1884-03-02')]; obtive {resultado}."
+          assert any(p[1] == "destinatario" for p in padroes), "Usa o predicado destinatario (cartas recebidas)."
+        hints:
+          - "Padrões: (?carta, destinatario, ?pessoa), (?pessoa, nasceuEm, Braga), (?carta, date, ?data)."
+          - "resultado = sorted((r['?carta'], r['?data']) for r in consulta(padroes))"
+        solution: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \\.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          def consulta(padroes, ligacoes=None):
+              ligacoes = ligacoes or {}
+              if not padroes:
+                  return [ligacoes]
+              (s, p, o), resto = padroes[0], padroes[1:]
+              out = []
+              for t in triplos:
+                  nova, ok = dict(ligacoes), True
+                  for termo, valor in zip((s, p, o), t):
+                      if termo.startswith("?"):
+                          ok = ok and nova.setdefault(termo, valor) == valor
+                      else:
+                          ok = ok and termo == valor
+                  if ok:
+                      out += consulta(resto, nova)
+              return out
+
+          padroes = [("?carta", "destinatario", "?pessoa"), ("?pessoa", "nasceuEm", "Braga"), ("?carta", "date", "?data")]
+          resultado = sorted((r["?carta"], r["?data"]) for r in consulta(padroes))
+          print(resultado)
+      - id: quiz-uri
+        type: quiz
+        question: Porque é que a web semântica usa URI em vez de nomes simples como "Porto"?
+        options:
+          - text: Para identificar cada coisa de forma única e global, evitando confusões ao juntar dados de várias fontes.
+            correct: true
+            feedback: Exato — dois projetos que usam o mesmo URI estão a falar da mesma coisa.
+          - text: Porque os nomes não podem ter acentos.
+            feedback: Os textos (literais) podem ter acentos; o problema é a ambiguidade.
+          - text: Para que os dados só funcionem dentro de um site.
+            feedback: É o contrário — os URI tornam os dados ligáveis em toda a web.
+    reflection:
+      question: >
+        Que entidades das tuas fontes são ambíguas (homónimos, lugares com o
+        mesmo nome)? Como as identificarias?
+
+  # -------------------------------------------------------------------------
+  - id: dados-abertos-ligados
+    title: Dados abertos ligados
+    method: Linked Open Data (Dados Abertos Ligados)
+    duration: 30
+    skills: [edicao, metodo]
+    question: >
+      Como publicar a ficha de uma pessoa do arquivo de forma que outros projetos
+      a possam ligar aos seus dados — e ela se ligue a autoridades como o Wikidata?
+    intro: >
+      Dados abertos ligados (*Linked Open Data*, LOD) são dados publicados com
+      licença aberta, em formatos normalizados (RDF), com URI e com **ligações** a
+      outros conjuntos de dados. A escala de 5 estrelas de Tim Berners-Lee mede
+      esse caminho.
+    learn:
+      - type: text
+        md: |
+          ## As 5 estrelas
+
+          | ★ | Requisito |
+          |---|---|
+          | 1 | disponível na web, com licença aberta (mesmo em PDF) |
+          | 2 | estruturado (ex. folha de cálculo) |
+          | 3 | formato aberto (CSV em vez de XLSX) |
+          | 4 | URI para identificar as coisas (RDF) |
+          | 5 | ligado a outros dados (\`owl:sameAs\`, \`skos:exactMatch\`) |
+
+          O **JSON-LD** é um formato de RDF fácil de produzir com Python: um JSON
+          com um \`@context\` que diz o que significa cada chave.
+      - type: code
+        runnable: true
+        code: |
+          import json
+
+          rosa = {
+              "@context": {
+                  "name": "http://xmlns.com/foaf/0.1/name",
+                  "birthPlace": {"@id": "http://schema.org/birthPlace", "@type": "@id"},
+                  "sameAs": {"@id": "http://www.w3.org/2002/07/owl#sameAs", "@type": "@id"},
+              },
+              "@id": "http://exemplo.org/hc/RosaTeixeira",
+              "@type": "http://xmlns.com/foaf/0.1/Person",
+              "name": "Rosa Teixeira",
+              "birthPlace": "http://www.wikidata.org/entity/Q597",
+          }
+          print(json.dumps(rosa, ensure_ascii=False, indent=2))
+          print("\\nQ597 é o identificador de Lisboa no Wikidata: o local de nascimento liga-se a uma autoridade externa.")
+      - type: callout
+        variant: ethics
+        title: Aberto não significa sem cuidado
+        md: |
+          Antes de publicar dados sobre pessoas, verifica direitos, dados pessoais
+          (RGPD) e sensibilidades das comunidades representadas. Os princípios
+          **FAIR** (encontráveis, acessíveis, interoperáveis, reutilizáveis) e
+          **CARE** (para dados de povos indígenas) ajudam a decidir.
+    experiment:
+      md: |
+        Converte os lugares do gazetteer em JSON-LD (um objeto por lugar).
+      code: |
+        import csv, json
+        with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+            lugares = list(csv.DictReader(f))
+        grafo = [{"@id": f"http://exemplo.org/hc/lugar/{l['nome'].replace(' ', '_')}",
+                  "name": l["nome"], "latitude": float(l["latitude"]), "longitude": float(l["longitude"])} for l in lugares[:3]]
+        print(json.dumps({"@context": "http://schema.org/", "@graph": grafo}, ensure_ascii=False, indent=1))
+      suggestions:
+        - Acrescenta o tipo de lugar como propriedade.
+    apply:
+      - id: ficha-jsonld
+        type: code
+        title: Uma ficha em JSON-LD
+        prompt: |
+          Cria o dicionário \`marie\` em JSON-LD com:
+
+          - \`"@context"\` igual ao dicionário \`contexto\` dado;
+          - \`"@id"\`: \`"http://exemplo.org/hc/MarieDuval"\`;
+          - \`"name"\`: \`"Marie Duval"\`;
+          - \`"birthPlace"\`: o URI de Paris no Wikidata, \`"http://www.wikidata.org/entity/Q90"\`.
+
+          Depois guarda em \`texto_jsonld\` o resultado de \`json.dumps(marie, ensure_ascii=False)\`.
+        starter: |
+          import json
+          contexto = {
+              "name": "http://xmlns.com/foaf/0.1/name",
+              "birthPlace": {"@id": "http://schema.org/birthPlace", "@type": "@id"},
+          }
+
+        tests: |
+          import json as _j
+          assert marie["@context"] == contexto, "O @context deve ser o dicionário contexto."
+          assert marie["@id"] == "http://exemplo.org/hc/MarieDuval", "O @id deve ser o URI dado."
+          assert marie["name"] == "Marie Duval"
+          assert marie["birthPlace"] == "http://www.wikidata.org/entity/Q90", "birthPlace deve ser o URI de Paris no Wikidata."
+          assert _j.loads(texto_jsonld) == marie, "texto_jsonld deve ser o JSON de marie (json.dumps)."
+        hints:
+          - Um dicionário com as chaves "@context", "@id", "name" e "birthPlace".
+          - json.dumps(marie, ensure_ascii=False) converte para texto.
+        solution: |
+          import json
+          contexto = {
+              "name": "http://xmlns.com/foaf/0.1/name",
+              "birthPlace": {"@id": "http://schema.org/birthPlace", "@type": "@id"},
+          }
+          marie = {
+              "@context": contexto,
+              "@id": "http://exemplo.org/hc/MarieDuval",
+              "name": "Marie Duval",
+              "birthPlace": "http://www.wikidata.org/entity/Q90",
+          }
+          texto_jsonld = json.dumps(marie, ensure_ascii=False)
+          print(texto_jsonld)
+      - id: quiz-estrelas
+        type: quiz
+        question: Um arquivo publica o seu inventário em CSV com licença aberta, mas sem URI nem ligações. Quantas estrelas tem?
+        options:
+          - text: Três — está na web, estruturado e em formato aberto.
+            correct: true
+            feedback: Certo. Para chegar às 5, faltam URI (4) e ligações a outros dados (5).
+          - text: Cinco, porque é aberto.
+            feedback: A abertura é só a primeira estrela.
+          - text: Uma, porque CSV não conta.
+            feedback: CSV é estruturado e aberto — vale três estrelas.
+    reflection:
+      question: >
+        Que conjunto de dados da tua investigação poderias publicar como dados
+        abertos? Que autoridades externas (Wikidata, VIAF, GeoNames) usarias?
+`,"/content/courses/12-arquivos-preservacao-curadoria.yaml":`id: arquivos-preservacao-curadoria
+order: 12
+title: Arquivística Digital, Preservação e Curadoria
+subtitle: Descrever, preservar, limpar e reproduzir — para que os dados durem e possam ser verificados
+description: >
+  Quatro metodologias para cuidar de fontes e dados digitais ao longo do tempo:
+  arquivística digital, preservação digital, curadoria de dados e investigação
+  reprodutível. Trabalhamos com o inventário da Casa-Museu Sarmento, um pequeno
+  repositório com somas de verificação e uma lista de metadados com problemas.
+level: Intermédio
+language: Python
+runtime: python
+hours: 4
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: arquivistica-digital
+    title: Arquivística digital
+    method: Digital Archiving (Arquivística Digital)
+    duration: 30
+    skills: [arquivos, metodo]
+    question: >
+      Como descrever um fundo de arquivo de forma normalizada — e verificar
+      automaticamente se a descrição é coerente com os documentos?
+    intro: >
+      A arquivística digital aplica os princípios arquivísticos (proveniência,
+      ordem original, descrição multinível) a fundos digitalizados e nado-digitais.
+      A norma ISAD(G) define os elementos de descrição; a EAD codifica-os em XML.
+    learn:
+      - type: text
+        md: |
+          ## Elementos essenciais da ISAD(G)
+
+          | Elemento | Coluna em \`inventario_fundo.csv\` |
+          |---|---|
+          | Código de referência | \`codigo\` |
+          | Título | \`titulo\` |
+          | Datas | \`datas\` |
+          | Nível de descrição | \`nivel\` |
+
+          A descrição é **multinível**: do geral (fundo) para o particular
+          (documento), e cada nível herda o contexto do anterior.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          def intervalo(datas):
+              partes = datas.split("-")
+              return int(partes[0]), int(partes[-1])
+
+          for item in inv:
+              ini, fim = intervalo(item["datas"])
+              print(f"{item['codigo']:<20} {item['nivel']:<10} {ini}–{fim}  {item['titulo']}")
+      - type: callout
+        variant: method
+        title: Respeito pela proveniência
+        md: |
+          Digitalizar não deve desfazer a ordem original. Um repositório pode
+          oferecer pesquisa por assunto, mas a descrição deve manter a ligação de
+          cada documento à série e ao fundo de onde veio.
+    experiment:
+      md: |
+        Verifica se as datas de cada nível cabem nas datas do nível superior.
+      code: |
+        import csv
+        with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+            inv = {i["codigo"]: i for i in csv.DictReader(f)}
+        iv = lambda d: (int(d.split("-")[0]), int(d.split("-")[-1]))
+        for cod, item in inv.items():
+            pai = cod.rsplit("/", 1)[0]
+            if pai in inv:
+                (a, b), (pa, pb) = iv(item["datas"]), iv(inv[pai]["datas"])
+                estado = "ok" if pa <= a and b <= pb else "FORA DO INTERVALO"
+                print(f"{cod}: {a}–{b} em {pa}–{pb} → {estado}")
+      suggestions:
+        - Muda uma data no ficheiro (em memória) para ver o alerta.
+    apply:
+      - id: datas-extremas
+        type: code
+        title: Datas extremas das séries
+        prompt: |
+          Para cada **série**, calcula as datas extremas dos seus documentos
+          (filhos diretos com \`nivel == "documento"\`). Guarda em \`extremas\` um
+          dicionário \`{código da série: (ano mínimo, ano máximo)}\` — só para
+          séries com pelo menos um documento. Usa a função \`intervalo\` dada.
+        starter: |
+          import csv
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          def intervalo(datas):
+              partes = datas.split("-")
+              return int(partes[0]), int(partes[-1])
+
+        tests: |
+          assert extremas == {"PT/CMS/A/01": (1884, 1893), "PT/CMS/A/02": (1890, 1890), "PT/CMS/B/01": (1885, 1920)}, f"extremas está {extremas}."
+        hints:
+          - O pai de um documento é item["codigo"].rsplit("/", 1)[0].
+          - Junta os anos (início e fim) de cada documento numa lista por série.
+          - No fim, (min(anos), max(anos)) para cada série.
+        solution: |
+          import csv
+          from collections import defaultdict
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          def intervalo(datas):
+              partes = datas.split("-")
+              return int(partes[0]), int(partes[-1])
+
+          anos = defaultdict(list)
+          for item in inv:
+              if item["nivel"] == "documento":
+                  serie = item["codigo"].rsplit("/", 1)[0]
+                  anos[serie].extend(intervalo(item["datas"]))
+          extremas = {s: (min(a), max(a)) for s, a in anos.items()}
+          print(extremas)
+      - id: quiz-multinivel
+        type: quiz
+        question: O que significa a descrição arquivística ser "multinível"?
+        options:
+          - text: Descreve-se do geral para o particular (fundo, secção, série, documento), sem repetir em cada nível o que já foi dito acima.
+            correct: true
+            feedback: Exato — cada nível herda o contexto dos níveis superiores.
+          - text: Cada documento é descrito por várias pessoas.
+            feedback: Não; trata-se dos níveis de organização do fundo.
+          - text: A descrição tem vários idiomas.
+            feedback: O multilinguismo é possível, mas não é isso que "multinível" significa.
+    reflection:
+      question: >
+        Que conjunto documental da tua área precisaria de descrição normalizada?
+        Que níveis teria?
+
+  # -------------------------------------------------------------------------
+  - id: preservacao-digital
+    title: Preservação digital
+    method: Digital Preservation (Preservação Digital)
+    duration: 30
+    skills: [arquivos, metodo]
+    question: >
+      Num repositório digital, um ficheiro mudou sem ninguém dar por isso. Como
+      detetar a corrupção silenciosa antes que seja tarde?
+    intro: >
+      A preservação digital garante que os objetos digitais continuam
+      **acessíveis, autênticos e utilizáveis** ao longo do tempo. O modelo OAIS
+      descreve as funções de um repositório; as **somas de verificação**
+      (*checksums*) são a ferramenta básica para provar que um ficheiro não mudou.
+    learn:
+      - type: text
+        md: |
+          ## Fixidez (fixity)
+
+          Uma função de *hash* como a SHA-256 transforma um ficheiro numa
+          "impressão digital" de 64 carateres. Qualquer alteração — mesmo de um só
+          carater — muda completamente o resultado.
+
+          \`dados/preservacao.json\` tem os ficheiros atuais de um repositório e o
+          **manifesto** com os *hashes* registados em 2019.
+      - type: code
+        runnable: true
+        code: |
+          import hashlib
+
+          print(hashlib.sha256("Retrato de estúdio, 1890".encode("utf-8")).hexdigest())
+          print(hashlib.sha256("Retrato de estúdio, 1891".encode("utf-8")).hexdigest())
+      - type: callout
+        variant: method
+        title: Regra 3-2-1
+        md: |
+          Três cópias, em dois suportes diferentes, uma delas noutro local. E
+          verificações periódicas de fixidez, formatos abertos e documentados
+          (PDF/A, TIFF, CSV, XML) e metadados de preservação (PREMIS).
+    experiment:
+      md: |
+        Vê o manifesto do repositório e o *hash* atual de cada ficheiro.
+      code: |
+        import json, hashlib
+        rep = json.load(open("dados/preservacao.json", encoding="utf-8"))
+        for m in rep["manifesto"]:
+            atual = hashlib.sha256(rep["ficheiros"][m["ficheiro"]].encode("utf-8")).hexdigest()
+            print(f"{m['ficheiro']:<20} registado {m['sha256'][:12]}…  atual {atual[:12]}…")
+      suggestions:
+        - Algum ficheiro tem os dois hashes diferentes?
+    apply:
+      - id: verificar-fixidez
+        type: code
+        title: Verificar a fixidez
+        prompt: |
+          Para cada entrada do manifesto, calcula o SHA-256 do conteúdo atual do
+          ficheiro (\`rep["ficheiros"][nome].encode("utf-8")\`) e compara-o com o
+          registado. Guarda em \`alterados\` a lista dos nomes dos ficheiros cujo
+          *hash* mudou e em \`integros\` o número de ficheiros intactos.
+        starter: |
+          import json, hashlib
+          rep = json.load(open("dados/preservacao.json", encoding="utf-8"))
+
+        tests: |
+          assert alterados == ["retrato_0003.txt"], f"Esperava ['retrato_0003.txt']; obtive {alterados}."
+          assert integros == 3, "Três ficheiros continuam íntegros."
+        hints:
+          - hashlib.sha256(texto.encode("utf-8")).hexdigest() calcula o hash.
+          - Compara com m["sha256"] para cada m em rep["manifesto"].
+        solution: |
+          import json, hashlib
+          rep = json.load(open("dados/preservacao.json", encoding="utf-8"))
+          alterados = []
+          for m in rep["manifesto"]:
+              atual = hashlib.sha256(rep["ficheiros"][m["ficheiro"]].encode("utf-8")).hexdigest()
+              if atual != m["sha256"]:
+                  alterados.append(m["ficheiro"])
+          integros = len(rep["manifesto"]) - len(alterados)
+          print("Alterados:", alterados, "| íntegros:", integros)
+      - id: quiz-formatos
+        type: quiz
+        question: Para preservar a longo prazo uma tabela de dados, qual destes formatos é preferível?
+        options:
+          - text: CSV com documentação das colunas (e codificação UTF-8).
+            correct: true
+            feedback: Exato — é aberto, simples e legível por qualquer software, hoje e daqui a décadas.
+          - text: O formato proprietário da versão mais recente de uma folha de cálculo.
+            feedback: Formatos proprietários podem deixar de ser legíveis.
+          - text: Uma captura de ecrã da tabela.
+            feedback: Perdes a estrutura e os valores exatos.
+    reflection:
+      question: >
+        Onde estão guardados os dados da tua investigação? Sobreviveriam à
+        avaria de um computador? E a dez anos?
+
+  # -------------------------------------------------------------------------
+  - id: curadoria-dados
+    title: Curadoria de dados
+    method: Data Curation (Curadoria de Dados)
+    duration: 35
+    skills: [dados, arquivos]
+    question: >
+      Uma lista de metadados de uma coleção tem duplicados, campos vazios e tipos
+      escritos de maneiras diferentes. Como detetar e documentar estes problemas?
+    intro: >
+      A curadoria de dados cuida dos dados durante todo o ciclo de vida: recolha,
+      limpeza, descrição, publicação e reutilização. Uma parte essencial é o
+      **controlo de qualidade**, que deve ser feito com código para ficar
+      documentado e repetível.
+    learn:
+      - type: text
+        md: |
+          ## Problemas típicos
+
+          \`dados/metadados_colecao.csv\` (fictício) tem:
+
+          - **duplicados** (o mesmo identificador duas vezes);
+          - **campos obrigatórios vazios** (título, coleção);
+          - **vocabulário inconsistente** (\`Fotografia\` / \`fotografia\`);
+          - **datas em formatos diferentes** (\`1735\`, \`c. 1939\`, \`séc. XIX\`, \`1712-03-04\`).
+
+          Regra de ouro: nunca alterar o ficheiro original; produzir uma versão
+          limpa e um **relatório** das alterações.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import tabela
+
+          with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+              meta = list(csv.DictReader(f))
+          tabela(meta, titulo="Metadados originais")
+
+          ids = Counter(m["identificador"] for m in meta)
+          print("Duplicados:", [i for i, n in ids.items() if n > 1])
+          print("Tipos usados:", sorted({m["tipo"] for m in meta}))
+      - type: callout
+        variant: tip
+        title: Ferramentas
+        md: |
+          OpenRefine é muito usado em humanidades para limpar metadados (agrupar
+          variantes, reconciliar com o Wikidata). Com Python, *pandas* faz o mesmo
+          em escala — e o script fica como documentação.
+    experiment:
+      md: |
+        Normaliza o vocabulário de tipos (primeira letra maiúscula) e conta.
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+            meta = list(csv.DictReader(f))
+        print(Counter(m["tipo"].strip().capitalize() for m in meta))
+      suggestions:
+        - Faz o mesmo com as licenças.
+    apply:
+      - id: relatorio-qualidade
+        type: code
+        title: Um relatório de qualidade
+        prompt: |
+          Produz o relatório:
+
+          - \`duplicados\`: lista ordenada dos identificadores que aparecem mais de uma vez;
+          - \`vazios\`: dicionário \`{coluna: número de valores vazios}\` só para colunas com pelo menos um vazio;
+          - \`limpos\`: lista de registos **sem duplicados** (fica a primeira ocorrência), com o
+            \`tipo\` normalizado por \`.strip().capitalize()\`.
+        starter: |
+          import csv
+          with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+              meta = list(csv.DictReader(f))
+
+        tests: |
+          assert duplicados == ["OBJ-003"], f"duplicados deveria ser ['OBJ-003']; é {duplicados}."
+          assert vazios == {"titulo": 1, "colecao": 1, "licenca": 1}, f"vazios está {vazios}."
+          assert len(limpos) == 8, f"Depois de retirar o duplicado devem ficar 8 registos; ficaram {len(limpos)}."
+          assert [m["identificador"] for m in limpos] == sorted({m["identificador"] for m in meta}), "Mantém a primeira ocorrência de cada identificador, pela ordem original."
+          assert all(m["tipo"] == m["tipo"].strip().capitalize() for m in limpos), "Normaliza o tipo com .strip().capitalize()."
+          assert meta[1]["tipo"] == "fotografia", "Não alteres a lista original meta: cria cópias (dict(m)) para os registos limpos."
+        hints:
+          - Counter(m["identificador"] for m in meta) conta os identificadores.
+          - Para os vazios, percorre as colunas (meta[0].keys()) e conta os valores "".
+          - Para limpar, usa um conjunto de identificadores já vistos e copia cada registo com dict(m).
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+              meta = list(csv.DictReader(f))
+
+          contagem = Counter(m["identificador"] for m in meta)
+          duplicados = sorted(i for i, n in contagem.items() if n > 1)
+          vazios = {}
+          for col in meta[0]:
+              n = sum(1 for m in meta if not m[col].strip())
+              if n:
+                  vazios[col] = n
+          vistos, limpos = set(), []
+          for m in meta:
+              if m["identificador"] in vistos:
+                  continue
+              vistos.add(m["identificador"])
+              novo = dict(m)
+              novo["tipo"] = novo["tipo"].strip().capitalize()
+              limpos.append(novo)
+          print(duplicados, vazios, len(limpos))
+      - id: quiz-original
+        type: quiz
+        question: Porque não se deve corrigir diretamente o ficheiro original de metadados?
+        options:
+          - text: Para poder verificar e repetir as correções, e voltar atrás se uma decisão estiver errada.
+            correct: true
+            feedback: Exato — o original é a referência; o script de limpeza é a documentação.
+          - text: Porque os ficheiros CSV não podem ser editados.
+            feedback: Podem, mas perde-se o registo das alterações.
+          - text: Porque as correções nunca são necessárias.
+            feedback: São quase sempre necessárias; a questão é como as fazer.
+    reflection:
+      question: >
+        Que problemas de qualidade encontraste nos dados com que já trabalhaste?
+        Como os documentaste?
+
+  # -------------------------------------------------------------------------
+  - id: investigacao-reprodutivel
+    title: Investigação reprodutível
+    method: Reproducible Research (Investigação Reprodutível)
+    duration: 30
+    skills: [metodo, logica]
+    question: >
+      Se outra pessoa correr a tua análise daqui a dois anos, obtém os mesmos
+      resultados? O que tens de registar para isso acontecer?
+    intro: >
+      Uma investigação é reprodutível quando outra pessoa, com os mesmos dados e
+      o mesmo código, chega aos mesmos resultados. Isso exige: dados com
+      proveniência, código partilhado, ambiente documentado, sementes
+      aleatórias fixas e verificações automáticas.
+    learn:
+      - type: text
+        md: |
+          ## Lista de verificação
+
+          1. **Dados**: origem, data de recolha, *hash* do ficheiro usado.
+          2. **Código**: num repositório com controlo de versões (git).
+          3. **Ambiente**: versão do Python e das bibliotecas.
+          4. **Aleatoriedade**: sementes fixas (\`random.Random(42)\`).
+          5. **Verificações**: \`assert\` que confirmam pressupostos (n, colunas, intervalos).
+      - type: code
+        runnable: true
+        code: |
+          import random, sys, hashlib
+
+          dados = list(range(1, 61))
+          print("Sem semente:", random.sample(dados, 5), random.sample(dados, 5))
+          print("Com semente:", random.Random(42).sample(dados, 5), random.Random(42).sample(dados, 5))
+
+          print("Python", sys.version.split()[0])
+          conteudo = open("dados/inquerito_habitacao.csv", encoding="utf-8").read()
+          print("SHA-256 dos dados:", hashlib.sha256(conteudo.encode("utf-8")).hexdigest()[:16], "…")
+      - type: callout
+        variant: method
+        title: Reprodutível não é o mesmo que replicável
+        md: |
+          **Reproduzir** é obter os mesmos resultados com os mesmos dados e código.
+          **Replicar** é chegar a conclusões semelhantes com dados novos. Em
+          humanidades, a interpretação também deve ser documentada para poder ser
+          discutida.
+    experiment:
+      md: |
+        Acrescenta verificações (\`assert\`) que falham se os dados mudarem de forma inesperada.
+      code: |
+        import csv
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            inq = list(csv.DictReader(f))
+        assert len(inq) == 60, "O inquérito deveria ter 60 respostas."
+        assert {"id", "idade", "situacao"} <= set(inq[0]), "Faltam colunas esperadas."
+        assert all(18 <= int(r["idade"]) <= 99 for r in inq), "Há idades fora do intervalo plausível."
+        print("Todas as verificações passaram.")
+      suggestions:
+        - Acrescenta uma verificação sobre a escala de satisfação (1 a 5).
+    apply:
+      - id: proveniencia
+        type: code
+        title: Registar a proveniência
+        prompt: |
+          Cria:
+
+          - \`amostra(dados, n, semente)\`: devolve \`random.Random(semente).sample(dados, n)\`;
+          - \`proveniencia\`: dicionário com as chaves \`"ficheiro"\` (\`"inquerito_habitacao.csv"\`),
+            \`"sha256"\` (hash do conteúdo do ficheiro) e \`"linhas"\` (número de respostas, sem o cabeçalho).
+        starter: |
+          import csv, hashlib, random
+          caminho = "dados/inquerito_habitacao.csv"
+
+        tests: |
+          import hashlib as _h, random as _r
+          _txt = open(caminho, encoding="utf-8").read()
+          assert amostra(list(range(100)), 5, 7) == _r.Random(7).sample(list(range(100)), 5), "amostra deve usar random.Random(semente).sample(dados, n)."
+          assert amostra([1, 2, 3, 4, 5, 6], 3, 1) == amostra([1, 2, 3, 4, 5, 6], 3, 1), "A mesma semente deve dar a mesma amostra."
+          assert proveniencia["ficheiro"] == "inquerito_habitacao.csv"
+          assert proveniencia["sha256"] == _h.sha256(_txt.encode("utf-8")).hexdigest(), "O sha256 deve ser calculado sobre o conteúdo do ficheiro (texto em UTF-8)."
+          assert proveniencia["linhas"] == 60, "O inquérito tem 60 respostas."
+        hints:
+          - "def amostra(dados, n, semente): return random.Random(semente).sample(dados, n)"
+          - Lê o ficheiro com open(caminho, encoding="utf-8").read() e calcula o hash.
+          - Conta as linhas com len(list(csv.DictReader(...))).
+        solution: |
+          import csv, hashlib, random
+          caminho = "dados/inquerito_habitacao.csv"
+
+          def amostra(dados, n, semente):
+              return random.Random(semente).sample(dados, n)
+
+          conteudo = open(caminho, encoding="utf-8").read()
+          with open(caminho, encoding="utf-8") as f:
+              n_linhas = len(list(csv.DictReader(f)))
+          proveniencia = {
+              "ficheiro": "inquerito_habitacao.csv",
+              "sha256": hashlib.sha256(conteudo.encode("utf-8")).hexdigest(),
+              "linhas": n_linhas,
+          }
+          print(proveniencia)
+          print(amostra(list(range(1, 61)), 5, 42))
+      - id: quiz-semente
+        type: quiz
+        question: Um modelo de tópicos dá resultados diferentes cada vez que é corrido. O que fazer para a análise ser reprodutível?
+        options:
+          - text: Fixar a semente aleatória, registá-la e reportar se os tópicos são estáveis com outras sementes.
+            correct: true
+            feedback: Exato — reprodutibilidade (mesma semente) e robustez (outras sementes) são ambas importantes.
+          - text: Correr até aparecerem os tópicos esperados e reportar esses.
+            feedback: Isso é escolher resultados à medida — o contrário de reprodutível.
+          - text: Não usar métodos com aleatoriedade.
+            feedback: Muitos métodos úteis são aleatórios; basta controlar a aleatoriedade.
+    reflection:
+      question: >
+        O que falta para que uma análise tua seja reprodutível por outra pessoa?
+        Qual seria o primeiro passo?
+`,"/content/courses/13-humanidades-publicas-criticas.yaml":`id: humanidades-publicas-criticas
+order: 13
+title: Humanidades Públicas, Participativas e Críticas
+subtitle: Investigar com e para públicos — participação, crítica, etnografia, jornalismo e narrativa
+description: >
+  Sete metodologias que levam a investigação para fora da academia e a
+  interrogam: humanidades públicas digitais, humanidades participativas,
+  produção colaborativa de dados (crowdsourcing), humanidades digitais críticas,
+  etnografia digital, jornalismo de dados e narrativa digital interativa. As
+  seis primeiras lições usam Python; a última usa JavaScript e HTML.
+level: Intermédio
+language: Python · JavaScript
+runtime: python
+hours: 7
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: humanidades-publicas-digitais
+    title: Humanidades públicas digitais
+    method: Digital Public Humanities (Humanidades Públicas Digitais)
+    duration: 30
+    skills: [metodo, texto]
+    question: >
+      O mesmo achado de investigação, escrito para uma revista científica e
+      para uma exposição online: como medir se o texto é acessível ao público?
+    intro: >
+      As humanidades públicas digitais comunicam e constroem conhecimento com
+      públicos não académicos: exposições virtuais, podcasts, arquivos
+      comunitários, redes sociais. Exigem atenção à linguagem, à acessibilidade e
+      ao retorno de quem participa.
+    learn:
+      - type: text
+        md: |
+          ## Medidas simples de legibilidade
+
+          Não substituem a leitura por pessoas reais, mas ajudam a rever um texto:
+
+          - **palavras por frase** (frases longas cansam);
+          - **percentagem de palavras longas** (aqui: 10 letras ou mais);
+          - **voz ativa** e exemplos concretos (estes, só uma leitura atenta deteta).
+
+          Boas práticas de acessibilidade web: texto alternativo nas imagens,
+          contraste suficiente, legendas nos vídeos, navegação por teclado.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          academico = ("A reconfiguração socioespacial decorrente da intensificação turística "
+                       "materializa-se na progressiva substituição da função residencial por "
+                       "atividades de alojamento temporário, com implicações significativas na "
+                       "composição sociodemográfica dos bairros históricos.")
+          publico = ("Os turistas trazem dinheiro ao bairro. Mas muitas casas passaram a ser "
+                     "alojamento local. Quem lá vivia teve de sair. O bairro mudou.")
+
+          for nome, t in [("académico", academico), ("público", publico)]:
+              frases = [f for f in re.split(r"[.!?]+", t) if f.strip()]
+              palavras = re.findall(r"\\w+(?:-\\w+)*", t)
+              longas = [p for p in palavras if len(p) >= 10]
+              print(f"{nome}: {len(palavras) / len(frases):.1f} palavras/frase, {len(longas) / len(palavras):.0%} palavras longas")
+      - type: callout
+        variant: ethics
+        title: Público não é audiência passiva
+        md: |
+          Projetos públicos devem prever como as pessoas respondem, corrigem e
+          contribuem — e como esse contributo é reconhecido e creditado.
+    experiment:
+      md: |
+        Reescreve o texto académico numa versão para o público e mede de novo.
+      code: |
+        import re
+        texto = "Escreve aqui a tua versão. Usa frases curtas. Explica os termos técnicos."
+        frases = [f for f in re.split(r"[.!?]+", texto) if f.strip()]
+        palavras = re.findall(r"\\w+(?:-\\w+)*", texto)
+        print(f"{len(palavras) / len(frases):.1f} palavras por frase")
+        print(f"{sum(len(p) >= 10 for p in palavras) / len(palavras):.0%} palavras longas")
+      suggestions:
+        - Mede o conto "A Cheia" (dados/conto_a_cheia.txt).
+    apply:
+      - id: funcao-legibilidade
+        type: code
+        title: Uma função de legibilidade
+        prompt: |
+          Escreve \`legibilidade(texto)\` que devolve um par
+          \`(palavras_por_frase, pct_longas)\`, ambos arredondados a 1 casa:
+
+          - frases: partes de \`re.split(r"[.!?]+", texto)\` que não estão vazias;
+          - palavras: \`re.findall(r"\\w+(?:-\\w+)*", texto)\`;
+          - \`pct_longas\`: percentagem de palavras com 10 ou mais letras.
+
+          Guarda em \`resultado_conto\` o resultado para o conto \`conto\`.
+        starter: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+        tests: |
+          import re as _re
+          def _leg(t):
+              fr = [f for f in _re.split(r"[.!?]+", t) if f.strip()]
+              pa = _re.findall(r"\\w+(?:-\\w+)*", t)
+              return round(len(pa) / len(fr), 1), round(sum(len(p) >= 10 for p in pa) / len(pa) * 100, 1)
+          assert legibilidade("O rio subiu. A casa ficou.") == (3.0, 0.0), f"Para 'O rio subiu. A casa ficou.' esperava (3.0, 0.0); obtive {legibilidade('O rio subiu. A casa ficou.')}."
+          assert legibilidade("Reabilitação habitacional.") == (2.0, 100.0)
+          assert resultado_conto == _leg(conto), f"Para o conto esperava {_leg(conto)}."
+        hints:
+          - "frases = [f for f in re.split(r'[.!?]+', texto) if f.strip()]"
+          - sum(len(p) >= 10 for p in palavras) conta as palavras longas.
+          - Devolve um tuplo (a, b) com return.
+        solution: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+          def legibilidade(texto):
+              frases = [f for f in re.split(r"[.!?]+", texto) if f.strip()]
+              palavras = re.findall(r"\\w+(?:-\\w+)*", texto)
+              ppf = round(len(palavras) / len(frases), 1)
+              longas = round(sum(len(p) >= 10 for p in palavras) / len(palavras) * 100, 1)
+              return ppf, longas
+
+          resultado_conto = legibilidade(conto)
+          print(resultado_conto)
+      - id: quiz-acessibilidade
+        type: quiz
+        question: Numa exposição virtual, qual destas práticas melhora mais a acessibilidade?
+        options:
+          - text: Descrever cada imagem com texto alternativo e legendar os vídeos.
+            correct: true
+            feedback: Exato — permite o acesso a pessoas cegas, surdas ou com ligações lentas.
+          - text: Usar animações automáticas em todas as páginas.
+            feedback: As animações podem dificultar o acesso e a leitura.
+          - text: Pôr todo o texto dentro de imagens para ficar mais bonito.
+            feedback: Texto em imagens não é lido por leitores de ecrã nem por motores de pesquisa.
+    reflection:
+      question: >
+        Para que público gostarias de comunicar a tua investigação? Que formato
+        digital escolherias e porquê?
+
+  # -------------------------------------------------------------------------
+  - id: humanidades-participativas
+    title: Humanidades participativas
+    method: Participatory Humanities (Humanidades Participativas)
+    duration: 30
+    skills: [metodo, dados]
+    question: >
+      Num projeto de memória com 40 participantes, quem participou — e quem
+      ficou de fora? Os participantes representam a comunidade?
+    intro: >
+      Nas humanidades participativas, as comunidades não são só objeto de
+      estudo: definem perguntas, recolhem fontes, interpretam e decidem como os
+      resultados são usados (co-criação, investigação-ação participativa). Avaliar
+      **quem participa** é parte do método.
+    learn:
+      - type: text
+        md: |
+          ## Comparar participantes com a população
+
+          \`dados/contribuicoes.csv\` tem os participantes de um projeto fictício de
+          memória (região, faixa etária, número de contribuições).
+
+          Para avaliar a representatividade, compara a distribuição dos
+          participantes com uma distribuição de **referência** (aqui, valores
+          ilustrativos para a população adulta).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+
+          referencia = {"18-34": 27, "35-54": 34, "55-74": 28, "75+": 11}   # % ilustrativas
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              part = list(csv.DictReader(f))
+          c = Counter(p["faixa_etaria"] for p in part)
+          pct = {k: round(c[k] / len(part) * 100, 1) for k in referencia}
+          print("Participantes:", pct)
+          print("Referência:   ", referencia)
+          grafico_barras({k: round(pct[k] - referencia[k], 1) for k in referencia},
+                         titulo="Diferença participantes − referência (pontos percentuais)", unidade="p.p.", ordenar=False)
+      - type: callout
+        variant: ethics
+        title: Participação justa
+        md: |
+          Quem tem tempo, internet e confiança para participar? Projetos
+          participativos devem compensar o tempo das pessoas, devolver resultados
+          e permitir que retirem os seus contributos.
+    experiment:
+      md: |
+        Faz a mesma comparação para as regiões. Que regiões estão sub-representadas?
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+            part = list(csv.DictReader(f))
+        print(Counter(p["regiao"] for p in part))
+      suggestions:
+        - Pesa pelo número de contribuições em vez de contar participantes.
+    apply:
+      - id: representatividade
+        type: code
+        title: Medir a representatividade
+        prompt: |
+          Calcula \`pct_participantes\`: dicionário \`{faixa etária: % de participantes}\`
+          (1 casa decimal) para as faixas de \`referencia\`. Depois guarda em
+          \`sub_representadas\` a lista (pela ordem de \`referencia\`) das faixas em
+          que a percentagem de participantes é **menor** do que a de referência.
+        starter: |
+          import csv
+          referencia = {"18-34": 27, "35-54": 34, "55-74": 28, "75+": 11}
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              part = list(csv.DictReader(f))
+
+        tests: |
+          from collections import Counter as _C
+          _c = _C(p["faixa_etaria"] for p in part)
+          _p = {k: round(_c[k] / len(part) * 100, 1) for k in referencia}
+          assert pct_participantes == _p, f"Esperava {_p}."
+          assert sub_representadas == [k for k in referencia if _p[k] < referencia[k]], f"Esperava {[k for k in referencia if _p[k] < referencia[k]]}."
+        hints:
+          - Counter(p["faixa_etaria"] for p in part) conta os participantes por faixa.
+          - Percorre as chaves de referencia para manter a ordem.
+        solution: |
+          import csv
+          from collections import Counter
+          referencia = {"18-34": 27, "35-54": 34, "55-74": 28, "75+": 11}
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              part = list(csv.DictReader(f))
+          c = Counter(p["faixa_etaria"] for p in part)
+          pct_participantes = {k: round(c[k] / len(part) * 100, 1) for k in referencia}
+          sub_representadas = [k for k in referencia if pct_participantes[k] < referencia[k]]
+          print(pct_participantes, sub_representadas)
+      - id: quiz-participacao
+        type: quiz
+        question: O que distingue um projeto participativo de um projeto que apenas recolhe dados junto do público?
+        options:
+          - text: A comunidade participa nas decisões — perguntas, interpretação e uso dos resultados.
+            correct: true
+            feedback: Exato — a participação vai além de fornecer dados.
+          - text: O número de participantes.
+            feedback: Um projeto com milhares de contribuidores pode não ser participativo nas decisões.
+          - text: O uso de uma plataforma online.
+            feedback: A plataforma é um meio; a participação está na partilha de decisões.
+    reflection:
+      question: >
+        Que comunidade estaria ligada à tua investigação? Em que decisões poderia
+        participar?
+
+  # -------------------------------------------------------------------------
+  - id: crowdsourcing
+    title: Produção colaborativa de dados
+    method: Crowdsourcing (Produção Colaborativa de Dados)
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Quatro voluntários transcreveram os mesmos registos de um recenseamento.
+      Como chegar a uma transcrição final fiável — e onde é preciso rever?
+    intro: >
+      Em projetos de crowdsourcing (Zooniverse, Transcribathon, FromThePage),
+      muitas pessoas transcrevem, identificam ou classificam fontes. A qualidade
+      obtém-se pela **redundância**: várias pessoas fazem a mesma tarefa e
+      combina-se o resultado, por exemplo por **voto maioritário**.
+    learn:
+      - type: text
+        md: |
+          ## Consenso e desigualdade de participação
+
+          \`dados/transcricoes_crowd.csv\` tem, para cada \`registo\` e \`campo\`, a
+          \`transcricao\` de 4 voluntários.
+
+          - **Consenso**: o valor mais votado.
+          - **Concordância**: proporção de voluntários que deram esse valor.
+          - Campos com concordância baixa vão para **revisão** especializada.
+
+          Em quase todos os projetos, poucos voluntários fazem a maior parte do
+          trabalho (distribuição de "cauda longa").
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter, defaultdict
+
+          votos = defaultdict(list)
+          with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+              for l in csv.DictReader(f):
+                  votos[(l["registo"], l["campo"])].append(l["transcricao"])
+          for chave, vals in votos.items():
+              valor, n = Counter(vals).most_common(1)[0]
+              print(f"{chave[0]} {chave[1]:<10} → {valor:<20} ({n}/{len(vals)})")
+      - type: code
+        runnable: true
+        caption: Quem faz o trabalho?
+        code: |
+          import csv
+          from humancode import grafico_barras
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              c = sorted((int(l["contribuicoes"]) for l in csv.DictReader(f)), reverse=True)
+          print(f"Os 4 participantes mais ativos fizeram {sum(c[:4]) / sum(c):.0%} das contribuições.")
+          grafico_barras({f"#{i + 1}": v for i, v in enumerate(c[:15])}, titulo="Contribuições dos 15 participantes mais ativos", unidade="contribuições", ordenar=False)
+      - type: callout
+        variant: ethics
+        title: Trabalho voluntário é trabalho
+        md: |
+          Reconhece os voluntários (créditos, agradecimentos, acesso aos
+          resultados), explica para que serve o trabalho e evita tarefas que
+          exponham dados sensíveis sem preparação.
+    experiment:
+      md: |
+        Normaliza acentos e maiúsculas antes de votar. O consenso melhora?
+      code: |
+        import csv, unicodedata
+        from collections import Counter, defaultdict
+        norm = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+        votos = defaultdict(list)
+        with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+            for l in csv.DictReader(f):
+                votos[(l["registo"], l["campo"])].append(norm(l["transcricao"]))
+        for k, v in votos.items():
+            print(k, Counter(v).most_common(1)[0])
+      suggestions:
+        - Que diferenças desaparecem com a normalização? Quais não deviam desaparecer?
+    apply:
+      - id: consenso-voto
+        type: code
+        title: Consenso por voto maioritário
+        prompt: |
+          Calcula \`consenso\`: dicionário \`{(registo, campo): valor mais votado}\`.
+          Guarda em \`por_rever\` a lista **ordenada** das chaves \`(registo, campo)\`
+          em que o valor mais votado tem **menos de 75%** dos votos.
+        starter: |
+          import csv
+          from collections import Counter, defaultdict
+          votos = defaultdict(list)
+          with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+              for l in csv.DictReader(f):
+                  votos[(l["registo"], l["campo"])].append(l["transcricao"])
+
+        tests: |
+          from collections import Counter as _C
+          _c = {k: _C(v).most_common(1)[0][0] for k, v in votos.items()}
+          _r = sorted(k for k, v in votos.items() if _C(v).most_common(1)[0][1] / len(v) < 0.75)
+          assert consenso == _c, "consenso deve ter o valor mais votado de cada (registo, campo)."
+          assert por_rever == _r, f"Esperava {_r}."
+          assert consenso[("REG-01", "nome")] == "Joaquina Rosa"
+        hints:
+          - Counter(valores).most_common(1)[0] devolve (valor, número de votos).
+          - A concordância é número de votos / len(valores).
+        solution: |
+          import csv
+          from collections import Counter, defaultdict
+          votos = defaultdict(list)
+          with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+              for l in csv.DictReader(f):
+                  votos[(l["registo"], l["campo"])].append(l["transcricao"])
+
+          consenso, por_rever = {}, []
+          for chave, vals in votos.items():
+              valor, n = Counter(vals).most_common(1)[0]
+              consenso[chave] = valor
+              if n / len(vals) < 0.75:
+                  por_rever.append(chave)
+          por_rever.sort()
+          print(consenso)
+          print("Rever:", por_rever)
+      - id: quiz-redundancia
+        type: quiz
+        question: Porque se pede a várias pessoas que transcrevam o mesmo registo?
+        options:
+          - text: Para combinar as respostas e identificar os casos difíceis, onde não há acordo.
+            correct: true
+            feedback: Exato — a redundância é o controlo de qualidade do crowdsourcing.
+          - text: Porque os voluntários não são de confiança.
+            feedback: Mesmo especialistas erram; a redundância mede a dificuldade.
+          - text: Para que o projeto pareça maior.
+            feedback: O objetivo é a qualidade dos dados.
+    reflection:
+      question: >
+        Que fontes da tua área poderiam ser transcritas ou classificadas com a
+        ajuda do público? Que tarefa darias aos voluntários?
+
+  # -------------------------------------------------------------------------
+  - id: humanidades-digitais-criticas
+    title: Humanidades digitais críticas
+    method: Critical Digital Humanities (Humanidades Digitais Críticas)
+    duration: 30
+    skills: [metodo, dados]
+    question: >
+      Num arquivo que digitalizou parte do seu acervo, que regiões e que autores
+      ficaram mais visíveis online — e o que isso faz às investigações futuras?
+    intro: >
+      As humanidades digitais críticas interrogam as próprias ferramentas e
+      infraestruturas digitais: quem as constrói, que pressupostos carregam, que
+      vozes amplificam ou silenciam. Os "silêncios do arquivo" (Michel-Rolph
+      Trouillot) multiplicam-se quando só uma parte é digitalizada.
+    learn:
+      - type: text
+        md: |
+          ## Medir o enviesamento da digitalização
+
+          \`dados/arquivo_digitalizado.csv\` (fictício) lista 200 documentos com
+          \`genero_autor\`, \`regiao\` e \`digitalizado\` (1/0).
+
+          Perguntas críticas:
+          - A **taxa de digitalização** é igual para todas as regiões?
+          - A proporção de autoras no arquivo digital é a mesma do arquivo físico?
+          - Quem decidiu o que digitalizar, e com que critérios?
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import defaultdict
+          from humancode import grafico_barras
+
+          with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+              docs = list(csv.DictReader(f))
+          por_regiao = defaultdict(list)
+          for d in docs:
+              por_regiao[d["regiao"]].append(int(d["digitalizado"]))
+          grafico_barras({r: round(sum(v) / len(v) * 100, 1) for r, v in por_regiao.items()},
+                         titulo="Taxa de digitalização por região", unidade="% dos documentos")
+          fis = sum(d["genero_autor"] == "F" for d in docs) / len(docs)
+          dig = [d for d in docs if d["digitalizado"] == "1"]
+          print(f"Autoras: {fis:.0%} no arquivo físico, {sum(d['genero_autor'] == 'F' for d in dig) / len(dig):.0%} no digital")
+      - type: callout
+        variant: ethics
+        title: O digital não é neutro
+        md: |
+          Um estudo de "leitura distante" sobre um arquivo digitalizado herda os
+          seus enviesamentos. Descreve a composição do corpus e compara-a, sempre
+          que possível, com o acervo completo.
+    experiment:
+      md: |
+        Cruza região e género: as autoras de regiões pouco digitalizadas ficam
+        duplamente invisíveis?
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+            docs = list(csv.DictReader(f))
+        total = Counter((d["regiao"], d["genero_autor"]) for d in docs)
+        dig = Counter((d["regiao"], d["genero_autor"]) for d in docs if d["digitalizado"] == "1")
+        for k in sorted(total):
+            print(k, f"{dig[k]}/{total[k]} digitalizados")
+      suggestions:
+        - Que política de digitalização proporias para corrigir o enviesamento?
+    apply:
+      - id: enviesamento-digitalizacao
+        type: code
+        title: Quantificar o enviesamento
+        prompt: |
+          Calcula \`taxa\`: dicionário \`{região: % de documentos digitalizados}\`
+          (1 casa decimal). Guarda em \`razao\` quantas vezes a taxa de **Lisboa**
+          é maior do que a do **Norte interior** (taxa de Lisboa ÷ taxa do Norte
+          interior, arredondada a 2 casas).
+        starter: |
+          import csv
+          with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+              docs = list(csv.DictReader(f))
+
+        tests: |
+          from collections import defaultdict as _dd
+          _g = _dd(list)
+          for d in docs:
+              _g[d["regiao"]].append(int(d["digitalizado"]))
+          _t = {r: round(sum(v) / len(v) * 100, 1) for r, v in _g.items()}
+          assert taxa == _t, f"Esperava {_t}."
+          assert abs(razao - round(_t["Lisboa"] / _t["Norte interior"], 2)) < 0.011, "razao = taxa de Lisboa / taxa do Norte interior."
+        hints:
+          - Agrupa os valores de "digitalizado" (como inteiros) por região.
+          - A taxa é a média desses valores × 100.
+        solution: |
+          import csv
+          from collections import defaultdict
+          with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+              docs = list(csv.DictReader(f))
+          grupos = defaultdict(list)
+          for d in docs:
+              grupos[d["regiao"]].append(int(d["digitalizado"]))
+          taxa = {r: round(sum(v) / len(v) * 100, 1) for r, v in grupos.items()}
+          razao = round(taxa["Lisboa"] / taxa["Norte interior"], 2)
+          print(taxa, razao)
+      - id: quiz-silencios
+        type: quiz
+        question: Um estudo conclui, a partir de um arquivo digitalizado, que "quase não havia escritoras no século XIX". Qual é a crítica mais pertinente?
+        options:
+          - text: O resultado pode refletir o que foi conservado e digitalizado, e não o que existiu.
+            correct: true
+            feedback: Exato — os silêncios do arquivo acumulam-se em cada etapa (produção, conservação, digitalização).
+          - text: Os dados digitais são sempre falsos.
+            feedback: Não são falsos; são parciais.
+          - text: Não há crítica possível; os números são objetivos.
+            feedback: Os números dependem de como o corpus foi constituído.
+    reflection:
+      question: >
+        Que ferramenta ou base de dados que usas poderia ter enviesamentos? Como
+        os investigarias?
+
+  # -------------------------------------------------------------------------
+  - id: etnografia-digital
+    title: Etnografia digital
+    method: Digital Ethnography (Etnografia Digital)
+    duration: 35
+    skills: [texto, metodo]
+    question: >
+      Num fórum de moradores sobre despejos, como se organiza a interação — e
+      como estudar essas conversas sem expor quem as escreveu?
+    intro: >
+      A etnografia digital estuda práticas e comunidades em ambientes online
+      (fóruns, redes sociais, jogos), combinando observação prolongada,
+      entrevistas e análise de traços digitais. A ética — consentimento,
+      anonimização, contexto — é central.
+    learn:
+      - type: text
+        md: |
+          ## Traços de interação
+
+          \`dados/forum_habitacao.csv\` (fictício) tem \`data\`, \`utilizador\` e \`texto\`.
+          As menções \`@nome\` mostram quem responde a quem.
+
+          O computador ajuda a mapear a interação; o sentido das conversas
+          continua a exigir leitura etnográfica e conhecimento do contexto.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+          from humancode import grafico_rede
+
+          with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+              posts = list(csv.DictReader(f))
+          print(len(posts), "mensagens de", len({p["utilizador"] for p in posts}), "utilizadores")
+          mencoes = Counter()
+          for p in posts:
+              for m in re.findall(r"@([\\w.]+)", p["texto"]):
+                  mencoes[(p["utilizador"], m)] += 1
+          grafico_rede([(a, b, n) for (a, b), n in mencoes.items()], titulo="Quem menciona quem", dirigida=True)
+      - type: callout
+        variant: ethics
+        title: Público não significa disponível
+        md: |
+          Uma mensagem publicada num fórum aberto pode ser pesquisável, mas quem a
+          escreveu não esperava vê-la citada num estudo. Pseudonimiza nomes, evita
+          citações literais pesquisáveis e, quando possível, pede consentimento.
+          Consulta as orientações da Association of Internet Researchers (AoIR).
+    experiment:
+      md: |
+        Quando é que o fórum está mais ativo? Conta mensagens por dia.
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+            print(Counter(p["data"][:10] for p in csv.DictReader(f)))
+      suggestions:
+        - Conta as mensagens por hora do dia.
+    apply:
+      - id: pseudonimizar
+        type: code
+        title: Pseudonimizar o corpus
+        prompt: |
+          Atribui a cada utilizador um pseudónimo \`P1\`, \`P2\`, … **pela ordem da
+          primeira mensagem** e guarda o mapa em \`pseudonimos\` (\`{utilizador: "P1", …}\`).
+          Depois cria \`anonimizados\`: lista de textos em que cada menção \`@utilizador\`
+          é substituída por \`@P…\` (usa o mesmo mapa).
+        starter: |
+          import csv, re
+          with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+              posts = list(csv.DictReader(f))
+
+        tests: |
+          _m = {}
+          for p in posts:
+              _m.setdefault(p["utilizador"], f"P{len(_m) + 1}")
+          assert pseudonimos == _m, f"Esperava {_m}."
+          assert len(anonimizados) == len(posts), "Deve haver um texto anonimizado por mensagem."
+          assert not any("@" + u in t for t in anonimizados for u in _m), "Ainda há menções com o nome original."
+          assert anonimizados[1].startswith("@P1"), "A segunda mensagem começa por mencionar o primeiro utilizador (@P1)."
+        hints:
+          - pseudonimos.setdefault(u, f"P{len(pseudonimos) + 1}") cria o pseudónimo só da primeira vez.
+          - "re.sub(r'@([\\\\w.]+)', lambda m: '@' + pseudonimos.get(m.group(1), 'P?'), texto)"
+        solution: |
+          import csv, re
+          with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+              posts = list(csv.DictReader(f))
+          pseudonimos = {}
+          for p in posts:
+              pseudonimos.setdefault(p["utilizador"], f"P{len(pseudonimos) + 1}")
+          anonimizados = [re.sub(r"@([\\w.]+)", lambda m: "@" + pseudonimos.get(m.group(1), "P?"), p["texto"]) for p in posts]
+          for t in anonimizados[:3]:
+              print(t)
+      - id: quiz-etnografia
+        type: quiz
+        question: Qual é a principal diferença entre etnografia digital e uma simples recolha automática de mensagens?
+        options:
+          - text: A etnografia implica envolvimento prolongado e interpretação do contexto e dos significados para os participantes.
+            correct: true
+            feedback: Exato — os dados recolhidos são o ponto de partida, não a conclusão.
+          - text: A etnografia digital não usa computadores.
+            feedback: Usa — mas não se reduz à recolha automática.
+          - text: Não há diferença.
+            feedback: A recolha automática sem contexto perde o essencial da etnografia.
+    reflection:
+      question: >
+        Que comunidade online poderias estudar? Que cuidados éticos tomarias
+        antes de começar?
+
+  # -------------------------------------------------------------------------
+  - id: jornalismo-dados
+    title: Jornalismo de dados
+    method: Data Journalism (Jornalismo de Dados)
+    duration: 30
+    skills: [dados, visualizacao]
+    question: >
+      Em que concelhos as rendas subiram mais desde 2015 — e onde pesam mais no
+      salário? Como transformar uma tabela numa notícia verificável?
+    intro: >
+      O jornalismo de dados usa métodos de análise para encontrar e verificar
+      histórias, e publica os dados e o código para que os leitores possam
+      confirmar. Combina rigor estatístico com escrita clara.
+    learn:
+      - type: text
+        md: |
+          ## Da tabela ao título
+
+          \`dados/rendas_concelhos.csv\` (fictício) tem \`renda_2015\`, \`renda_2023\` e
+          \`salario_mediano_2023\` para 10 concelhos.
+
+          - **Variação percentual** = (valor novo − valor antigo) ÷ valor antigo × 100.
+          - **Taxa de esforço** = renda ÷ salário × 100.
+
+          Antes de publicar: verificar a fonte, os cálculos (de preferência por
+          duas pessoas) e se a comparação é justa (mesmo tipo de casa, mesmos anos).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import tabela
+
+          with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          tabela([{"concelho": l["concelho"],
+                   "renda 2015 (€)": l["renda_2015"],
+                   "renda 2023 (€)": l["renda_2023"],
+                   "variação (%)": round((int(l["renda_2023"]) - int(l["renda_2015"])) / int(l["renda_2015"]) * 100, 1)}
+                  for l in linhas], titulo="Renda mediana (fictícia), 2015 e 2023")
+      - type: callout
+        variant: method
+        title: Publicar a metodologia
+        md: |
+          Boas redações de dados publicam uma nota de metodologia e os ficheiros
+          (por exemplo, no GitHub). Isso permite corrigir erros e reutilizar a
+          análise — é investigação reprodutível aplicada ao jornalismo.
+    experiment:
+      md: |
+        Desenha a taxa de esforço por concelho, ordenada.
+      code: |
+        import csv
+        from humancode import grafico_barras
+        with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+        grafico_barras({l["concelho"]: round(int(l["renda_2023"]) / int(l["salario_mediano_2023"]) * 100, 1) for l in linhas},
+                       titulo="Renda mediana em % do salário mediano (2023)", unidade="%")
+      suggestions:
+        - Escreve um título de notícia, com números, a partir do gráfico.
+    apply:
+      - id: variacao-esforco
+        type: code
+        title: Os números da notícia
+        prompt: |
+          Calcula, para cada concelho:
+
+          - \`variacao\`: \`{concelho: variação % da renda 2015→2023}\` (1 casa decimal);
+          - \`esforco\`: \`{concelho: renda_2023 ÷ salário mediano × 100}\` (1 casa decimal).
+
+          Guarda em \`maior_subida\` o concelho com maior variação e em \`titulo\` uma
+          frase que contenha esse concelho e o valor da variação seguido de \`%\`.
+        starter: |
+          import csv
+          with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+        tests: |
+          _v = {l["concelho"]: round((int(l["renda_2023"]) - int(l["renda_2015"])) / int(l["renda_2015"]) * 100, 1) for l in linhas}
+          _e = {l["concelho"]: round(int(l["renda_2023"]) / int(l["salario_mediano_2023"]) * 100, 1) for l in linhas}
+          assert variacao == _v, "variacao não está certa. Usa (novo - antigo) / antigo * 100."
+          assert esforco == _e, "esforco não está certo. Usa renda_2023 / salario_mediano_2023 * 100."
+          _m = max(_v, key=_v.get)
+          assert maior_subida == _m, f"A maior subida é em {_m}."
+          assert _m in titulo and f"{_v[_m]}%" in titulo, f"O título deve conter '{_m}' e '{_v[_m]}%'."
+        hints:
+          - Converte os valores com int().
+          - max(variacao, key=variacao.get)
+          - 'titulo = f"Rendas em {maior_subida} subiram {variacao[maior_subida]}% desde 2015"'
+        solution: |
+          import csv
+          with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          variacao = {l["concelho"]: round((int(l["renda_2023"]) - int(l["renda_2015"])) / int(l["renda_2015"]) * 100, 1) for l in linhas}
+          esforco = {l["concelho"]: round(int(l["renda_2023"]) / int(l["salario_mediano_2023"]) * 100, 1) for l in linhas}
+          maior_subida = max(variacao, key=variacao.get)
+          titulo = f"Rendas em {maior_subida} subiram {variacao[maior_subida]}% desde 2015"
+          print(titulo)
+      - id: quiz-verificacao
+        type: quiz
+        question: Antes de publicar "as rendas duplicaram em Lisboa", o que deve uma jornalista de dados verificar?
+        options:
+          - text: A fonte, o cálculo, se os anos e o tipo de habitação são comparáveis, e se "duplicaram" é exato.
+            correct: true
+            feedback: Exato — cada palavra do título deve corresponder aos números.
+          - text: Apenas se o gráfico é bonito.
+            feedback: A verificação vem antes da apresentação.
+          - text: Se outros jornais já publicaram o mesmo.
+            feedback: Isso não substitui a verificação própria.
+    reflection:
+      question: >
+        Que dado público da tua área poderia dar origem a uma notícia? Como a
+        verificarias?
+
+  # -------------------------------------------------------------------------
+  - id: narrativa-interativa
+    title: Narrativa digital interativa
+    method: Interactive Storytelling (Narrativa Digital Interativa)
+    duration: 35
+    skills: [web, visualizacao]
+    runtime: javascript
+    question: >
+      Como contar a história da Casa-Museu Sarmento numa página em que o leitor
+      escolhe o que abrir e quando — sem perder o fio narrativo?
+    intro: >
+      A narrativa digital interativa combina texto, imagem, dados e escolha do
+      leitor: cronologias, *scrollytelling*, mapas narrativos, ficção interativa.
+      Construímos uma cronologia com secções que o leitor abre, usando HTML
+      gerado com JavaScript.
+    learn:
+      - type: text
+        md: |
+          ## Estrutura narrativa + interação
+
+          - **Estrutura**: começo, desenvolvimento, desfecho — mesmo quando o leitor escolhe a ordem.
+          - **Interação**: o elemento HTML \`<details>\`/\`<summary>\` abre e fecha uma
+            secção sem precisar de scripts (e é acessível por teclado).
+          - **Dados**: \`dados.json("cronologia.json")\` tem os acontecimentos.
+      - type: code
+        runnable: true
+        code: |
+          const { eventos } = dados.json("cronologia.json");
+          const secoes = eventos.map((e) =>
+            \`<details><summary><strong>\${e.ano}</strong> — \${e.titulo}</summary><p>\${e.texto}</p></details>\`
+          ).join("\\n");
+          html(\`
+            <style>
+              body { font-family: Georgia, serif; max-width: 560px; margin: 0 auto; }
+              details { border-left: 4px solid #1530e8; margin: 10px 0; padding: 6px 12px; }
+              summary { cursor: pointer; }
+            </style>
+            <h2>A casa que sobreviveu à cheia</h2>
+            <p>Abre cada momento da história.</p>
+            \${secoes}
+          \`, "Cronologia interativa");
+      - type: callout
+        variant: tip
+        title: Ferramentas
+        md: |
+          Para projetos maiores: TimelineJS e StoryMapJS (Knight Lab), Twine
+          (ficção interativa), Scrollama (*scrollytelling*). Todas partem da mesma
+          ideia — dados estruturados + uma forma narrativa.
+    experiment:
+      md: |
+        Acrescenta uma escolha ao leitor: dois caminhos possíveis no fim da história.
+      code: |
+        html(\`
+          <p>A câmara quer demolir o bairro. O que faz a Maria da Luz?</p>
+          <details><summary>Vai à reunião</summary><p>Leva a fotografia da linha escura na parede…</p></details>
+          <details><summary>Fica em casa</summary><p>Mas desta vez não fica em silêncio…</p></details>
+        \`, "Uma escolha");
+      suggestions:
+        - Aninha um details dentro de outro para criar ramificações.
+    apply:
+      - id: cronologia-details
+        type: code
+        title: Gerar a cronologia
+        prompt: |
+          Cria \`pagina\`: uma string HTML com um \`<h2>\` de título e **um
+          \`<details>\` por evento** de \`cronologia.json\`, cada um com um
+          \`<summary>\` no formato \`ano — título\` e um \`<p>\` com o texto.
+          Mostra-a com \`html(pagina)\`.
+        starter: |
+          const { eventos } = dados.json("cronologia.json");
+
+        tests: |
+          const n = dados.json("cronologia.json").eventos.length;
+          assert(typeof pagina === "string", "pagina deve ser uma string com HTML.");
+          assert((pagina.match(/<details>/g) || []).length === n, \`Esperava \${n} elementos <details>; encontrei \${(pagina.match(/<details>/g) || []).length}.\`);
+          assert((pagina.match(/<summary>/g) || []).length === n, "Cada <details> precisa de um <summary>.");
+          assert(pagina.includes("<h2>"), "Falta um título <h2>.");
+          assert(pagina.includes("1909 — A cheia"), "O summary deve seguir o formato 'ano — título' (ex. '1909 — A cheia').");
+          assert(__graficos__.some((g) => g.kind === "html"), "Mostra a página com html(pagina).");
+        hints:
+          - eventos.map((e) => \`<details><summary>\${e.ano} — \${e.titulo}</summary><p>\${e.texto}</p></details>\`)
+          - Junta tudo com .join("") e acrescenta o <h2> no início.
+        solution: |
+          const { eventos } = dados.json("cronologia.json");
+          const pagina = "<h2>Casa-Museu Sarmento: uma cronologia</h2>" +
+            eventos.map((e) => \`<details><summary>\${e.ano} — \${e.titulo}</summary><p>\${e.texto}</p></details>\`).join("");
+          html(pagina, "Cronologia");
+      - id: quiz-narrativa
+        type: quiz
+        question: Numa narrativa interativa, o que deve ser garantido mesmo quando o leitor escolhe a ordem?
+        options:
+          - text: Que cada parte faz sentido sozinha e que o conjunto mantém uma estrutura e um argumento.
+            correct: true
+            feedback: Exato — interatividade sem estrutura deixa o leitor perdido.
+          - text: Que o leitor vê todas as secções pela ordem cronológica.
+            feedback: A ordem pode variar; a coerência não.
+          - text: Que há o máximo de animações possível.
+            feedback: Animações não substituem uma boa estrutura narrativa.
+    reflection:
+      question: >
+        Que história da tua investigação contarias de forma interativa? Que
+        escolhas darias ao leitor?
 `})),uh=ch(Object.assign({"/content/projects/01-inquerito-habitacao.yaml":`id: inquerito-habitacao
 order: 1
 status: available
@@ -5532,13 +11643,14 @@ paths:
     language: Python · SQL · TEI · JavaScript
     modules:
       - Introdução às Humanidades Digitais
-      - Corpora e análise computacional de textos
-      - Text mining e linguística de corpus
-      - Análise de redes sociais
-      - Digitalização e organização de arquivos (ver percurso 4)
-      - Edição digital de texto (ver percurso 7)
-      - Cartografia e sistemas de informação geográfica
-      - Narrativas digitais e storytelling (ver percurso 8)
+      - Corpora, text mining e leitura distante (ver percurso 10)
+      - OCR, HTR e análise de imagem (ver percurso 11)
+      - História quantitativa e modelação (ver percurso 12)
+      - Análise de redes sociais (ver percurso 13)
+      - Cartografia e SIG histórico (ver percurso 14)
+      - Edição digital, TEI e dados ligados (ver percursos 7 e 15)
+      - Arquivos, preservação e curadoria (ver percursos 4 e 16)
+      - Humanidades públicas e narrativas digitais (ver percursos 8 e 17)
 
   - id: ia-metodos-computacionais
     number: 6
@@ -5546,7 +11658,7 @@ paths:
     summary: Usar IA como instrumento de investigação — com validação, transparência e sentido crítico.
     language: Python
     modules:
-      - Como funcionam os modelos de IA?
+      - Como funcionam os modelos de IA? (aprendizagem automática e profunda — ver percurso 12)
       - Utilizar IA como assistente de programação
       - Automatização de tarefas de investigação
       - Classificação e análise de textos
@@ -5593,6 +11705,111 @@ paths:
       - Gestão de projetos em Humanidades Digitais
       - Direitos de propriedade intelectual e licenças abertas
 
+  # --- Metodologias das Humanidades Digitais (um curso por família de métodos) ---
+  - id: texto-leitura-computacional
+    number: 10
+    title: "Texto, Linguagem e Leitura Computacional"
+    course: texto-leitura-computacional
+    summary: "Ler muitos textos e ler melhor um texto: mineração de texto, PLN, tópicos, sentimentos, leitura distante e aprofundada."
+    modules:
+      - "Text Mining (Mineração de Texto)"
+      - "Natural Language Processing (Processamento de Linguagem Natural)"
+      - "Topic Modeling (Modelação de Tópicos)"
+      - "Sentiment Analysis (Análise de Sentimentos)"
+      - "Content Analysis (Análise de Conteúdo)"
+      - "Distant Reading (Leitura Distante)"
+      - "Close Reading (Leitura Aprofundada)"
+      - "Digital Hermeneutics (Hermenêutica Digital)"
+
+  - id: imagem-reconhecimento
+    number: 11
+    title: "Imagem, Reconhecimento e Análise Cultural"
+    course: imagem-reconhecimento
+    summary: "Como os computadores leem documentos e imagens: OCR, HTR, visão computacional e análise visual de coleções."
+    modules:
+      - "Optical Character Recognition – OCR"
+      - "Handwritten Text Recognition – HTR"
+      - "Computer Vision (Visão Computacional)"
+      - "Image Analysis (Análise Computacional de Imagens)"
+      - "Cultural Analytics (Análise Computacional da Cultura)"
+      - "Multimodal Analysis (Análise Multimodal)"
+
+  - id: historia-quantitativa-modelacao
+    number: 12
+    title: "História Quantitativa, Estatística e Modelação"
+    course: historia-quantitativa-modelacao
+    summary: "Séries históricas, estatística, simulações e aprendizagem automática para estudar o passado e o social."
+    modules:
+      - "Quantitative History (História Quantitativa)"
+      - "Statistical Analysis (Análise Estatística)"
+      - "Time Series Analysis (Análise de Séries Temporais)"
+      - "Computational Modeling (Modelação Computacional)"
+      - "Agent-Based Modeling (Modelação Baseada em Agentes)"
+      - "Machine Learning (Aprendizagem Automática)"
+      - "Deep Learning (Aprendizagem Profunda)"
+
+  - id: redes-visualizacao
+    number: 13
+    title: "Redes e Visualização"
+    course: redes-visualizacao
+    summary: "Relações e estruturas: redes de correspondência e associações, e gráficos que comunicam com honestidade."
+    modules:
+      - "Network Analysis (Análise de Redes)"
+      - "Social Network Analysis (Análise de Redes Sociais)"
+      - "Data Visualization (Visualização de Dados)"
+      - "Information Visualization (Visualização de Informação)"
+
+  - id: humanidades-espaciais
+    number: 14
+    title: "Humanidades Espaciais e Cartografia Digital"
+    course: humanidades-espaciais
+    summary: "Lugares, mapas antigos e distâncias: SIG histórico, georreferenciação e cartografia digital."
+    modules:
+      - "Spatial Humanities (Humanidades Espaciais)"
+      - "Historical GIS (Sistemas de Informação Geográfica Históricos)"
+      - "Spatial Analysis (Análise Espacial)"
+      - "Georeferencing (Georreferenciação)"
+      - "Digital Mapping (Cartografia Digital)"
+
+  - id: edicao-conhecimento
+    number: 15
+    title: "Edição Crítica, TEI e Representação do Conhecimento"
+    course: edicao-conhecimento
+    summary: "Do texto com variantes ao grafo de conhecimento: edição crítica, TEI, ontologias, web semântica e dados abertos ligados."
+    modules:
+      - "Digital Scholarly Editing (Edição Crítica Digital)"
+      - "TEI-XML Encoding (Codificação e Estruturação de Textos)"
+      - "Knowledge Representation (Representação do Conhecimento)"
+      - "Ontology Engineering (Engenharia de Ontologias)"
+      - "Knowledge Graphs (Grafos de Conhecimento)"
+      - "Semantic Web (Web Semântica)"
+      - "Linked Open Data (Dados Abertos Ligados)"
+
+  - id: arquivos-preservacao-curadoria
+    number: 16
+    title: "Arquivística Digital, Preservação e Curadoria"
+    course: arquivos-preservacao-curadoria
+    summary: "Descrever, preservar, limpar e reproduzir: para que fontes e dados durem e possam ser verificados."
+    modules:
+      - "Digital Archiving (Arquivística Digital)"
+      - "Digital Preservation (Preservação Digital)"
+      - "Data Curation (Curadoria de Dados)"
+      - "Reproducible Research (Investigação Reprodutível)"
+
+  - id: humanidades-publicas-criticas
+    number: 17
+    title: "Humanidades Públicas, Participativas e Críticas"
+    course: humanidades-publicas-criticas
+    summary: "Investigar com e para públicos: participação, crowdsourcing, crítica, etnografia digital, jornalismo de dados e narrativa."
+    modules:
+      - "Digital Public Humanities (Humanidades Públicas Digitais)"
+      - "Participatory Humanities (Humanidades Participativas)"
+      - "Crowdsourcing (Produção Colaborativa de Dados)"
+      - "Critical Digital Humanities (Humanidades Digitais Críticas)"
+      - "Digital Ethnography (Etnografia Digital)"
+      - "Data Journalism (Jornalismo de Dados)"
+      - "Interactive Storytelling (Narrativa Digital Interativa)"
+
 research_questions:
   - Como analisar 500 respostas abertas a um inquérito?
   - Como identificar os temas mais frequentes em entrevistas?
@@ -5602,6 +11819,10 @@ research_questions:
   - Como organizar e pesquisar um arquivo histórico?
   - Como analisar discursos políticos ao longo do tempo?
   - Como transformar dados de um inquérito numa visualização interativa?
+  - Como descobrir os grandes temas de milhares de notícias sem as ler todas?
+  - Como transformar um mapa antigo em coordenadas?
+  - Como avaliar a qualidade de uma transcrição automática de manuscritos?
+  - Como publicar os dados de um arquivo como dados abertos ligados?
 `,"/content/challenges.yaml":`# Desafios curtos. O desafio diário roda por dia do ano; o semanal por semana.
 daily:
   - id: d-iniciais

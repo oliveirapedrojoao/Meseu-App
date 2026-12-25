@@ -1,0 +1,947 @@
+id: historia-quantitativa-modelacao
+order: 8
+title: História Quantitativa, Estatística e Modelação
+subtitle: Séries históricas, simulações e aprendizagem automática — contar, medir e modelar o passado e o social
+description: >
+  Sete metodologias quantitativas e computacionais: história quantitativa,
+  análise estatística, análise de séries temporais, modelação computacional,
+  modelação baseada em agentes, aprendizagem automática e aprendizagem profunda.
+  Trabalhamos com registos paroquiais fictícios de 1700–1850, uma epidemia
+  simulada, uma cidade de agentes e o corpus de imprensa.
+level: Intermédio
+language: Python
+runtime: python
+hours: 8
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: historia-quantitativa
+    title: História quantitativa
+    method: Quantitative History (História Quantitativa)
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Nos livros de uma paróquia entre 1700 e 1850, em que anos morreu mais gente
+      do que nasceu — e coincidem com fomes, guerras ou epidemias conhecidas?
+    intro: >
+      A história quantitativa (demografia histórica, história económica, história
+      serial) transforma fontes repetitivas — registos paroquiais, preços,
+      impostos — em séries numéricas que mostram estruturas e conjunturas.
+    learn:
+      - type: text
+        md: |
+          ## Da fonte à série
+
+          `dados/registos_paroquiais.csv` tem, por ano: `batismos`, `casamentos`,
+          `obitos` e `preco_trigo` (réis por alqueire, fictício).
+
+          - **Saldo natural** = batismos − óbitos.
+          - **Crise de mortalidade**: ano em que os óbitos ultrapassam muito a
+            média dos anos à volta (aqui: mais de 1,5 × a média dos 10 anos anteriores).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_linhas
+
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+
+          grafico_linhas({"batismos": {a["ano"]: a["batismos"] for a in anos},
+                          "óbitos": {a["ano"]: a["obitos"] for a in anos}},
+                         titulo="Batismos e óbitos por ano", unidade="registos")
+
+          for i in range(10, len(anos)):
+              media = sum(a["obitos"] for a in anos[i - 10:i]) / 10
+              if anos[i]["obitos"] > 1.5 * media:
+                  print(f"{anos[i]['ano']}: {anos[i]['obitos']} óbitos (média anterior {media:.0f})")
+      - type: callout
+        variant: method
+        title: A fonte tem lacunas
+        md: |
+          Os registos paroquiais sub-registam crianças que morriam antes do
+          batismo, mudam com o pároco e podem ter anos perdidos. Antes de calcular,
+          faz a **crítica da fonte**: o que ficou registado, por quem e porquê?
+    experiment:
+      md: |
+        Relaciona os preços do trigo com os óbitos. Os anos caros são anos de morte?
+      code: |
+        import csv
+        from humancode import grafico_pontos
+        with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+            anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+        grafico_pontos([(a["preco_trigo"], a["obitos"], str(a["ano"])) for a in anos],
+                       titulo="Preço do trigo × óbitos (1700–1850)", eixo_x="preço do trigo", eixo_y="óbitos")
+      suggestions:
+        - Faz o mesmo com os casamentos. Adiam-se casamentos em anos de crise?
+    apply:
+      - id: saldo-natural
+        type: code
+        title: Anos de saldo negativo
+        prompt: |
+          Cria `saldo`, um dicionário `{ano: batismos - obitos}`, e `anos_negativos`,
+          a lista (por ordem cronológica) dos anos com saldo **negativo**.
+        starter: |
+          import csv
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+
+        tests: |
+          _s = {a["ano"]: a["batismos"] - a["obitos"] for a in anos}
+          assert saldo == _s, "saldo deve ter batismos - óbitos para cada ano."
+          assert anos_negativos == sorted(a for a, v in _s.items() if v < 0), f"Esperava {sorted(a for a, v in _s.items() if v < 0)}."
+          assert 1755 in anos_negativos and 1810 in anos_negativos
+        hints:
+          - "Uma dict comprehension: {a['ano']: ... for a in anos}"
+          - Filtra os anos com valor < 0 e ordena com sorted().
+        solution: |
+          import csv
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+          saldo = {a["ano"]: a["batismos"] - a["obitos"] for a in anos}
+          anos_negativos = sorted(ano for ano, v in saldo.items() if v < 0)
+          print(anos_negativos)
+      - id: quiz-fonte-serial
+        type: quiz
+        question: Em 1810 o número de batismos cai para metade. Antes de falar numa quebra de natalidade, o que verificas?
+        options:
+          - text: Se houve perda de registos, mudança de pároco ou fuga da população (as invasões francesas são de 1809–1811).
+            correct: true
+            feedback: Exato — a crítica da fonte vem antes da interpretação demográfica.
+          - text: Nada; os números falam por si.
+            feedback: Uma série histórica é sempre mediada pela forma como foi produzida.
+          - text: Se o gráfico usa a cor certa.
+            feedback: A apresentação vem depois da crítica da fonte.
+    reflection:
+      question: >
+        Que fonte serial da tua área (registos, inventários, matrículas, atas)
+        poderia ser transformada numa série? Que lacunas terias de declarar?
+
+  # -------------------------------------------------------------------------
+  - id: analise-estatistica
+    title: Análise estatística
+    method: Statistical Analysis (Análise Estatística)
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Os anos de trigo caro são também anos de mais óbitos? Quão forte é essa
+      relação — e o que não podemos concluir dela?
+    intro: >
+      A análise estatística descreve dados (média, desvio-padrão), mede relações
+      (correlação, regressão) e avalia se um padrão podia ter surgido por acaso.
+      O módulo `statistics` do Python cobre o essencial.
+    learn:
+      - type: text
+        md: |
+          ## Medidas essenciais
+
+          | Medida | Função | Pergunta |
+          |---|---|---|
+          | média | `statistics.mean` | valor típico |
+          | mediana | `statistics.median` | valor central, robusto a extremos |
+          | desvio-padrão | `statistics.stdev` | dispersão |
+          | correlação de Pearson | `statistics.correlation` | relação linear (−1 a 1) |
+          | regressão linear | `statistics.linear_regression` | quanto muda *y* quando *x* sobe 1 |
+      - type: code
+        runnable: true
+        code: |
+          import csv, statistics as st
+
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+          obitos = [a["obitos"] for a in anos]
+          preco = [a["preco_trigo"] for a in anos]
+
+          print("Óbitos — média:", round(st.mean(obitos), 1), "| mediana:", st.median(obitos), "| desvio-padrão:", round(st.stdev(obitos), 1))
+          r = st.correlation(preco, obitos)
+          print("Correlação preço × óbitos:", round(r, 2))
+          reg = st.linear_regression(preco, obitos)
+          print(f"Cada 100 réis a mais ↔ {reg.slope * 100:.1f} óbitos a mais (em média)")
+      - type: callout
+        variant: method
+        title: Correlação não é causalidade
+        md: |
+          Preço e óbitos podem subir juntos porque ambos respondem a uma terceira
+          causa (más colheitas, guerra) — ou porque a população cresce no período.
+          A estatística mede associações; a explicação exige teoria e fontes.
+    experiment:
+      md: |
+        Retira a tendência: compara apenas anos vizinhos (variação de um ano para
+        o seguinte). A correlação mantém-se?
+      code: |
+        import csv, statistics as st
+        with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+            anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+        dp = [b["preco_trigo"] - a["preco_trigo"] for a, b in zip(anos, anos[1:])]
+        do = [b["obitos"] - a["obitos"] for a, b in zip(anos, anos[1:])]
+        print("Correlação das variações anuais:", round(st.correlation(dp, do), 2))
+      suggestions:
+        - Calcula a correlação entre preço e casamentos.
+    apply:
+      - id: correlacao-casamentos
+        type: code
+        title: Preço e casamentos
+        prompt: |
+          Calcula `r_casamentos`, a correlação de Pearson entre `preco_trigo` e
+          `casamentos`, arredondada a 2 casas. Guarda em `sentido` a string
+          `"negativa"` se `r_casamentos < 0`, ou `"positiva"` caso contrário.
+        starter: |
+          import csv, statistics as st
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+
+        tests: |
+          import statistics as _st
+          _r = round(_st.correlation([a["preco_trigo"] for a in anos], [a["casamentos"] for a in anos]), 2)
+          assert abs(r_casamentos - _r) < 0.006, f"A correlação deveria ser {_r}."
+          assert sentido == ("negativa" if _r < 0 else "positiva"), "sentido deve corresponder ao sinal da correlação."
+        hints:
+          - Cria as duas listas com list comprehensions.
+          - st.correlation(x, y) calcula o r de Pearson.
+        solution: |
+          import csv, statistics as st
+          with open("dados/registos_paroquiais.csv", encoding="utf-8") as f:
+              anos = [{k: int(v) for k, v in l.items()} for l in csv.DictReader(f)]
+          r_casamentos = round(st.correlation([a["preco_trigo"] for a in anos], [a["casamentos"] for a in anos]), 2)
+          sentido = "negativa" if r_casamentos < 0 else "positiva"
+          print(r_casamentos, sentido)
+      - id: quiz-mediana
+        type: quiz
+        question: Num ano de crise, os óbitos triplicam. Que medida do "valor típico" é menos afetada por esse ano?
+        options:
+          - text: A mediana.
+            correct: true
+            feedback: Certo — a mediana só depende da posição central, não dos valores extremos.
+          - text: A média.
+            feedback: A média é puxada pelos valores extremos.
+          - text: O máximo.
+            feedback: O máximo é precisamente o ano de crise.
+    reflection:
+      question: >
+        Que relação entre duas variáveis da tua área gostarias de medir? Que
+        terceira variável poderia explicar ambas?
+
+  # -------------------------------------------------------------------------
+  - id: series-temporais
+    title: Análise de séries temporais
+    method: Time Series Analysis (Análise de Séries Temporais)
+    duration: 35
+    skills: [dados, visualizacao]
+    question: >
+      Nos óbitos mensais de 1800 a 1809, o que é tendência, o que é estação do
+      ano e o que é acontecimento excecional?
+    intro: >
+      Uma série temporal é uma sequência de valores ordenados no tempo. A sua
+      análise separa três componentes: **tendência** (evolução de longo prazo),
+      **sazonalidade** (padrão que se repete) e **resíduo** (o inesperado).
+    learn:
+      - type: text
+        md: |
+          ## Média móvel e perfil sazonal
+
+          - A **média móvel de 12 meses** alisa a sazonalidade e revela a tendência.
+          - O **perfil sazonal** é a média de cada mês do ano ao longo de todos os anos.
+          - Os **resíduos** grandes (valor observado muito acima do esperado)
+            assinalam acontecimentos.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_linhas
+
+          with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+              serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+          valores = [v for _, _, v in serie]
+          t = list(range(1, len(valores) + 1))
+          movel = {i + 1: round(sum(valores[i - 11:i + 1]) / 12, 1) for i in range(11, len(valores))}
+          grafico_linhas({"observado": dict(zip(t, valores)), "média móvel (12 meses)": movel},
+                         titulo="Óbitos mensais, 1800–1809 (mês 1 = jan. 1800)", unidade="óbitos")
+      - type: callout
+        variant: tip
+        title: Ferramentas
+        md: |
+          Em projetos reais, *pandas* (`rolling`, `resample`) e *statsmodels*
+          (`seasonal_decompose`) fazem isto em poucas linhas. Perceber o cálculo à
+          mão ajuda a escolher os parâmetros.
+    experiment:
+      md: |
+        Procura os meses com valores muito acima da média móvel (resíduos).
+      code: |
+        import csv
+        with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+            serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+        valores = [v for _, _, v in serie]
+        for i in range(11, len(serie)):
+            media = sum(valores[i - 11:i + 1]) / 12
+            if valores[i] > 1.4 * media:
+                print(f"{serie[i][1]:02d}/{serie[i][0]}: {valores[i]} (média móvel {media:.1f})")
+      suggestions:
+        - Muda o fator 1.4 para 1.3. O que aparece?
+    apply:
+      - id: perfil-sazonal
+        type: code
+        title: O perfil sazonal
+        prompt: |
+          Calcula `perfil`: dicionário `{mês (1–12): média dos óbitos desse mês nos 10 anos}`,
+          arredondada a 1 casa. Guarda em `mes_pico` o mês com maior média.
+        starter: |
+          import csv
+          with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+              serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+
+        tests: |
+          _p = {m: round(sum(v for _, mm, v in serie if mm == m) / sum(1 for _, mm, _ in serie if mm == m), 1) for m in range(1, 13)}
+          assert set(perfil) == set(range(1, 13)), "perfil deve ter os 12 meses (números 1 a 12)."
+          for m in _p:
+              assert abs(perfil[m] - _p[m]) < 0.06, f"A média do mês {m} deveria ser {_p[m]}."
+          assert mes_pico == max(_p, key=_p.get), "mes_pico deve ser o mês com maior média."
+        hints:
+          - Agrupa os valores por mês com um defaultdict(list).
+          - Para cada mês, média = soma / número de anos.
+        solution: |
+          import csv
+          from collections import defaultdict
+          from humancode import grafico_barras
+          with open("dados/obitos_mensais.csv", encoding="utf-8") as f:
+              serie = [(int(l["ano"]), int(l["mes"]), int(l["obitos"])) for l in csv.DictReader(f)]
+          por_mes = defaultdict(list)
+          for _, mes, v in serie:
+              por_mes[mes].append(v)
+          perfil = {m: round(sum(v) / len(v), 1) for m, v in sorted(por_mes.items())}
+          mes_pico = max(perfil, key=perfil.get)
+          print(perfil, mes_pico)
+          grafico_barras({str(m): v for m, v in perfil.items()}, titulo="Perfil sazonal dos óbitos", unidade="óbitos/mês", ordenar=False)
+      - id: quiz-sazonalidade
+        type: quiz
+        question: Os óbitos de janeiro são sempre mais altos do que os de julho. Isto é…
+        options:
+          - text: Sazonalidade — um padrão que se repete todos os anos.
+            correct: true
+            feedback: Certo. Para comparar anos, compara-se janeiro com janeiro, ou usam-se séries dessazonalizadas.
+          - text: Uma tendência de longo prazo.
+            feedback: A tendência é a evolução de vários anos, não a diferença entre meses.
+          - text: Uma crise de mortalidade.
+            feedback: Uma crise é excecional; a sazonalidade é regular.
+    reflection:
+      question: >
+        Que fenómeno da tua área tem sazonalidade (calendário escolar, agrícola,
+        litúrgico, eleitoral)? Como a separarias da tendência?
+
+  # -------------------------------------------------------------------------
+  - id: modelacao-computacional
+    title: Modelação computacional
+    method: Computational Modeling (Modelação Computacional)
+    duration: 35
+    skills: [modelacao, logica]
+    question: >
+      Numa cidade de 10 000 habitantes, quando atingiria o pico uma epidemia —
+      e quanto o atrasaria reduzir os contactos?
+    intro: >
+      Um modelo computacional é uma representação simplificada de um sistema,
+      escrita como regras que o computador executa. Serve para explorar
+      cenários ("e se…?"), não para prever o futuro com certeza. O modelo SIR é
+      um clássico da epidemiologia histórica.
+    learn:
+      - type: text
+        md: |
+          ## O modelo SIR
+
+          A população divide-se em **S**uscetíveis, **I**nfetados e **R**ecuperados.
+          Em cada dia:
+
+          - novos infetados = β × S × I / N
+          - novos recuperados = γ × I
+
+          β (*beta*) é a taxa de contágio; γ (*gamma*) a taxa de recuperação
+          (1/γ = duração média da doença em dias).
+      - type: code
+        runnable: true
+        code: |
+          from humancode import grafico_linhas
+
+          def sir(N=10000, I0=1, beta=0.3, gamma=0.1, dias=160):
+              S, I, R = N - I0, I0, 0
+              hist = {"S": {}, "I": {}, "R": {}}
+              for d in range(dias):
+                  novos = beta * S * I / N
+                  recup = gamma * I
+                  S, I, R = S - novos, I + novos - recup, R + recup
+                  for k, v in zip("SIR", (S, I, R)):
+                      hist[k][d] = round(v)
+              return hist
+
+          h = sir()
+          pico = max(h["I"], key=h["I"].get)
+          print(f"Pico no dia {pico}, com {h['I'][pico]} pessoas infetadas ao mesmo tempo")
+          grafico_linhas({"Suscetíveis": h["S"], "Infetados": h["I"], "Recuperados": h["R"]},
+                         titulo="Modelo SIR (β = 0,3; γ = 0,1)", unidade="pessoas")
+      - type: callout
+        variant: method
+        title: Todos os modelos estão errados…
+        md: |
+          …mas alguns são úteis (George Box). Um modelo deve ser **explícito**
+          nos pressupostos (população homogénea, sem nascimentos, contactos ao
+          acaso) e **testado** contra dados históricos antes de servir de argumento.
+    experiment:
+      md: |
+        Compara cenários: reduz β (menos contactos) e vê o pico achatar-se e atrasar-se.
+      code: |
+        from humancode import grafico_linhas
+
+        def infetados(beta, gamma=0.1, N=10000, dias=200):
+            S, I = N - 1, 1
+            out = {}
+            for d in range(dias):
+                novos = beta * S * I / N
+                S, I = S - novos, I + novos - gamma * I
+                out[d] = round(I)
+            return out
+
+        grafico_linhas({f"β = {b}": infetados(b) for b in (0.3, 0.2, 0.15)},
+                       titulo="Infetados em três cenários", unidade="pessoas")
+      suggestions:
+        - Que valor de β faz a epidemia não arrancar? (Pista — β/γ < 1.)
+    apply:
+      - id: cenario-sir
+        type: code
+        title: Comparar dois cenários
+        prompt: |
+          Usa a função `sir` dada para dois cenários (β = 0.3 e β = 0.2, γ = 0.1).
+          Para cada um, encontra o **dia do pico** de infetados. Guarda
+          `pico_03`, `pico_02` e `atraso = pico_02 - pico_03`.
+        starter: |
+          def sir(beta, gamma=0.1, N=10000, I0=1, dias=200):
+              S, I, R = N - I0, I0, 0
+              infetados = {}
+              for d in range(dias):
+                  novos = beta * S * I / N
+                  recup = gamma * I
+                  S, I, R = S - novos, I + novos - recup, R + recup
+                  infetados[d] = I
+              return infetados
+
+        tests: |
+          _a, _b = sir(0.3), sir(0.2)
+          _pa, _pb = max(_a, key=_a.get), max(_b, key=_b.get)
+          assert pico_03 == _pa, f"O pico com β = 0.3 é no dia {_pa}."
+          assert pico_02 == _pb, f"O pico com β = 0.2 é no dia {_pb}."
+          assert atraso == _pb - _pa, "atraso = pico_02 - pico_03."
+        hints:
+          - i = sir(0.3) devolve um dicionário {dia: infetados}.
+          - max(i, key=i.get) devolve o dia com mais infetados.
+        solution: |
+          def sir(beta, gamma=0.1, N=10000, I0=1, dias=200):
+              S, I, R = N - I0, I0, 0
+              infetados = {}
+              for d in range(dias):
+                  novos = beta * S * I / N
+                  recup = gamma * I
+                  S, I, R = S - novos, I + novos - recup, R + recup
+                  infetados[d] = I
+              return infetados
+
+          a, b = sir(0.3), sir(0.2)
+          pico_03 = max(a, key=a.get)
+          pico_02 = max(b, key=b.get)
+          atraso = pico_02 - pico_03
+          print(pico_03, pico_02, atraso)
+      - id: quiz-modelo
+        type: quiz
+        question: Para que serve um modelo SIR numa investigação histórica sobre a peste de 1599?
+        options:
+          - text: Para testar se os padrões das fontes (ritmo das mortes, duração) são compatíveis com hipóteses de contágio.
+            correct: true
+            feedback: Exato — o modelo é um instrumento para pensar e confrontar hipóteses com as fontes.
+          - text: Para saber exatamente quantas pessoas morreram.
+            feedback: O modelo não substitui as fontes; depende de parâmetros que é preciso estimar.
+          - text: Para provar que a epidemia aconteceu.
+            feedback: A existência da epidemia prova-se com fontes, não com simulações.
+    reflection:
+      question: >
+        Que processo social ou histórico gostarias de modelar? Quais seriam as
+        regras mínimas do modelo e os pressupostos mais frágeis?
+
+  # -------------------------------------------------------------------------
+  - id: modelacao-agentes
+    title: Modelação baseada em agentes
+    method: Agent-Based Modeling (Modelação Baseada em Agentes)
+    duration: 40
+    skills: [modelacao, logica]
+    question: >
+      Se cada morador só quer que um terço dos vizinhos seja "como ele", que
+      cidade emerge ao fim de algumas rondas de mudanças de casa?
+    intro: >
+      Na modelação baseada em agentes, simulam-se indivíduos com regras simples e
+      observa-se o padrão coletivo que emerge. O modelo de segregação de Thomas
+      Schelling (1971) mostra que preferências moderadas podem gerar segregação
+      forte.
+    learn:
+      - type: text
+        md: |
+          ## O modelo de Schelling
+
+          - Uma grelha de casas: grupo A, grupo B ou casa vazia.
+          - Cada agente olha para os 8 vizinhos. Se a proporção de vizinhos do
+            seu grupo for menor do que o **limiar** (ex. 1/3), está insatisfeito.
+          - Os insatisfeitos mudam-se para uma casa vazia ao acaso.
+          - Repete-se até todos estarem satisfeitos (ou um número de rondas).
+
+          Medimos a **semelhança média**: a proporção média de vizinhos do mesmo grupo.
+      - type: code
+        runnable: true
+        code: |
+          import random
+          from humancode import mostrar_imagem, grafico_linhas
+
+          rnd = random.Random(3)
+          N, limiar = 20, 1 / 3
+          casas = ["A"] * 180 + ["B"] * 180 + ["."] * 40
+          rnd.shuffle(casas)
+          g = [casas[i * N:(i + 1) * N] for i in range(N)]
+
+          def vizinhos(g, r, c):
+              return [g[i][j] for i in range(r - 1, r + 2) for j in range(c - 1, c + 2)
+                      if (i, j) != (r, c) and 0 <= i < N and 0 <= j < N and g[i][j] != "."]
+
+          def semelhanca(g):
+              vals = []
+              for r in range(N):
+                  for c in range(N):
+                      if g[r][c] != ".":
+                          v = vizinhos(g, r, c)
+                          if v:
+                              vals.append(sum(x == g[r][c] for x in v) / len(v))
+              return sum(vals) / len(vals)
+
+          cor = {"A": 30, "B": 170, ".": 255}
+          mostrar_imagem([[cor[x] for x in fila] for fila in g], titulo="Ronda 0")
+          evolucao = {0: round(semelhanca(g), 3)}
+          for ronda in range(1, 9):
+              vazias = [(r, c) for r in range(N) for c in range(N) if g[r][c] == "."]
+              for r in range(N):
+                  for c in range(N):
+                      if g[r][c] != ".":
+                          v = vizinhos(g, r, c)
+                          if v and sum(x == g[r][c] for x in v) / len(v) < limiar:
+                              k = rnd.randrange(len(vazias))
+                              nr, nc = vazias[k]
+                              g[nr][nc], g[r][c] = g[r][c], "."
+                              vazias[k] = (r, c)
+              evolucao[ronda] = round(semelhanca(g), 3)
+          mostrar_imagem([[cor[x] for x in fila] for fila in g], titulo="Ronda 8")
+          grafico_linhas(evolucao, titulo="Semelhança média dos vizinhos", unidade="proporção")
+          print(evolucao)
+      - type: callout
+        variant: method
+        title: Emergência não é explicação completa
+        md: |
+          O modelo mostra que a segregação **pode** emergir sem racismo forte. Não
+          mostra que é assim que ela emerge numa cidade real — aí contam também o
+          mercado da habitação, as políticas públicas e a discriminação.
+    experiment:
+      md: |
+        Compara três limiares de tolerância. A segregação final cresce de forma
+        proporcional ao limiar?
+      code: |
+        import random
+        from humancode import grafico_linhas
+
+        def simular(limiar, rondas=8, N=20, semente=3):
+            rnd = random.Random(semente)
+            casas = ["A"] * 180 + ["B"] * 180 + ["."] * 40
+            rnd.shuffle(casas)
+            g = [casas[i * N:(i + 1) * N] for i in range(N)]
+            viz = lambda r, c: [g[i][j] for i in range(r - 1, r + 2) for j in range(c - 1, c + 2)
+                                if (i, j) != (r, c) and 0 <= i < N and 0 <= j < N and g[i][j] != "."]
+            def sem():
+                v = [sum(x == g[r][c] for x in viz(r, c)) / len(viz(r, c)) for r in range(N) for c in range(N) if g[r][c] != "." and viz(r, c)]
+                return round(sum(v) / len(v), 3)
+            hist = {0: sem()}
+            for k in range(1, rondas + 1):
+                vazias = [(r, c) for r in range(N) for c in range(N) if g[r][c] == "."]
+                for r in range(N):
+                    for c in range(N):
+                        v = viz(r, c) if g[r][c] != "." else []
+                        if v and sum(x == g[r][c] for x in v) / len(v) < limiar:
+                            i = rnd.randrange(len(vazias)); nr, nc = vazias[i]
+                            g[nr][nc], g[r][c] = g[r][c], "."; vazias[i] = (r, c)
+                hist[k] = sem()
+            return hist
+
+        grafico_linhas({f"limiar {l}": simular(l) for l in (0.2, 0.33, 0.5)},
+                       titulo="Semelhança média com diferentes limiares de tolerância", unidade="proporção")
+      suggestions:
+        - Acrescenta o limiar 0.6 à lista.
+        - Muda a semente (semente=3) para ver se o padrão se mantém.
+    apply:
+      - id: semelhanca-grelha
+        type: code
+        title: Medir a semelhança
+        prompt: |
+          Escreve `semelhanca(g)` para a pequena grelha `bairro`: para cada casa
+          ocupada com pelo menos um vizinho ocupado, calcula a proporção de
+          vizinhos (dos 8 à volta, dentro da grelha, sem contar casas vazias ".")
+          do mesmo grupo; devolve a **média** dessas proporções. Guarda em
+          `valor` o resultado para `bairro`, arredondado a 3 casas.
+        starter: |
+          bairro = [
+              list("AAB."),
+              list("AABB"),
+              list(".ABB"),
+          ]
+
+        tests: |
+          assert valor == 0.734, f"Para o bairro dado, a semelhança média é 0.734; obtiveste {valor}."
+          assert round(semelhanca([list("AB"), list("BA")]), 3) == 0.333, "Numa grelha AB/BA cada casa tem 1 igual em 3 vizinhos."
+        hints:
+          - Percorre linhas r e colunas c; ignora casas com ".".
+          - Os vizinhos são as casas (i, j) com i em r-1..r+1 e j em c-1..c+1, exceto (r, c), dentro dos limites.
+          - Calcula a proporção de iguais e guarda numa lista; no fim faz a média.
+        solution: |
+          bairro = [
+              list("AAB."),
+              list("AABB"),
+              list(".ABB"),
+          ]
+
+          def semelhanca(g):
+              linhas, colunas = len(g), len(g[0])
+              props = []
+              for r in range(linhas):
+                  for c in range(colunas):
+                      if g[r][c] == ".":
+                          continue
+                      viz = [g[i][j] for i in range(r - 1, r + 2) for j in range(c - 1, c + 2)
+                             if (i, j) != (r, c) and 0 <= i < linhas and 0 <= j < colunas and g[i][j] != "."]
+                      if viz:
+                          props.append(sum(v == g[r][c] for v in viz) / len(viz))
+              return sum(props) / len(props)
+
+          valor = round(semelhanca(bairro), 3)
+          print(valor)
+      - id: quiz-emergencia
+        type: quiz
+        question: O que significa dizer que a segregação é uma propriedade "emergente" no modelo de Schelling?
+        options:
+          - text: O padrão coletivo resulta das interações entre agentes e não está escrito nas regras individuais.
+            correct: true
+            feedback: Exato — nenhum agente quer viver num bairro segregado, mas é isso que acontece.
+          - text: Que a segregação aparece de repente, sem causa.
+            feedback: "Tem causa: a soma das decisões individuais."
+          - text: Que o modelo foi programado para produzir segregação.
+            feedback: As regras só falam de preferências locais moderadas.
+    reflection:
+      question: >
+        Que fenómeno coletivo da tua área poderia emergir de decisões individuais
+        simples? Que regra darias aos agentes?
+
+  # -------------------------------------------------------------------------
+  - id: aprendizagem-automatica
+    title: Aprendizagem automática
+    method: Machine Learning (Aprendizagem Automática)
+    duration: 40
+    skills: [modelacao, texto]
+    question: >
+      Pode um programa aprender, a partir de notícias já classificadas, a
+      atribuir o tema certo a notícias novas — e como sabemos se acerta?
+    intro: >
+      Em aprendizagem automática supervisionada, um modelo aprende com exemplos
+      rotulados (treino) e é avaliado em exemplos que nunca viu (teste). Usamos
+      um classificador **Naive Bayes**, simples e transparente, sobre o corpus
+      de imprensa.
+    learn:
+      - type: text
+        md: |
+          ## Treino, teste e avaliação
+
+          1. Dividir os dados: aqui, artigos com `id` par → treino; ímpar → teste.
+          2. **Treinar**: contar a frequência de cada palavra em cada tema.
+          3. **Prever**: para um artigo novo, escolher o tema em que as suas
+             palavras são mais prováveis.
+          4. **Avaliar**: exatidão e matriz de confusão (que temas se confundem).
+      - type: code
+        runnable: true
+        code: |
+          import csv, re, math
+          from collections import Counter, defaultdict
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          treino = [a for a in artigos if int(a["id"]) % 2 == 0]
+          teste = [a for a in artigos if int(a["id"]) % 2 == 1]
+          tok = lambda t: re.findall(r"\w+", t.lower())
+
+          palavras = defaultdict(Counter)
+          docs_tema = Counter()
+          for a in treino:
+              palavras[a["tema"]].update(tok(a["texto"]))
+              docs_tema[a["tema"]] += 1
+          vocab = {w for c in palavras.values() for w in c}
+
+          def prever(texto):
+              def score(t):
+                  total = sum(palavras[t].values())
+                  s = math.log(docs_tema[t] / len(treino))
+                  for w in tok(texto):
+                      s += math.log((palavras[t][w] + 1) / (total + len(vocab)))
+                  return s
+              return max(palavras, key=score)
+
+          print(len(treino), "artigos de treino;", len(teste), "de teste")
+          print("Previsão:", prever("A renda da casa subiu e as famílias foram despejadas"))
+          print("Previsão:", prever("Os incêndios e a seca afetam a floresta"))
+      - type: callout
+        variant: ethics
+        title: Quem rotulou os dados?
+        md: |
+          O modelo aprende as categorias (e os enviesamentos) de quem rotulou os
+          exemplos. Documenta o processo de rotulagem e avalia os erros por
+          categoria, não só a exatidão global.
+    experiment:
+      md: |
+        Escreve frases tuas e vê o que o modelo prevê. Onde falha?
+      code: |
+        import csv, re, math
+        from collections import Counter, defaultdict
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            artigos = list(csv.DictReader(f))
+        tok = lambda t: re.findall(r"\w+", t.lower())
+        palavras, docs = defaultdict(Counter), Counter()
+        for a in artigos:
+            palavras[a["tema"]].update(tok(a["texto"])); docs[a["tema"]] += 1
+        vocab = {w for c in palavras.values() for w in c}
+        def prever(texto):
+            return max(palavras, key=lambda t: math.log(docs[t]) + sum(math.log((palavras[t][w] + 1) / (sum(palavras[t].values()) + len(vocab))) for w in tok(texto)))
+        for frase in ["Os estudantes ocuparam a faculdade", "O hotel despediu os trabalhadores", "O rio voltou a transbordar"]:
+            print(prever(frase), "←", frase)
+      suggestions:
+        - Escreve uma frase ambígua entre trabalho e turismo.
+    apply:
+      - id: avaliar-classificador
+        type: code
+        title: Avaliar no conjunto de teste
+        prompt: |
+          Com a função `prever` já treinada, aplica-a a todos os artigos de `teste`.
+          Guarda:
+
+          - `exatidao`: proporção de previsões iguais ao `tema` verdadeiro;
+          - `erros`: lista de pares `(tema verdadeiro, tema previsto)` dos artigos mal classificados.
+        starter: |
+          import csv, re, math
+          from collections import Counter, defaultdict
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          treino = [a for a in artigos if int(a["id"]) % 2 == 0]
+          teste = [a for a in artigos if int(a["id"]) % 2 == 1]
+          tok = lambda t: re.findall(r"\w+", t.lower())
+          palavras, docs_tema = defaultdict(Counter), Counter()
+          for a in treino:
+              palavras[a["tema"]].update(tok(a["texto"]))
+              docs_tema[a["tema"]] += 1
+          vocab = {w for c in palavras.values() for w in c}
+
+          def prever(texto):
+              def score(t):
+                  total = sum(palavras[t].values())
+                  return math.log(docs_tema[t] / len(treino)) + sum(math.log((palavras[t][w] + 1) / (total + len(vocab))) for w in tok(texto))
+              return max(palavras, key=score)
+
+        tests: |
+          _p = [(a["tema"], prever(a["texto"])) for a in teste]
+          _e = sum(v == p for v, p in _p) / len(_p)
+          assert abs(exatidao - _e) < 1e-9, f"A exatidão deveria ser {_e:.3f}."
+          assert sorted(erros) == sorted([(v, p) for v, p in _p if v != p]), "erros deve ter os pares (verdadeiro, previsto) dos artigos mal classificados."
+        hints:
+          - Percorre teste e chama prever(a["texto"]).
+          - Compara com a["tema"]; conta os acertos e guarda os erros numa lista.
+        solution: |
+          import csv, re, math
+          from collections import Counter, defaultdict
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          treino = [a for a in artigos if int(a["id"]) % 2 == 0]
+          teste = [a for a in artigos if int(a["id"]) % 2 == 1]
+          tok = lambda t: re.findall(r"\w+", t.lower())
+          palavras, docs_tema = defaultdict(Counter), Counter()
+          for a in treino:
+              palavras[a["tema"]].update(tok(a["texto"]))
+              docs_tema[a["tema"]] += 1
+          vocab = {w for c in palavras.values() for w in c}
+
+          def prever(texto):
+              def score(t):
+                  total = sum(palavras[t].values())
+                  return math.log(docs_tema[t] / len(treino)) + sum(math.log((palavras[t][w] + 1) / (total + len(vocab))) for w in tok(texto))
+              return max(palavras, key=score)
+
+          acertos, erros = 0, []
+          for a in teste:
+              p = prever(a["texto"])
+              if p == a["tema"]:
+                  acertos += 1
+              else:
+                  erros.append((a["tema"], p))
+          exatidao = acertos / len(teste)
+          print(f"Exatidão: {exatidao:.0%}", erros)
+      - id: quiz-teste
+        type: quiz
+        question: Porque se avalia o modelo em artigos que não foram usados no treino?
+        options:
+          - text: Para estimar como se comportará com dados novos, e não apenas se "decorou" os exemplos.
+            correct: true
+            feedback: Exato — avaliar no treino dá resultados otimistas (sobreajustamento).
+          - text: Porque o treino demora demasiado tempo.
+            feedback: A razão é estatística, não de tempo.
+          - text: Para ter mais dados de treino.
+            feedback: Separar um teste reduz o treino; vale a pena pela avaliação honesta.
+    reflection:
+      question: >
+        Que classificação repetitiva da tua investigação poderia ser apoiada por
+        aprendizagem automática? Quantos exemplos rotulados conseguirias produzir?
+
+  # -------------------------------------------------------------------------
+  - id: aprendizagem-profunda
+    title: Aprendizagem profunda
+    method: Deep Learning (Aprendizagem Profunda)
+    duration: 40
+    skills: [modelacao, imagem]
+    question: >
+      O que acontece, por dentro, quando uma rede neuronal aprende a distinguir
+      paisagens de retratos a partir dos píxeis?
+    intro: >
+      A aprendizagem profunda usa redes neuronais com várias camadas que aprendem
+      as suas próprias características a partir dos dados brutos. É a tecnologia
+      por trás do HTR moderno, da visão computacional e dos grandes modelos de
+      linguagem. Aqui treinamos uma rede minúscula, à mão, para ver o mecanismo.
+    learn:
+      - type: text
+        md: |
+          ## Um neurónio
+
+          Um neurónio artificial faz uma **soma pesada** das entradas, junta um
+          **viés** e passa o resultado por uma função de ativação (aqui, a sigmoide,
+          que devolve um valor entre 0 e 1):
+
+          `saída = sigmoide(w1·x1 + w2·x2 + … + viés)`
+
+          Uma rede tem camadas de neurónios. **Treinar** é ajustar os pesos, pouco a
+          pouco, para reduzir o erro (descida do gradiente com retropropagação).
+      - type: code
+        runnable: true
+        code: |
+          import json, math, random
+
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          X = [[v / 255 for fila in f["pixels"] for v in fila] for f in fotos]   # 100 entradas
+          y = [1 if f["rotulo"] == "paisagem" else 0 for f in fotos]
+          treino, teste = list(range(12)), list(range(12, 16))
+
+          rnd = random.Random(0)
+          H = 3                                                       # neurónios escondidos
+          W1 = [[rnd.uniform(-0.1, 0.1) for _ in range(100)] for _ in range(H)]
+          b1 = [0.0] * H
+          W2 = [rnd.uniform(-0.1, 0.1) for _ in range(H)]
+          b2 = 0.0
+          sig = lambda z: 1 / (1 + math.exp(-z))
+
+          def frente(x):
+              h = [sig(sum(w * xi for w, xi in zip(W1[j], x)) + b1[j]) for j in range(H)]
+              return h, sig(sum(w * hj for w, hj in zip(W2, h)) + b2)
+
+          taxa = 0.5
+          for epoca in range(60):
+              erro = 0
+              for i in treino:
+                  h, out = frente(X[i])
+                  erro += (out - y[i]) ** 2
+                  d_out = (out - y[i]) * out * (1 - out)
+                  for j in range(H):
+                      d_h = d_out * W2[j] * h[j] * (1 - h[j])
+                      W2[j] -= taxa * d_out * h[j]
+                      for k in range(100):
+                          W1[j][k] -= taxa * d_h * X[i][k]
+                      b1[j] -= taxa * d_h
+                  b2 -= taxa * d_out
+              if epoca % 15 == 0:
+                  print(f"época {epoca:2d}: erro médio {erro / len(treino):.3f}")
+
+          for i in teste:
+              p = frente(X[i])[1]
+              print(fotos[i]["id"], fotos[i]["rotulo"], "→ prob. paisagem =", round(p, 2))
+      - type: callout
+        variant: ethics
+        title: Caixas-pretas e responsabilidade
+        md: |
+          Redes com milhões de pesos são difíceis de interpretar. Em investigação,
+          isso obriga a avaliar com cuidado, a documentar dados de treino e a não
+          delegar decisões sobre pessoas sem supervisão humana.
+    experiment:
+      md: |
+        Vê os pesos que um neurónio aprendeu como uma imagem: que zonas da
+        fotografia "olha" para decidir? (Este exemplo treina uma rede de um só
+        neurónio, para ser rápido.)
+      code: |
+        import json, math, random
+        from humancode import mostrar_imagem
+        fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+        X = [[v / 255 for fila in f["pixels"] for v in fila] for f in fotos]
+        y = [1 if f["rotulo"] == "paisagem" else 0 for f in fotos]
+        w, b = [0.0] * 100, 0.0
+        for _ in range(40):
+            for x, t in zip(X, y):
+                p = 1 / (1 + math.exp(-(sum(a * c for a, c in zip(w, x)) + b)))
+                w = [wi - 0.3 * (p - t) * xi for wi, xi in zip(w, x)]
+                b -= 0.3 * (p - t)
+        lo, hi = min(w), max(w)
+        mostrar_imagem([[int((w[r * 10 + c] - lo) / (hi - lo) * 255) for c in range(10)] for r in range(10)],
+                       titulo="Pesos aprendidos (claro = favorece 'paisagem')")
+      suggestions:
+        - Porque é que as linhas de cima ficam claras e o centro escuro?
+    apply:
+      - id: neuronio
+        type: code
+        title: Programar um neurónio
+        prompt: |
+          Escreve `neuronio(entradas, pesos, vies)` que devolve
+          `sigmoide(soma de entrada × peso + vies)`, com `sigmoide(z) = 1 / (1 + e^-z)`.
+          Guarda em `saida` o resultado para as entradas `[0.9, 0.2, 0.1]`, pesos
+          `[2.0, -1.0, -1.0]` e viés `-0.5`, arredondado a 3 casas.
+        starter: |
+          import math
+
+        tests: |
+          import math as _m
+          assert abs(neuronio([0, 0], [1, 1], 0) - 0.5) < 1e-9, "Com soma 0, a sigmoide dá 0.5."
+          assert abs(neuronio([1], [10], 0) - 1 / (1 + _m.exp(-10))) < 1e-9
+          assert saida == round(1 / (1 + _m.exp(-(0.9 * 2 - 0.2 - 0.1 - 0.5))), 3), f"saida deveria ser {round(1 / (1 + _m.exp(-1.0)), 3)}."
+        hints:
+          - "z = sum(e * p for e, p in zip(entradas, pesos)) + vies"
+          - math.exp(-z) calcula e elevado a -z.
+        solution: |
+          import math
+
+          def neuronio(entradas, pesos, vies):
+              z = sum(e * p for e, p in zip(entradas, pesos)) + vies
+              return 1 / (1 + math.exp(-z))
+
+          saida = round(neuronio([0.9, 0.2, 0.1], [2.0, -1.0, -1.0], -0.5), 3)
+          print(saida)
+      - id: quiz-profunda
+        type: quiz
+        question: O que distingue a aprendizagem profunda do classificador por regra da lição de visão computacional?
+        options:
+          - text: A rede aprende ela própria as características a partir dos píxeis, em vez de as recebermos desenhadas à mão.
+            correct: true
+            feedback: Exato — e é por isso que precisa de mais dados e é mais difícil de interpretar.
+          - text: A rede nunca se engana.
+            feedback: Engana-se, e por vezes de formas difíceis de prever.
+          - text: Não precisa de exemplos rotulados.
+            feedback: As redes da lição são supervisionadas — precisam de rótulos.
+    reflection:
+      question: >
+        Que ferramenta baseada em aprendizagem profunda já usaste (tradução, HTR,
+        transcrição de áudio)? Como verificaste a qualidade do resultado?

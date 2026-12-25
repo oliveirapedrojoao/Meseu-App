@@ -1,0 +1,31 @@
+{
+ "nota": "Ficheiros fictícios de um repositório digital e o manifesto de somas de verificação registado em 2019.",
+ "ficheiros": {
+  "carta_0042.txt": "Minha querida Rosa, recebi a tua carta de 28 do mez passado.",
+  "carta_0017.txt": "Exma. Senhora, envio as caixas de papel pedidas.",
+  "retrato_0003.txt": "[imagem digitalizada: retrato de estúdio, 1891]",
+  "matricula_0001.txt": "Livro de matrícula n.º 1 — 1885 a 1899 — 212 alunas."
+ },
+ "manifesto": [
+  {
+   "ficheiro": "carta_0042.txt",
+   "sha256": "d145d68cc58b29cff9ea4c51d9ad1a3723d81de7874fdad4af5cb0d518d539f3",
+   "registado": "2019-06-03"
+  },
+  {
+   "ficheiro": "carta_0017.txt",
+   "sha256": "deda4ac31f53755e35e3d9603330af9444657fb189a95309ebebaa8878c9f477",
+   "registado": "2019-06-03"
+  },
+  {
+   "ficheiro": "retrato_0003.txt",
+   "sha256": "a9989fad88136b50ce529179c15a7cd9ef405ab4679eed27a3296b9fe6cd7c5b",
+   "registado": "2019-06-03"
+  },
+  {
+   "ficheiro": "matricula_0001.txt",
+   "sha256": "6a487042fad6b3ae86236cdeae00f74eac280f7c247c32a7ba86d6822676d833",
+   "registado": "2019-06-03"
+  }
+ ]
+}

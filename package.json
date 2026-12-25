@@ -1,6 +1,6 @@
 {
   "name": "humancode",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "HumanCode — Programming for the Human Sciences",
   "license": "MIT",
@@ -31,7 +31,7 @@
     "build": "tsc --noEmit -p . && vite build",
     "build:artifact": "vite build --mode artifact",
     "build:docs": "vite build --mode artifact --outDir docs --emptyOutDir",
-    "dados": "python3 scripts/gerar_dados.py && python3 scripts/gerar_dados_dh.py",
+    "dados": "python3 scripts/gerar_dados.py && python3 scripts/gerar_dados_dh.py && python3 scripts/gerar_dados_metodos.py",
     "start": "NODE_ENV=production tsx server/index.ts",
     "typecheck": "tsc --noEmit -p .",
     "test": "node --test --import tsx tests/*.test.ts"

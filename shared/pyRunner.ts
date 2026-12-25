@@ -2,7 +2,7 @@
 // pelos testes automáticos em Node. Recebe uma instância do Pyodide já carregada.
 
 export interface ChartSpec {
-  kind: "bar" | "line" | "table" | "html";
+  kind: "bar" | "line" | "table" | "html" | "scatter" | "network" | "image";
   title: string;
   unit?: string;
   data?: [string, number][];
@@ -11,6 +11,17 @@ export interface ChartSpec {
   rows?: string[][];
   truncated?: number;
   html?: string;
+  /** Gráfico de pontos / mapa: [x, y, rótulo, grupo]. */
+  points?: [number, number, string, string][];
+  xLabel?: string;
+  yLabel?: string;
+  map?: boolean;
+  /** Rede: nós com rótulo e tamanho, arestas [origem, destino, peso]. */
+  nodes?: { id: string; size: number; group?: string }[];
+  edges?: [string, string, number][];
+  directed?: boolean;
+  /** Imagem em tons de cinzento: matriz de valores 0–255. */
+  pixels?: number[][];
   pos?: number | null;
 }
 
@@ -66,6 +77,52 @@ def grafico_linhas(dados, titulo="", unidade=""):
     else:
         series = {"": sorted([[_x(x), _num(y)] for x, y in dados.items()], key=lambda p: p[0])}
     _historico.append({"kind": "line", "title": str(titulo), "unit": str(unidade), "series": series, "pos": _pos()})
+
+def grafico_pontos(pontos, titulo="", eixo_x="", eixo_y="", mapa=False):
+    """Gráfico de pontos. pontos: lista de (x, y), (x, y, rótulo) ou (x, y, rótulo, grupo),
+    ou de dicionários com x, y, rotulo e grupo. Com mapa=True, x é a longitude e y a latitude."""
+    out = []
+    for p in list(pontos)[:2000]:
+        if hasattr(p, "get"):
+            x, y, r, g = p.get("x"), p.get("y"), p.get("rotulo", ""), p.get("grupo", "")
+        else:
+            p = list(p)
+            if len(p) < 2:
+                raise TypeError("Cada ponto precisa de pelo menos x e y.")
+            x, y = p[0], p[1]
+            r = p[2] if len(p) > 2 else ""
+            g = p[3] if len(p) > 3 else ""
+        out.append([_num(x), _num(y), str(r), str(g)])
+    _historico.append({"kind": "scatter", "title": str(titulo), "points": out, "xLabel": str(eixo_x),
+                       "yLabel": str(eixo_y), "map": bool(mapa), "pos": _pos()})
+
+def grafico_mapa(lugares, titulo=""):
+    """Mapa de pontos. lugares: lista de (longitude, latitude, nome[, grupo])."""
+    grafico_pontos(lugares, titulo, "longitude", "latitude", mapa=True)
+
+def grafico_rede(arestas, titulo="", dirigida=False, grupos=None):
+    """Rede. arestas: lista de (origem, destino) ou (origem, destino, peso).
+    grupos (opcional): {nó: grupo} para colorir os nós."""
+    grau = {}
+    lista = []
+    for a in list(arestas)[:600]:
+        a = list(a)
+        if len(a) < 2:
+            raise TypeError("Cada aresta precisa de origem e destino.")
+        o, d = str(a[0]), str(a[1])
+        w = _num(a[2]) if len(a) > 2 else 1.0
+        lista.append([o, d, w])
+        grau[o] = grau.get(o, 0) + w
+        grau[d] = grau.get(d, 0) + w
+    grupos = grupos or {}
+    nos = [{"id": n, "size": g, "group": str(grupos.get(n, ""))} for n, g in grau.items()]
+    _historico.append({"kind": "network", "title": str(titulo), "nodes": nos[:150], "edges": lista,
+                       "directed": bool(dirigida), "pos": _pos()})
+
+def mostrar_imagem(matriz, titulo=""):
+    """Mostra uma imagem em tons de cinzento: lista de linhas com valores de 0 (preto) a 255 (branco)."""
+    linhas = [[max(0, min(255, int(round(_num(v))))) for v in linha][:96] for linha in list(matriz)[:96]]
+    _historico.append({"kind": "image", "title": str(titulo), "pixels": linhas, "pos": _pos()})
 
 def tabela(linhas, colunas=None, titulo=""):
     """Mostra uma tabela. linhas: lista de dicionários ou lista de listas."""

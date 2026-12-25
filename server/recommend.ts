@@ -21,7 +21,7 @@ const METHODS: Method[] = [
     reframing: "O teu material é sobretudo linguagem. Computacionalmente, isto torna-se um corpus: um conjunto de documentos que pode ser limpo, segmentado, contado e codificado — sem substituir a leitura interpretativa.",
     languages: ["Python"],
     tools: ["Python (str, collections, re)", "pandas", "spaCy / NLTK para português", "Voyant Tools para exploração rápida"],
-    paths: ["pensamento-computacional", "python-csh", "humanidades-digitais"],
+    paths: ["python-csh", "texto-leitura-computacional", "humanidades-digitais"],
     steps: [
       "Reunir os documentos num formato legível por máquina (txt ou csv), com metadados (data, autor, contexto).",
       "Anonimizar dados pessoais antes de qualquer análise.",
@@ -43,7 +43,7 @@ const METHODS: Method[] = [
     reframing: "A tua pergunta envolve medir e comparar. Computacionalmente, trabalharás com uma tabela (casos × variáveis), produzindo distribuições, cruzamentos e visualizações — e interrogando sempre como as categorias foram construídas.",
     languages: ["Python", "R"],
     tools: ["pandas (Python) ou tidyverse (R)", "statistics / scipy", "ggplot2 ou matplotlib", "Quarto para relatórios reproduzíveis"],
-    paths: ["pensamento-computacional", "python-csh", "r-investigacao-social"],
+    paths: ["python-csh", "historia-quantitativa-modelacao", "r-investigacao-social"],
     steps: [
       "Obter o ficheiro de dados e o respetivo dicionário de variáveis.",
       "Limpar e recodificar categorias (valores em falta, 'NS/NR', escalas).",
@@ -65,7 +65,7 @@ const METHODS: Method[] = [
     reframing: "Estás a lidar com muitas entidades relacionadas (pessoas, documentos, lugares, datas). Uma base de dados relacional permite organizá-las, interrogá-las e cruzá-las com precisão.",
     languages: ["SQL", "Python"],
     tools: ["SQLite / DB Browser for SQLite", "SQL", "OpenRefine para limpeza", "Normas de metadados (Dublin Core)"],
-    paths: ["pensamento-computacional", "sql-bases-dados", "patrimonio-digital"],
+    paths: ["sql-bases-dados", "arquivos-preservacao-curadoria", "patrimonio-digital"],
     steps: [
       "Identificar as entidades (pessoa, documento, lugar) e as relações entre elas.",
       "Desenhar tabelas e definir identificadores únicos.",
@@ -85,7 +85,7 @@ const METHODS: Method[] = [
     reframing: "A tua pergunta tem uma dimensão espacial. Ligarás dados a unidades territoriais (freguesias, concelhos) ou coordenadas e produzirás mapas que tornam visíveis padrões e desigualdades.",
     languages: ["Python", "R", "JavaScript"],
     tools: ["QGIS", "geopandas (Python) ou sf (R)", "Leaflet (JavaScript) para mapas interativos", "Dados abertos: INE, dados.gov.pt"],
-    paths: ["pensamento-computacional", "python-csh", "humanidades-digitais"],
+    paths: ["python-csh", "humanidades-espaciais", "humanidades-digitais"],
     steps: [
       "Obter limites administrativos (ex.: CAOP) e dados por unidade territorial.",
       "Juntar dados e geometria através de um código comum.",
@@ -104,7 +104,7 @@ const METHODS: Method[] = [
     reframing: "O teu foco está nas relações. Representarás atores como nós e relações como arestas, o que permite medir centralidade, detetar comunidades e visualizar estruturas.",
     languages: ["Python", "R"],
     tools: ["networkx (Python)", "igraph (R/Python)", "Gephi para visualização"],
-    paths: ["pensamento-computacional", "python-csh", "humanidades-digitais"],
+    paths: ["python-csh", "redes-visualizacao", "sql-bases-dados"],
     steps: [
       "Definir o que é um nó e o que conta como ligação (e com que peso).",
       "Construir uma lista de arestas (quem — liga a — quem).",
@@ -123,7 +123,7 @@ const METHODS: Method[] = [
     reframing: "Os teus dados estão na web. Aprenderás a recolhê-los de forma automatizada (APIs, web scraping), respeitando a lei, os termos de utilização e a ética de investigação.",
     languages: ["Python"],
     tools: ["requests + BeautifulSoup", "APIs oficiais das plataformas", "pandas para organizar os dados recolhidos"],
-    paths: ["pensamento-computacional", "python-csh"],
+    paths: ["python-csh", "humanidades-publicas-criticas"],
     steps: [
       "Verificar os termos de utilização, o robots.txt e a existência de uma API oficial.",
       "Avaliar implicações éticas e de proteção de dados (RGPD).",
@@ -142,7 +142,7 @@ const METHODS: Method[] = [
     reframing: "Queres comunicar resultados de forma interativa. JavaScript e ferramentas web permitem criar visualizações, cronologias e narrativas exploráveis pelo público.",
     languages: ["JavaScript", "HTML/CSS"],
     tools: ["HTML/CSS/JavaScript", "D3.js ou Observable Plot", "TimelineJS / StoryMapJS", "Leaflet"],
-    paths: ["pensamento-computacional", "interfaces-web", "humanidades-digitais"],
+    paths: ["interfaces-web", "humanidades-publicas-criticas", "redes-visualizacao"],
     steps: [
       "Definir a história e o público antes da tecnologia.",
       "Preparar os dados num formato simples (CSV/JSON).",
@@ -160,7 +160,7 @@ const METHODS: Method[] = [
     reframing: "Trabalhas com fontes textuais cuja forma importa. Codificá-las em XML/TEI torna explícitas as tuas decisões editoriais (abreviaturas, rasuras, entidades) e permite interrogar e publicar o texto sem perder a fidelidade à fonte.",
     languages: ["XML/TEI", "XPath"],
     tools: ["Diretrizes TEI P5", "Oxygen XML Editor ou VS Code", "XPath/XSLT", "TEI Publisher ou EVT para publicação"],
-    paths: ["pensamento-computacional", "edicao-digital", "sql-bases-dados"],
+    paths: ["edicao-digital", "edicao-conhecimento", "sql-bases-dados"],
     steps: [
       "Definir os critérios de transcrição e edição (desdobrar abreviaturas? regularizar grafias?).",
       "Codificar o cabeçalho TEI com a proveniência da fonte.",
@@ -180,7 +180,7 @@ const METHODS: Method[] = [
     reframing: "A tua pergunta envolve automatizar julgamentos (classificar, prever, resumir). Aprenderás a usar modelos de IA como instrumentos — avaliando a sua validade, enviesamentos e transparência.",
     languages: ["Python"],
     tools: ["Python", "scikit-learn", "APIs de modelos de linguagem", "Anotação manual para validação"],
-    paths: ["pensamento-computacional", "python-csh", "ia-metodos-computacionais"],
+    paths: ["python-csh", "historia-quantitativa-modelacao", "imagem-reconhecimento", "ia-metodos-computacionais"],
     steps: [
       "Definir categorias com clareza teórica e anotar manualmente uma amostra.",
       "Testar a classificação automática contra essa anotação (validação).",
@@ -190,6 +190,83 @@ const METHODS: Method[] = [
     cautions: [
       "Os modelos reproduzem enviesamentos dos dados de treino.",
       "Sem validação humana, uma classificação automática não é um resultado científico.",
+    ],
+  },
+  {
+    id: "imagem",
+    label: "Imagens, digitalização e reconhecimento automático",
+    keywords: ["imagem", "imagens", "fotografia", "fotografias", "ocr", "htr", "digitalizado", "digitalizados", "digitalização", "pintura", "pinturas", "cartaz", "cartazes", "visual", "visuais", "manuscritos digitalizados", "reconhecimento", "ilustrações", "postais", "cinema", "filme", "filmes", "multimodal"],
+    reframing: "O teu material é visual ou está em imagens digitalizadas. Aprenderás a extrair texto (OCR/HTR), a medir propriedades visuais e a classificar imagens — avaliando sempre a qualidade do reconhecimento.",
+    languages: ["Python"],
+    tools: ["Tesseract / Kraken (OCR)", "Transkribus / eScriptorium (HTR)", "Pillow, scikit-image ou OpenCV", "Anotação manual para validação"],
+    paths: ["imagem-reconhecimento", "texto-leitura-computacional"],
+    steps: [
+      "Digitalizar com qualidade e registar metadados técnicos (resolução, formato).",
+      "Preparar as imagens: binarização, recorte, segmentação de linhas.",
+      "Reconhecer texto ou extrair medidas visuais.",
+      "Avaliar com uma amostra transcrita ou anotada (CER, WER, exatidão).",
+      "Só então analisar em escala, declarando a taxa de erro.",
+    ],
+    cautions: [
+      "Erros de OCR/HTR distorcem pesquisas e contagens: mede-os e reporta-os.",
+      "Classificar pessoas em imagens levanta problemas éticos sérios.",
+    ],
+  },
+  {
+    id: "historia-quantitativa",
+    label: "Séries históricas, estatística e modelação",
+    keywords: ["série", "séries", "demografia", "demográfico", "mortalidade", "natalidade", "preços", "epidemia", "epidemias", "peste", "crise", "crises", "simulação", "simular", "modelo", "modelos", "modelar", "agentes", "evolução", "tendência", "tendências", "longo prazo", "conjuntura", "quantitativa", "quantitativo"],
+    reframing: "A tua pergunta pede medir mudanças no tempo ou explorar cenários. Transformarás fontes seriais em séries numéricas e, se fizer sentido, construirás modelos que tornam explícitas as tuas hipóteses.",
+    languages: ["Python", "R"],
+    tools: ["Python (statistics, pandas)", "statsmodels para séries temporais", "Mesa ou NetLogo para modelos de agentes"],
+    paths: ["historia-quantitativa-modelacao", "python-csh", "r-investigacao-social"],
+    steps: [
+      "Fazer a crítica da fonte serial (lacunas, mudanças de registo).",
+      "Construir a série e descrever tendência, sazonalidade e anomalias.",
+      "Medir relações com cuidado (correlação não é causalidade).",
+      "Se útil, modelar o processo e comparar o modelo com as fontes.",
+    ],
+    cautions: [
+      "Uma série reflete também a forma como a fonte foi produzida.",
+      "Um modelo explora hipóteses; não prova o que aconteceu.",
+    ],
+  },
+  {
+    id: "conhecimento",
+    label: "Ontologias, grafos de conhecimento e dados ligados",
+    keywords: ["ontologia", "ontologias", "grafo", "grafos", "wikidata", "linked data", "dados ligados", "dados abertos", "web semântica", "rdf", "sparql", "vocabulário", "vocabulários", "autoridades", "interoperabilidade", "cidoc", "metadados ligados"],
+    reframing: "Queres representar entidades e relações de forma explícita e reutilizável. Triplos, ontologias e URI permitem ligar os teus dados a autoridades como o Wikidata e fazer perguntas com vários saltos.",
+    languages: ["Python", "RDF/SPARQL"],
+    tools: ["rdflib (Python)", "Wikidata e o seu serviço SPARQL", "CIDOC CRM, FOAF, Dublin Core", "OpenRefine (reconciliação)"],
+    paths: ["edicao-conhecimento", "arquivos-preservacao-curadoria"],
+    steps: [
+      "Escrever perguntas de competência.",
+      "Reutilizar vocabulários existentes antes de criar classes novas.",
+      "Converter os dados em triplos com URI estáveis.",
+      "Ligar entidades a autoridades externas e publicar com licença aberta.",
+    ],
+    cautions: [
+      "Abrir dados sobre pessoas exige cuidado com o RGPD e com as comunidades representadas.",
+    ],
+  },
+  {
+    id: "participacao",
+    label: "Humanidades públicas, participativas e crowdsourcing",
+    keywords: ["participação", "participativa", "participativo", "comunidade local", "voluntários", "crowdsourcing", "memória", "memórias", "co-criação", "cidadãos", "transcrição colaborativa", "etnografia", "etnográfico", "ativismo", "moradores"],
+    reframing: "A tua investigação envolve públicos ou comunidades. Computacionalmente, trabalharás com contributos de muitas pessoas — e com a responsabilidade de avaliar quem participa, como validar e como devolver resultados.",
+    languages: ["Python", "JavaScript"],
+    tools: ["Zooniverse / FromThePage", "Omeka para exposições", "Python para consenso e análise de participação"],
+    paths: ["humanidades-publicas-criticas", "interfaces-web"],
+    steps: [
+      "Definir com a comunidade as perguntas e os modos de participação.",
+      "Desenhar tarefas claras e redundantes (várias pessoas por tarefa).",
+      "Combinar contributos (consenso) e rever os casos difíceis.",
+      "Avaliar quem participou e quem ficou de fora.",
+      "Devolver e creditar os resultados.",
+    ],
+    cautions: [
+      "Participação não é trabalho gratuito: reconhece e compensa.",
+      "Dados de comunidades exigem consentimento e anonimização.",
     ],
   },
 ];
@@ -204,8 +281,20 @@ const PATH_TITLES: Record<string, string> = {
   "sql-bases-dados": "SQL e Bases de Dados",
   "humanidades-digitais": "Humanidades Digitais",
   "ia-metodos-computacionais": "Inteligência Artificial e Métodos Computacionais",
+  "texto-leitura-computacional": "Texto, Linguagem e Leitura Computacional",
+  "imagem-reconhecimento": "Imagem, Reconhecimento e Análise Cultural",
+  "historia-quantitativa-modelacao": "História Quantitativa, Estatística e Modelação",
+  "redes-visualizacao": "Redes e Visualização",
+  "humanidades-espaciais": "Humanidades Espaciais e Cartografia Digital",
+  "edicao-conhecimento": "Edição Crítica, TEI e Representação do Conhecimento",
+  "arquivos-preservacao-curadoria": "Arquivística Digital, Preservação e Curadoria",
+  "humanidades-publicas-criticas": "Humanidades Públicas, Participativas e Críticas",
 };
-const AVAILABLE = new Set(["pensamento-computacional", "python-csh", "sql-bases-dados", "edicao-digital", "interfaces-web"]);
+const AVAILABLE = new Set([
+  "pensamento-computacional", "python-csh", "sql-bases-dados", "edicao-digital", "interfaces-web",
+  "texto-leitura-computacional", "imagem-reconhecimento", "historia-quantitativa-modelacao", "redes-visualizacao",
+  "humanidades-espaciais", "edicao-conhecimento", "arquivos-preservacao-curadoria", "humanidades-publicas-criticas",
+]);
 
 function normalize(s: string) {
   return " " + s.toLowerCase().replace(/[.,;:!?()"'«»]/g, " ").replace(/\s+/g, " ") + " ";

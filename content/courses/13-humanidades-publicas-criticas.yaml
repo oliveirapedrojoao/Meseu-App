@@ -1,0 +1,819 @@
+id: humanidades-publicas-criticas
+order: 13
+title: Humanidades Públicas, Participativas e Críticas
+subtitle: Investigar com e para públicos — participação, crítica, etnografia, jornalismo e narrativa
+description: >
+  Sete metodologias que levam a investigação para fora da academia e a
+  interrogam: humanidades públicas digitais, humanidades participativas,
+  produção colaborativa de dados (crowdsourcing), humanidades digitais críticas,
+  etnografia digital, jornalismo de dados e narrativa digital interativa. As
+  seis primeiras lições usam Python; a última usa JavaScript e HTML.
+level: Intermédio
+language: Python · JavaScript
+runtime: python
+hours: 7
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: humanidades-publicas-digitais
+    title: Humanidades públicas digitais
+    method: Digital Public Humanities (Humanidades Públicas Digitais)
+    duration: 30
+    skills: [metodo, texto]
+    question: >
+      O mesmo achado de investigação, escrito para uma revista científica e
+      para uma exposição online: como medir se o texto é acessível ao público?
+    intro: >
+      As humanidades públicas digitais comunicam e constroem conhecimento com
+      públicos não académicos: exposições virtuais, podcasts, arquivos
+      comunitários, redes sociais. Exigem atenção à linguagem, à acessibilidade e
+      ao retorno de quem participa.
+    learn:
+      - type: text
+        md: |
+          ## Medidas simples de legibilidade
+
+          Não substituem a leitura por pessoas reais, mas ajudam a rever um texto:
+
+          - **palavras por frase** (frases longas cansam);
+          - **percentagem de palavras longas** (aqui: 10 letras ou mais);
+          - **voz ativa** e exemplos concretos (estes, só uma leitura atenta deteta).
+
+          Boas práticas de acessibilidade web: texto alternativo nas imagens,
+          contraste suficiente, legendas nos vídeos, navegação por teclado.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          academico = ("A reconfiguração socioespacial decorrente da intensificação turística "
+                       "materializa-se na progressiva substituição da função residencial por "
+                       "atividades de alojamento temporário, com implicações significativas na "
+                       "composição sociodemográfica dos bairros históricos.")
+          publico = ("Os turistas trazem dinheiro ao bairro. Mas muitas casas passaram a ser "
+                     "alojamento local. Quem lá vivia teve de sair. O bairro mudou.")
+
+          for nome, t in [("académico", academico), ("público", publico)]:
+              frases = [f for f in re.split(r"[.!?]+", t) if f.strip()]
+              palavras = re.findall(r"\w+(?:-\w+)*", t)
+              longas = [p for p in palavras if len(p) >= 10]
+              print(f"{nome}: {len(palavras) / len(frases):.1f} palavras/frase, {len(longas) / len(palavras):.0%} palavras longas")
+      - type: callout
+        variant: ethics
+        title: Público não é audiência passiva
+        md: |
+          Projetos públicos devem prever como as pessoas respondem, corrigem e
+          contribuem — e como esse contributo é reconhecido e creditado.
+    experiment:
+      md: |
+        Reescreve o texto académico numa versão para o público e mede de novo.
+      code: |
+        import re
+        texto = "Escreve aqui a tua versão. Usa frases curtas. Explica os termos técnicos."
+        frases = [f for f in re.split(r"[.!?]+", texto) if f.strip()]
+        palavras = re.findall(r"\w+(?:-\w+)*", texto)
+        print(f"{len(palavras) / len(frases):.1f} palavras por frase")
+        print(f"{sum(len(p) >= 10 for p in palavras) / len(palavras):.0%} palavras longas")
+      suggestions:
+        - Mede o conto "A Cheia" (dados/conto_a_cheia.txt).
+    apply:
+      - id: funcao-legibilidade
+        type: code
+        title: Uma função de legibilidade
+        prompt: |
+          Escreve `legibilidade(texto)` que devolve um par
+          `(palavras_por_frase, pct_longas)`, ambos arredondados a 1 casa:
+
+          - frases: partes de `re.split(r"[.!?]+", texto)` que não estão vazias;
+          - palavras: `re.findall(r"\w+(?:-\w+)*", texto)`;
+          - `pct_longas`: percentagem de palavras com 10 ou mais letras.
+
+          Guarda em `resultado_conto` o resultado para o conto `conto`.
+        starter: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+        tests: |
+          import re as _re
+          def _leg(t):
+              fr = [f for f in _re.split(r"[.!?]+", t) if f.strip()]
+              pa = _re.findall(r"\w+(?:-\w+)*", t)
+              return round(len(pa) / len(fr), 1), round(sum(len(p) >= 10 for p in pa) / len(pa) * 100, 1)
+          assert legibilidade("O rio subiu. A casa ficou.") == (3.0, 0.0), f"Para 'O rio subiu. A casa ficou.' esperava (3.0, 0.0); obtive {legibilidade('O rio subiu. A casa ficou.')}."
+          assert legibilidade("Reabilitação habitacional.") == (2.0, 100.0)
+          assert resultado_conto == _leg(conto), f"Para o conto esperava {_leg(conto)}."
+        hints:
+          - "frases = [f for f in re.split(r'[.!?]+', texto) if f.strip()]"
+          - sum(len(p) >= 10 for p in palavras) conta as palavras longas.
+          - Devolve um tuplo (a, b) com return.
+        solution: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+          def legibilidade(texto):
+              frases = [f for f in re.split(r"[.!?]+", texto) if f.strip()]
+              palavras = re.findall(r"\w+(?:-\w+)*", texto)
+              ppf = round(len(palavras) / len(frases), 1)
+              longas = round(sum(len(p) >= 10 for p in palavras) / len(palavras) * 100, 1)
+              return ppf, longas
+
+          resultado_conto = legibilidade(conto)
+          print(resultado_conto)
+      - id: quiz-acessibilidade
+        type: quiz
+        question: Numa exposição virtual, qual destas práticas melhora mais a acessibilidade?
+        options:
+          - text: Descrever cada imagem com texto alternativo e legendar os vídeos.
+            correct: true
+            feedback: Exato — permite o acesso a pessoas cegas, surdas ou com ligações lentas.
+          - text: Usar animações automáticas em todas as páginas.
+            feedback: As animações podem dificultar o acesso e a leitura.
+          - text: Pôr todo o texto dentro de imagens para ficar mais bonito.
+            feedback: Texto em imagens não é lido por leitores de ecrã nem por motores de pesquisa.
+    reflection:
+      question: >
+        Para que público gostarias de comunicar a tua investigação? Que formato
+        digital escolherias e porquê?
+
+  # -------------------------------------------------------------------------
+  - id: humanidades-participativas
+    title: Humanidades participativas
+    method: Participatory Humanities (Humanidades Participativas)
+    duration: 30
+    skills: [metodo, dados]
+    question: >
+      Num projeto de memória com 40 participantes, quem participou — e quem
+      ficou de fora? Os participantes representam a comunidade?
+    intro: >
+      Nas humanidades participativas, as comunidades não são só objeto de
+      estudo: definem perguntas, recolhem fontes, interpretam e decidem como os
+      resultados são usados (co-criação, investigação-ação participativa). Avaliar
+      **quem participa** é parte do método.
+    learn:
+      - type: text
+        md: |
+          ## Comparar participantes com a população
+
+          `dados/contribuicoes.csv` tem os participantes de um projeto fictício de
+          memória (região, faixa etária, número de contribuições).
+
+          Para avaliar a representatividade, compara a distribuição dos
+          participantes com uma distribuição de **referência** (aqui, valores
+          ilustrativos para a população adulta).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+
+          referencia = {"18-34": 27, "35-54": 34, "55-74": 28, "75+": 11}   # % ilustrativas
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              part = list(csv.DictReader(f))
+          c = Counter(p["faixa_etaria"] for p in part)
+          pct = {k: round(c[k] / len(part) * 100, 1) for k in referencia}
+          print("Participantes:", pct)
+          print("Referência:   ", referencia)
+          grafico_barras({k: round(pct[k] - referencia[k], 1) for k in referencia},
+                         titulo="Diferença participantes − referência (pontos percentuais)", unidade="p.p.", ordenar=False)
+      - type: callout
+        variant: ethics
+        title: Participação justa
+        md: |
+          Quem tem tempo, internet e confiança para participar? Projetos
+          participativos devem compensar o tempo das pessoas, devolver resultados
+          e permitir que retirem os seus contributos.
+    experiment:
+      md: |
+        Faz a mesma comparação para as regiões. Que regiões estão sub-representadas?
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+            part = list(csv.DictReader(f))
+        print(Counter(p["regiao"] for p in part))
+      suggestions:
+        - Pesa pelo número de contribuições em vez de contar participantes.
+    apply:
+      - id: representatividade
+        type: code
+        title: Medir a representatividade
+        prompt: |
+          Calcula `pct_participantes`: dicionário `{faixa etária: % de participantes}`
+          (1 casa decimal) para as faixas de `referencia`. Depois guarda em
+          `sub_representadas` a lista (pela ordem de `referencia`) das faixas em
+          que a percentagem de participantes é **menor** do que a de referência.
+        starter: |
+          import csv
+          referencia = {"18-34": 27, "35-54": 34, "55-74": 28, "75+": 11}
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              part = list(csv.DictReader(f))
+
+        tests: |
+          from collections import Counter as _C
+          _c = _C(p["faixa_etaria"] for p in part)
+          _p = {k: round(_c[k] / len(part) * 100, 1) for k in referencia}
+          assert pct_participantes == _p, f"Esperava {_p}."
+          assert sub_representadas == [k for k in referencia if _p[k] < referencia[k]], f"Esperava {[k for k in referencia if _p[k] < referencia[k]]}."
+        hints:
+          - Counter(p["faixa_etaria"] for p in part) conta os participantes por faixa.
+          - Percorre as chaves de referencia para manter a ordem.
+        solution: |
+          import csv
+          from collections import Counter
+          referencia = {"18-34": 27, "35-54": 34, "55-74": 28, "75+": 11}
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              part = list(csv.DictReader(f))
+          c = Counter(p["faixa_etaria"] for p in part)
+          pct_participantes = {k: round(c[k] / len(part) * 100, 1) for k in referencia}
+          sub_representadas = [k for k in referencia if pct_participantes[k] < referencia[k]]
+          print(pct_participantes, sub_representadas)
+      - id: quiz-participacao
+        type: quiz
+        question: O que distingue um projeto participativo de um projeto que apenas recolhe dados junto do público?
+        options:
+          - text: A comunidade participa nas decisões — perguntas, interpretação e uso dos resultados.
+            correct: true
+            feedback: Exato — a participação vai além de fornecer dados.
+          - text: O número de participantes.
+            feedback: Um projeto com milhares de contribuidores pode não ser participativo nas decisões.
+          - text: O uso de uma plataforma online.
+            feedback: A plataforma é um meio; a participação está na partilha de decisões.
+    reflection:
+      question: >
+        Que comunidade estaria ligada à tua investigação? Em que decisões poderia
+        participar?
+
+  # -------------------------------------------------------------------------
+  - id: crowdsourcing
+    title: Produção colaborativa de dados
+    method: Crowdsourcing (Produção Colaborativa de Dados)
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Quatro voluntários transcreveram os mesmos registos de um recenseamento.
+      Como chegar a uma transcrição final fiável — e onde é preciso rever?
+    intro: >
+      Em projetos de crowdsourcing (Zooniverse, Transcribathon, FromThePage),
+      muitas pessoas transcrevem, identificam ou classificam fontes. A qualidade
+      obtém-se pela **redundância**: várias pessoas fazem a mesma tarefa e
+      combina-se o resultado, por exemplo por **voto maioritário**.
+    learn:
+      - type: text
+        md: |
+          ## Consenso e desigualdade de participação
+
+          `dados/transcricoes_crowd.csv` tem, para cada `registo` e `campo`, a
+          `transcricao` de 4 voluntários.
+
+          - **Consenso**: o valor mais votado.
+          - **Concordância**: proporção de voluntários que deram esse valor.
+          - Campos com concordância baixa vão para **revisão** especializada.
+
+          Em quase todos os projetos, poucos voluntários fazem a maior parte do
+          trabalho (distribuição de "cauda longa").
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter, defaultdict
+
+          votos = defaultdict(list)
+          with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+              for l in csv.DictReader(f):
+                  votos[(l["registo"], l["campo"])].append(l["transcricao"])
+          for chave, vals in votos.items():
+              valor, n = Counter(vals).most_common(1)[0]
+              print(f"{chave[0]} {chave[1]:<10} → {valor:<20} ({n}/{len(vals)})")
+      - type: code
+        runnable: true
+        caption: Quem faz o trabalho?
+        code: |
+          import csv
+          from humancode import grafico_barras
+          with open("dados/contribuicoes.csv", encoding="utf-8") as f:
+              c = sorted((int(l["contribuicoes"]) for l in csv.DictReader(f)), reverse=True)
+          print(f"Os 4 participantes mais ativos fizeram {sum(c[:4]) / sum(c):.0%} das contribuições.")
+          grafico_barras({f"#{i + 1}": v for i, v in enumerate(c[:15])}, titulo="Contribuições dos 15 participantes mais ativos", unidade="contribuições", ordenar=False)
+      - type: callout
+        variant: ethics
+        title: Trabalho voluntário é trabalho
+        md: |
+          Reconhece os voluntários (créditos, agradecimentos, acesso aos
+          resultados), explica para que serve o trabalho e evita tarefas que
+          exponham dados sensíveis sem preparação.
+    experiment:
+      md: |
+        Normaliza acentos e maiúsculas antes de votar. O consenso melhora?
+      code: |
+        import csv, unicodedata
+        from collections import Counter, defaultdict
+        norm = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+        votos = defaultdict(list)
+        with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+            for l in csv.DictReader(f):
+                votos[(l["registo"], l["campo"])].append(norm(l["transcricao"]))
+        for k, v in votos.items():
+            print(k, Counter(v).most_common(1)[0])
+      suggestions:
+        - Que diferenças desaparecem com a normalização? Quais não deviam desaparecer?
+    apply:
+      - id: consenso-voto
+        type: code
+        title: Consenso por voto maioritário
+        prompt: |
+          Calcula `consenso`: dicionário `{(registo, campo): valor mais votado}`.
+          Guarda em `por_rever` a lista **ordenada** das chaves `(registo, campo)`
+          em que o valor mais votado tem **menos de 75%** dos votos.
+        starter: |
+          import csv
+          from collections import Counter, defaultdict
+          votos = defaultdict(list)
+          with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+              for l in csv.DictReader(f):
+                  votos[(l["registo"], l["campo"])].append(l["transcricao"])
+
+        tests: |
+          from collections import Counter as _C
+          _c = {k: _C(v).most_common(1)[0][0] for k, v in votos.items()}
+          _r = sorted(k for k, v in votos.items() if _C(v).most_common(1)[0][1] / len(v) < 0.75)
+          assert consenso == _c, "consenso deve ter o valor mais votado de cada (registo, campo)."
+          assert por_rever == _r, f"Esperava {_r}."
+          assert consenso[("REG-01", "nome")] == "Joaquina Rosa"
+        hints:
+          - Counter(valores).most_common(1)[0] devolve (valor, número de votos).
+          - A concordância é número de votos / len(valores).
+        solution: |
+          import csv
+          from collections import Counter, defaultdict
+          votos = defaultdict(list)
+          with open("dados/transcricoes_crowd.csv", encoding="utf-8") as f:
+              for l in csv.DictReader(f):
+                  votos[(l["registo"], l["campo"])].append(l["transcricao"])
+
+          consenso, por_rever = {}, []
+          for chave, vals in votos.items():
+              valor, n = Counter(vals).most_common(1)[0]
+              consenso[chave] = valor
+              if n / len(vals) < 0.75:
+                  por_rever.append(chave)
+          por_rever.sort()
+          print(consenso)
+          print("Rever:", por_rever)
+      - id: quiz-redundancia
+        type: quiz
+        question: Porque se pede a várias pessoas que transcrevam o mesmo registo?
+        options:
+          - text: Para combinar as respostas e identificar os casos difíceis, onde não há acordo.
+            correct: true
+            feedback: Exato — a redundância é o controlo de qualidade do crowdsourcing.
+          - text: Porque os voluntários não são de confiança.
+            feedback: Mesmo especialistas erram; a redundância mede a dificuldade.
+          - text: Para que o projeto pareça maior.
+            feedback: O objetivo é a qualidade dos dados.
+    reflection:
+      question: >
+        Que fontes da tua área poderiam ser transcritas ou classificadas com a
+        ajuda do público? Que tarefa darias aos voluntários?
+
+  # -------------------------------------------------------------------------
+  - id: humanidades-digitais-criticas
+    title: Humanidades digitais críticas
+    method: Critical Digital Humanities (Humanidades Digitais Críticas)
+    duration: 30
+    skills: [metodo, dados]
+    question: >
+      Num arquivo que digitalizou parte do seu acervo, que regiões e que autores
+      ficaram mais visíveis online — e o que isso faz às investigações futuras?
+    intro: >
+      As humanidades digitais críticas interrogam as próprias ferramentas e
+      infraestruturas digitais: quem as constrói, que pressupostos carregam, que
+      vozes amplificam ou silenciam. Os "silêncios do arquivo" (Michel-Rolph
+      Trouillot) multiplicam-se quando só uma parte é digitalizada.
+    learn:
+      - type: text
+        md: |
+          ## Medir o enviesamento da digitalização
+
+          `dados/arquivo_digitalizado.csv` (fictício) lista 200 documentos com
+          `genero_autor`, `regiao` e `digitalizado` (1/0).
+
+          Perguntas críticas:
+          - A **taxa de digitalização** é igual para todas as regiões?
+          - A proporção de autoras no arquivo digital é a mesma do arquivo físico?
+          - Quem decidiu o que digitalizar, e com que critérios?
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import defaultdict
+          from humancode import grafico_barras
+
+          with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+              docs = list(csv.DictReader(f))
+          por_regiao = defaultdict(list)
+          for d in docs:
+              por_regiao[d["regiao"]].append(int(d["digitalizado"]))
+          grafico_barras({r: round(sum(v) / len(v) * 100, 1) for r, v in por_regiao.items()},
+                         titulo="Taxa de digitalização por região", unidade="% dos documentos")
+          fis = sum(d["genero_autor"] == "F" for d in docs) / len(docs)
+          dig = [d for d in docs if d["digitalizado"] == "1"]
+          print(f"Autoras: {fis:.0%} no arquivo físico, {sum(d['genero_autor'] == 'F' for d in dig) / len(dig):.0%} no digital")
+      - type: callout
+        variant: ethics
+        title: O digital não é neutro
+        md: |
+          Um estudo de "leitura distante" sobre um arquivo digitalizado herda os
+          seus enviesamentos. Descreve a composição do corpus e compara-a, sempre
+          que possível, com o acervo completo.
+    experiment:
+      md: |
+        Cruza região e género: as autoras de regiões pouco digitalizadas ficam
+        duplamente invisíveis?
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+            docs = list(csv.DictReader(f))
+        total = Counter((d["regiao"], d["genero_autor"]) for d in docs)
+        dig = Counter((d["regiao"], d["genero_autor"]) for d in docs if d["digitalizado"] == "1")
+        for k in sorted(total):
+            print(k, f"{dig[k]}/{total[k]} digitalizados")
+      suggestions:
+        - Que política de digitalização proporias para corrigir o enviesamento?
+    apply:
+      - id: enviesamento-digitalizacao
+        type: code
+        title: Quantificar o enviesamento
+        prompt: |
+          Calcula `taxa`: dicionário `{região: % de documentos digitalizados}`
+          (1 casa decimal). Guarda em `razao` quantas vezes a taxa de **Lisboa**
+          é maior do que a do **Norte interior** (taxa de Lisboa ÷ taxa do Norte
+          interior, arredondada a 2 casas).
+        starter: |
+          import csv
+          with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+              docs = list(csv.DictReader(f))
+
+        tests: |
+          from collections import defaultdict as _dd
+          _g = _dd(list)
+          for d in docs:
+              _g[d["regiao"]].append(int(d["digitalizado"]))
+          _t = {r: round(sum(v) / len(v) * 100, 1) for r, v in _g.items()}
+          assert taxa == _t, f"Esperava {_t}."
+          assert abs(razao - round(_t["Lisboa"] / _t["Norte interior"], 2)) < 0.011, "razao = taxa de Lisboa / taxa do Norte interior."
+        hints:
+          - Agrupa os valores de "digitalizado" (como inteiros) por região.
+          - A taxa é a média desses valores × 100.
+        solution: |
+          import csv
+          from collections import defaultdict
+          with open("dados/arquivo_digitalizado.csv", encoding="utf-8") as f:
+              docs = list(csv.DictReader(f))
+          grupos = defaultdict(list)
+          for d in docs:
+              grupos[d["regiao"]].append(int(d["digitalizado"]))
+          taxa = {r: round(sum(v) / len(v) * 100, 1) for r, v in grupos.items()}
+          razao = round(taxa["Lisboa"] / taxa["Norte interior"], 2)
+          print(taxa, razao)
+      - id: quiz-silencios
+        type: quiz
+        question: Um estudo conclui, a partir de um arquivo digitalizado, que "quase não havia escritoras no século XIX". Qual é a crítica mais pertinente?
+        options:
+          - text: O resultado pode refletir o que foi conservado e digitalizado, e não o que existiu.
+            correct: true
+            feedback: Exato — os silêncios do arquivo acumulam-se em cada etapa (produção, conservação, digitalização).
+          - text: Os dados digitais são sempre falsos.
+            feedback: Não são falsos; são parciais.
+          - text: Não há crítica possível; os números são objetivos.
+            feedback: Os números dependem de como o corpus foi constituído.
+    reflection:
+      question: >
+        Que ferramenta ou base de dados que usas poderia ter enviesamentos? Como
+        os investigarias?
+
+  # -------------------------------------------------------------------------
+  - id: etnografia-digital
+    title: Etnografia digital
+    method: Digital Ethnography (Etnografia Digital)
+    duration: 35
+    skills: [texto, metodo]
+    question: >
+      Num fórum de moradores sobre despejos, como se organiza a interação — e
+      como estudar essas conversas sem expor quem as escreveu?
+    intro: >
+      A etnografia digital estuda práticas e comunidades em ambientes online
+      (fóruns, redes sociais, jogos), combinando observação prolongada,
+      entrevistas e análise de traços digitais. A ética — consentimento,
+      anonimização, contexto — é central.
+    learn:
+      - type: text
+        md: |
+          ## Traços de interação
+
+          `dados/forum_habitacao.csv` (fictício) tem `data`, `utilizador` e `texto`.
+          As menções `@nome` mostram quem responde a quem.
+
+          O computador ajuda a mapear a interação; o sentido das conversas
+          continua a exigir leitura etnográfica e conhecimento do contexto.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+          from humancode import grafico_rede
+
+          with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+              posts = list(csv.DictReader(f))
+          print(len(posts), "mensagens de", len({p["utilizador"] for p in posts}), "utilizadores")
+          mencoes = Counter()
+          for p in posts:
+              for m in re.findall(r"@([\w.]+)", p["texto"]):
+                  mencoes[(p["utilizador"], m)] += 1
+          grafico_rede([(a, b, n) for (a, b), n in mencoes.items()], titulo="Quem menciona quem", dirigida=True)
+      - type: callout
+        variant: ethics
+        title: Público não significa disponível
+        md: |
+          Uma mensagem publicada num fórum aberto pode ser pesquisável, mas quem a
+          escreveu não esperava vê-la citada num estudo. Pseudonimiza nomes, evita
+          citações literais pesquisáveis e, quando possível, pede consentimento.
+          Consulta as orientações da Association of Internet Researchers (AoIR).
+    experiment:
+      md: |
+        Quando é que o fórum está mais ativo? Conta mensagens por dia.
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+            print(Counter(p["data"][:10] for p in csv.DictReader(f)))
+      suggestions:
+        - Conta as mensagens por hora do dia.
+    apply:
+      - id: pseudonimizar
+        type: code
+        title: Pseudonimizar o corpus
+        prompt: |
+          Atribui a cada utilizador um pseudónimo `P1`, `P2`, … **pela ordem da
+          primeira mensagem** e guarda o mapa em `pseudonimos` (`{utilizador: "P1", …}`).
+          Depois cria `anonimizados`: lista de textos em que cada menção `@utilizador`
+          é substituída por `@P…` (usa o mesmo mapa).
+        starter: |
+          import csv, re
+          with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+              posts = list(csv.DictReader(f))
+
+        tests: |
+          _m = {}
+          for p in posts:
+              _m.setdefault(p["utilizador"], f"P{len(_m) + 1}")
+          assert pseudonimos == _m, f"Esperava {_m}."
+          assert len(anonimizados) == len(posts), "Deve haver um texto anonimizado por mensagem."
+          assert not any("@" + u in t for t in anonimizados for u in _m), "Ainda há menções com o nome original."
+          assert anonimizados[1].startswith("@P1"), "A segunda mensagem começa por mencionar o primeiro utilizador (@P1)."
+        hints:
+          - pseudonimos.setdefault(u, f"P{len(pseudonimos) + 1}") cria o pseudónimo só da primeira vez.
+          - "re.sub(r'@([\\w.]+)', lambda m: '@' + pseudonimos.get(m.group(1), 'P?'), texto)"
+        solution: |
+          import csv, re
+          with open("dados/forum_habitacao.csv", encoding="utf-8") as f:
+              posts = list(csv.DictReader(f))
+          pseudonimos = {}
+          for p in posts:
+              pseudonimos.setdefault(p["utilizador"], f"P{len(pseudonimos) + 1}")
+          anonimizados = [re.sub(r"@([\w.]+)", lambda m: "@" + pseudonimos.get(m.group(1), "P?"), p["texto"]) for p in posts]
+          for t in anonimizados[:3]:
+              print(t)
+      - id: quiz-etnografia
+        type: quiz
+        question: Qual é a principal diferença entre etnografia digital e uma simples recolha automática de mensagens?
+        options:
+          - text: A etnografia implica envolvimento prolongado e interpretação do contexto e dos significados para os participantes.
+            correct: true
+            feedback: Exato — os dados recolhidos são o ponto de partida, não a conclusão.
+          - text: A etnografia digital não usa computadores.
+            feedback: Usa — mas não se reduz à recolha automática.
+          - text: Não há diferença.
+            feedback: A recolha automática sem contexto perde o essencial da etnografia.
+    reflection:
+      question: >
+        Que comunidade online poderias estudar? Que cuidados éticos tomarias
+        antes de começar?
+
+  # -------------------------------------------------------------------------
+  - id: jornalismo-dados
+    title: Jornalismo de dados
+    method: Data Journalism (Jornalismo de Dados)
+    duration: 30
+    skills: [dados, visualizacao]
+    question: >
+      Em que concelhos as rendas subiram mais desde 2015 — e onde pesam mais no
+      salário? Como transformar uma tabela numa notícia verificável?
+    intro: >
+      O jornalismo de dados usa métodos de análise para encontrar e verificar
+      histórias, e publica os dados e o código para que os leitores possam
+      confirmar. Combina rigor estatístico com escrita clara.
+    learn:
+      - type: text
+        md: |
+          ## Da tabela ao título
+
+          `dados/rendas_concelhos.csv` (fictício) tem `renda_2015`, `renda_2023` e
+          `salario_mediano_2023` para 10 concelhos.
+
+          - **Variação percentual** = (valor novo − valor antigo) ÷ valor antigo × 100.
+          - **Taxa de esforço** = renda ÷ salário × 100.
+
+          Antes de publicar: verificar a fonte, os cálculos (de preferência por
+          duas pessoas) e se a comparação é justa (mesmo tipo de casa, mesmos anos).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import tabela
+
+          with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          tabela([{"concelho": l["concelho"],
+                   "renda 2015 (€)": l["renda_2015"],
+                   "renda 2023 (€)": l["renda_2023"],
+                   "variação (%)": round((int(l["renda_2023"]) - int(l["renda_2015"])) / int(l["renda_2015"]) * 100, 1)}
+                  for l in linhas], titulo="Renda mediana (fictícia), 2015 e 2023")
+      - type: callout
+        variant: method
+        title: Publicar a metodologia
+        md: |
+          Boas redações de dados publicam uma nota de metodologia e os ficheiros
+          (por exemplo, no GitHub). Isso permite corrigir erros e reutilizar a
+          análise — é investigação reprodutível aplicada ao jornalismo.
+    experiment:
+      md: |
+        Desenha a taxa de esforço por concelho, ordenada.
+      code: |
+        import csv
+        from humancode import grafico_barras
+        with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+        grafico_barras({l["concelho"]: round(int(l["renda_2023"]) / int(l["salario_mediano_2023"]) * 100, 1) for l in linhas},
+                       titulo="Renda mediana em % do salário mediano (2023)", unidade="%")
+      suggestions:
+        - Escreve um título de notícia, com números, a partir do gráfico.
+    apply:
+      - id: variacao-esforco
+        type: code
+        title: Os números da notícia
+        prompt: |
+          Calcula, para cada concelho:
+
+          - `variacao`: `{concelho: variação % da renda 2015→2023}` (1 casa decimal);
+          - `esforco`: `{concelho: renda_2023 ÷ salário mediano × 100}` (1 casa decimal).
+
+          Guarda em `maior_subida` o concelho com maior variação e em `titulo` uma
+          frase que contenha esse concelho e o valor da variação seguido de `%`.
+        starter: |
+          import csv
+          with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+        tests: |
+          _v = {l["concelho"]: round((int(l["renda_2023"]) - int(l["renda_2015"])) / int(l["renda_2015"]) * 100, 1) for l in linhas}
+          _e = {l["concelho"]: round(int(l["renda_2023"]) / int(l["salario_mediano_2023"]) * 100, 1) for l in linhas}
+          assert variacao == _v, "variacao não está certa. Usa (novo - antigo) / antigo * 100."
+          assert esforco == _e, "esforco não está certo. Usa renda_2023 / salario_mediano_2023 * 100."
+          _m = max(_v, key=_v.get)
+          assert maior_subida == _m, f"A maior subida é em {_m}."
+          assert _m in titulo and f"{_v[_m]}%" in titulo, f"O título deve conter '{_m}' e '{_v[_m]}%'."
+        hints:
+          - Converte os valores com int().
+          - max(variacao, key=variacao.get)
+          - 'titulo = f"Rendas em {maior_subida} subiram {variacao[maior_subida]}% desde 2015"'
+        solution: |
+          import csv
+          with open("dados/rendas_concelhos.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          variacao = {l["concelho"]: round((int(l["renda_2023"]) - int(l["renda_2015"])) / int(l["renda_2015"]) * 100, 1) for l in linhas}
+          esforco = {l["concelho"]: round(int(l["renda_2023"]) / int(l["salario_mediano_2023"]) * 100, 1) for l in linhas}
+          maior_subida = max(variacao, key=variacao.get)
+          titulo = f"Rendas em {maior_subida} subiram {variacao[maior_subida]}% desde 2015"
+          print(titulo)
+      - id: quiz-verificacao
+        type: quiz
+        question: Antes de publicar "as rendas duplicaram em Lisboa", o que deve uma jornalista de dados verificar?
+        options:
+          - text: A fonte, o cálculo, se os anos e o tipo de habitação são comparáveis, e se "duplicaram" é exato.
+            correct: true
+            feedback: Exato — cada palavra do título deve corresponder aos números.
+          - text: Apenas se o gráfico é bonito.
+            feedback: A verificação vem antes da apresentação.
+          - text: Se outros jornais já publicaram o mesmo.
+            feedback: Isso não substitui a verificação própria.
+    reflection:
+      question: >
+        Que dado público da tua área poderia dar origem a uma notícia? Como a
+        verificarias?
+
+  # -------------------------------------------------------------------------
+  - id: narrativa-interativa
+    title: Narrativa digital interativa
+    method: Interactive Storytelling (Narrativa Digital Interativa)
+    duration: 35
+    skills: [web, visualizacao]
+    runtime: javascript
+    question: >
+      Como contar a história da Casa-Museu Sarmento numa página em que o leitor
+      escolhe o que abrir e quando — sem perder o fio narrativo?
+    intro: >
+      A narrativa digital interativa combina texto, imagem, dados e escolha do
+      leitor: cronologias, *scrollytelling*, mapas narrativos, ficção interativa.
+      Construímos uma cronologia com secções que o leitor abre, usando HTML
+      gerado com JavaScript.
+    learn:
+      - type: text
+        md: |
+          ## Estrutura narrativa + interação
+
+          - **Estrutura**: começo, desenvolvimento, desfecho — mesmo quando o leitor escolhe a ordem.
+          - **Interação**: o elemento HTML `<details>`/`<summary>` abre e fecha uma
+            secção sem precisar de scripts (e é acessível por teclado).
+          - **Dados**: `dados.json("cronologia.json")` tem os acontecimentos.
+      - type: code
+        runnable: true
+        code: |
+          const { eventos } = dados.json("cronologia.json");
+          const secoes = eventos.map((e) =>
+            `<details><summary><strong>${e.ano}</strong> — ${e.titulo}</summary><p>${e.texto}</p></details>`
+          ).join("\n");
+          html(`
+            <style>
+              body { font-family: Georgia, serif; max-width: 560px; margin: 0 auto; }
+              details { border-left: 4px solid #1530e8; margin: 10px 0; padding: 6px 12px; }
+              summary { cursor: pointer; }
+            </style>
+            <h2>A casa que sobreviveu à cheia</h2>
+            <p>Abre cada momento da história.</p>
+            ${secoes}
+          `, "Cronologia interativa");
+      - type: callout
+        variant: tip
+        title: Ferramentas
+        md: |
+          Para projetos maiores: TimelineJS e StoryMapJS (Knight Lab), Twine
+          (ficção interativa), Scrollama (*scrollytelling*). Todas partem da mesma
+          ideia — dados estruturados + uma forma narrativa.
+    experiment:
+      md: |
+        Acrescenta uma escolha ao leitor: dois caminhos possíveis no fim da história.
+      code: |
+        html(`
+          <p>A câmara quer demolir o bairro. O que faz a Maria da Luz?</p>
+          <details><summary>Vai à reunião</summary><p>Leva a fotografia da linha escura na parede…</p></details>
+          <details><summary>Fica em casa</summary><p>Mas desta vez não fica em silêncio…</p></details>
+        `, "Uma escolha");
+      suggestions:
+        - Aninha um details dentro de outro para criar ramificações.
+    apply:
+      - id: cronologia-details
+        type: code
+        title: Gerar a cronologia
+        prompt: |
+          Cria `pagina`: uma string HTML com um `<h2>` de título e **um
+          `<details>` por evento** de `cronologia.json`, cada um com um
+          `<summary>` no formato `ano — título` e um `<p>` com o texto.
+          Mostra-a com `html(pagina)`.
+        starter: |
+          const { eventos } = dados.json("cronologia.json");
+
+        tests: |
+          const n = dados.json("cronologia.json").eventos.length;
+          assert(typeof pagina === "string", "pagina deve ser uma string com HTML.");
+          assert((pagina.match(/<details>/g) || []).length === n, `Esperava ${n} elementos <details>; encontrei ${(pagina.match(/<details>/g) || []).length}.`);
+          assert((pagina.match(/<summary>/g) || []).length === n, "Cada <details> precisa de um <summary>.");
+          assert(pagina.includes("<h2>"), "Falta um título <h2>.");
+          assert(pagina.includes("1909 — A cheia"), "O summary deve seguir o formato 'ano — título' (ex. '1909 — A cheia').");
+          assert(__graficos__.some((g) => g.kind === "html"), "Mostra a página com html(pagina).");
+        hints:
+          - eventos.map((e) => `<details><summary>${e.ano} — ${e.titulo}</summary><p>${e.texto}</p></details>`)
+          - Junta tudo com .join("") e acrescenta o <h2> no início.
+        solution: |
+          const { eventos } = dados.json("cronologia.json");
+          const pagina = "<h2>Casa-Museu Sarmento: uma cronologia</h2>" +
+            eventos.map((e) => `<details><summary>${e.ano} — ${e.titulo}</summary><p>${e.texto}</p></details>`).join("");
+          html(pagina, "Cronologia");
+      - id: quiz-narrativa
+        type: quiz
+        question: Numa narrativa interativa, o que deve ser garantido mesmo quando o leitor escolhe a ordem?
+        options:
+          - text: Que cada parte faz sentido sozinha e que o conjunto mantém uma estrutura e um argumento.
+            correct: true
+            feedback: Exato — interatividade sem estrutura deixa o leitor perdido.
+          - text: Que o leitor vê todas as secções pela ordem cronológica.
+            feedback: A ordem pode variar; a coerência não.
+          - text: Que há o máximo de animações possível.
+            feedback: Animações não substituem uma boa estrutura narrativa.
+    reflection:
+      question: >
+        Que história da tua investigação contarias de forma interativa? Que
+        escolhas darias ao leitor?

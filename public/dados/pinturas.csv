@@ -1,0 +1,121 @@
+id,artista,ano,genero,brilho,saturacao,matiz
+PNT-033,Artista 17,1800,paisagem,0.432,0.315,30
+PNT-038,Artista 11,1800,cena urbana,0.312,0.418,34
+PNT-092,Artista 08,1800,retrato,0.375,0.31,194
+PNT-102,Artista 23,1802,paisagem,0.377,0.284,56
+PNT-006,Artista 08,1803,cena urbana,0.416,0.275,215
+PNT-032,Artista 12,1803,cena urbana,0.286,0.337,120
+PNT-068,Artista 25,1803,cena urbana,0.281,0.33,111
+PNT-095,Artista 11,1803,retrato,0.329,0.233,42
+PNT-117,Artista 22,1803,retrato,0.37,0.268,125
+PNT-090,Artista 25,1804,paisagem,0.312,0.254,45
+PNT-055,Artista 12,1806,paisagem,0.419,0.244,34
+PNT-067,Artista 01,1807,paisagem,0.437,0.338,202
+PNT-104,Artista 04,1808,retrato,0.339,0.183,119
+PNT-089,Artista 02,1809,paisagem,0.33,0.266,203
+PNT-120,Artista 27,1812,cena urbana,0.451,0.31,36
+PNT-115,Artista 07,1815,cena urbana,0.213,0.166,38
+PNT-078,Artista 09,1818,retrato,0.334,0.472,211
+PNT-031,Artista 02,1819,paisagem,0.441,0.379,44
+PNT-013,Artista 27,1820,cena urbana,0.332,0.406,29
+PNT-056,Artista 26,1820,paisagem,0.312,0.317,199
+PNT-111,Artista 01,1820,retrato,0.426,0.317,202
+PNT-062,Artista 09,1821,paisagem,0.468,0.335,41
+PNT-044,Artista 19,1822,paisagem,0.332,0.3,40
+PNT-004,Artista 02,1825,paisagem,0.487,0.252,205
+PNT-060,Artista 13,1828,natureza-morta,0.318,0.281,116
+PNT-036,Artista 30,1830,paisagem,0.516,0.291,55
+PNT-002,Artista 08,1831,retrato,0.229,0.354,218
+PNT-015,Artista 28,1831,cena urbana,0.306,0.253,23
+PNT-024,Artista 02,1832,paisagem,0.368,0.375,20
+PNT-061,Artista 24,1833,cena urbana,0.317,0.396,31
+PNT-041,Artista 06,1834,cena urbana,0.276,0.293,111
+PNT-030,Artista 01,1835,retrato,0.326,0.242,201
+PNT-043,Artista 30,1836,cena urbana,0.249,0.309,203
+PNT-019,Artista 06,1837,retrato,0.32,0.392,213
+PNT-091,Artista 19,1837,cena urbana,0.272,0.297,218
+PNT-010,Artista 16,1839,paisagem,0.355,0.287,56
+PNT-064,Artista 14,1839,paisagem,0.39,0.275,202
+PNT-009,Artista 29,1840,cena urbana,0.312,0.263,49
+PNT-087,Artista 09,1840,natureza-morta,0.278,0.306,50
+PNT-051,Artista 25,1843,retrato,0.365,0.285,112
+PNT-094,Artista 02,1843,paisagem,0.406,0.361,218
+PNT-112,Artista 04,1843,paisagem,0.46,0.312,214
+PNT-017,Artista 24,1845,natureza-morta,0.25,0.283,39
+PNT-046,Artista 09,1846,retrato,0.215,0.239,200
+PNT-116,Artista 13,1846,natureza-morta,0.269,0.23,190
+PNT-059,Artista 12,1847,natureza-morta,0.279,0.244,205
+PNT-053,Artista 08,1848,paisagem,0.405,0.184,127
+PNT-084,Artista 20,1848,natureza-morta,0.179,0.359,215
+PNT-074,Artista 19,1850,paisagem,0.32,0.252,54
+PNT-028,Artista 01,1853,paisagem,0.363,0.345,26
+PNT-029,Artista 04,1854,cena urbana,0.325,0.237,21
+PNT-014,Artista 20,1855,natureza-morta,0.345,0.288,125
+PNT-100,Artista 06,1856,cena urbana,0.331,0.311,48
+PNT-054,Artista 24,1858,natureza-morta,0.248,0.232,216
+PNT-058,Artista 14,1859,paisagem,0.384,0.246,38
+PNT-018,Artista 30,1863,natureza-morta,0.243,0.437,196
+PNT-073,Artista 22,1863,natureza-morta,0.3,0.359,60
+PNT-050,Artista 14,1865,paisagem,0.466,0.324,41
+PNT-057,Artista 14,1865,paisagem,0.39,0.342,30
+PNT-008,Artista 11,1866,paisagem,0.338,0.263,42
+PNT-052,Artista 14,1867,cena urbana,0.308,0.334,50
+PNT-023,Artista 29,1869,paisagem,0.498,0.383,214
+PNT-075,Artista 06,1869,retrato,0.383,0.293,22
+PNT-099,Artista 29,1871,cena urbana,0.569,0.365,197
+PNT-088,Artista 22,1872,cena urbana,0.555,0.366,195
+PNT-021,Artista 28,1875,paisagem,0.645,0.38,41
+PNT-025,Artista 13,1875,natureza-morta,0.56,0.414,199
+PNT-071,Artista 29,1875,cena urbana,0.493,0.307,204
+PNT-042,Artista 06,1877,retrato,0.591,0.481,219
+PNT-016,Artista 26,1878,paisagem,0.484,0.28,56
+PNT-066,Artista 21,1878,paisagem,0.668,0.226,48
+PNT-012,Artista 06,1879,retrato,0.543,0.257,207
+PNT-079,Artista 28,1879,retrato,0.446,0.265,201
+PNT-097,Artista 25,1879,paisagem,0.603,0.398,219
+PNT-118,Artista 30,1882,cena urbana,0.399,0.473,126
+PNT-005,Artista 26,1883,paisagem,0.571,0.528,200
+PNT-007,Artista 29,1884,cena urbana,0.53,0.411,43
+PNT-108,Artista 29,1885,natureza-morta,0.539,0.499,32
+PNT-020,Artista 10,1886,cena urbana,0.479,0.537,130
+PNT-048,Artista 11,1886,retrato,0.533,0.412,58
+PNT-039,Artista 04,1887,cena urbana,0.535,0.688,39
+PNT-045,Artista 15,1889,paisagem,0.69,0.447,210
+PNT-105,Artista 13,1889,paisagem,0.592,0.635,203
+PNT-001,Artista 25,1891,retrato,0.503,0.576,198
+PNT-119,Artista 03,1891,retrato,0.584,0.506,211
+PNT-063,Artista 05,1895,cena urbana,0.516,0.438,25
+PNT-026,Artista 07,1896,cena urbana,0.572,0.491,30
+PNT-110,Artista 26,1896,natureza-morta,0.484,0.511,31
+PNT-086,Artista 20,1897,cena urbana,0.583,0.503,116
+PNT-003,Artista 02,1898,cena urbana,0.539,0.554,110
+PNT-022,Artista 18,1899,paisagem,0.68,0.51,38
+PNT-049,Artista 16,1902,cena urbana,0.383,0.581,20
+PNT-103,Artista 14,1902,cena urbana,0.588,0.483,58
+PNT-037,Artista 28,1905,retrato,0.571,0.445,57
+PNT-076,Artista 25,1906,retrato,0.613,0.466,201
+PNT-083,Artista 13,1906,retrato,0.622,0.509,213
+PNT-106,Artista 22,1906,cena urbana,0.569,0.359,29
+PNT-047,Artista 01,1907,natureza-morta,0.567,0.437,202
+PNT-065,Artista 25,1907,natureza-morta,0.613,0.564,36
+PNT-011,Artista 29,1911,retrato,0.614,0.393,45
+PNT-096,Artista 06,1911,cena urbana,0.651,0.609,58
+PNT-109,Artista 10,1911,natureza-morta,0.66,0.473,51
+PNT-093,Artista 19,1912,natureza-morta,0.495,0.42,44
+PNT-077,Artista 24,1915,natureza-morta,0.562,0.403,210
+PNT-081,Artista 22,1919,natureza-morta,0.515,0.54,37
+PNT-098,Artista 24,1920,paisagem,0.579,0.432,50
+PNT-069,Artista 30,1921,retrato,0.605,0.436,207
+PNT-070,Artista 27,1924,cena urbana,0.485,0.497,219
+PNT-035,Artista 11,1926,retrato,0.511,0.319,210
+PNT-027,Artista 30,1927,retrato,0.51,0.483,113
+PNT-034,Artista 25,1928,cena urbana,0.377,0.539,30
+PNT-080,Artista 02,1928,cena urbana,0.512,0.365,33
+PNT-114,Artista 09,1928,paisagem,0.624,0.486,207
+PNT-113,Artista 08,1931,cena urbana,0.64,0.383,36
+PNT-082,Artista 18,1933,cena urbana,0.645,0.515,200
+PNT-072,Artista 06,1934,natureza-morta,0.47,0.438,25
+PNT-101,Artista 22,1935,paisagem,0.617,0.468,127
+PNT-040,Artista 03,1936,natureza-morta,0.511,0.442,35
+PNT-107,Artista 18,1936,natureza-morta,0.548,0.43,30
+PNT-085,Artista 26,1939,retrato,0.561,0.363,210

@@ -1,0 +1,1028 @@
+id: texto-leitura-computacional
+order: 6
+title: Texto, Linguagem e Leitura Computacional
+subtitle: Da mineração de texto à hermenêutica digital — ler muitos textos e ler melhor um texto
+description: >
+  Oito metodologias para trabalhar com texto nas Ciências Sociais e Humanidades:
+  mineração de texto, processamento de linguagem natural, modelação de tópicos,
+  análise de sentimentos, análise de conteúdo, leitura distante, leitura
+  aprofundada e hermenêutica digital. Usamos um corpus fictício de 60 notícias
+  (1976–2023) e um conto curto, sempre com Python a correr no navegador.
+level: Intermédio
+language: Python
+runtime: python
+hours: 8
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: mineracao-texto
+    title: Mineração de texto
+    method: Text Mining (Mineração de Texto)
+    duration: 30
+    skills: [texto, dados]
+    question: >
+      Num arquivo de 60 notícias sobre a cidade, que palavras dominam os textos
+      sobre habitação — e o que é que essa contagem diz (e não diz)?
+    intro: >
+      A mineração de texto transforma textos em dados contáveis: divide-os em
+      palavras (tokens), retira o ruído e procura padrões de frequência e
+      coocorrência. É o primeiro passo de quase todos os métodos deste curso.
+    learn:
+      - type: text
+        md: |
+          ## Do texto à tabela de frequências
+
+          1. **Tokenizar**: partir o texto em unidades (normalmente palavras).
+          2. **Normalizar**: minúsculas, pontuação fora.
+          3. **Filtrar palavras vazias** (*stopwords*): "de", "que", "o"… são muito
+             frequentes e dizem pouco sobre o tema.
+          4. **Contar** com `collections.Counter`.
+
+          O ficheiro `dados/corpus_imprensa.csv` tem as colunas `id`, `ano`,
+          `jornal`, `tema`, `titulo` e `texto`. A lista de palavras vazias está em
+          `dados/stopwords_pt.txt`.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          def tokens(texto):
+              return re.findall(r"\w+(?:-\w+)*", texto.lower())
+
+          todas = Counter()
+          for a in artigos:
+              todas.update(p for p in tokens(a["texto"]) if p not in vazias)
+
+          print(len(artigos), "artigos;", sum(todas.values()), "palavras com conteúdo")
+          print(todas.most_common(10))
+      - type: callout
+        variant: method
+        title: A frequência não é o significado
+        md: |
+          Uma palavra frequente pode ser apenas um tique do género jornalístico.
+          A mineração de texto **gera pistas**, que depois têm de ser lidas no
+          contexto (ver *leitura aprofundada*).
+    experiment:
+      md: |
+        Muda o tema filtrado e compara as palavras mais frequentes. O que acontece
+        se não retirares as palavras vazias?
+      code: |
+        import csv, re
+        from collections import Counter
+        from humancode import grafico_barras
+
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            artigos = list(csv.DictReader(f))
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+        tema = "turismo"
+        c = Counter()
+        for a in artigos:
+            if a["tema"] == tema:
+                c.update(p for p in re.findall(r"\w+", a["texto"].lower()) if p not in vazias)
+        grafico_barras(dict(c.most_common(12)), titulo=f"Palavras mais frequentes — {tema}", unidade="ocorrências")
+      suggestions:
+        - Troca o tema para "ambiente" ou "educação".
+        - Retira o filtro "if p not in vazias" e vê o resultado.
+    apply:
+      - id: top-habitacao
+        type: code
+        title: As palavras da habitação
+        prompt: |
+          Guarda em `top_habitacao` as **5 palavras mais frequentes** nos artigos
+          com `tema` igual a `"habitação"`, sem palavras vazias, como lista de pares
+          `(palavra, contagem)` — o resultado de `Counter.most_common(5)`.
+          Usa a mesma tokenização: `re.findall(r"\w+(?:-\w+)*", texto.lower())`.
+        starter: |
+          import csv, re
+          from collections import Counter
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+        tests: |
+          import csv, re
+          from collections import Counter
+          _c = Counter()
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              for a in csv.DictReader(f):
+                  if a["tema"] == "habitação":
+                      _c.update(p for p in re.findall(r"\w+(?:-\w+)*", a["texto"].lower()) if p not in vazias)
+          assert len(top_habitacao) == 5, "top_habitacao deve ter 5 pares (palavra, contagem)."
+          assert [n for _, n in top_habitacao] == [n for _, n in _c.most_common(5)], "As contagens não correspondem às 5 palavras mais frequentes. Filtraste pelo tema e retiraste as palavras vazias?"
+          assert all(_c[p] == n for p, n in top_habitacao), "Há uma palavra com a contagem errada."
+        hints:
+          - Filtra com if a["tema"] == "habitação".
+          - c.update(...) acrescenta as palavras de um artigo ao contador.
+          - c.most_common(5) devolve a lista pedida.
+        solution: |
+          import csv, re
+          from collections import Counter
+
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          c = Counter()
+          for a in artigos:
+              if a["tema"] == "habitação":
+                  c.update(p for p in re.findall(r"\w+(?:-\w+)*", a["texto"].lower()) if p not in vazias)
+          top_habitacao = c.most_common(5)
+          print(top_habitacao)
+      - id: quiz-stopwords
+        type: quiz
+        question: Porque se retiram as palavras vazias antes de contar?
+        options:
+          - text: Porque são tão frequentes em todos os textos que escondem as palavras que distinguem um tema.
+            correct: true
+            feedback: Exato. Mas atenção — em estudos de estilo (autoria, por exemplo) as palavras vazias são precisamente o que interessa.
+          - text: Porque estão erradas do ponto de vista gramatical.
+            feedback: Não estão erradas; são apenas pouco informativas para identificar temas.
+          - text: Porque o Python não as consegue contar.
+            feedback: O Python conta qualquer palavra. A decisão é metodológica.
+    reflection:
+      question: >
+        Que palavras vazias acrescentarias (ou retirarias) da lista se estudasses
+        um corpus da tua área? Porquê?
+
+  # -------------------------------------------------------------------------
+  - id: processamento-linguagem-natural
+    title: Processamento de linguagem natural
+    method: Natural Language Processing (Processamento de Linguagem Natural)
+    duration: 35
+    skills: [texto, logica]
+    question: >
+      Como ensinar um programa a dividir um texto em frases, reconhecer nomes
+      próprios e encontrar expressões que andam juntas, como "alojamento local"?
+    intro: >
+      O processamento de linguagem natural (PLN) é a área que modela a língua
+      com computadores. Bibliotecas como spaCy ou Stanza fazem isto com modelos
+      treinados; aqui construímos as peças à mão para perceber o que fazem.
+    learn:
+      - type: text
+        md: |
+          ## O pipeline clássico
+
+          | Etapa | O que faz | Exemplo |
+          |---|---|---|
+          | segmentação | divide em frases | "… rio. A Maria…" → 2 frases |
+          | tokenização | divide em palavras | "queixam-se" → 1 token |
+          | lematização | reduz à forma base | "rendas" → "renda" |
+          | etiquetagem | classe gramatical | "subiu" → verbo |
+          | entidades | nomes de pessoas, lugares | "Maria da Luz" → PESSOA |
+          | n-gramas | sequências de *n* palavras | "alojamento local" |
+
+          Os modelos reais aprendem estas regras com milhões de exemplos. As regras
+          simples abaixo erram — e é útil ver **onde** erram.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          from collections import Counter
+
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+          frases = [f.strip() for f in re.split(r"(?<=[.!?])\s+", conto) if f.strip()]
+          print("Frases:", len(frases))
+          print("1.ª frase:", frases[1])
+
+          # Entidades (heurística): sequências de palavras com maiúscula que não estão no início da frase
+          entidades = Counter()
+          for f in frases:
+              palavras = f.split()
+              for m in re.finditer(r"(?:[A-ZÁÉÍÓÚ][a-záéíóúãõç]+)(?: (?:da|de|do) [A-ZÁÉÍÓÚ][a-záéíóúãõç]+)*", " ".join(palavras[1:])):
+                  entidades[m.group()] += 1
+          print("Possíveis entidades:", entidades.most_common(5))
+      - type: callout
+        variant: method
+        title: Avaliar antes de confiar
+        md: |
+          Um sistema de PLN mede-se com **precisão** (quantas das entidades
+          encontradas são verdadeiras) e **cobertura** (*recall*: quantas das
+          verdadeiras foram encontradas). Para o português histórico, com grafias
+          antigas, os modelos modernos erram bastante mais.
+    experiment:
+      md: |
+        Os **bigramas** (pares de palavras seguidas) revelam expressões fixas.
+        Muda o tema e vê que expressões aparecem.
+      code: |
+        import csv, re
+        from collections import Counter
+
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            artigos = [a for a in csv.DictReader(f) if a["tema"] == "turismo"]
+
+        bigramas = Counter()
+        for a in artigos:
+            p = re.findall(r"\w+", a["texto"].lower())
+            bigramas.update((x, y) for x, y in zip(p, p[1:]) if x not in vazias and y not in vazias)
+        for (x, y), n in bigramas.most_common(8):
+            print(f"{x} {y}: {n}")
+      suggestions:
+        - Muda o tema para "trabalho".
+        - Experimenta trigramas com zip(p, p[1:], p[2:]).
+    apply:
+      - id: lematizar
+        type: code
+        title: Um lematizador mínimo
+        prompt: |
+          Escreve a função `lema(palavra)` com estas regras, por ordem:
+
+          - termina em `"ões"` → troca por `"ão"` (`"habitações"` → `"habitação"`);
+          - termina em `"s"` e tem mais de 3 letras → retira o `"s"` (`"rendas"` → `"renda"`);
+          - caso contrário, devolve a palavra igual.
+
+          Depois guarda em `lemas` a lista de lemas de `["rendas", "habitações", "mas", "casas", "rio"]`.
+        starter: |
+          def lema(palavra):
+              return palavra
+
+        tests: |
+          assert lema("habitações") == "habitação", "habitações deveria dar habitação."
+          assert lema("rendas") == "renda", "rendas deveria dar renda."
+          assert lema("mas") == "mas", "Palavras curtas (até 3 letras) não perdem o s."
+          assert lema("rio") == "rio"
+          assert lemas == ["renda", "habitação", "mas", "casa", "rio"], f"lemas está {lemas}."
+        hints:
+          - Usa palavra.endswith("ões").
+          - palavra[:-3] + "ão" troca o fim; palavra[:-1] retira a última letra.
+          - "Usa uma list comprehension: [lema(p) for p in ...]"
+        solution: |
+          def lema(palavra):
+              if palavra.endswith("ões"):
+                  return palavra[:-3] + "ão"
+              if palavra.endswith("s") and len(palavra) > 3:
+                  return palavra[:-1]
+              return palavra
+
+          lemas = [lema(p) for p in ["rendas", "habitações", "mas", "casas", "rio"]]
+          print(lemas)
+      - id: quiz-pln-avaliacao
+        type: quiz
+        question: Um extrator de nomes de pessoas encontrou 50 nomes; 40 estão certos, mas faltaram 20 nomes verdadeiros. Qual é a precisão?
+        options:
+          - text: 80% (40 de 50 encontrados estão certos).
+            correct: true
+            feedback: Certo. A cobertura (recall) é 40 de 60 verdadeiros, cerca de 67%.
+          - text: 67%.
+            feedback: Esse é o recall — 40 dos 60 nomes verdadeiros.
+          - text: 100%, porque não houve erros de execução.
+            feedback: Correr sem erros não significa acertar.
+    reflection:
+      question: >
+        Que características dos textos que estudas (grafia, oralidade, abreviaturas,
+        línguas misturadas) poderiam enganar um modelo de PLN treinado em notícias atuais?
+
+  # -------------------------------------------------------------------------
+  - id: modelacao-topicos
+    title: Modelação de tópicos
+    method: Topic Modeling (Modelação de Tópicos)
+    duration: 40
+    skills: [texto, metodo]
+    question: >
+      Sem ler os 60 artigos, é possível descobrir automaticamente de que grandes
+      temas fala o arquivo — e verificar se os temas encontrados fazem sentido?
+    intro: >
+      A modelação de tópicos (o modelo mais conhecido é o LDA — *Latent Dirichlet
+      Allocation*) supõe que cada documento é uma mistura de tópicos e que cada
+      tópico é uma distribuição de palavras que tendem a aparecer juntas.
+    learn:
+      - type: text
+        md: |
+          ## Como funciona (versão curta)
+
+          1. Escolhes o número de tópicos *K*.
+          2. O algoritmo atribui cada palavra, ao acaso, a um tópico.
+          3. Repete muitas vezes: reatribui cada palavra ao tópico que é mais
+             provável **dado** o documento onde está e as outras palavras desse tópico.
+          4. No fim, cada tópico é uma lista de palavras com pesos — e **és tu** que
+             lhe dás um nome.
+
+          O código abaixo é um LDA completo (amostragem de Gibbs) em 30 linhas.
+          Demora alguns segundos.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re, random
+          from collections import defaultdict
+
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              docs = [[p for p in re.findall(r"\w+", a["texto"].lower()) if p not in vazias and len(p) > 3]
+                      for a in csv.DictReader(f)]
+
+          K, alfa, beta = 5, 0.1, 0.01
+          rnd = random.Random(7)
+          V = len({p for d in docs for p in d})
+          z = [[rnd.randrange(K) for _ in d] for d in docs]
+          ndk = [[0] * K for _ in docs]
+          nkw = [defaultdict(int) for _ in range(K)]
+          nk = [0] * K
+          for d, doc in enumerate(docs):
+              for i, w in enumerate(doc):
+                  k = z[d][i]; ndk[d][k] += 1; nkw[k][w] += 1; nk[k] += 1
+
+          for _ in range(40):
+              for d, doc in enumerate(docs):
+                  for i, w in enumerate(doc):
+                      k = z[d][i]; ndk[d][k] -= 1; nkw[k][w] -= 1; nk[k] -= 1
+                      pesos = [(ndk[d][t] + alfa) * (nkw[t][w] + beta) / (nk[t] + V * beta) for t in range(K)]
+                      k = rnd.choices(range(K), weights=pesos)[0]
+                      z[d][i] = k; ndk[d][k] += 1; nkw[k][w] += 1; nk[k] += 1
+
+          for k in range(K):
+              top = sorted(nkw[k], key=lambda w: -nkw[k][w])[:7]
+              print(f"Tópico {k + 1}: {', '.join(top)}")
+      - type: callout
+        variant: method
+        title: Os tópicos são construções
+        md: |
+          Mudar *K*, a semente aleatória ou as palavras vazias muda os tópicos.
+          Boas práticas: testar vários *K*, ler documentos representativos de cada
+          tópico e reportar todas as escolhas. Um tópico não é um "tema" até ser
+          validado por leitura humana.
+    experiment:
+      md: |
+        Depois de treinado o modelo, cada documento tem uma **proporção** de cada
+        tópico. Aqui simulamos as atribuições de um documento e calculamos essa mistura.
+      code: |
+        from collections import Counter
+        from humancode import grafico_barras
+
+        atribuicoes = ["habitação", "habitação", "turismo", "habitação", "turismo", "trabalho", "habitação", "turismo"]
+        c = Counter(atribuicoes)
+        proporcoes = {t: round(n / len(atribuicoes), 2) for t, n in c.items()}
+        print(proporcoes)
+        grafico_barras(proporcoes, titulo="Mistura de tópicos num documento", unidade="proporção")
+      suggestions:
+        - No código de cima, muda K para 3 ou 8 e compara os tópicos.
+        - Muda a semente random.Random(7) para outro número.
+    apply:
+      - id: topico-dominante
+        type: code
+        title: Mistura e tópico dominante
+        prompt: |
+          A lista `palavras_topicos` indica o tópico atribuído a cada palavra de um
+          artigo. Calcula:
+
+          - `proporcoes`: dicionário `{tópico: proporção}` arredondada a 2 casas;
+          - `dominante`: o tópico com maior proporção.
+        starter: |
+          palavras_topicos = ["trabalho", "trabalho", "habitação", "trabalho", "ambiente",
+                              "trabalho", "habitação", "trabalho", "trabalho", "habitação"]
+
+        tests: |
+          assert proporcoes == {"trabalho": 0.6, "habitação": 0.3, "ambiente": 0.1}, f"proporcoes está {proporcoes}."
+          assert dominante == "trabalho", "O tópico dominante é o de maior proporção."
+        hints:
+          - Counter(palavras_topicos) conta quantas palavras tem cada tópico.
+          - Divide cada contagem por len(palavras_topicos).
+          - max(proporcoes, key=proporcoes.get) devolve a chave com maior valor.
+        solution: |
+          from collections import Counter
+          palavras_topicos = ["trabalho", "trabalho", "habitação", "trabalho", "ambiente",
+                              "trabalho", "habitação", "trabalho", "trabalho", "habitação"]
+          c = Counter(palavras_topicos)
+          proporcoes = {t: round(n / len(palavras_topicos), 2) for t, n in c.items()}
+          dominante = max(proporcoes, key=proporcoes.get)
+          print(proporcoes, dominante)
+      - id: quiz-topicos
+        type: quiz
+        question: Um tópico tem as palavras "renda, casa, preço, bairro, salários". Qual é a interpretação mais prudente?
+        options:
+          - text: Provavelmente é sobre o custo da habitação, mas devo ler artigos com peso alto neste tópico antes de lhe dar nome.
+            correct: true
+            feedback: Exato. O nome do tópico é uma hipótese que se valida com leitura.
+          - text: O algoritmo descobriu que o tema é "crise da habitação".
+            feedback: O algoritmo só agrupa palavras; o nome e a interpretação são teus.
+          - text: É um erro, porque "salários" não pertence à habitação.
+            feedback: Os tópicos misturam vocabulários — às vezes é aí que estão as descobertas.
+    reflection:
+      question: >
+        Como explicarias, numa secção de metodologia, que os tópicos foram
+        validados? Que provas mostrarias?
+
+  # -------------------------------------------------------------------------
+  - id: analise-sentimentos
+    title: Análise de sentimentos
+    method: Sentiment Analysis (Análise de Sentimentos)
+    duration: 30
+    skills: [texto, metodo]
+    question: >
+      As notícias sobre turismo são mais positivas do que as notícias sobre
+      habitação? Como medir o "tom" de um texto — e com que limites?
+    intro: >
+      A análise de sentimentos atribui a um texto uma polaridade (positiva,
+      negativa, neutra). A forma mais transparente usa um léxico: uma lista de
+      palavras com valor +1 ou −1, que podes inspecionar e corrigir.
+    learn:
+      - type: text
+        md: |
+          ## Abordagem por léxico
+
+          `dados/lexico_sentimento.csv` tem as colunas `palavra` e `polaridade`.
+          A pontuação de um texto é a **soma** das polaridades das suas palavras.
+
+          Problemas clássicos:
+          - **negação**: "não é bom" contém "bom";
+          - **ironia** e **contexto**: "excelente, mais um despejo";
+          - **domínio**: "crescimento" é positivo na economia, negativo num tumor.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+
+          with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+              lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+
+          def polaridade(texto, negacao=True):
+              palavras = re.findall(r"\w+(?:-\w+)*", texto.lower())
+              total = 0
+              for i, p in enumerate(palavras):
+                  v = lexico.get(p, 0)
+                  if negacao and i > 0 and palavras[i - 1] == "não":
+                      v = -v
+                  total += v
+              return total
+
+          for frase in ["O turismo trouxe receitas recorde.",
+                        "A seca prolongada preocupa os agricultores.",
+                        "Os salários não são bons nem estáveis."]:
+              print(polaridade(frase), "←", frase)
+      - type: callout
+        variant: ethics
+        title: Sentimento não é opinião pública
+        md: |
+          O tom de um jornal diz algo sobre o jornal (e o léxico), não sobre o que
+          as pessoas sentem. Evita conclusões do tipo "a população está mais
+          negativa" a partir de imprensa.
+    experiment:
+      md: |
+        Compara a polaridade média por jornal. As diferenças são grandes ou estão
+        dentro do que o acaso explicaria com tão poucos artigos?
+      code: |
+        import csv, re
+        from collections import defaultdict
+        from humancode import grafico_barras
+
+        with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+            lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+        por_jornal = defaultdict(list)
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            for a in csv.DictReader(f):
+                s = sum(lexico.get(p, 0) for p in re.findall(r"\w+(?:-\w+)*", a["texto"].lower()))
+                por_jornal[a["jornal"]].append(s)
+        medias = {j: round(sum(v) / len(v), 2) for j, v in por_jornal.items()}
+        print(medias)
+        grafico_barras(medias, titulo="Polaridade média por jornal", unidade="pontos")
+      suggestions:
+        - Acrescenta ao léxico palavras que te parecem estar em falta.
+        - Conta também quantos artigos tem cada jornal.
+    apply:
+      - id: polaridade-tema
+        type: code
+        title: Tom médio por tema
+        prompt: |
+          Para cada artigo, a pontuação é a **soma** das polaridades do léxico (sem
+          tratar a negação). Calcula `media_por_tema`: dicionário `{tema: média}`
+          arredondada a 2 casas. Depois guarda em `mais_negativo` o tema com a
+          média mais baixa.
+        starter: |
+          import csv, re
+
+          with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+              lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+
+        tests: |
+          import re
+          from collections import defaultdict
+          _d = defaultdict(list)
+          for _a in artigos:
+              _d[_a["tema"]].append(sum(lexico.get(p, 0) for p in re.findall(r"\w+(?:-\w+)*", _a["texto"].lower())))
+          _m = {t: round(sum(v) / len(v), 2) for t, v in _d.items()}
+          assert set(media_por_tema) == set(_m), "Deve haver uma média para cada um dos 5 temas."
+          for t in _m:
+              assert abs(media_por_tema[t] - _m[t]) < 0.011, f"A média de {t} deveria ser {_m[t]}."
+          assert mais_negativo == min(_m, key=_m.get), "mais_negativo deve ser o tema com a média mais baixa."
+        hints:
+          - Usa um defaultdict(list) para juntar as pontuações de cada tema.
+          - "A pontuação: sum(lexico.get(p, 0) for p in palavras)"
+          - min(media_por_tema, key=media_por_tema.get)
+        solution: |
+          import csv, re
+          from collections import defaultdict
+
+          with open("dados/lexico_sentimento.csv", encoding="utf-8") as f:
+              lexico = {l["palavra"]: int(l["polaridade"]) for l in csv.DictReader(f)}
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+
+          por_tema = defaultdict(list)
+          for a in artigos:
+              palavras = re.findall(r"\w+(?:-\w+)*", a["texto"].lower())
+              por_tema[a["tema"]].append(sum(lexico.get(p, 0) for p in palavras))
+          media_por_tema = {t: round(sum(v) / len(v), 2) for t, v in por_tema.items()}
+          mais_negativo = min(media_por_tema, key=media_por_tema.get)
+          print(media_por_tema, mais_negativo)
+      - id: quiz-negacao
+        type: quiz
+        question: Com o léxico, "Os salários não são justos" recebe +1 por causa de "justos". Que correção é mais adequada?
+        options:
+          - text: Inverter a polaridade de uma palavra precedida de "não".
+            correct: true
+            feedback: É a regra de negação mais simples. Não resolve tudo ("nem", "nunca", ironia), mas melhora.
+          - text: Retirar "justos" do léxico.
+            feedback: Perderias todos os usos positivos de "justos".
+          - text: Ignorar, porque os erros compensam-se.
+            feedback: Os erros podem ser sistemáticos (ex. um tema usa mais negações) e enviesar as comparações.
+    reflection:
+      question: >
+        Que palavras do teu campo mudam de polaridade conforme o contexto? Como as
+        tratarias num léxico próprio?
+
+  # -------------------------------------------------------------------------
+  - id: analise-conteudo-fiabilidade
+    title: Análise de conteúdo e fiabilidade
+    method: Content Analysis (Análise de Conteúdo)
+    duration: 35
+    skills: [texto, metodo]
+    question: >
+      Duas investigadoras codificaram os mesmos 20 excertos de discursos. Até que
+      ponto concordam — e a concordância é melhor do que o acaso?
+    intro: >
+      A análise de conteúdo (Krippendorff, Bardin) classifica unidades de texto
+      segundo um livro de códigos explícito. A sua força é a sistematicidade: as
+      regras devem permitir que outra pessoa chegue às mesmas categorias. Esta
+      lição complementa a análise de conteúdo do curso de Python com a medida da
+      **fiabilidade entre codificadores**.
+    learn:
+      - type: text
+        md: |
+          ## Do livro de códigos à concordância
+
+          | Código | Categoria | Indicadores |
+          |---|---|---|
+          | E | económico | preços, salários, emprego, mercado |
+          | S | social | família, vizinhança, saúde, educação |
+          | I | identitário | bairro como memória, pertença, "os de cá" |
+
+          - **Concordância observada** (*p_o*): proporção de unidades com o mesmo código.
+          - **Concordância esperada pelo acaso** (*p_e*): soma, para cada código, de
+            (proporção do codificador A) × (proporção do codificador B).
+          - **Kappa de Cohen**: κ = (*p_o* − *p_e*) / (1 − *p_e*).
+
+          Leitura habitual: κ > 0,8 muito bom; 0,6–0,8 bom; < 0,4 fraco.
+      - type: code
+        runnable: true
+        code: |
+          from collections import Counter
+
+          ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+          bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+          n = len(ana)
+          print("Desacordos:", [i + 1 for i in range(n) if ana[i] != bruno[i]])
+          print("Códigos da Ana:", Counter(ana))
+          print("Códigos do Bruno:", Counter(bruno))
+      - type: callout
+        variant: method
+        title: O desacordo é informação
+        md: |
+          Os excertos em desacordo mostram onde o livro de códigos é ambíguo.
+          Discutam-nos, reescrevam as definições e voltem a codificar uma nova amostra.
+    experiment:
+      md: |
+        Calcula a percentagem de concordância por código. Que categoria é mais difícil?
+      code: |
+        ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+        bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+        for codigo in "ESI":
+            casos = [i for i in range(len(ana)) if ana[i] == codigo or bruno[i] == codigo]
+            acordo = sum(ana[i] == bruno[i] for i in casos)
+            print(codigo, f"{acordo}/{len(casos)} em acordo")
+      suggestions:
+        - Muda dois códigos do Bruno e vê o efeito.
+    apply:
+      - id: kappa-cohen
+        type: code
+        title: Calcular o kappa de Cohen
+        prompt: |
+          Com as listas `ana` e `bruno`, calcula:
+
+          - `concordancia`: proporção de unidades com o mesmo código (0 a 1);
+          - `kappa`: o kappa de Cohen, arredondado a 3 casas decimais.
+        starter: |
+          from collections import Counter
+          ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+          bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+
+        tests: |
+          assert abs(concordancia - 0.8) < 1e-9, f"A concordância observada deveria ser 0.8 (16 de 20), mas é {concordancia}."
+          assert abs(kappa - 0.696) < 0.001, f"O kappa deveria ser 0.696, mas é {kappa}. Confirma o cálculo de p_e."
+        hints:
+          - "concordancia = sum(a == b for a, b in zip(ana, bruno)) / len(ana)"
+          - Para p_e, conta cada código com Counter(ana) e Counter(bruno).
+          - p_e = soma de (ca[k]/n) * (cb[k]/n) para cada código k.
+        solution: |
+          from collections import Counter
+          ana   = "E S S I E E S I I E S E S S I E E S I E".split()
+          bruno = "E S I I E S S I E E S E S S I E S S I E".split()
+          n = len(ana)
+          concordancia = sum(a == b for a, b in zip(ana, bruno)) / n
+          ca, cb = Counter(ana), Counter(bruno)
+          pe = sum((ca[k] / n) * (cb[k] / n) for k in set(ana) | set(bruno))
+          kappa = round((concordancia - pe) / (1 - pe), 3)
+          print(concordancia, kappa)
+      - id: quiz-kappa
+        type: quiz
+        question: Porque não basta reportar a percentagem de concordância?
+        options:
+          - text: Porque parte da concordância aconteceria por acaso, sobretudo se uma categoria é muito frequente.
+            correct: true
+            feedback: Certo. Se 90% dos excertos são "E", dois codificadores que digam sempre "E" concordam 90% sem pensar.
+          - text: Porque as percentagens não se podem calcular com texto.
+            feedback: Podem; o problema é que não descontam o acaso.
+          - text: Porque o kappa é sempre mais alto e fica melhor no relatório.
+            feedback: O kappa é normalmente mais baixo do que a concordância observada.
+    reflection:
+      question: >
+        Escreve a definição de um código da tua investigação de forma tão clara que
+        outra pessoa o aplicasse da mesma maneira. O que foi difícil?
+
+  # -------------------------------------------------------------------------
+  - id: leitura-distante
+    title: Leitura distante
+    method: Distant Reading (Leitura Distante)
+    duration: 30
+    skills: [texto, visualizacao]
+    question: >
+      Ao longo de cinco décadas de imprensa, quando é que o turismo se torna um
+      assunto — e como o mostrar sem ler cada artigo?
+    intro: >
+      Franco Moretti chamou leitura distante (*distant reading*) a estudar a
+      literatura através de padrões agregados em milhares de obras, em vez da
+      leitura atenta de poucas. A pergunta muda de "o que diz este texto?" para
+      "como muda o sistema de textos?".
+    learn:
+      - type: text
+        md: |
+          ## Frequência relativa no tempo
+
+          Se há mais artigos numa década, haverá mais ocorrências de quase tudo.
+          Por isso usamos **frequência relativa**: ocorrências por 1000 palavras
+          dessa década.
+
+          `ocorrências da palavra na década / total de palavras da década × 1000`
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+          from humancode import grafico_linhas
+
+          palavras_dec = Counter()
+          turismo_dec = Counter()
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              for a in csv.DictReader(f):
+                  dec = int(a["ano"]) // 10 * 10
+                  p = re.findall(r"\w+", a["texto"].lower())
+                  palavras_dec[dec] += len(p)
+                  turismo_dec[dec] += sum(1 for x in p if x.startswith("turis"))
+
+          freq = {d: round(turismo_dec[d] / palavras_dec[d] * 1000, 1) for d in sorted(palavras_dec)}
+          print(freq)
+          grafico_linhas(freq, titulo="'turis*' por 1000 palavras, por década", unidade="por 1000 palavras")
+      - type: callout
+        variant: method
+        title: Cuidado com o corpus
+        md: |
+          Uma curva de frequências diz tanto sobre o **arquivo** (que jornais foram
+          digitalizados, de que anos) como sobre o mundo. Descreve sempre a
+          composição do corpus por período.
+    experiment:
+      md: |
+        Compara várias palavras na mesma figura. Muda a lista `termos`.
+      code: |
+        import csv, re
+        from collections import Counter, defaultdict
+        from humancode import grafico_linhas
+
+        termos = ["renda", "turismo", "fábrica"]
+        tot = Counter()
+        oc = defaultdict(Counter)
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            for a in csv.DictReader(f):
+                dec = int(a["ano"]) // 10 * 10
+                p = re.findall(r"\w+", a["texto"].lower())
+                tot[dec] += len(p)
+                for t in termos:
+                    oc[t][dec] += p.count(t)
+        grafico_linhas({t: {d: round(oc[t][d] / tot[d] * 1000, 1) for d in sorted(tot)} for t in termos},
+                       titulo="Frequência relativa por década", unidade="por 1000 palavras")
+      suggestions:
+        - Acrescenta "seca" ou "professores" à lista.
+        - Mostra também quantos artigos há por década.
+    apply:
+      - id: artigos-por-decada
+        type: code
+        title: A composição do corpus
+        prompt: |
+          Antes de interpretar curvas, descreve o corpus. Cria `artigos_por_decada`:
+          dicionário `{década: número de artigos}` (década = `ano // 10 * 10`, como
+          inteiro). Depois guarda em `decada_maior` a década com mais artigos.
+        starter: |
+          import csv
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+
+        tests: |
+          from collections import Counter
+          _c = Counter(int(a["ano"]) // 10 * 10 for a in artigos)
+          assert dict(artigos_por_decada) == dict(_c), f"Esperava {dict(_c)}."
+          assert decada_maior == max(_c, key=_c.get), "decada_maior deve ser a década com mais artigos."
+          assert all(isinstance(k, int) for k in artigos_por_decada), "As décadas devem ser números inteiros (ex. 1990)."
+        hints:
+          - int(a["ano"]) converte o ano para número.
+          - Counter(...) conta quantas vezes aparece cada década.
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              artigos = list(csv.DictReader(f))
+          artigos_por_decada = Counter(int(a["ano"]) // 10 * 10 for a in artigos)
+          decada_maior = max(artigos_por_decada, key=artigos_por_decada.get)
+          print(dict(sorted(artigos_por_decada.items())), decada_maior)
+      - id: quiz-frequencia-relativa
+        type: quiz
+        question: Porque se usa frequência relativa (por 1000 palavras) e não o número bruto de ocorrências?
+        options:
+          - text: Porque o número de palavras varia muito entre décadas e distorceria a comparação.
+            correct: true
+            feedback: Exato — sem normalizar, comparas sobretudo o tamanho do arquivo.
+          - text: Porque os números brutos são sempre pequenos.
+            feedback: O problema não é o tamanho, é a comparabilidade.
+          - text: Porque a leitura distante proíbe números absolutos.
+            feedback: Os números absolutos também se reportam; só não servem para comparar períodos desiguais.
+    reflection:
+      question: >
+        Que fenómeno da tua área só se torna visível olhando para centenas ou
+        milhares de textos? Que corpus usarias?
+
+  # -------------------------------------------------------------------------
+  - id: leitura-aprofundada
+    title: Leitura aprofundada assistida
+    method: Close Reading (Leitura Aprofundada)
+    duration: 30
+    skills: [texto, metodo]
+    question: >
+      Num conto de uma página, como pode o computador ajudar a ler melhor — a
+      ver repetições, ecos e mudanças de ritmo que escapam à primeira leitura?
+    intro: >
+      A leitura aprofundada (*close reading*) é a análise atenta de um texto curto:
+      palavras, imagens, estrutura. O computador não a substitui, mas pode
+      preparar o terreno com concordâncias (KWIC) e medidas de ritmo.
+    learn:
+      - type: text
+        md: |
+          ## Concordâncias: a palavra no seu contexto
+
+          Uma concordância **KWIC** (*keyword in context*) mostra cada ocorrência de
+          uma palavra com as palavras à esquerda e à direita. Em "A Cheia"
+          (`dados/conto_a_cheia.txt`), a palavra "silêncio" muda de sentido ao
+          longo do conto.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+          palavras = re.findall(r"\w+", conto)
+
+          for i, p in enumerate(palavras):
+              if p.lower() == "silêncio":
+                  esquerda = " ".join(palavras[max(0, i - 5):i])
+                  direita = " ".join(palavras[i + 1:i + 6])
+                  print(f"{esquerda:>40} [{p}] {direita}")
+      - type: code
+        runnable: true
+        caption: Ritmo — comprimento das frases ao longo do conto
+        code: |
+          import re
+          from humancode import grafico_linhas
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+          frases = [f for f in re.split(r"(?<=[.!?])\s+", conto.split("\n", 1)[1]) if f.strip()]
+          grafico_linhas({i + 1: len(f.split()) for i, f in enumerate(frases)},
+                         titulo="Palavras por frase", unidade="palavras")
+      - type: callout
+        variant: tip
+        title: Voltar ao texto
+        md: |
+          Repara nas frases curtas ("Só não levantou a voz.") nos momentos de
+          tensão. O gráfico aponta; a interpretação faz-se a ler.
+    experiment:
+      md: |
+        Procura outras palavras que se repetem: "casa", "linha", "levantou".
+      code: |
+        import re
+        from collections import Counter
+        conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read().lower()
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        c = Counter(p for p in re.findall(r"\w+", conto) if p not in vazias and len(p) > 3)
+        print(c.most_common(12))
+      suggestions:
+        - Faz uma concordância de "casa" com o código acima.
+    apply:
+      - id: funcao-kwic
+        type: code
+        title: Uma função de concordância
+        prompt: |
+          Escreve `kwic(texto, palavra, janela=3)` que devolve uma **lista de
+          strings**, uma por ocorrência (comparação em minúsculas), no formato
+          `"esquerda [palavra] direita"`, com até `janela` palavras de cada lado.
+          Usa `re.findall(r"\w+", texto)` para obter as palavras.
+          Depois guarda em `linhas_casa` o resultado de `kwic(conto, "casa")`.
+        starter: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+        tests: |
+          import re
+          _p = re.findall(r"\w+", conto)
+          _n = sum(1 for x in _p if x.lower() == "casa")
+          assert isinstance(linhas_casa, list) and len(linhas_casa) == _n, f"Há {_n} ocorrências de 'casa'; a lista tem {len(linhas_casa) if isinstance(linhas_casa, list) else '?'}."
+          assert all("[casa]" in l.lower() for l in linhas_casa), "Cada linha deve ter a palavra entre parênteses retos, ex. [casa]."
+          _r = kwic("um dois três quatro cinco seis sete", "quatro", 2)
+          assert _r == ["dois três [quatro] cinco seis"], f"kwic com janela=2 devolveu {_r}."
+        hints:
+          - Percorre as palavras com enumerate para saber a posição i.
+          - palavras[max(0, i - janela):i] dá a esquerda; palavras[i + 1:i + 1 + janela] a direita.
+          - 'Monta a linha com f"{esq} [{p}] {dir}"'
+        solution: |
+          import re
+          conto = open("dados/conto_a_cheia.txt", encoding="utf-8").read()
+
+          def kwic(texto, palavra, janela=3):
+              palavras = re.findall(r"\w+", texto)
+              linhas = []
+              for i, p in enumerate(palavras):
+                  if p.lower() == palavra.lower():
+                      esq = " ".join(palavras[max(0, i - janela):i])
+                      dir = " ".join(palavras[i + 1:i + 1 + janela])
+                      linhas.append(f"{esq} [{p}] {dir}")
+              return linhas
+
+          linhas_casa = kwic(conto, "casa")
+          for l in linhas_casa:
+              print(l)
+      - id: quiz-close-reading
+        type: quiz
+        question: O que acrescenta o computador a uma leitura aprofundada?
+        options:
+          - text: Torna visíveis padrões (repetições, ritmo) que depois são interpretados pela leitura humana.
+            correct: true
+            feedback: Exato — é um instrumento de atenção, não um intérprete.
+          - text: Substitui a interpretação por números objetivos.
+            feedback: Os números não dizem o que significa a repetição de "silêncio".
+          - text: Nada; leitura aprofundada e computação são incompatíveis.
+            feedback: Muitos estudos combinam as duas escalas ("scalable reading").
+    reflection:
+      question: >
+        Escolhe um parágrafo de um texto que estudas. Que padrão gostarias de
+        verificar com uma concordância?
+
+  # -------------------------------------------------------------------------
+  - id: hermeneutica-digital
+    title: Hermenêutica digital
+    method: Digital Hermeneutics (Hermenêutica Digital)
+    duration: 30
+    skills: [metodo, texto]
+    question: >
+      Se duas decisões técnicas aparentemente neutras mudam o resultado, onde
+      está a interpretação: nos dados, no código ou em quem o escreve?
+    intro: >
+      A hermenêutica digital estuda a interpretação mediada por ferramentas
+      digitais: cada escolha de pré-processamento é um ato interpretativo. A
+      proposta é tornar essas escolhas visíveis, compará-las e documentá-las.
+    learn:
+      - type: text
+        md: |
+          ## O mesmo corpus, dois resultados
+
+          - **Pipeline A**: minúsculas + retirar palavras vazias.
+          - **Pipeline B**: A + reduzir cada palavra aos 5 primeiros carateres
+            (um "radical" grosseiro: "rendas" e "renda" passam a contar juntas).
+
+          Nenhuma é "a certa". O que interessa é saber **o que cada uma faz ver**.
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+
+          def pipeline(texto, radical=False):
+              p = [x for x in re.findall(r"\w+", texto.lower()) if x not in vazias]
+              return [x[:5] for x in p] if radical else p
+
+          a = Counter(w for t in textos for w in pipeline(t))
+          b = Counter(w for t in textos for w in pipeline(t, radical=True))
+          print("A:", a.most_common(6))
+          print("B:", b.most_common(6))
+      - type: callout
+        variant: method
+        title: Um diário de decisões
+        md: |
+          Regista cada escolha (corpus, limpeza, parâmetros), a alternativa que
+          rejeitaste e o efeito que observaste. É este diário que torna a
+          interpretação discutível — no bom sentido.
+    experiment:
+      md: |
+        Acrescenta uma terceira pipeline (por exemplo, retirar palavras com menos
+        de 5 letras) e compara.
+      code: |
+        import csv, re
+        from collections import Counter
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+            textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+        c = Counter(x for t in textos for x in re.findall(r"\w+", t.lower()) if x not in vazias and len(x) >= 5)
+        print(c.most_common(8))
+      suggestions:
+        - Muda o tema e vê se as diferenças entre pipelines são maiores.
+    apply:
+      - id: posicao-renda
+        type: code
+        title: A posição de "renda" em duas pipelines
+        prompt: |
+          Usando a função `pipeline` dada e os textos de habitação, calcula a
+          **posição** (1 = mais frequente) de:
+
+          - `"renda"` na pipeline A → `posicao_a`;
+          - `"renda"` (os 5 primeiros carateres) na pipeline B → `posicao_b`.
+
+          A posição é o índice na lista `Counter.most_common()` mais 1.
+          Por fim, `subiu = posicao_b < posicao_a`.
+        starter: |
+          import csv, re
+          from collections import Counter
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+
+          def pipeline(texto, radical=False):
+              p = [x for x in re.findall(r"\w+", texto.lower()) if x not in vazias]
+              return [x[:5] for x in p] if radical else p
+
+        tests: |
+          from collections import Counter
+          _a = [w for w, _ in Counter(w for t in textos for w in pipeline(t)).most_common()]
+          _b = [w for w, _ in Counter(w for t in textos for w in pipeline(t, True)).most_common()]
+          assert posicao_a == _a.index("renda") + 1, f"Na pipeline A, 'renda' está na posição {_a.index('renda') + 1}."
+          assert posicao_b == _b.index("renda") + 1, f"Na pipeline B, 'renda' está na posição {_b.index('renda') + 1}."
+          assert subiu == (posicao_b < posicao_a), "subiu deve comparar as duas posições."
+        hints:
+          - "ranking = [w for w, n in contador.most_common()] dá as palavras por ordem."
+          - ranking.index("renda") + 1 é a posição.
+        solution: |
+          import csv, re
+          from collections import Counter
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          with open("dados/corpus_imprensa.csv", encoding="utf-8") as f:
+              textos = [a["texto"] for a in csv.DictReader(f) if a["tema"] == "habitação"]
+
+          def pipeline(texto, radical=False):
+              p = [x for x in re.findall(r"\w+", texto.lower()) if x not in vazias]
+              return [x[:5] for x in p] if radical else p
+
+          rank_a = [w for w, _ in Counter(w for t in textos for w in pipeline(t)).most_common()]
+          rank_b = [w for w, _ in Counter(w for t in textos for w in pipeline(t, True)).most_common()]
+          posicao_a = rank_a.index("renda") + 1
+          posicao_b = rank_b.index("renda") + 1
+          subiu = posicao_b < posicao_a
+          print(posicao_a, posicao_b, subiu)
+      - id: quiz-hermeneutica
+        type: quiz
+        question: Qual destas afirmações está mais próxima da hermenêutica digital?
+        options:
+          - text: As decisões de pré-processamento fazem parte da interpretação e devem ser explicitadas.
+            correct: true
+            feedback: Exato. O código é também um texto interpretativo.
+          - text: Os algoritmos são neutros; só os dados podem estar enviesados.
+            feedback: As escolhas de quem programa moldam o que os dados mostram.
+          - text: Quanto mais automático o método, menos interpretação existe.
+            feedback: A interpretação desloca-se para o desenho do método, não desaparece.
+    reflection:
+      question: >
+        Que decisão técnica de um trabalho teu (ou de um artigo que leste) poderia
+        ter mudado as conclusões? Como a documentarias?

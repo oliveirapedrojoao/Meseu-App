@@ -93,6 +93,7 @@ export default function Lesson() {
       <header className="lesson-head">
         <p className="eyebrow">Lição {idx + 1} de {course.lessons.length} · {lesson.duration} min · {lesson.skills.map((s) => SKILLS[s]?.label).join(" · ")}</p>
         <h1>{lesson.title}</h1>
+        {lesson.method && <p className="method-tag"><span>Metodologia</span>{lesson.method}</p>}
         <blockquote className="research-question">
           <span className="rq-label">Pergunta de investigação</span>
           {lesson.question}

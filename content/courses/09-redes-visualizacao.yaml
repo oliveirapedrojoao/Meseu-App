@@ -1,0 +1,541 @@
+id: redes-visualizacao
+order: 9
+title: Redes e Visualização
+subtitle: Relações, estruturas e gráficos — mostrar ligações e comunicar dados com honestidade
+description: >
+  Quatro metodologias para estudar relações e comunicar resultados: análise de
+  redes, análise de redes sociais, visualização de dados e visualização de
+  informação. Usamos a correspondência do arquivo fictício (Amélia Sarmento e
+  correspondentes), as associações de um bairro operário do Porto e um inquérito
+  sobre habitação.
+level: Intermédio
+language: Python
+runtime: python
+hours: 5
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: analise-redes
+    title: Análise de redes
+    method: Network Analysis (Análise de Redes)
+    duration: 35
+    skills: [arquivos, visualizacao]
+    question: >
+      Na correspondência de um arquivo familiar, quem escreve a quem — e quem
+      ocupa o centro da rede de cartas?
+    intro: >
+      A análise de redes representa entidades como **nós** e relações como
+      **arestas**, e mede a posição de cada nó na estrutura. As arestas podem ter
+      **direção** (quem escreve a quem) e **peso** (quantas cartas).
+    learn:
+      - type: text
+        md: |
+          ## Medidas básicas
+
+          | Medida | Significado na correspondência |
+          |---|---|
+          | grau de saída | a quantas pessoas escreve |
+          | grau de entrada | de quantas pessoas recebe |
+          | grau ponderado | total de cartas enviadas + recebidas |
+          | densidade | ligações existentes ÷ ligações possíveis |
+
+          `dados/rede_correspondencia.csv` tem `origem`, `destino` e `cartas`
+          (gerado a partir da base de dados do curso de SQL).
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_rede
+
+          with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+              arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+
+          nos = {x for o, d, _ in arestas for x in (o, d)}
+          n = len(nos)
+          print(n, "pessoas;", len(arestas), "ligações dirigidas")
+          print("Densidade:", round(len(arestas) / (n * (n - 1)), 3))
+
+          saida = Counter(o for o, _, _ in arestas)
+          print("Escreve a mais pessoas:", saida.most_common(3))
+          grafico_rede(arestas, titulo="Rede de correspondência (peso = número de cartas)", dirigida=True)
+      - type: callout
+        variant: method
+        title: A rede é a do arquivo
+        md: |
+          Só vemos as cartas que foram **conservadas**. Uma pessoa periférica na
+          rede pode apenas ter um arquivo que se perdeu. A rede descreve a fonte
+          antes de descrever as relações sociais.
+    experiment:
+      md: |
+        Filtra as ligações com pelo menos 3 cartas. A estrutura muda?
+      code: |
+        import csv
+        from humancode import grafico_rede
+        with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+            arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+        fortes = [a for a in arestas if a[2] >= 3]
+        print(len(fortes), "ligações fortes")
+        grafico_rede(fortes, titulo="Ligações com 3 ou mais cartas", dirigida=True)
+      suggestions:
+        - Muda o limiar para 2 ou 4.
+    apply:
+      - id: grau-entrada
+        type: code
+        title: Quem recebe mais cartas?
+        prompt: |
+          Calcula `recebidas`: dicionário `{pessoa: total de cartas recebidas}`
+          (soma da coluna `cartas` em que a pessoa é `destino`). Guarda em
+          `quem_mais_recebe` a pessoa com o maior total.
+        starter: |
+          import csv
+          with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+              arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+
+        tests: |
+          from collections import Counter
+          _r = Counter()
+          for o, d, n in arestas:
+              _r[d] += n
+          assert dict(recebidas) == dict(_r), "recebidas deve somar as cartas por destinatário."
+          assert _r[quem_mais_recebe] == max(_r.values()), "quem_mais_recebe deve ser a pessoa com mais cartas recebidas."
+        hints:
+          - Usa um Counter ou um dicionário com .get(d, 0).
+          - Para cada aresta (o, d, n), soma n a recebidas[d].
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/rede_correspondencia.csv", encoding="utf-8") as f:
+              arestas = [(l["origem"], l["destino"], int(l["cartas"])) for l in csv.DictReader(f)]
+          recebidas = Counter()
+          for o, d, n in arestas:
+              recebidas[d] += n
+          quem_mais_recebe = max(recebidas, key=recebidas.get)
+          print(recebidas.most_common(3), quem_mais_recebe)
+      - id: quiz-densidade
+        type: quiz
+        question: Uma rede de 10 pessoas tem 18 ligações dirigidas. Qual é a densidade?
+        options:
+          - text: 0,2 (18 de 90 ligações possíveis).
+            correct: true
+            feedback: Certo — com direção, há n × (n − 1) = 90 ligações possíveis.
+          - text: 1,8.
+            feedback: A densidade está sempre entre 0 e 1.
+          - text: 0,4 (18 de 45).
+            feedback: 45 é o número de pares sem direção; aqui as ligações são dirigidas.
+    reflection:
+      question: >
+        Que relações da tua área poderiam ser representadas como rede? O que seria
+        um nó, o que seria uma aresta e o que seria o peso?
+
+  # -------------------------------------------------------------------------
+  - id: analise-redes-sociais
+    title: Análise de redes sociais
+    method: Social Network Analysis (Análise de Redes Sociais)
+    duration: 40
+    skills: [arquivos, metodo]
+    question: >
+      Num bairro operário, as associações (mútuas, sindicatos, escolas noturnas)
+      ligavam pessoas de profissões diferentes? Quem fazia a ponte entre grupos?
+    intro: >
+      A análise de redes sociais (ARS) estuda a estrutura das relações entre
+      atores e conceitos como **centralidade**, **intermediação** (*brokerage*) e
+      **homofilia** (tendência a ligar-se a semelhantes). Partimos de uma rede
+      **bipartida** pessoa–associação.
+    learn:
+      - type: text
+        md: |
+          ## Da afiliação à rede de pessoas
+
+          `dados/rede_associacoes.csv` diz a que associações pertence cada pessoa.
+          A **projeção** liga duas pessoas se pertencem a pelo menos uma associação
+          em comum.
+
+          A **centralidade de intermediação** de uma pessoa mede em quantos dos
+          caminhos mais curtos entre outras pessoas ela está: são os "corretores"
+          que ligam grupos.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import defaultdict
+          from itertools import combinations
+          from humancode import grafico_rede
+
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          profissao = {}
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+              profissao[l["pessoa"]] = l["profissao"]
+
+          pesos = defaultdict(int)
+          for assoc, pessoas in membros.items():
+              for a, b in combinations(sorted(pessoas), 2):
+                  pesos[(a, b)] += 1
+          arestas = [(a, b, w) for (a, b), w in pesos.items()]
+          print(len(profissao), "pessoas;", len(arestas), "laços de co-pertença")
+          grafico_rede(arestas, titulo="Pessoas ligadas por associações comuns",
+                       grupos={p: ("operária/o" if "operári" in prof else "outra profissão") for p, prof in profissao.items()})
+      - type: code
+        runnable: true
+        caption: Intermediação (caminhos mais curtos que passam por cada pessoa)
+        code: |
+          import csv
+          from collections import defaultdict, deque
+          from itertools import combinations
+
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+          viz = defaultdict(set)
+          for pessoas in membros.values():
+              for a, b in combinations(pessoas, 2):
+                  viz[a].add(b); viz[b].add(a)
+
+          def bfs(s):
+              dist, sigma, fila = {s: 0}, {s: 1}, deque([s])
+              while fila:
+                  v = fila.popleft()
+                  for w in viz[v]:
+                      if w not in dist:
+                          dist[w] = dist[v] + 1; sigma[w] = 0; fila.append(w)
+                      if dist[w] == dist[v] + 1:
+                          sigma[w] += sigma[v]
+              return dist, sigma
+
+          info = {s: bfs(s) for s in viz}
+          inter = defaultdict(float)
+          for s, t in combinations(viz, 2):
+              ds, ss = info[s]
+              if t not in ds:
+                  continue
+              for v in viz:
+                  if v in (s, t) or v not in ds:
+                      continue
+                  dv, sv = info[v]
+                  if ds[v] + dv.get(t, 99) == ds[t]:
+                      inter[v] += ss[v] * sv[t] / ss[t]
+          for p, val in sorted(inter.items(), key=lambda x: -x[1])[:4]:
+              print(f"{p}: {val:.1f}")
+      - type: callout
+        variant: ethics
+        title: Redes de pessoas reais
+        md: |
+          Em redes contemporâneas (redes sociais online, entrevistas), mostrar quem
+          se liga a quem pode expor pessoas. Anonimiza, agrega e pondera se a
+          visualização da rede é necessária para o argumento.
+    experiment:
+      md: |
+        **Homofilia**: que proporção dos laços liga pessoas do mesmo bairro?
+      code: |
+        import csv
+        from collections import defaultdict
+        from itertools import combinations
+        with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+        membros, bairro = defaultdict(set), {}
+        for l in linhas:
+            membros[l["associacao"]].add(l["pessoa"]); bairro[l["pessoa"]] = l["bairro"]
+        lacos = {tuple(sorted(p)) for ps in membros.values() for p in combinations(ps, 2)}
+        iguais = sum(bairro[a] == bairro[b] for a, b in lacos)
+        print(f"{iguais} de {len(lacos)} laços ({iguais / len(lacos):.0%}) ligam pessoas do mesmo bairro")
+      suggestions:
+        - Faz o mesmo com o género ou a profissão.
+    apply:
+      - id: contactos-distintos
+        type: code
+        title: Quem tem mais contactos?
+        prompt: |
+          Constrói `contactos`: dicionário `{pessoa: conjunto das outras pessoas com quem partilha pelo menos uma associação}`.
+          Guarda em `mais_ligada` uma pessoa com o **maior número** de contactos distintos.
+        starter: |
+          import csv
+          from collections import defaultdict
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+
+        tests: |
+          from collections import defaultdict as _dd
+          _c = _dd(set)
+          for _ps in membros.values():
+              for _a in _ps:
+                  _c[_a] |= _ps - {_a}
+          assert set(contactos) == set(_c), "contactos deve ter uma entrada para cada pessoa."
+          for _p in _c:
+              assert set(contactos[_p]) == _c[_p], f"Os contactos de {_p} não estão certos."
+          assert len(_c[mais_ligada]) == max(len(v) for v in _c.values()), "mais_ligada deve ter o número máximo de contactos."
+        hints:
+          - Para cada associação, cada membro liga-se a todos os outros membros.
+          - "contactos[a] |= pessoas - {a} junta os outros membros ao conjunto de a."
+          - "max(contactos, key=lambda p: len(contactos[p]))"
+        solution: |
+          import csv
+          from collections import defaultdict
+          with open("dados/rede_associacoes.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          membros = defaultdict(set)
+          for l in linhas:
+              membros[l["associacao"]].add(l["pessoa"])
+
+          contactos = defaultdict(set)
+          for pessoas in membros.values():
+              for a in pessoas:
+                  contactos[a] |= pessoas - {a}
+          mais_ligada = max(contactos, key=lambda p: len(contactos[p]))
+          print(mais_ligada, len(contactos[mais_ligada]))
+      - id: quiz-intermediacao
+        type: quiz
+        question: Uma pessoa tem poucos contactos mas a intermediação mais alta da rede. O que isso sugere?
+        options:
+          - text: Que liga grupos que, sem ela, estariam desligados ou mais distantes — uma posição de corretora.
+            correct: true
+            feedback: Exato — popularidade (grau) e intermediação medem coisas diferentes.
+          - text: Que houve um erro no cálculo.
+            feedback: É uma situação comum e interessante em redes reais.
+          - text: Que é a pessoa mais popular.
+            feedback: A popularidade mede-se pelo grau; esta pessoa tem poucos contactos.
+    reflection:
+      question: >
+        Em que situação da tua investigação uma posição de "ponte" entre grupos
+        poderia ser mais importante do que ter muitas ligações?
+
+  # -------------------------------------------------------------------------
+  - id: visualizacao-dados
+    title: Visualização de dados
+    method: Data Visualization (Visualização de Dados)
+    duration: 30
+    skills: [visualizacao, metodo]
+    question: >
+      Como mostrar a situação habitacional de 60 inquiridos num gráfico que seja
+      honesto, legível e adequado à pergunta?
+    intro: >
+      Visualizar dados é escolher: que variável vai em que eixo, que tipo de
+      gráfico, que ordem, que escala. Esta lição complementa a visualização do
+      curso de Python com os princípios para escolher e verificar um gráfico.
+    learn:
+      - type: text
+        md: |
+          ## Que gráfico para que pergunta?
+
+          | Pergunta | Gráfico |
+          |---|---|
+          | comparar categorias | barras (ordenadas) |
+          | evolução no tempo | linhas |
+          | relação entre duas variáveis numéricas | pontos |
+          | partes de um todo (poucas) | barras empilhadas ou barras de percentagem |
+          | lugares | mapa |
+
+          Regras de honestidade: **eixo a partir de zero** nas barras, **unidade e
+          base (n)** sempre visíveis, **fonte** indicada, cores com significado.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              inq = list(csv.DictReader(f))
+          c = Counter(r["situacao"] for r in inq)
+          n = len(inq)
+          pct = {k: round(v / n * 100, 1) for k, v in c.items()}
+          grafico_barras(pct, titulo=f"Situação habitacional (n = {n})", unidade="% dos inquiridos")
+      - type: callout
+        variant: ethics
+        title: O gráfico que engana
+        md: |
+          Começar o eixo das barras em 40% faz uma diferença de 5 pontos parecer
+          enorme. Os gráficos do HumanCode começam sempre em zero; noutras
+          ferramentas, verifica.
+    experiment:
+      md: |
+        Compara a satisfação média por região num gráfico de barras ordenado.
+      code: |
+        import csv
+        from collections import defaultdict
+        from humancode import grafico_barras
+        por_regiao = defaultdict(list)
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                por_regiao[r["regiao"]].append(int(r["satisfacao"]))
+        grafico_barras({k: round(sum(v) / len(v), 2) for k, v in por_regiao.items()},
+                       titulo="Satisfação média com a habitação, por região", unidade="escala 1–5")
+        print({k: len(v) for k, v in por_regiao.items()})
+      suggestions:
+        - Mostra também o n de cada região no título ou numa tabela.
+    apply:
+      - id: rendimento-situacao
+        type: code
+        title: Preparar os dados para o gráfico certo
+        prompt: |
+          Queres comparar o **rendimento mediano** por situação habitacional.
+          Calcula `mediana_por_situacao`: dicionário `{situação: mediana do rendimento}`
+          (usa `statistics.median`; converte o rendimento para `int`). Desenha o
+          resultado com `grafico_barras`, com um título que indique a medida.
+        starter: |
+          import csv, statistics
+          from humancode import grafico_barras
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              inq = list(csv.DictReader(f))
+
+        tests: |
+          import statistics as _st
+          from collections import defaultdict as _dd
+          _g = _dd(list)
+          for r in inq:
+              _g[r["situacao"]].append(int(r["rendimento"]))
+          _m = {k: _st.median(v) for k, v in _g.items()}
+          assert dict(mediana_por_situacao) == _m, f"Esperava {_m}."
+          assert "grafico_barras" in __codigo__, "Desenha o resultado com grafico_barras."
+          assert "median" in __codigo__.lower() or "mediana" in __codigo__.lower(), "Indica a medida (mediana) no título do gráfico."
+        hints:
+          - Junta os rendimentos por situação com um defaultdict(list).
+          - statistics.median(lista) dá a mediana.
+          - 'grafico_barras(mediana_por_situacao, titulo="Rendimento mediano por situação", unidade="€")'
+        solution: |
+          import csv, statistics
+          from collections import defaultdict
+          from humancode import grafico_barras
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              inq = list(csv.DictReader(f))
+          por_sit = defaultdict(list)
+          for r in inq:
+              por_sit[r["situacao"]].append(int(r["rendimento"]))
+          mediana_por_situacao = {k: statistics.median(v) for k, v in por_sit.items()}
+          grafico_barras(mediana_por_situacao, titulo="Rendimento mediano por situação habitacional", unidade="€ por mês")
+      - id: quiz-grafico-certo
+        type: quiz
+        question: Queres mostrar como o número de artigos sobre turismo mudou de 1976 a 2023. Que gráfico escolhes?
+        options:
+          - text: Um gráfico de linhas, com o tempo no eixo horizontal.
+            correct: true
+            feedback: Certo — as linhas mostram a evolução e a continuidade temporal.
+          - text: Um gráfico circular com uma fatia por ano.
+            feedback: Com 48 fatias seria ilegível e não mostraria a evolução.
+          - text: Um mapa.
+            feedback: Os mapas servem para dados espaciais.
+    reflection:
+      question: >
+        Encontra um gráfico numa notícia recente. Ele respeita as regras de
+        honestidade? Como o melhorarias?
+
+  # -------------------------------------------------------------------------
+  - id: visualizacao-informacao
+    title: Visualização de informação
+    method: Information Visualization (Visualização de Informação)
+    duration: 30
+    skills: [visualizacao, arquivos]
+    question: >
+      Como dar a ver a estrutura de um fundo de arquivo — secções, séries,
+      documentos — a quem nunca o consultou?
+    intro: >
+      A visualização de informação representa estruturas abstratas, nem sempre
+      numéricas: hierarquias, redes, cronologias, coleções. O mantra de Ben
+      Shneiderman resume o desenho de interfaces: *visão geral primeiro, zoom e
+      filtro, depois detalhe a pedido*.
+    learn:
+      - type: text
+        md: |
+          ## Uma hierarquia arquivística
+
+          `dados/inventario_fundo.csv` descreve um fundo segundo a ISAD(G):
+          fundo → secção → série → documento. O **código de referência** já
+          contém a hierarquia: `PT/CMS/A/01/0042` é filho de `PT/CMS/A/01`.
+
+          Representações possíveis: árvore indentada, *treemap*, diagrama de
+          nós, ou blocos proporcionais ao número de documentos.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          raiz = inv[0]["codigo"].count("/")
+          for item in inv:
+              nivel = item["codigo"].count("/") - raiz
+              print("    " * nivel + f"▸ {item['titulo']} ({item['nivel']}, {item['datas']})")
+      - type: callout
+        variant: method
+        title: Visão geral, depois detalhe
+        md: |
+          Numa interface de arquivo, começa pela estrutura (quantas séries, que
+          datas), permite filtrar (por série, por data) e só depois mostra a
+          descrição do documento.
+    experiment:
+      md: |
+        Uma visão geral: quantos documentos tem cada série?
+      code: |
+        import csv
+        from collections import Counter
+        from humancode import grafico_barras
+        with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+            inv = list(csv.DictReader(f))
+        titulo = {i["codigo"]: i["titulo"] for i in inv}
+        docs = Counter(titulo[i["codigo"].rsplit("/", 1)[0]] for i in inv if i["nivel"] == "documento")
+        grafico_barras(docs, titulo="Documentos por série", unidade="documentos")
+      suggestions:
+        - Faz uma cronologia das séries pelas datas extremas.
+    apply:
+      - id: filhos-hierarquia
+        type: code
+        title: Reconstruir a árvore
+        prompt: |
+          O "pai" de um código é o código sem o último segmento
+          (`"PT/CMS/A/01"` → `"PT/CMS/A"`). Calcula:
+
+          - `filhos`: dicionário `{código: número de filhos diretos}` (só para códigos com pelo menos um filho);
+          - `profundidade`: o número de níveis abaixo do fundo do elemento mais profundo
+            (o fundo `PT/CMS` está no nível 0).
+        starter: |
+          import csv
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+          codigos = [i["codigo"] for i in inv]
+
+        tests: |
+          from collections import Counter as _C
+          _f = _C(c.rsplit("/", 1)[0] for c in codigos if c.rsplit("/", 1)[0] in codigos)
+          assert dict(filhos) == dict(_f), f"Esperava {dict(_f)}."
+          assert profundidade == 3, "O documento mais profundo está 3 níveis abaixo do fundo (secção, série, documento)."
+        hints:
+          - c.rsplit("/", 1)[0] dá o código do pai.
+          - Conta os pais com um Counter, ignorando o fundo (cujo pai não está na lista).
+          - A profundidade é o número de "/" do código menos o número de "/" de "PT/CMS".
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+          codigos = [i["codigo"] for i in inv]
+          filhos = Counter()
+          for c in codigos:
+              pai = c.rsplit("/", 1)[0]
+              if pai in codigos:
+                  filhos[pai] += 1
+          profundidade = max(c.count("/") for c in codigos) - codigos[0].count("/")
+          print(dict(filhos), profundidade)
+      - id: quiz-shneiderman
+        type: quiz
+        question: Qual é a ordem do mantra de Shneiderman para interfaces de informação?
+        options:
+          - text: Visão geral, zoom e filtro, detalhe a pedido.
+            correct: true
+            feedback: Exato — começar pelo todo evita que o utilizador se perca nos detalhes.
+          - text: Detalhe primeiro, visão geral no fim.
+            feedback: É a ordem inversa da recomendada.
+          - text: Mostrar tudo de uma vez.
+            feedback: Mostrar tudo de uma vez costuma esconder a estrutura.
+    reflection:
+      question: >
+        Que coleção ou conjunto de informação da tua área beneficiaria de uma
+        interface de exploração? Qual seria a visão geral?

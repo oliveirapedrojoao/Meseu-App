@@ -136,6 +136,143 @@ export function DataTable({ spec }: { spec: ChartSpec }) {
   );
 }
 
+const GROUP_COLORS = ["#1530e8", "#c2410c", "#0f8a7e", "#8a4f7d", "#b8860b", "#475569", "#d6336c", "#2b8a3e"];
+const groupColor = (groups: string[], g: string) => GROUP_COLORS[Math.max(0, groups.indexOf(g)) % GROUP_COLORS.length];
+
+function niceTicks(min: number, max: number, n = 5) {
+  if (min === max) return [min];
+  const step = (max - min) / (n - 1);
+  return Array.from({ length: n }, (_, i) => min + i * step);
+}
+
+/** Gráfico de pontos ou mapa (longitude/latitude, com correção da escala pela latitude). */
+export function ScatterChart({ spec }: { spec: ChartSpec }) {
+  const pts = spec.points ?? [];
+  const groups = [...new Set(pts.map((p) => p[3]).filter(Boolean))];
+  const W = 640, L = 56, R = 16, T = 16, B = 44;
+  let minX = Math.min(...pts.map((p) => p[0])), maxX = Math.max(...pts.map((p) => p[0]));
+  let minY = Math.min(...pts.map((p) => p[1])), maxY = Math.max(...pts.map((p) => p[1]));
+  if (!pts.length) { minX = minY = 0; maxX = maxY = 1; }
+  const padX = (maxX - minX || 1) * 0.08, padY = (maxY - minY || 1) * 0.08;
+  minX -= padX; maxX += padX; minY -= padY; maxY += padY;
+  let H = 320;
+  if (spec.map) {
+    // Projeção equirretangular simples: 1° de longitude encolhe com o cosseno da latitude.
+    const k = Math.cos((((minY + maxY) / 2) * Math.PI) / 180);
+    const ratio = (maxY - minY) / ((maxX - minX) * k || 1);
+    H = Math.max(220, Math.min(560, (W - L - R) * ratio + T + B));
+  }
+  const xPos = (x: number) => L + ((x - minX) / (maxX - minX)) * (W - L - R);
+  const yPos = (y: number) => T + (1 - (y - minY) / (maxY - minY)) * (H - T - B);
+  const label = pts.length <= 40;
+  return (
+    <figure className="chart">
+      {spec.title && <figcaption>{spec.title}</figcaption>}
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${spec.map ? "Mapa" : "Gráfico de pontos"}: ${spec.title}`}>
+        {spec.map && <rect x={L} y={T} width={W - L - R} height={H - T - B} fill="#eef3fb" />}
+        {niceTicks(minY, maxY).map((t, i) => (
+          <g key={`y${i}`}>
+            <line x1={L} x2={W - R} y1={yPos(t)} y2={yPos(t)} stroke="var(--line)" strokeDasharray="3 3" />
+            <text x={L - 6} y={yPos(t)} textAnchor="end" dominantBaseline="middle" className="chart-value">{fmt(Math.round(t * 100) / 100)}</text>
+          </g>
+        ))}
+        {niceTicks(minX, maxX).map((t, i) => (
+          <g key={`x${i}`}>
+            <line x1={xPos(t)} x2={xPos(t)} y1={T} y2={H - B} stroke="var(--line)" strokeDasharray="3 3" />
+            <text x={xPos(t)} y={H - B + 16} textAnchor="middle" className="chart-value">{fmt(Math.round(t * 100) / 100)}</text>
+          </g>
+        ))}
+        {pts.map(([x, y, r, g], i) => (
+          <g key={i}>
+            <circle cx={xPos(x)} cy={yPos(y)} r={spec.map ? 5 : 4} fill={groupColor(groups, g)} fillOpacity={0.8} stroke="#fff" strokeWidth={1}>
+              <title>{`${r ? r + " — " : ""}${spec.xLabel || "x"}: ${fmt(x)}, ${spec.yLabel || "y"}: ${fmt(y)}${g ? ` (${g})` : ""}`}</title>
+            </circle>
+            {label && r && <text x={xPos(x) + 7} y={yPos(y) + 3} className="chart-label" fontSize={10}>{r}</text>}
+          </g>
+        ))}
+        {spec.xLabel && <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" className="chart-label">{spec.xLabel}</text>}
+        {spec.yLabel && <text x={12} y={(T + H - B) / 2} textAnchor="middle" className="chart-label" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>{spec.yLabel}</text>}
+      </svg>
+      {groups.length > 0 && (
+        <ul className="chart-legend">
+          {groups.map((g) => <li key={g}><span style={{ background: groupColor(groups, g) }} />{g}</li>)}
+        </ul>
+      )}
+      {spec.map && <p className="chart-note">Projeção equirretangular simplificada (sem fundo cartográfico).</p>}
+    </figure>
+  );
+}
+
+/** Rede com disposição circular (os nós mais ligados ficam maiores). */
+export function NetworkChart({ spec }: { spec: ChartSpec }) {
+  const nodes = [...(spec.nodes ?? [])].sort((a, b) => b.size - a.size);
+  const edges = spec.edges ?? [];
+  const groups = [...new Set(nodes.map((n) => n.group ?? "").filter(Boolean))];
+  const W = 640, H = 480, cx = W / 2, cy = H / 2, rad = Math.min(W, H) / 2 - 70;
+  const pos = new Map(nodes.map((n, i) => {
+    const a = (2 * Math.PI * i) / Math.max(1, nodes.length) - Math.PI / 2;
+    return [n.id, { x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a), a }];
+  }));
+  const maxSize = Math.max(1, ...nodes.map((n) => n.size));
+  const maxW = Math.max(1, ...edges.map((e) => e[2]));
+  return (
+    <figure className="chart">
+      {spec.title && <figcaption>{spec.title}</figcaption>}
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Rede: ${spec.title}`}>
+        {spec.directed && (
+          <defs>
+            <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#64748b" />
+            </marker>
+          </defs>
+        )}
+        {edges.map(([a, b, w], i) => {
+          const p = pos.get(a), q = pos.get(b);
+          if (!p || !q) return null;
+          return (
+            <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#64748b" strokeOpacity={0.55} strokeWidth={0.8 + (2.6 * w) / maxW} markerEnd={spec.directed ? "url(#seta)" : undefined}>
+              <title>{`${a} → ${b}: ${fmt(w)}`}</title>
+            </line>
+          );
+        })}
+        {nodes.map((n) => {
+          const p = pos.get(n.id)!;
+          const r = 5 + 11 * Math.sqrt(n.size / maxSize);
+          const right = Math.cos(p.a) >= 0;
+          return (
+            <g key={n.id}>
+              <circle cx={p.x} cy={p.y} r={r} fill={n.group ? groupColor(groups, n.group) : "#1530e8"} stroke="#fff" strokeWidth={1.5}>
+                <title>{`${n.id}: grau ponderado ${fmt(n.size)}`}</title>
+              </circle>
+              <text x={p.x + (right ? r + 4 : -r - 4)} y={p.y + 3} textAnchor={right ? "start" : "end"} className="chart-label" fontSize={11}>{n.id}</text>
+            </g>
+          );
+        })}
+      </svg>
+      {groups.length > 0 && (
+        <ul className="chart-legend">{groups.map((g) => <li key={g}><span style={{ background: groupColor(groups, g) }} />{g}</li>)}</ul>
+      )}
+      <p className="chart-note">Disposição circular; o tamanho do nó é proporcional ao grau ponderado e a espessura da ligação ao peso.</p>
+    </figure>
+  );
+}
+
+/** Imagem em tons de cinzento (cada valor 0–255 é um píxel). */
+export function ImageChart({ spec }: { spec: ChartSpec }) {
+  const px = spec.pixels ?? [];
+  const h = px.length, w = Math.max(0, ...px.map((r) => r.length));
+  const cell = Math.max(3, Math.min(18, Math.floor(360 / Math.max(1, w))));
+  return (
+    <figure className="chart">
+      {spec.title && <figcaption>{spec.title}</figcaption>}
+      <svg viewBox={`0 0 ${w * cell} ${h * cell}`} width={w * cell} style={{ maxWidth: "100%", imageRendering: "pixelated" }} role="img" aria-label={`Imagem ${w}×${h}: ${spec.title}`}>
+        {px.map((row, y) => row.map((v, x) => <rect key={`${x}-${y}`} x={x * cell} y={y * cell} width={cell} height={cell} fill={`rgb(${v},${v},${v})`} />))}
+      </svg>
+      <p className="chart-note">{w} × {h} píxeis · 0 = preto, 255 = branco.</p>
+    </figure>
+  );
+}
+
 /** Pré-visualização de HTML gerado pelo aluno, num iframe isolado (sem scripts). */
 function HtmlPreview({ spec }: { spec: ChartSpec }) {
   const doc = `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><style>body{font:15px/1.5 system-ui,sans-serif;margin:12px;color:#0a0b0e}img{max-width:100%}</style></head><body>${spec.html ?? ""}</body></html>`;
@@ -149,6 +286,9 @@ function HtmlPreview({ spec }: { spec: ChartSpec }) {
 
 export function ChartView({ spec }: { spec: ChartSpec }) {
   if (spec.kind === "html") return <HtmlPreview spec={spec} />;
+  if (spec.kind === "scatter") return <ScatterChart spec={spec} />;
+  if (spec.kind === "network") return <NetworkChart spec={spec} />;
+  if (spec.kind === "image") return <ImageChart spec={spec} />;
   if (spec.kind === "bar") return <BarChart spec={spec} />;
   if (spec.kind === "line") return <LineChart spec={spec} />;
   return <DataTable spec={spec} />;

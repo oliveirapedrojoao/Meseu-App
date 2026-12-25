@@ -26,12 +26,13 @@ cada passo técnico uma reflexão metodológica e ética.
 | Curso 3 | **SQL para Arquivos e Património Digital** — 5 lições: do fichário à tabela, filtros, agregação, JOIN, rede de correspondência |
 | Curso 4 | **Edição Digital de Texto com XML/TEI** — 5 lições: marcação XML, estrutura TEI, abreviaturas e rasuras, XPath, corpus TEI |
 | Curso 5 | **JavaScript para Interfaces Web e Visualização** — 5 lições: tipos, JSON, filter/map/reduce, gerar HTML acessível, visualizar uma coleção |
+| Cursos 6–13 | **48 metodologias**, uma lição por metodologia (ver [Metodologias](#metodologias)) |
 | Editor interativo | Cinco linguagens executadas no navegador (Python, SQL, XML/TEI, XPath, JavaScript), em Web Workers isolados, com verificação automática dos exercícios |
 | Tutor de IA | Modos **Explica-me**, **Ajuda-me** e **Corrige comigo**; guia o raciocínio e distingue o correto do metodologicamente adequado |
 | Projeto prático | **Analisar respostas abertas a um inquérito** (6 passos + reflexão crítica) |
 | Painel | Progresso, nível, competências, próxima lição, desafio do dia/semana, recomendações |
 | "O que gostarias de investigar?" | Transforma uma pergunta de investigação em linguagens, ferramentas, passos e cuidados metodológicos |
-| Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 9 percursos |
+| Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 17 percursos e índice pesquisável de 48 metodologias |
 
 Cada lição tem três separadores: **Aprender** (explicação, animações, código executável),
 **Experimentar** (editor com sugestões) e **Aplicar** (exercícios verificados + reflexão escrita).
@@ -45,7 +46,7 @@ Os dados de exemplo estão em `public/dados/` e são **fictícios**.
 | SQL | SQLite em WebAssembly ([sql.js](https://github.com/sql-js/sql.js)) | `arquivo.sql`: 48 cartas, 12 pessoas, 8 lugares, 36 objetos | tabela de resultados |
 | XML/TEI | [@xmldom/xmldom](https://github.com/xmldom/xmldom) | o próprio documento do aluno | verificação de boa formação + elementos usados |
 | XPath | [xpath](https://github.com/goto100/xpath) (XPath 1.0, prefixo `tei:`) | `carta_tei.xml`, `correspondencia_tei.xml` | resultados por expressão |
-| JavaScript | interpretador [Sval](https://github.com/Siubaak/sval) (sem `eval`, sem rede) | `colecao.json` (+ CSV/TXT) | `console.log`, `grafico.barras/linhas`, `tabela`, `html()` |
+| JavaScript | interpretador [Sval](https://github.com/Siubaak/sval) (sem `eval`, sem rede) | `colecao.json` (+ CSV/TXT) | `console.log`, `grafico.barras/linhas/pontos/mapa/rede`, `tabela`, `imagem`, `html()` |
 
 Python corre num worker próprio; as outras quatro linguagens partilham um worker leve
 (`src/py/langWorker.ts` → `shared/langRunner.ts`). Ambos são terminados e recriados se uma
@@ -58,6 +59,27 @@ com `assert(condição, mensagem)` e variáveis de contexto:
 - **SQL:** `linhas`, `colunas`, `registos`, `consulta`, `executar(sql)`, `mesmoResultado(sqlDeReferencia)`;
 - **XML/XPath:** `contar(xpath)`, `texto(xpath)`, `existe(xpath)`, `xpath(expr)` e, em XPath, `resultados`;
 - **JavaScript:** as variáveis do próprio aluno, `__saida__`, `__graficos__`, `__codigo__`.
+
+## Metodologias
+
+Cada metodologia tem uma lição com pergunta de investigação, explicação, código para executar,
+um exercício verificado automaticamente, um questionário e uma reflexão crítica. Na app, a
+Biblioteca tem um índice pesquisável com ligação a cada lição.
+
+| Curso | Metodologias |
+| --- | --- |
+| 6 · Texto, Linguagem e Leitura Computacional | Text Mining · NLP · Topic Modeling · Sentiment Analysis · Content Analysis · Distant Reading · Close Reading · Digital Hermeneutics |
+| 7 · Imagem, Reconhecimento e Análise Cultural | OCR · HTR · Computer Vision · Image Analysis · Cultural Analytics · Multimodal Analysis |
+| 8 · História Quantitativa, Estatística e Modelação | Quantitative History · Statistical Analysis · Time Series Analysis · Computational Modeling · Agent-Based Modeling · Machine Learning · Deep Learning |
+| 9 · Redes e Visualização | Network Analysis · Social Network Analysis · Data Visualization · Information Visualization |
+| 10 · Humanidades Espaciais e Cartografia Digital | Spatial Humanities · Historical GIS · Spatial Analysis · Georeferencing · Digital Mapping |
+| 11 · Edição Crítica, TEI e Representação do Conhecimento | Digital Scholarly Editing · TEI-XML Encoding · Knowledge Representation · Ontology Engineering · Knowledge Graphs · Semantic Web · Linked Open Data |
+| 12 · Arquivística Digital, Preservação e Curadoria | Digital Archiving · Digital Preservation · Data Curation · Reproducible Research |
+| 13 · Humanidades Públicas, Participativas e Críticas | Digital Public Humanities · Participatory Humanities · Crowdsourcing · Critical Digital Humanities · Digital Ethnography · Data Journalism · Interactive Storytelling |
+
+Todos os exercícios usam apenas a biblioteca padrão do Python (ou JavaScript/XML no navegador) e
+dados fictícios em `public/dados/`, gerados por `scripts/gerar_dados_metodos.py`. As lições indicam
+as ferramentas profissionais equivalentes (spaCy, Gensim, Transkribus, QGIS, rdflib, Gephi…).
 
 ## Arranque rápido
 
@@ -128,14 +150,14 @@ ou copie `.env.example` e defina `ANTHROPIC_API_KEY`. Notas:
 
 ```
 content/
-  courses/          5 cursos em YAML (01 Pensamento computacional … 05 JavaScript)
+  courses/          13 cursos em YAML (01 Pensamento computacional … 13 Humanidades públicas)
   projects/         projetos práticos
   challenges.yaml   desafios diários e semanais
-  catalog.yaml      biblioteca de 9 percursos
+  catalog.yaml      biblioteca de 17 percursos
 .github/            verificação automática (CI), publicação no Pages, modelos de issues e de PR
 docs/               versão HTML estática (gerada por `npm run build:docs`, pronta para GitHub Pages)
 public/dados/       dados de exemplo fictícios (CSV, TXT, SQL, XML/TEI, JSON) + manifest.json
-scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py) e cópia do Pyodide
+scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py, gerar_dados_metodos.py) e cópia do Pyodide
 server/             API Express + SQLite (auth, progresso, tutor, recomendações)
 shared/             código partilhado cliente/servidor/testes:
                       pyRunner.ts (Python), langRunner.ts (SQL, XML, XPath, JavaScript),

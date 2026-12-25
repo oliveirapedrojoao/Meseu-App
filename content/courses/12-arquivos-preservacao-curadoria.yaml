@@ -1,0 +1,474 @@
+id: arquivos-preservacao-curadoria
+order: 12
+title: Arquivística Digital, Preservação e Curadoria
+subtitle: Descrever, preservar, limpar e reproduzir — para que os dados durem e possam ser verificados
+description: >
+  Quatro metodologias para cuidar de fontes e dados digitais ao longo do tempo:
+  arquivística digital, preservação digital, curadoria de dados e investigação
+  reprodutível. Trabalhamos com o inventário da Casa-Museu Sarmento, um pequeno
+  repositório com somas de verificação e uma lista de metadados com problemas.
+level: Intermédio
+language: Python
+runtime: python
+hours: 4
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: arquivistica-digital
+    title: Arquivística digital
+    method: Digital Archiving (Arquivística Digital)
+    duration: 30
+    skills: [arquivos, metodo]
+    question: >
+      Como descrever um fundo de arquivo de forma normalizada — e verificar
+      automaticamente se a descrição é coerente com os documentos?
+    intro: >
+      A arquivística digital aplica os princípios arquivísticos (proveniência,
+      ordem original, descrição multinível) a fundos digitalizados e nado-digitais.
+      A norma ISAD(G) define os elementos de descrição; a EAD codifica-os em XML.
+    learn:
+      - type: text
+        md: |
+          ## Elementos essenciais da ISAD(G)
+
+          | Elemento | Coluna em `inventario_fundo.csv` |
+          |---|---|
+          | Código de referência | `codigo` |
+          | Título | `titulo` |
+          | Datas | `datas` |
+          | Nível de descrição | `nivel` |
+
+          A descrição é **multinível**: do geral (fundo) para o particular
+          (documento), e cada nível herda o contexto do anterior.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          def intervalo(datas):
+              partes = datas.split("-")
+              return int(partes[0]), int(partes[-1])
+
+          for item in inv:
+              ini, fim = intervalo(item["datas"])
+              print(f"{item['codigo']:<20} {item['nivel']:<10} {ini}–{fim}  {item['titulo']}")
+      - type: callout
+        variant: method
+        title: Respeito pela proveniência
+        md: |
+          Digitalizar não deve desfazer a ordem original. Um repositório pode
+          oferecer pesquisa por assunto, mas a descrição deve manter a ligação de
+          cada documento à série e ao fundo de onde veio.
+    experiment:
+      md: |
+        Verifica se as datas de cada nível cabem nas datas do nível superior.
+      code: |
+        import csv
+        with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+            inv = {i["codigo"]: i for i in csv.DictReader(f)}
+        iv = lambda d: (int(d.split("-")[0]), int(d.split("-")[-1]))
+        for cod, item in inv.items():
+            pai = cod.rsplit("/", 1)[0]
+            if pai in inv:
+                (a, b), (pa, pb) = iv(item["datas"]), iv(inv[pai]["datas"])
+                estado = "ok" if pa <= a and b <= pb else "FORA DO INTERVALO"
+                print(f"{cod}: {a}–{b} em {pa}–{pb} → {estado}")
+      suggestions:
+        - Muda uma data no ficheiro (em memória) para ver o alerta.
+    apply:
+      - id: datas-extremas
+        type: code
+        title: Datas extremas das séries
+        prompt: |
+          Para cada **série**, calcula as datas extremas dos seus documentos
+          (filhos diretos com `nivel == "documento"`). Guarda em `extremas` um
+          dicionário `{código da série: (ano mínimo, ano máximo)}` — só para
+          séries com pelo menos um documento. Usa a função `intervalo` dada.
+        starter: |
+          import csv
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          def intervalo(datas):
+              partes = datas.split("-")
+              return int(partes[0]), int(partes[-1])
+
+        tests: |
+          assert extremas == {"PT/CMS/A/01": (1884, 1893), "PT/CMS/A/02": (1890, 1890), "PT/CMS/B/01": (1885, 1920)}, f"extremas está {extremas}."
+        hints:
+          - O pai de um documento é item["codigo"].rsplit("/", 1)[0].
+          - Junta os anos (início e fim) de cada documento numa lista por série.
+          - No fim, (min(anos), max(anos)) para cada série.
+        solution: |
+          import csv
+          from collections import defaultdict
+          with open("dados/inventario_fundo.csv", encoding="utf-8") as f:
+              inv = list(csv.DictReader(f))
+
+          def intervalo(datas):
+              partes = datas.split("-")
+              return int(partes[0]), int(partes[-1])
+
+          anos = defaultdict(list)
+          for item in inv:
+              if item["nivel"] == "documento":
+                  serie = item["codigo"].rsplit("/", 1)[0]
+                  anos[serie].extend(intervalo(item["datas"]))
+          extremas = {s: (min(a), max(a)) for s, a in anos.items()}
+          print(extremas)
+      - id: quiz-multinivel
+        type: quiz
+        question: O que significa a descrição arquivística ser "multinível"?
+        options:
+          - text: Descreve-se do geral para o particular (fundo, secção, série, documento), sem repetir em cada nível o que já foi dito acima.
+            correct: true
+            feedback: Exato — cada nível herda o contexto dos níveis superiores.
+          - text: Cada documento é descrito por várias pessoas.
+            feedback: Não; trata-se dos níveis de organização do fundo.
+          - text: A descrição tem vários idiomas.
+            feedback: O multilinguismo é possível, mas não é isso que "multinível" significa.
+    reflection:
+      question: >
+        Que conjunto documental da tua área precisaria de descrição normalizada?
+        Que níveis teria?
+
+  # -------------------------------------------------------------------------
+  - id: preservacao-digital
+    title: Preservação digital
+    method: Digital Preservation (Preservação Digital)
+    duration: 30
+    skills: [arquivos, metodo]
+    question: >
+      Num repositório digital, um ficheiro mudou sem ninguém dar por isso. Como
+      detetar a corrupção silenciosa antes que seja tarde?
+    intro: >
+      A preservação digital garante que os objetos digitais continuam
+      **acessíveis, autênticos e utilizáveis** ao longo do tempo. O modelo OAIS
+      descreve as funções de um repositório; as **somas de verificação**
+      (*checksums*) são a ferramenta básica para provar que um ficheiro não mudou.
+    learn:
+      - type: text
+        md: |
+          ## Fixidez (fixity)
+
+          Uma função de *hash* como a SHA-256 transforma um ficheiro numa
+          "impressão digital" de 64 carateres. Qualquer alteração — mesmo de um só
+          carater — muda completamente o resultado.
+
+          `dados/preservacao.json` tem os ficheiros atuais de um repositório e o
+          **manifesto** com os *hashes* registados em 2019.
+      - type: code
+        runnable: true
+        code: |
+          import hashlib
+
+          print(hashlib.sha256("Retrato de estúdio, 1890".encode("utf-8")).hexdigest())
+          print(hashlib.sha256("Retrato de estúdio, 1891".encode("utf-8")).hexdigest())
+      - type: callout
+        variant: method
+        title: Regra 3-2-1
+        md: |
+          Três cópias, em dois suportes diferentes, uma delas noutro local. E
+          verificações periódicas de fixidez, formatos abertos e documentados
+          (PDF/A, TIFF, CSV, XML) e metadados de preservação (PREMIS).
+    experiment:
+      md: |
+        Vê o manifesto do repositório e o *hash* atual de cada ficheiro.
+      code: |
+        import json, hashlib
+        rep = json.load(open("dados/preservacao.json", encoding="utf-8"))
+        for m in rep["manifesto"]:
+            atual = hashlib.sha256(rep["ficheiros"][m["ficheiro"]].encode("utf-8")).hexdigest()
+            print(f"{m['ficheiro']:<20} registado {m['sha256'][:12]}…  atual {atual[:12]}…")
+      suggestions:
+        - Algum ficheiro tem os dois hashes diferentes?
+    apply:
+      - id: verificar-fixidez
+        type: code
+        title: Verificar a fixidez
+        prompt: |
+          Para cada entrada do manifesto, calcula o SHA-256 do conteúdo atual do
+          ficheiro (`rep["ficheiros"][nome].encode("utf-8")`) e compara-o com o
+          registado. Guarda em `alterados` a lista dos nomes dos ficheiros cujo
+          *hash* mudou e em `integros` o número de ficheiros intactos.
+        starter: |
+          import json, hashlib
+          rep = json.load(open("dados/preservacao.json", encoding="utf-8"))
+
+        tests: |
+          assert alterados == ["retrato_0003.txt"], f"Esperava ['retrato_0003.txt']; obtive {alterados}."
+          assert integros == 3, "Três ficheiros continuam íntegros."
+        hints:
+          - hashlib.sha256(texto.encode("utf-8")).hexdigest() calcula o hash.
+          - Compara com m["sha256"] para cada m em rep["manifesto"].
+        solution: |
+          import json, hashlib
+          rep = json.load(open("dados/preservacao.json", encoding="utf-8"))
+          alterados = []
+          for m in rep["manifesto"]:
+              atual = hashlib.sha256(rep["ficheiros"][m["ficheiro"]].encode("utf-8")).hexdigest()
+              if atual != m["sha256"]:
+                  alterados.append(m["ficheiro"])
+          integros = len(rep["manifesto"]) - len(alterados)
+          print("Alterados:", alterados, "| íntegros:", integros)
+      - id: quiz-formatos
+        type: quiz
+        question: Para preservar a longo prazo uma tabela de dados, qual destes formatos é preferível?
+        options:
+          - text: CSV com documentação das colunas (e codificação UTF-8).
+            correct: true
+            feedback: Exato — é aberto, simples e legível por qualquer software, hoje e daqui a décadas.
+          - text: O formato proprietário da versão mais recente de uma folha de cálculo.
+            feedback: Formatos proprietários podem deixar de ser legíveis.
+          - text: Uma captura de ecrã da tabela.
+            feedback: Perdes a estrutura e os valores exatos.
+    reflection:
+      question: >
+        Onde estão guardados os dados da tua investigação? Sobreviveriam à
+        avaria de um computador? E a dez anos?
+
+  # -------------------------------------------------------------------------
+  - id: curadoria-dados
+    title: Curadoria de dados
+    method: Data Curation (Curadoria de Dados)
+    duration: 35
+    skills: [dados, arquivos]
+    question: >
+      Uma lista de metadados de uma coleção tem duplicados, campos vazios e tipos
+      escritos de maneiras diferentes. Como detetar e documentar estes problemas?
+    intro: >
+      A curadoria de dados cuida dos dados durante todo o ciclo de vida: recolha,
+      limpeza, descrição, publicação e reutilização. Uma parte essencial é o
+      **controlo de qualidade**, que deve ser feito com código para ficar
+      documentado e repetível.
+    learn:
+      - type: text
+        md: |
+          ## Problemas típicos
+
+          `dados/metadados_colecao.csv` (fictício) tem:
+
+          - **duplicados** (o mesmo identificador duas vezes);
+          - **campos obrigatórios vazios** (título, coleção);
+          - **vocabulário inconsistente** (`Fotografia` / `fotografia`);
+          - **datas em formatos diferentes** (`1735`, `c. 1939`, `séc. XIX`, `1712-03-04`).
+
+          Regra de ouro: nunca alterar o ficheiro original; produzir uma versão
+          limpa e um **relatório** das alterações.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import tabela
+
+          with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+              meta = list(csv.DictReader(f))
+          tabela(meta, titulo="Metadados originais")
+
+          ids = Counter(m["identificador"] for m in meta)
+          print("Duplicados:", [i for i, n in ids.items() if n > 1])
+          print("Tipos usados:", sorted({m["tipo"] for m in meta}))
+      - type: callout
+        variant: tip
+        title: Ferramentas
+        md: |
+          OpenRefine é muito usado em humanidades para limpar metadados (agrupar
+          variantes, reconciliar com o Wikidata). Com Python, *pandas* faz o mesmo
+          em escala — e o script fica como documentação.
+    experiment:
+      md: |
+        Normaliza o vocabulário de tipos (primeira letra maiúscula) e conta.
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+            meta = list(csv.DictReader(f))
+        print(Counter(m["tipo"].strip().capitalize() for m in meta))
+      suggestions:
+        - Faz o mesmo com as licenças.
+    apply:
+      - id: relatorio-qualidade
+        type: code
+        title: Um relatório de qualidade
+        prompt: |
+          Produz o relatório:
+
+          - `duplicados`: lista ordenada dos identificadores que aparecem mais de uma vez;
+          - `vazios`: dicionário `{coluna: número de valores vazios}` só para colunas com pelo menos um vazio;
+          - `limpos`: lista de registos **sem duplicados** (fica a primeira ocorrência), com o
+            `tipo` normalizado por `.strip().capitalize()`.
+        starter: |
+          import csv
+          with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+              meta = list(csv.DictReader(f))
+
+        tests: |
+          assert duplicados == ["OBJ-003"], f"duplicados deveria ser ['OBJ-003']; é {duplicados}."
+          assert vazios == {"titulo": 1, "colecao": 1, "licenca": 1}, f"vazios está {vazios}."
+          assert len(limpos) == 8, f"Depois de retirar o duplicado devem ficar 8 registos; ficaram {len(limpos)}."
+          assert [m["identificador"] for m in limpos] == sorted({m["identificador"] for m in meta}), "Mantém a primeira ocorrência de cada identificador, pela ordem original."
+          assert all(m["tipo"] == m["tipo"].strip().capitalize() for m in limpos), "Normaliza o tipo com .strip().capitalize()."
+          assert meta[1]["tipo"] == "fotografia", "Não alteres a lista original meta: cria cópias (dict(m)) para os registos limpos."
+        hints:
+          - Counter(m["identificador"] for m in meta) conta os identificadores.
+          - Para os vazios, percorre as colunas (meta[0].keys()) e conta os valores "".
+          - Para limpar, usa um conjunto de identificadores já vistos e copia cada registo com dict(m).
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/metadados_colecao.csv", encoding="utf-8") as f:
+              meta = list(csv.DictReader(f))
+
+          contagem = Counter(m["identificador"] for m in meta)
+          duplicados = sorted(i for i, n in contagem.items() if n > 1)
+          vazios = {}
+          for col in meta[0]:
+              n = sum(1 for m in meta if not m[col].strip())
+              if n:
+                  vazios[col] = n
+          vistos, limpos = set(), []
+          for m in meta:
+              if m["identificador"] in vistos:
+                  continue
+              vistos.add(m["identificador"])
+              novo = dict(m)
+              novo["tipo"] = novo["tipo"].strip().capitalize()
+              limpos.append(novo)
+          print(duplicados, vazios, len(limpos))
+      - id: quiz-original
+        type: quiz
+        question: Porque não se deve corrigir diretamente o ficheiro original de metadados?
+        options:
+          - text: Para poder verificar e repetir as correções, e voltar atrás se uma decisão estiver errada.
+            correct: true
+            feedback: Exato — o original é a referência; o script de limpeza é a documentação.
+          - text: Porque os ficheiros CSV não podem ser editados.
+            feedback: Podem, mas perde-se o registo das alterações.
+          - text: Porque as correções nunca são necessárias.
+            feedback: São quase sempre necessárias; a questão é como as fazer.
+    reflection:
+      question: >
+        Que problemas de qualidade encontraste nos dados com que já trabalhaste?
+        Como os documentaste?
+
+  # -------------------------------------------------------------------------
+  - id: investigacao-reprodutivel
+    title: Investigação reprodutível
+    method: Reproducible Research (Investigação Reprodutível)
+    duration: 30
+    skills: [metodo, logica]
+    question: >
+      Se outra pessoa correr a tua análise daqui a dois anos, obtém os mesmos
+      resultados? O que tens de registar para isso acontecer?
+    intro: >
+      Uma investigação é reprodutível quando outra pessoa, com os mesmos dados e
+      o mesmo código, chega aos mesmos resultados. Isso exige: dados com
+      proveniência, código partilhado, ambiente documentado, sementes
+      aleatórias fixas e verificações automáticas.
+    learn:
+      - type: text
+        md: |
+          ## Lista de verificação
+
+          1. **Dados**: origem, data de recolha, *hash* do ficheiro usado.
+          2. **Código**: num repositório com controlo de versões (git).
+          3. **Ambiente**: versão do Python e das bibliotecas.
+          4. **Aleatoriedade**: sementes fixas (`random.Random(42)`).
+          5. **Verificações**: `assert` que confirmam pressupostos (n, colunas, intervalos).
+      - type: code
+        runnable: true
+        code: |
+          import random, sys, hashlib
+
+          dados = list(range(1, 61))
+          print("Sem semente:", random.sample(dados, 5), random.sample(dados, 5))
+          print("Com semente:", random.Random(42).sample(dados, 5), random.Random(42).sample(dados, 5))
+
+          print("Python", sys.version.split()[0])
+          conteudo = open("dados/inquerito_habitacao.csv", encoding="utf-8").read()
+          print("SHA-256 dos dados:", hashlib.sha256(conteudo.encode("utf-8")).hexdigest()[:16], "…")
+      - type: callout
+        variant: method
+        title: Reprodutível não é o mesmo que replicável
+        md: |
+          **Reproduzir** é obter os mesmos resultados com os mesmos dados e código.
+          **Replicar** é chegar a conclusões semelhantes com dados novos. Em
+          humanidades, a interpretação também deve ser documentada para poder ser
+          discutida.
+    experiment:
+      md: |
+        Acrescenta verificações (`assert`) que falham se os dados mudarem de forma inesperada.
+      code: |
+        import csv
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            inq = list(csv.DictReader(f))
+        assert len(inq) == 60, "O inquérito deveria ter 60 respostas."
+        assert {"id", "idade", "situacao"} <= set(inq[0]), "Faltam colunas esperadas."
+        assert all(18 <= int(r["idade"]) <= 99 for r in inq), "Há idades fora do intervalo plausível."
+        print("Todas as verificações passaram.")
+      suggestions:
+        - Acrescenta uma verificação sobre a escala de satisfação (1 a 5).
+    apply:
+      - id: proveniencia
+        type: code
+        title: Registar a proveniência
+        prompt: |
+          Cria:
+
+          - `amostra(dados, n, semente)`: devolve `random.Random(semente).sample(dados, n)`;
+          - `proveniencia`: dicionário com as chaves `"ficheiro"` (`"inquerito_habitacao.csv"`),
+            `"sha256"` (hash do conteúdo do ficheiro) e `"linhas"` (número de respostas, sem o cabeçalho).
+        starter: |
+          import csv, hashlib, random
+          caminho = "dados/inquerito_habitacao.csv"
+
+        tests: |
+          import hashlib as _h, random as _r
+          _txt = open(caminho, encoding="utf-8").read()
+          assert amostra(list(range(100)), 5, 7) == _r.Random(7).sample(list(range(100)), 5), "amostra deve usar random.Random(semente).sample(dados, n)."
+          assert amostra([1, 2, 3, 4, 5, 6], 3, 1) == amostra([1, 2, 3, 4, 5, 6], 3, 1), "A mesma semente deve dar a mesma amostra."
+          assert proveniencia["ficheiro"] == "inquerito_habitacao.csv"
+          assert proveniencia["sha256"] == _h.sha256(_txt.encode("utf-8")).hexdigest(), "O sha256 deve ser calculado sobre o conteúdo do ficheiro (texto em UTF-8)."
+          assert proveniencia["linhas"] == 60, "O inquérito tem 60 respostas."
+        hints:
+          - "def amostra(dados, n, semente): return random.Random(semente).sample(dados, n)"
+          - Lê o ficheiro com open(caminho, encoding="utf-8").read() e calcula o hash.
+          - Conta as linhas com len(list(csv.DictReader(...))).
+        solution: |
+          import csv, hashlib, random
+          caminho = "dados/inquerito_habitacao.csv"
+
+          def amostra(dados, n, semente):
+              return random.Random(semente).sample(dados, n)
+
+          conteudo = open(caminho, encoding="utf-8").read()
+          with open(caminho, encoding="utf-8") as f:
+              n_linhas = len(list(csv.DictReader(f)))
+          proveniencia = {
+              "ficheiro": "inquerito_habitacao.csv",
+              "sha256": hashlib.sha256(conteudo.encode("utf-8")).hexdigest(),
+              "linhas": n_linhas,
+          }
+          print(proveniencia)
+          print(amostra(list(range(1, 61)), 5, 42))
+      - id: quiz-semente
+        type: quiz
+        question: Um modelo de tópicos dá resultados diferentes cada vez que é corrido. O que fazer para a análise ser reprodutível?
+        options:
+          - text: Fixar a semente aleatória, registá-la e reportar se os tópicos são estáveis com outras sementes.
+            correct: true
+            feedback: Exato — reprodutibilidade (mesma semente) e robustez (outras sementes) são ambas importantes.
+          - text: Correr até aparecerem os tópicos esperados e reportar esses.
+            feedback: Isso é escolher resultados à medida — o contrário de reprodutível.
+          - text: Não usar métodos com aleatoriedade.
+            feedback: Muitos métodos úteis são aleatórios; basta controlar a aleatoriedade.
+    reflection:
+      question: >
+        O que falta para que uma análise tua seja reprodutível por outra pessoa?
+        Qual seria o primeiro passo?
