@@ -5,3 +5,4 @@ data/*.db-*
 public/pyodide
 .env
 *.log
+dist-artifact

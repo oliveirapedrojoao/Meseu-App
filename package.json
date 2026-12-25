@@ -10,6 +10,7 @@
     "dev:server": "tsx watch --clear-screen=false server/index.ts",
     "dev:client": "vite",
     "build": "tsc --noEmit -p . && vite build",
+    "build:artifact": "vite build --mode artifact",
     "start": "NODE_ENV=production tsx server/index.ts",
     "typecheck": "tsc --noEmit -p .",
     "test": "node --test --import tsx tests/*.test.ts"

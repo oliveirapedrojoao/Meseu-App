@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
+import { pickChallenges, summarizeCourses, summarizeProjects } from "../shared/contentCore.ts";
 
 // Os conteúdos (cursos, projetos, desafios) vivem em ficheiros YAML na pasta content/.
 // São lidos em cada pedido (com cache invalidada por data de modificação em produção
@@ -25,19 +26,7 @@ function readDir<T>(sub: string): T[] {
 type Obj = Record<string, any>;
 
 export function listCourses() {
-  return readDir<Obj>("courses")
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-    .map(({ lessons, ...meta }) => ({
-      ...meta,
-      lessons: (lessons ?? []).map((l: Obj) => ({
-        id: l.id,
-        title: l.title,
-        question: l.question,
-        duration: l.duration,
-        skills: l.skills ?? [],
-        exerciseIds: (l.apply ?? []).map((e: Obj) => e.id),
-      })),
-    }));
+  return summarizeCourses(readDir<Obj>("courses"));
 }
 
 export function getCourse(id: string) {
@@ -45,12 +34,7 @@ export function getCourse(id: string) {
 }
 
 export function listProjects() {
-  return readDir<Obj>("projects")
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-    .map(({ steps, ...meta }) => ({
-      ...meta,
-      stepIds: (steps ?? []).map((s: Obj) => s.id),
-    }));
+  return summarizeProjects(readDir<Obj>("projects"));
 }
 
 export function getProject(id: string) {
@@ -67,19 +51,6 @@ export function getCatalog() {
   return existsSync(file) ? readYaml<Obj>(file) : { paths: [] };
 }
 
-function dayOfYear(d: Date) {
-  const start = Date.UTC(d.getUTCFullYear(), 0, 0);
-  return Math.floor((d.getTime() - start) / 864e5);
-}
-
 export function challengesFor(date = new Date()) {
-  const { daily, weekly } = getChallenges();
-  const doy = dayOfYear(date);
-  const week = Math.floor(doy / 7);
-  return {
-    date: date.toISOString().slice(0, 10),
-    week: `${date.getUTCFullYear()}-S${String(week).padStart(2, "0")}`,
-    daily: daily.length ? daily[doy % daily.length] : null,
-    weekly: weekly.length ? weekly[week % weekly.length] : null,
-  };
+  return pickChallenges(getChallenges(), date);
 }

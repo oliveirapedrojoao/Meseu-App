@@ -48,6 +48,17 @@ Conta de demonstração (criada automaticamente): `demo@humancode.app` / `humanc
 Em produção o cookie de sessão é `Secure`; para testar em `http://` local use
 `HUMANCODE_INSECURE_COOKIE=1 npm start`.
 
+### Versão estática (demonstração sem servidor)
+
+```bash
+npm run build:artifact   # gera dist-artifact/
+```
+
+Gera uma versão que corre só no navegador, para publicar como página: a API é
+substituída por um módulo local (`src/static/backend.ts`) que guarda contas e progresso
+no `localStorage`, o Pyodide é carregado do CDN oficial (`cdn.jsdelivr.net/pyodide`) e o
+tutor funciona em modo offline.
+
 ### Testes
 
 ```bash

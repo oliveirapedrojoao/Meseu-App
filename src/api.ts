@@ -6,7 +6,17 @@ export class ApiError extends Error {
   }
 }
 
+// Na versão estática (build com --mode artifact) a API corre no próprio navegador.
+const STATIC = import.meta.env.MODE === "artifact";
+const loadStatic = () => import("./static/backend");
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (STATIC) {
+    const { staticApi } = await loadStatic();
+    const r = await staticApi(init?.method ?? "GET", path, init?.body ? JSON.parse(String(init.body)) : {});
+    if (r.status >= 400) throw new ApiError(r.status, (r.body as { error?: string })?.error ?? `Erro ${r.status}`);
+    return r.body as T;
+  }
   const res = await fetch(`/api${path}`, {
     credentials: "same-origin",
     ...init,
@@ -49,6 +59,14 @@ export async function streamTutor(
   onMeta: (meta: { offline: boolean }) => void,
   signal?: AbortSignal
 ) {
+  if (STATIC) {
+    const { staticTutor } = await loadStatic();
+    try {
+      return await staticTutor(body as Parameters<typeof staticTutor>[0], onDelta, onMeta, signal);
+    } catch (e) {
+      throw new ApiError((e as { status?: number }).status ?? 500, (e as Error).message);
+    }
+  }
   const res = await fetch("/api/tutor", {
     method: "POST",
     credentials: "same-origin",
