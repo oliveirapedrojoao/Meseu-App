@@ -1,0 +1,55 @@
+name: Reportar um erro
+description: Algo não funciona como esperado (página, exercício, editor, tutor…)
+title: "[Erro] "
+labels: ["erro"]
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado por ajudares a melhorar o HumanCode! Não incluas dados pessoais nem palavras-passe.
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - Site estático (GitHub Pages / artifact)
+        - Aplicação com servidor (npm run dev / npm start)
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página, curso ou lição
+      placeholder: "ex.: SQL para Arquivos › Cruzar tabelas › exercício 2"
+    validations:
+      required: true
+  - type: dropdown
+    id: linguagem
+    attributes:
+      label: Linguagem envolvida
+      options: [Nenhuma, Python, SQL, XML/TEI, XPath, JavaScript]
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Abri…
+        2. Escrevi este código…
+        3. Carreguei em Verificar…
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que esperavas e o que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: Código e mensagem de erro (se houver)
+      render: text
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e sistema
+      placeholder: "ex.: Firefox 133 em Windows 11"

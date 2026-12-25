@@ -2,6 +2,13 @@
 
 > *Learn to code. Learn to investigate differently.*
 
+[![Verificação](https://github.com/oliveirapedrojoao/Meseu-App/actions/workflows/ci.yml/badge.svg)](https://github.com/oliveirapedrojoao/Meseu-App/actions/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-1530e8.svg)](LICENSE)
+[![Conteúdos: CC BY-SA 4.0](https://img.shields.io/badge/conte%C3%BAdos-CC%20BY--SA%204.0-2ee6e0.svg)](LICENSE-CONTEUDOS.md)
+
+**Site:** <https://oliveirapedrojoao.github.io/Meseu-App/> (depois de ativar o GitHub Pages — ver
+[Versão estática](#versão-estática-demonstração-sem-servidor-e-github-pages))
+
 HumanCode é uma plataforma de **literacia computacional para as Ciências Sociais e Humanidades**.
 Não ensina programação "genérica": parte das perguntas de investigação de quem estuda sociologia,
 história, antropologia, ciência política, comunicação ou linguística, usa dados das CSH e junta a
@@ -125,6 +132,7 @@ content/
   projects/         projetos práticos
   challenges.yaml   desafios diários e semanais
   catalog.yaml      biblioteca de 9 percursos
+.github/            verificação automática (CI), publicação no Pages, modelos de issues e de PR
 docs/               versão HTML estática (gerada por `npm run build:docs`, pronta para GitHub Pages)
 public/dados/       dados de exemplo fictícios (CSV, TXT, SQL, XML/TEI, JSON) + manifest.json
 scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py) e cópia do Pyodide
@@ -191,3 +199,18 @@ anti-robô), pelo que não foi usada.
 - Não estão disponíveis `pandas` nem `matplotlib` no editor (apenas a biblioteca padrão), para
   manter o arranque rápido; os gráficos usam o módulo `humancode`.
 - Todos os dados de exemplo são fictícios e destinam-se a fins pedagógicos.
+
+## Contribuir
+
+Propostas de lições, exercícios, dados e correções são bem-vindas — sobretudo de quem investiga e
+ensina nas Ciências Sociais e Humanidades. Lê o [guia de contribuição](CONTRIBUTING.md) e o
+[código de conduta](CODE_OF_CONDUCT.md). Problemas de segurança: ver [SECURITY.md](SECURITY.md).
+As alterações de cada versão estão no [CHANGELOG](CHANGELOG.md).
+
+## Licença e citação
+
+- Código: [MIT](LICENSE).
+- Conteúdos pedagógicos (`content/`) e dados de exemplo (`public/dados/`):
+  [CC BY-SA 4.0](LICENSE-CONTEUDOS.md).
+- Para citar o HumanCode em ensino ou investigação, usa o botão **"Cite this repository"** do
+  GitHub (gerado a partir de [`CITATION.cff`](CITATION.cff)).

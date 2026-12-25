@@ -1,8 +1,27 @@
 {
   "name": "humancode",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "HumanCode — Programming for the Human Sciences",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oliveirapedrojoao/Meseu-App.git"
+  },
+  "homepage": "https://oliveirapedrojoao.github.io/Meseu-App/",
+  "keywords": [
+    "humanidades digitais",
+    "ciências sociais",
+    "educação",
+    "python",
+    "sql",
+    "tei",
+    "xpath",
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
   "type": "module",
   "scripts": {
     "postinstall": "node scripts/copy-pyodide.mjs",

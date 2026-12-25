@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Se usares o HumanCode em ensino ou investigação, por favor cita-o assim."
+title: "HumanCode — Programming for the Human Sciences"
+abstract: >-
+  Plataforma de literacia computacional para as Ciências Sociais e Humanidades: cursos de
+  pensamento computacional, Python, SQL, XML/TEI e JavaScript com exercícios executados no
+  navegador, tutor de IA, projetos de investigação e reflexão metodológica e ética.
+type: software
+authors:
+  - name: "oliveirapedrojoao e contribuidores do HumanCode"
+repository-code: "https://github.com/oliveirapedrojoao/Meseu-App"
+url: "https://oliveirapedrojoao.github.io/Meseu-App/"
+license: MIT
+version: 0.3.0
+date-released: "2026-12-25"
+keywords:
+  - humanidades digitais
+  - ciências sociais computacionais
+  - literacia computacional
+  - educação
+  - Python
+  - SQL
+  - TEI
+  - XPath
+  - JavaScript
