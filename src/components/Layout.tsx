@@ -56,9 +56,16 @@ export function Layout() {
       </main>
       <footer className="footer">
         <div className="footer-inner">
-          <Logo small />
-          <p>Learn to code. Learn to investigate differently.</p>
-          <p className="footer-note">Literacia computacional para as Ciências Sociais e Humanidades. Os dados de exemplo são fictícios e destinam-se a fins pedagógicos.</p>
+          <div className="footer-brand">
+            <Logo small />
+            <p className="footer-tag">Learn to code.<br />Learn to investigate differently.</p>
+          </div>
+          <dl className="footer-meta">
+            <dt>Sistema</dt><dd>Literacia computacional / CSH</dd>
+            <dt>Ambiente</dt><dd>Python no navegador</dd>
+            <dt>Dados</dt><dd>Fictícios, para fins pedagógicos</dd>
+          </dl>
+          <span className="footer-hatch" aria-hidden />
         </div>
       </footer>
       <TutorDrawer />
