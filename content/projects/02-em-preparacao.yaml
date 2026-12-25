@@ -1,0 +1,35 @@
+id: projetos-em-preparacao
+order: 99
+status: catalog
+title: Projetos em preparação
+items:
+  - id: precariedade-laboral
+    title: Analisar entrevistas sobre precariedade laboral
+    area: Sociologia do Trabalho
+    problem: Como emergem diferentes experiências de precariedade em entrevistas a trabalhadores de plataformas, bolseiros e professores contratados?
+    skills: [Leitura de ficheiros de texto, Segmentação de entrevistas, Codificação temática, Concordâncias]
+  - id: mapa-desigualdades
+    title: Criar um mapa de desigualdades territoriais
+    area: Geografia · Estudos Urbanos
+    problem: Como se distribuem o rendimento e o custo da habitação pelas freguesias de uma cidade?
+    skills: [Dados por unidade territorial, Junção de tabelas, Mapas coropléticos, Escolha de classes]
+  - id: discursos-politicos
+    title: Analisar discursos políticos
+    area: Ciência Política
+    problem: Como mudou o vocabulário sobre "Europa" nos discursos parlamentares desde 1986?
+    skills: [Corpus por período, Frequências relativas, Palavras-chave, Visualização temporal]
+  - id: base-historica
+    title: Construir uma base de dados histórica
+    area: História
+    problem: Como organizar registos paroquiais de batismo para estudar redes de apadrinhamento no século XIX?
+    skills: [Modelação de entidades, SQL, Normalização de nomes, Consultas e junções]
+  - id: migracoes
+    title: Criar uma visualização sobre migrações
+    area: Demografia · Estudos de Migrações
+    problem: Como comunicar ao público a evolução dos fluxos migratórios entre Portugal e o Brasil?
+    skills: [Séries temporais, Visualização interativa, Narrativa de dados]
+  - id: genero-media
+    title: Representação de género nos meios de comunicação
+    area: Ciências da Comunicação
+    problem: Quem tem voz nas notícias? Uma análise das fontes citadas em peças jornalísticas.
+    skills: [Anotação de corpus, Classificação, Fiabilidade intercodificadores, Ética algorítmica]

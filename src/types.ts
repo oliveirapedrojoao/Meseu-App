@@ -1,0 +1,162 @@
+export interface Profile {
+  onboarded?: boolean;
+  area?: string;
+  role?: string;
+  experience?: "none" | "tools" | "some";
+  mathComfort?: number;
+  interests?: string[];
+  goal?: string;
+  diagnosticScore?: number;
+  recommendedStart?: string;
+  level?: string;
+}
+
+export interface User {
+  id: number;
+  email: string;
+  name: string;
+  profile: Profile;
+  createdAt: string;
+}
+
+export type ProgressMap = Record<string, Record<string, Record<string, any>>>;
+
+export interface QuizOption { text: string; correct?: boolean; feedback?: string }
+
+export interface QuizExercise { id: string; type: "quiz"; question: string; options: QuizOption[] }
+export interface OrderExercise { id: string; type: "order"; prompt: string; items: string[]; explanation?: string }
+export interface CodeExercise {
+  id: string;
+  type: "code";
+  title?: string;
+  prompt: string;
+  starter?: string;
+  tests: string;
+  hints?: string[];
+  solution?: string;
+}
+export type Exercise = QuizExercise | OrderExercise | CodeExercise;
+
+export type LearnBlock =
+  | { type: "text"; md: string }
+  | { type: "code"; code: string; caption?: string; runnable?: boolean }
+  | { type: "callout"; variant: "method" | "ethics" | "tip"; title: string; md: string }
+  | {
+      type: "animation";
+      title?: string;
+      code: string;
+      frames: { line: number; vars: Record<string, unknown>; out?: string; note?: string }[];
+    };
+
+export interface Lesson {
+  id: string;
+  title: string;
+  duration: number;
+  skills: string[];
+  question: string;
+  intro?: string;
+  learn: LearnBlock[];
+  experiment?: { md: string; code: string; suggestions?: string[] };
+  apply: Exercise[];
+  reflection?: { question: string; prompts?: string[] };
+}
+
+export interface LessonSummary {
+  id: string;
+  title: string;
+  question: string;
+  duration: number;
+  skills: string[];
+  exerciseIds: string[];
+}
+
+export interface CourseMeta {
+  id: string;
+  order: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  level: string;
+  language: string;
+  hours: number;
+  prerequisite?: string;
+  certificate?: boolean;
+  lessons: LessonSummary[];
+}
+
+export interface Course extends Omit<CourseMeta, "lessons"> {
+  lessons: Lesson[];
+}
+
+export interface CatalogPath {
+  id: string;
+  number: number;
+  title: string;
+  course?: string;
+  summary: string;
+  language?: string;
+  modules: string[];
+}
+
+export interface Catalog {
+  paths: CatalogPath[];
+  research_questions: string[];
+}
+
+export interface ProjectStep {
+  id: string;
+  title: string;
+  instructions: string;
+  starter: string;
+  tests: string;
+  hints?: string[];
+  expected?: string;
+  solution?: string;
+}
+
+export interface ProjectMeta {
+  id: string;
+  order: number;
+  status: "available" | "catalog";
+  title: string;
+  subtitle?: string;
+  area?: string;
+  duration?: string;
+  level?: string;
+  problem?: string;
+  skills?: string[];
+  stepIds?: string[];
+  items?: { id: string; title: string; area: string; problem: string; skills: string[] }[];
+}
+
+export interface Project extends ProjectMeta {
+  data: { file: string; description: string }[];
+  prerequisites?: string[];
+  expected_result: string;
+  steps: ProjectStep[];
+  reflection: { question: string }[];
+}
+
+export interface Challenge {
+  id: string;
+  title: string;
+  context: string;
+  prompt: string;
+  starter: string;
+  tests: string;
+  hints?: string[];
+  solution?: string;
+}
+
+export interface Recommendation {
+  question: string;
+  generic: boolean;
+  methods: { id: string; label: string; matched: string[]; reframing: string }[];
+  scale: string | null;
+  languages: string[];
+  tools: string[];
+  paths: { id: string; title: string; available: boolean }[];
+  steps: string[];
+  cautions: string[];
+  firstStep?: { id: string; title: string; available: boolean };
+}
