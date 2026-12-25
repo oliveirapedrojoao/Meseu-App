@@ -1,0 +1,789 @@
+id: javascript-interfaces
+order: 5
+title: JavaScript para Interfaces Web e Visualização
+subtitle: Dados, páginas e visualizações para comunicar investigação na web
+description: >
+  A linguagem da web aplicada às Humanidades: variáveis e tipos, coleções de
+  registos em JSON, funções e transformações (filter, map, reduce), geração de
+  páginas HTML acessíveis e visualização de uma coleção patrimonial. Inspirado
+  nas unidades "Interfaces Web", "Introdução à Programação para Artes Mediáticas"
+  e "Visualização de Dados e Informação" do Mestrado em Humanidades Digitais da
+  Universidade do Minho.
+level: Introdutório
+language: JavaScript
+runtime: javascript
+hours: 5
+prerequisite: pensamento-computacional
+certificate: true
+
+lessons:
+  - id: primeiros-passos-js
+    title: Primeiros passos em JavaScript
+    duration: 30
+    skills: [web, logica]
+    question: >
+      Quantos anos tinha Amélia Sarmento quando escreveu a carta de 1891 — e como
+      escrever essa frase automaticamente para cada correspondente?
+    intro: >
+      JavaScript é a linguagem que corre em todos os navegadores: é com ela que
+      se constroem interfaces, mapas, cronologias e visualizações interativas. Se
+      já conheces Python, vais reconhecer as ideias — muda sobretudo a escrita.
+    learn:
+      - type: text
+        md: |
+          ## Variáveis e tipos
+
+          ```javascript
+          const nome = "Amélia Sarmento";   // texto (string)
+          const nascimento = 1858;          // número
+          let digitalizada = false;         // booleano
+          console.log(nome, 1891 - nascimento);
+          ```
+
+          - `const` cria uma variável que não muda de valor; `let`, uma que pode mudar;
+          - cada instrução termina (opcionalmente) com `;`;
+          - comentários começam por `//`;
+          - `console.log(...)` mostra valores no resultado (como `print` em Python).
+
+          | Python | JavaScript |
+          |---|---|
+          | `print(x)` | `console.log(x)` |
+          | `True` / `False` / `None` | `true` / `false` / `null` |
+          | `f"Olá {nome}"` | `` `Olá ${nome}` `` |
+          | `len(texto)` | `texto.length` |
+          | `texto.upper()` | `texto.toUpperCase()` |
+          | `and` / `or` / `not` | `&&` / `\|\|` / `!` |
+      - type: text
+        md: |
+          ## Texto com modelos (template literals)
+
+          Entre acentos graves (`` ` ``), `${...}` insere o valor de uma expressão:
+
+          ```javascript
+          const idade = 1891 - nascimento;
+          console.log(`${nome} tinha ${idade} anos em 1891.`);
+          ```
+      - type: code
+        runnable: true
+        code: |
+          const nome = "Amélia Sarmento";
+          const nascimento = 1858;
+          const anoCarta = 1891;
+          const idade = anoCarta - nascimento;
+          console.log(`${nome} tinha ${idade} anos quando escreveu a carta.`);
+          console.log(nome.toUpperCase(), nome.length, "caracteres");
+      - type: callout
+        variant: tip
+        title: Comparar com ===
+        md: |
+          Em JavaScript compara-se com `===` (igual) e `!==` (diferente). O `==`
+          antigo faz conversões automáticas surpreendentes (`"1" == 1` é verdadeiro)
+          — evita-o.
+    experiment:
+      md: |
+        Muda os valores, experimenta outros métodos de texto e condições.
+      code: |
+        const titulo = "Carta de Amélia Sarmento a Rosa Teixeira";
+        console.log(titulo.length);
+        console.log(titulo.includes("Rosa"));
+        console.log(titulo.split(" "));
+        const ano = 1891;
+        if (ano < 1900) {
+          console.log("Século XIX");
+        } else {
+          console.log("Século XX ou posterior");
+        }
+      suggestions:
+        - "Experimenta `titulo.toLowerCase()` e `titulo.slice(0, 5)`."
+        - Muda o ano para 1905 e vê o resultado da condição.
+    apply:
+      - id: js-idade-frase
+        type: code
+        title: Uma frase automática
+        prompt: |
+          Cria a variável `idade` (o ano da carta menos o ano de nascimento) e a
+          variável `frase` com o texto exato:
+          `Joaquim Ferraz tinha 33 anos em 1884.` — construída com um template
+          literal a partir das variáveis. Mostra-a com `console.log`.
+        starter: |
+          const nome = "Joaquim Ferraz";
+          const nascimento = 1851;
+          const anoCarta = 1884;
+
+          console.log(frase);
+        tests: |
+          assert(typeof idade !== "undefined" && idade === 33, "A variável idade deve valer anoCarta - nascimento (33).");
+          assert(frase === "Joaquim Ferraz tinha 33 anos em 1884.", `A frase deve ser exatamente "Joaquim Ferraz tinha 33 anos em 1884."; obtive "${frase}".`);
+          assert(__codigo__.includes("${"), "Constrói a frase com um template literal (`...${variavel}...`), sem escrever os valores à mão.");
+          assert(__saida__.includes("Joaquim Ferraz tinha 33 anos em 1884."), "Mostra a frase com console.log.");
+        hints:
+          - "`const idade = anoCarta - nascimento;`"
+          - "`const frase = `${nome} tinha ${idade} anos em ${anoCarta}.`;` (com acentos graves)."
+        solution: |
+          const nome = "Joaquim Ferraz";
+          const nascimento = 1851;
+          const anoCarta = 1884;
+          const idade = anoCarta - nascimento;
+          const frase = `${nome} tinha ${idade} anos em ${anoCarta}.`;
+          console.log(frase);
+      - id: js-seculo
+        type: code
+        title: Em que século?
+        prompt: |
+          Escreve a função `seculo(ano)` que devolve o século de um ano (1900 → 19,
+          1901 → 20). Dica: `Math.ceil(ano / 100)` arredonda para cima.
+        starter: |
+          function seculo(ano) {
+            // escreve aqui
+          }
+
+          console.log(seculo(1755), seculo(1900), seculo(1901));
+        tests: |
+          for (const [a, s] of [[1755, 18], [1900, 19], [1901, 20], [2024, 21], [1, 1], [100, 1]]) {
+            assert(seculo(a) === s, `seculo(${a}) deveria ser ${s}; obtive ${seculo(a)}.`);
+          }
+        hints:
+          - Uma função devolve um valor com `return`.
+          - "`return Math.ceil(ano / 100);`"
+        solution: |
+          function seculo(ano) {
+            return Math.ceil(ano / 100);
+          }
+
+          console.log(seculo(1755), seculo(1900), seculo(1901));
+      - id: quiz-const-let
+        type: quiz
+        question: >
+          Escreves `const total = 0;` e, mais abaixo, `total = total + 1;`. O que acontece?
+        options:
+          - text: total passa a valer 1.
+            feedback: "Não: uma variável declarada com const não pode receber outro valor."
+          - text: Dá um erro (TypeError), porque const não permite reatribuir — para um contador usa let.
+            correct: true
+            feedback: Exato. Usa const por omissão e let apenas para valores que mudam, como contadores.
+          - text: total passa a ser o texto "01".
+            feedback: Isso aconteceria se total fosse texto. Aqui o problema é a reatribuição.
+    reflection:
+      question: >
+        Que informação dos teus projetos gostarias de mostrar numa página web
+        (fichas, cronologias, mapas, citações)?
+
+  - id: colecoes-objetos
+    title: Arrays e objetos — os registos de uma coleção
+    duration: 35
+    skills: [web, dados]
+    question: >
+      Quantos objetos de uma coleção patrimonial já estão digitalizados, e de que
+      tipos são?
+    intro: >
+      Na web, os dados viajam quase sempre em JSON: listas (arrays) de objetos com
+      pares nome: valor. É o equivalente às listas e dicionários de Python — e às
+      linhas de uma tabela.
+    learn:
+      - type: text
+        md: |
+          ## Objetos e arrays
+
+          ```javascript
+          const objeto = {
+            id: "OBJ-001",
+            titulo: "Painel de figura avulsa",
+            ano: 1735,
+            digitalizado: true,
+            tags: ["azulejo", "faiança"],
+          };
+          console.log(objeto.titulo, objeto.tags[0]);
+
+          const anos = [1735, 1890, 1612];
+          console.log(anos.length, anos[0]);
+          ```
+
+          - `objeto.campo` lê um campo (ou `objeto["campo"]`);
+          - os índices dos arrays começam em 0;
+          - `array.push(x)` acrescenta um elemento ao fim.
+      - type: text
+        md: |
+          ## Percorrer uma coleção
+
+          ```javascript
+          const { objetos } = dados.json("colecao.json");   // 36 registos
+          let n = 0;
+          for (const o of objetos) {
+            if (o.digitalizado) n += 1;
+          }
+          console.log(n, "digitalizados");
+          ```
+
+          No HumanCode, `dados.json(nome)` lê um ficheiro JSON da pasta de dados
+          (numa página real usarias `fetch`). `const { objetos } = …` extrai o campo
+          `objetos` do ficheiro (desestruturação).
+      - type: code
+        runnable: true
+        code: |
+          const { fonte, objetos } = dados.json("colecao.json");
+          console.log(fonte);
+          console.log(objetos.length, "objetos");
+          console.log(objetos[0]);
+          tabela(objetos.slice(0, 6), ["id", "titulo", "tipo", "ano", "lugar", "estado"]);
+      - type: callout
+        variant: method
+        title: JSON e interoperabilidade
+        md: |
+          JSON é hoje um dos formatos mais usados para partilhar dados de coleções
+          (por exemplo, nas APIs de museus e bibliotecas e no IIIF). Escolher nomes
+          de campos claros e documentá-los é tão importante como os próprios dados.
+    experiment:
+      md: |
+        Explora a coleção: conta por tipo, por lugar, por estado.
+      code: |
+        const { objetos } = dados.json("colecao.json");
+        const porTipo = {};
+        for (const o of objetos) {
+          porTipo[o.tipo] = (porTipo[o.tipo] ?? 0) + 1;
+        }
+        console.log(porTipo);
+      suggestions:
+        - Conta por `lugar` em vez de `tipo`.
+        - Mostra o título dos objetos do século 16.
+        - "`objetos.map(o => o.ano)` dá a lista de anos."
+    apply:
+      - id: js-contar-digitalizados
+        type: code
+        title: Quantos estão digitalizados?
+        prompt: |
+          Percorre `objetos` e guarda em `digitalizados` o número de objetos com
+          `digitalizado` verdadeiro.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+          let digitalizados = 0;
+
+          console.log(digitalizados);
+        tests: |
+          const certo = dados.json("colecao.json").objetos.filter((o) => o.digitalizado).length;
+          assert(digitalizados === certo, `Esperava ${certo} objetos digitalizados; obtive ${digitalizados}.`);
+        hints:
+          - "`for (const o of objetos) { ... }`"
+          - "Dentro do ciclo: `if (o.digitalizado) digitalizados += 1;`"
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+          let digitalizados = 0;
+          for (const o of objetos) {
+            if (o.digitalizado) digitalizados += 1;
+          }
+          console.log(digitalizados);
+      - id: js-contar-por-colecao
+        type: code
+        title: Objetos por coleção
+        prompt: |
+          Constrói o objeto `porColecao` em que cada chave é o nome de uma coleção
+          (campo `colecao`) e o valor é o número de objetos dessa coleção.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+          const porColecao = {};
+
+          console.log(porColecao);
+        tests: |
+          const certo = {};
+          for (const o of dados.json("colecao.json").objetos) certo[o.colecao] = (certo[o.colecao] ?? 0) + 1;
+          for (const [k, v] of Object.entries(certo)) {
+            assert(porColecao[k] === v, `Para "${k}" esperava ${v}; obtive ${porColecao[k]}.`);
+          }
+          assert(Object.keys(porColecao).length === Object.keys(certo).length, "porColecao tem chaves a mais ou a menos.");
+        hints:
+          - Para cada objeto, soma 1 à contagem da sua coleção.
+          - "`porColecao[o.colecao] = (porColecao[o.colecao] ?? 0) + 1;` — `??` usa 0 quando a chave ainda não existe."
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+          const porColecao = {};
+          for (const o of objetos) {
+            porColecao[o.colecao] = (porColecao[o.colecao] ?? 0) + 1;
+          }
+          console.log(porColecao);
+      - id: quiz-json
+        type: quiz
+        question: >
+          Num registo JSON, `"ano": "1735"` e `"ano": 1735` são equivalentes?
+        options:
+          - text: Sim, são exatamente iguais.
+            feedback: "Não: o primeiro é texto, o segundo é um número. \"1735\" + 1 dá \"17351\"."
+          - text: Não — um é texto e o outro número; os tipos determinam o que se pode calcular, por isso devem ser consistentes em toda a coleção.
+            correct: true
+            feedback: Exato. Tipos inconsistentes são uma das causas mais comuns de erros silenciosos em visualizações.
+          - text: Depende do navegador.
+            feedback: O comportamento é definido pela linguagem e é o mesmo em todos os navegadores.
+    reflection:
+      question: >
+        Que campos teria uma ficha JSON de um objeto, documento ou entrevista do teu
+        projeto? Que campos seriam difíceis de normalizar?
+
+  - id: funcoes-transformacoes
+    title: Funções, filter, map e reduce
+    duration: 35
+    skills: [web, logica]
+    question: >
+      Como obter rapidamente os títulos dos objetos frágeis, os anos de uma
+      coleção ou o objeto mais antigo — com instruções curtas e legíveis?
+    intro: >
+      As coleções em JavaScript têm métodos que recebem funções: `filter` escolhe
+      elementos, `map` transforma-os, `reduce` resume-os. São a base do
+      processamento de dados para a web.
+    learn:
+      - type: text
+        md: |
+          ## Funções flecha
+
+          ```javascript
+          function dobro(x) { return x * 2; }   // forma clássica
+          const dobro2 = (x) => x * 2;           // função flecha
+          ```
+
+          ## filter, map, reduce, sort
+
+          ```javascript
+          const frageis = objetos.filter((o) => o.estado === "frágil");
+          const titulos = frageis.map((o) => o.titulo);
+          const soma = objetos.reduce((acc, o) => acc + o.ano, 0);
+          const porAno = [...objetos].sort((a, b) => a.ano - b.ano);
+          ```
+
+          | Método | Devolve |
+          |---|---|
+          | `filter(f)` | os elementos para os quais `f` é verdadeiro |
+          | `map(f)` | um array novo com `f` aplicada a cada elemento |
+          | `reduce(f, inicial)` | um único valor acumulado |
+          | `sort(f)` | o array ordenado (altera-o — por isso copiamos com `[...objetos]`) |
+          | `find(f)` | o primeiro elemento que cumpre `f` |
+          | `some(f)` / `every(f)` | se algum / todos cumprem `f` |
+      - type: code
+        runnable: true
+        code: |
+          const { objetos } = dados.json("colecao.json");
+          const frageis = objetos.filter((o) => o.estado === "frágil");
+          console.log(frageis.length, "objetos frágeis");
+          console.log(frageis.map((o) => `${o.titulo} (${o.ano})`));
+
+          const maisAntigo = [...objetos].sort((a, b) => a.ano - b.ano)[0];
+          console.log("Mais antigo:", maisAntigo.titulo, maisAntigo.ano);
+      - type: callout
+        variant: tip
+        title: Encadear
+        md: |
+          Os métodos podem encadear-se, lendo-se como uma frase:
+          `objetos.filter(o => o.seculo === 18).map(o => o.titulo).sort()` —
+          "dos objetos do século 18, os títulos, por ordem alfabética".
+    experiment:
+      md: |
+        Combina filter, map e sort para responder a perguntas sobre a coleção.
+      code: |
+        const { objetos } = dados.json("colecao.json");
+        const azulejos = objetos
+          .filter((o) => o.tipo === "Azulejo")
+          .map((o) => ({ titulo: o.titulo, ano: o.ano, lugar: o.lugar }))
+          .sort((a, b) => a.ano - b.ano);
+        tabela(azulejos);
+      suggestions:
+        - Troca "Azulejo" por "Fotografia".
+        - "Calcula o ano médio: `objetos.reduce((s, o) => s + o.ano, 0) / objetos.length`."
+        - "Há algum objeto do século 16 digitalizado? Usa `some`."
+    apply:
+      - id: js-titulos-seculo
+        type: code
+        title: Títulos de um século
+        prompt: |
+          Escreve a função `titulosDoSeculo(objetos, seculo)` que devolve um array
+          com os **títulos** dos objetos desse século, **por ordem alfabética**.
+          Usa `filter`, `map` e `sort`.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+
+          function titulosDoSeculo(objetos, seculo) {
+            return objetos;
+          }
+
+          console.log(titulosDoSeculo(objetos, 17));
+        tests: |
+          const todos = dados.json("colecao.json").objetos;
+          for (const s of [16, 17, 18, 19]) {
+            const certo = todos.filter((o) => o.seculo === s).map((o) => o.titulo).sort();
+            const obtido = titulosDoSeculo(todos, s);
+            assert(Array.isArray(obtido), "A função deve devolver um array.");
+            assert(JSON.stringify(obtido) === JSON.stringify(certo), `Para o século ${s} esperava ${JSON.stringify(certo)}; obtive ${JSON.stringify(obtido)}.`);
+          }
+        hints:
+          - "`objetos.filter((o) => o.seculo === seculo)` fica com os objetos do século."
+          - Depois `.map((o) => o.titulo)` e, por fim, `.sort()`.
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+
+          function titulosDoSeculo(objetos, seculo) {
+            return objetos
+              .filter((o) => o.seculo === seculo)
+              .map((o) => o.titulo)
+              .sort();
+          }
+
+          console.log(titulosDoSeculo(objetos, 17));
+      - id: js-intervalo-anos
+        type: code
+        title: Âmbito cronológico
+        prompt: |
+          Calcula `maisAntigo` e `maisRecente`: o **ano** mínimo e máximo da
+          coleção. Podes usar `map` com `Math.min(...anos)` e `Math.max(...anos)`,
+          ou `reduce`.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+          const anos = objetos.map((o) => o.ano);
+
+          console.log(`De ${maisAntigo} a ${maisRecente}`);
+        tests: |
+          const anosCertos = dados.json("colecao.json").objetos.map((o) => o.ano);
+          assert(maisAntigo === Math.min(...anosCertos), `O ano mais antigo é ${Math.min(...anosCertos)}; obtive ${maisAntigo}.`);
+          assert(maisRecente === Math.max(...anosCertos), `O ano mais recente é ${Math.max(...anosCertos)}; obtive ${maisRecente}.`);
+        hints:
+          - "`Math.min(...anos)` — os três pontos \"espalham\" o array como argumentos."
+          - "`const maisAntigo = Math.min(...anos);`"
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+          const anos = objetos.map((o) => o.ano);
+          const maisAntigo = Math.min(...anos);
+          const maisRecente = Math.max(...anos);
+          console.log(`De ${maisAntigo} a ${maisRecente}`);
+      - id: order-encadear
+        type: order
+        prompt: Ordena as linhas para obter, por ordem cronológica, os títulos dos objetos frágeis.
+        items:
+          - const { objetos } = dados.json("colecao.json");
+          - const frageis = objetos.filter((o) => o.estado === "frágil");
+          - const ordenados = [...frageis].sort((a, b) => a.ano - b.ano);
+          - const titulos = ordenados.map((o) => o.titulo);
+          - console.log(titulos);
+        explanation: >
+          Ler, filtrar, ordenar (enquanto ainda temos o ano) e só então transformar
+          em títulos — depois do map, o ano já não está disponível para ordenar.
+    reflection:
+      question: >
+        Que operações de filtragem e ordenação fazes manualmente nas tuas fontes
+        (por exemplo numa folha de cálculo) que poderias descrever assim?
+
+  - id: gerar-html
+    title: Do dado à página — gerar HTML
+    duration: 40
+    skills: [web, metodo]
+    question: >
+      Como transformar os registos de uma coleção em fichas de uma página web —
+      legíveis, acessíveis e seguras?
+    intro: >
+      Uma interface web é texto HTML. Com JavaScript podemos gerá-lo a partir dos
+      dados: uma ficha por objeto, uma linha por carta. No HumanCode, `html(...)`
+      mostra uma pré-visualização isolada da página gerada.
+    learn:
+      - type: text
+        md: |
+          ## HTML em 60 segundos
+
+          ```html
+          <article class="ficha">
+            <h3>Painel de figura avulsa</h3>
+            <p>Azulejo · 1735 · Braga</p>
+            <img src="obj-001.jpg" alt="Painel de azulejo azul e branco com figura de pássaro">
+          </article>
+          ```
+
+          - `<h1>`…`<h6>` são títulos (a hierarquia importa para leitores de ecrã);
+          - `<p>` parágrafo, `<ul>`/`<li>` listas, `<a href="…">` ligações;
+          - `<article>`, `<section>`, `<nav>` dão significado à estrutura;
+          - `alt` descreve imagens para quem não as vê — obrigatório.
+      - type: text
+        md: |
+          ## Gerar HTML com template literals
+
+          ```javascript
+          function ficha(o) {
+            return `<article><h3>${o.titulo}</h3><p>${o.tipo} · ${o.ano}</p></article>`;
+          }
+          html(objetos.slice(0, 4).map(ficha).join(""));
+          ```
+
+          `join("")` junta as fichas numa única string.
+      - type: code
+        runnable: true
+        code: |
+          const { objetos } = dados.json("colecao.json");
+
+          function ficha(o) {
+            const estado = o.estado === "frágil" ? " — <strong>frágil</strong>" : "";
+            return `<article>
+              <h3>${o.titulo}</h3>
+              <p>${o.tipo} · ${o.ano} · ${o.lugar}${estado}</p>
+            </article>`;
+          }
+
+          html(`<h2>Coleção (amostra)</h2>${objetos.slice(0, 5).map(ficha).join("")}`, "Fichas da coleção");
+      - type: callout
+        variant: ethics
+        title: Segurança e acessibilidade
+        md: |
+          Inserir texto de terceiros diretamente em HTML pode permitir ataques
+          (*cross-site scripting*): um "título" com `<script>` seria executado.
+          Escapa sempre os caracteres `<`, `>` e `&` de dados que não controlas.
+          E pensa em quem lê com leitores de ecrã, ampliação ou só teclado: títulos
+          hierárquicos, texto alternativo e contraste suficiente não são opcionais.
+    experiment:
+      md: |
+        Muda o aspeto das fichas: acrescenta listas, ligações e etiquetas.
+      code: |
+        const { objetos } = dados.json("colecao.json");
+        const itens = objetos
+          .filter((o) => o.digitalizado)
+          .slice(0, 8)
+          .map((o) => `<li><b>${o.titulo}</b> (${o.ano}) <small>${o.tags.join(", ")}</small></li>`)
+          .join("");
+        html(`<h2>Objetos digitalizados</h2><ul>${itens}</ul>`);
+      suggestions:
+        - Mostra só os objetos de uma coleção.
+        - "Usa uma tabela HTML: `<table><tr><td>…</td></tr></table>`."
+    apply:
+      - id: js-escapar-html
+        type: code
+        title: Escapar texto para HTML
+        prompt: |
+          Escreve a função `escapar(texto)` que substitui `&` por `&amp;`, `<` por
+          `&lt;` e `>` por `&gt;` (o `&` deve ser substituído **primeiro**). Usa
+          `texto.replaceAll(de, para)`.
+        starter: |
+          function escapar(texto) {
+            return texto;
+          }
+
+          console.log(escapar("Cartas & <bilhetes>"));
+        tests: |
+          assert(escapar("Cartas & <bilhetes>") === "Cartas &amp; &lt;bilhetes&gt;", `escapar("Cartas & <bilhetes>") devolveu "${escapar("Cartas & <bilhetes>")}".`);
+          assert(escapar("<script>alert(1)</script>") === "&lt;script&gt;alert(1)&lt;/script&gt;", "As etiquetas <script> devem ficar inofensivas.");
+          assert(escapar("A & B") === "A &amp; B", "Substitui o & primeiro, senão os &lt; ficam &amp;lt;.");
+          assert(escapar("sem nada") === "sem nada", "Texto sem caracteres especiais deve ficar igual.");
+        hints:
+          - "`texto.replaceAll(\"&\", \"&amp;\")` devolve um texto novo."
+          - "Encadeia: `texto.replaceAll(\"&\", \"&amp;\").replaceAll(\"<\", \"&lt;\").replaceAll(\">\", \"&gt;\")`."
+        solution: |
+          function escapar(texto) {
+            return texto.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+          }
+
+          console.log(escapar("Cartas & <bilhetes>"));
+      - id: js-ficha-html
+        type: code
+        title: Uma ficha por objeto
+        prompt: |
+          Escreve a função `ficha(o)` que devolve uma string com um `<article>` que
+          contenha um `<h3>` com o título e um `<p>` com o tipo e o ano. Depois, usa
+          `html(...)` para mostrar as fichas dos **6 primeiros** objetos.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+
+          function ficha(o) {
+            return "";
+          }
+
+          // html(...)
+        tests: |
+          const o = { titulo: "Retrato de estúdio", tipo: "Fotografia", ano: 1899 };
+          const f = ficha(o);
+          assert(typeof f === "string" && f.includes("<article") && f.includes("</article>"), "ficha(o) deve devolver um <article>…</article>.");
+          assert(/<h3[^>]*>\s*Retrato de estúdio\s*<\/h3>/.test(f), "O título deve estar num <h3>.");
+          assert(/<p[^>]*>[^<]*Fotografia[^<]*1899[^<]*<\/p>/.test(f), "O <p> deve conter o tipo e o ano.");
+          const previa = __graficos__.find((g) => g.kind === "html");
+          assert(previa, "Usa html(...) para mostrar as fichas.");
+          assert((previa.html.match(/<article/g) || []).length === 6, "A pré-visualização deve ter 6 fichas (<article>).");
+        hints:
+          - "`return `<article><h3>${o.titulo}</h3><p>${o.tipo} · ${o.ano}</p></article>`;`"
+          - "`html(objetos.slice(0, 6).map(ficha).join(\"\"));`"
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+
+          function ficha(o) {
+            return `<article><h3>${o.titulo}</h3><p>${o.tipo} · ${o.ano}</p></article>`;
+          }
+
+          html(objetos.slice(0, 6).map(ficha).join(""), "Fichas");
+      - id: quiz-alt
+        type: quiz
+        question: >
+          Qual é o melhor texto alternativo para a fotografia digitalizada de um
+          painel de azulejos numa página de coleção?
+        options:
+          - text: alt="imagem"
+            feedback: Não acrescenta informação a quem não vê a imagem.
+          - text: alt="Painel de azulejo azul e branco com uma cena de caça, século XVIII"
+            correct: true
+            feedback: Exato. Descreve o que a imagem mostra e o que importa no contexto da coleção.
+          - text: Sem atributo alt, porque o título já está na página.
+            feedback: Sem alt, os leitores de ecrã leem muitas vezes o nome do ficheiro. Se a imagem fosse decorativa usar-se-ia alt="", mas aqui não é.
+    reflection:
+      question: >
+        Quem são os públicos de uma interface para o teu projeto? Que barreiras
+        (técnicas, linguísticas, de acessibilidade) poderiam encontrar?
+
+  - id: visualizar-colecao
+    title: Visualizar uma coleção
+    duration: 40
+    skills: [web, visualizacao]
+    question: >
+      Como se distribui a coleção no tempo, e que história conta — ou esconde —
+      um gráfico?
+    intro: >
+      Visualizar é agregar e escolher. Com os métodos das lições anteriores
+      preparamos os dados; `grafico.barras` e `grafico.linhas` desenham-nos. Numa
+      página real usarias bibliotecas como D3.js ou Observable Plot — a lógica de
+      preparação dos dados é a mesma.
+    learn:
+      - type: text
+        md: |
+          ## Preparar e desenhar
+
+          ```javascript
+          const porSeculo = {};
+          for (const o of objetos) porSeculo[o.seculo] = (porSeculo[o.seculo] ?? 0) + 1;
+          grafico.barras(porSeculo, "Objetos por século");
+          ```
+
+          | Função | Recebe |
+          |---|---|
+          | `grafico.barras(dados, titulo, unidade)` | um objeto `{categoria: valor}` ou uma lista de pares `[categoria, valor]` |
+          | `grafico.linhas(series, titulo)` | `{ "Série A": [[x, y], …], "Série B": … }` |
+          | `tabela(linhas, colunas)` | uma lista de objetos |
+
+          A **ordem** das barras é a ordem das chaves (ou dos pares): ordena-os de
+          propósito — por cronologia ou por valor, conforme a pergunta.
+      - type: code
+        runnable: true
+        code: |
+          const { objetos } = dados.json("colecao.json");
+          const porSeculo = {};
+          for (const o of objetos) {
+            const chave = `séc. ${o.seculo}`;
+            porSeculo[chave] = (porSeculo[chave] ?? 0) + 1;
+          }
+          const pares = Object.entries(porSeculo).sort((a, b) => a[0].localeCompare(b[0]));
+          grafico.barras(pares, "Objetos por século (n = 36)", "objetos");
+      - type: callout
+        variant: method
+        title: Toda a visualização é um argumento
+        md: |
+          Escolher agrupar por século (e não por década), mostrar valores absolutos
+          (e não percentagens) ou omitir os objetos sem data são decisões que
+          moldam a leitura. Indica sempre o n, a fonte e as categorias excluídas.
+    experiment:
+      md: |
+        Visualiza outras dimensões: estados de conservação, coleções, tipos por
+        século.
+      code: |
+        const { objetos } = dados.json("colecao.json");
+        const series = {};
+        for (const o of objetos) {
+          series[o.colecao] ??= {};
+          series[o.colecao][o.seculo] = (series[o.colecao][o.seculo] ?? 0) + 1;
+        }
+        const linhas = {};
+        for (const [colecao, contagens] of Object.entries(series)) {
+          linhas[colecao] = Object.entries(contagens).map(([s, n]) => [Number(s), n]).sort((a, b) => a[0] - b[0]);
+        }
+        grafico.linhas(linhas, "Objetos por século, por coleção");
+      suggestions:
+        - "Gráfico de barras por estado de conservação."
+        - Ordena as barras por valor decrescente em vez de alfabeticamente.
+    apply:
+      - id: js-por-seculo
+        type: code
+        title: Distribuição cronológica
+        prompt: |
+          Constrói `porSeculo`: uma **lista de pares** `[seculo, contagem]`
+          (o século como número), ordenada por século crescente. Depois desenha-a
+          com `grafico.barras(porSeculo, "Objetos por século")`.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+          const contagens = {};
+          for (const o of objetos) {
+            contagens[o.seculo] = (contagens[o.seculo] ?? 0) + 1;
+          }
+          const porSeculo = Object.entries(contagens);
+
+          grafico.barras(porSeculo, "Objetos por século");
+        tests: |
+          const c = {};
+          for (const o of dados.json("colecao.json").objetos) c[o.seculo] = (c[o.seculo] ?? 0) + 1;
+          const certo = Object.keys(c).map(Number).sort((a, b) => a - b).map((s) => [s, c[s]]);
+          assert(Array.isArray(porSeculo), "porSeculo deve ser uma lista de pares.");
+          assert(JSON.stringify(porSeculo) === JSON.stringify(certo), `Esperava ${JSON.stringify(certo)}; obtive ${JSON.stringify(porSeculo)}. O século deve ser um número (Number(s)).`);
+          assert(__graficos__.some((g) => g.kind === "bar"), "Desenha o gráfico com grafico.barras(...).");
+        hints:
+          - "`Object.entries` devolve as chaves como texto: converte com `.map(([s, n]) => [Number(s), n])`."
+          - "Ordena com `.sort((a, b) => a[0] - b[0])`."
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+          const contagens = {};
+          for (const o of objetos) {
+            contagens[o.seculo] = (contagens[o.seculo] ?? 0) + 1;
+          }
+          const porSeculo = Object.entries(contagens)
+            .map(([s, n]) => [Number(s), n])
+            .sort((a, b) => a[0] - b[0]);
+
+          grafico.barras(porSeculo, "Objetos por século");
+      - id: js-percentagem-frageis
+        type: code
+        title: Percentagem de objetos frágeis por tipo
+        prompt: |
+          Para cada `tipo`, calcula a percentagem de objetos em estado `"frágil"`,
+          arredondada às unidades (`Math.round`). Guarda o resultado no objeto
+          `pctFrageis` (`{tipo: percentagem}`) e desenha-o com `grafico.barras`.
+        starter: |
+          const { objetos } = dados.json("colecao.json");
+          const pctFrageis = {};
+
+          grafico.barras(pctFrageis, "Objetos frágeis por tipo", "%");
+        tests: |
+          const tot = {}, fr = {};
+          for (const o of dados.json("colecao.json").objetos) {
+            tot[o.tipo] = (tot[o.tipo] ?? 0) + 1;
+            if (o.estado === "frágil") fr[o.tipo] = (fr[o.tipo] ?? 0) + 1;
+          }
+          for (const t of Object.keys(tot)) {
+            const certo = Math.round(((fr[t] ?? 0) / tot[t]) * 100);
+            assert(pctFrageis[t] === certo, `Para "${t}" esperava ${certo}%; obtive ${pctFrageis[t]}.`);
+          }
+          assert(__graficos__.some((g) => g.kind === "bar" && g.data.length > 0), "Desenha o gráfico com grafico.barras(pctFrageis, ...).");
+        hints:
+          - Precisas de duas contagens por tipo: o total e os frágeis.
+          - "Depois: `pctFrageis[t] = Math.round((frageis[t] ?? 0) / total[t] * 100);`"
+          - Atenção aos tipos sem nenhum objeto frágil — a percentagem é 0.
+        solution: |
+          const { objetos } = dados.json("colecao.json");
+          const total = {};
+          const frageis = {};
+          for (const o of objetos) {
+            total[o.tipo] = (total[o.tipo] ?? 0) + 1;
+            if (o.estado === "frágil") frageis[o.tipo] = (frageis[o.tipo] ?? 0) + 1;
+          }
+          const pctFrageis = {};
+          for (const t of Object.keys(total)) {
+            pctFrageis[t] = Math.round(((frageis[t] ?? 0) / total[t]) * 100);
+          }
+
+          grafico.barras(pctFrageis, "Objetos frágeis por tipo", "%");
+      - id: quiz-percentagens
+        type: quiz
+        question: >
+          O gráfico mostra que 40% das fotografias estão frágeis e só 20% dos mapas.
+          Há 5 fotografias e 5 mapas. O que deve acompanhar o gráfico?
+        options:
+          - text: Nada, as percentagens falam por si.
+            feedback: Com grupos tão pequenos, um único objeto muda a percentagem em 20 pontos — a diferença é de um objeto.
+          - text: O número de objetos de cada tipo (n), para que o leitor perceba que as percentagens assentam em poucos casos.
+            correct: true
+            feedback: Exato. Percentagens sem n escondem a fragilidade da comparação.
+          - text: Uma escala logarítmica.
+            feedback: Não resolve o problema de fundo, que é o tamanho dos grupos.
+    reflection:
+      question: >
+        Que visualização dos teus dados seria mais útil para o teu público — e que
+        decisões de agregação estariam escondidas nela?

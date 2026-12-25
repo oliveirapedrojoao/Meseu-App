@@ -1,0 +1,46 @@
+name: Propor conteúdo
+description: Sugere uma lição, curso, exercício, projeto ou conjunto de dados
+title: "[Conteúdo] "
+labels: ["conteúdo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        As propostas de investigadores, docentes, arquivistas e profissionais de museus são muito bem-vindas.
+        Vê o guia de estilo em CONTRIBUTING.md.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de proposta
+      options: [Nova lição, Novo curso ou percurso, Novo exercício, Novo projeto, Novos dados de exemplo, Correção de conteúdo]
+    validations:
+      required: true
+  - type: dropdown
+    id: linguagem
+    attributes:
+      label: Linguagem
+      options: [Python, SQL, XML/TEI, XPath, JavaScript, R (em preparação), Sem código]
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: Pergunta de investigação
+      description: De que pergunta real das Ciências Sociais e Humanidades parte a proposta?
+    validations:
+      required: true
+  - type: textarea
+    id: objetivos
+    attributes:
+      label: O que se aprende
+      placeholder: Conceitos técnicos e competências metodológicas
+    validations:
+      required: true
+  - type: textarea
+    id: reflexao
+    attributes:
+      label: Reflexão metodológica ou ética
+      description: Que pressupostos, limites ou cuidados éticos a lição deve discutir?
+  - type: textarea
+    id: dados
+    attributes:
+      label: Dados
+      description: Que dados usaria? São fictícios ou abertos (com que licença)? Nunca dados pessoais reais.

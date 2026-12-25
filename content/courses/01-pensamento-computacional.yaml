@@ -1,0 +1,1319 @@
+id: pensamento-computacional
+order: 1
+title: Pensamento Computacional
+subtitle: Pensar como um programador sem deixar de pensar como cientista social
+description: >
+  Uma introdução aos conceitos fundamentais da programação — algoritmos, variáveis,
+  condições, ciclos, funções e estruturas de dados — sempre a partir de problemas
+  reais de investigação. Não é preciso saber matemática nem ter escrito código antes.
+level: Introdutório
+language: Python (conceitos)
+hours: 6
+skills_summary: [logica, dados, metodo]
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: o-que-e-programar
+    title: O que é programar?
+    duration: 20
+    skills: [logica, metodo]
+    question: >
+      Se tivesses de explicar a um assistente de investigação, passo a passo,
+      como organizar 500 respostas a um inquérito, o que lhe dirias?
+    intro: >
+      Programar é escrever instruções suficientemente precisas para que uma máquina
+      as execute. Para quem investiga, é sobretudo uma forma de tornar explícito —
+      e reprodutível — aquilo que fazemos com os dados.
+    learn:
+      - type: text
+        md: |
+          ## Instruções para um leitor literal
+
+          Imagina que pedes a um colega: *"Vê quais respostas falam de habitação."*
+          Ele compreende-te, porque partilha contigo contexto, intuição e a capacidade
+          de interpretar. Um computador não. O computador é um **leitor absolutamente
+          literal**: faz exatamente o que lhe dizes — nem mais, nem menos.
+
+          Programar é, por isso, um exercício de **precisão**. Que palavras contam
+          como "falar de habitação"? *Casa*, *renda*, *senhorio*? E *lar*? E respostas
+          irónicas? Ao escrever um programa, estas decisões — que normalmente ficam
+          implícitas na nossa análise — têm de ser tornadas explícitas.
+
+      - type: callout
+        variant: method
+        title: Programar como gesto metodológico
+        md: |
+          Na investigação qualitativa fala-se de *auditabilidade*: outra pessoa deve
+          conseguir perceber como chegámos às conclusões. Um programa é um protocolo
+          metodológico executável — pode ser lido, discutido, criticado e repetido.
+
+      - type: text
+        md: |
+          ## A tua primeira instrução
+
+          Em Python, a instrução `print()` mostra uma mensagem no ecrã. O texto
+          vai entre aspas, para o Python saber que é texto literal e não uma instrução.
+
+      - type: code
+        runnable: true
+        caption: Carrega em "Executar" para ver o resultado.
+        code: |
+          print("Olá! Vamos investigar com código.")
+          print("Cada linha é uma instrução, executada de cima para baixo.")
+
+      - type: text
+        md: |
+          ## O que a programação não faz por ti
+
+          A programação **não substitui** a interpretação, a teoria ou o conhecimento
+          do contexto. Um programa pode contar quantas vezes a palavra *renda* aparece
+          — mas não decide se isso é relevante, nem o que significa. Neste percurso,
+          vais aprender as duas coisas em paralelo: a escrever código e a pensar
+          criticamente sobre o que o código produz.
+
+    experiment:
+      md: |
+        Altera o texto entre aspas e acrescenta novas linhas com `print()`.
+        O que acontece se te esqueceres de fechar as aspas? Experimenta — errar
+        aqui não estraga nada, e as mensagens de erro também ensinam.
+      code: |
+        print("A minha área é: Sociologia")
+        print("Uma pergunta que me interessa:")
+        print("Como é que os jovens vivem a crise da habitação?")
+      suggestions:
+        - Troca "Sociologia" pela tua área disciplinar.
+        - Remove uma das aspas e lê a mensagem de erro.
+        - Experimenta print(2 + 3) sem aspas. E com aspas?
+
+    apply:
+      - id: quiz-programar
+        type: quiz
+        question: Qual destas descrições se aproxima mais do que é programar?
+        options:
+          - text: Pedir ao computador que interprete os dados por nós.
+            feedback: O computador não interpreta — executa instruções. A interpretação continua a ser trabalho teu.
+          - text: Escrever instruções precisas e explícitas que uma máquina executa literalmente.
+            correct: true
+            feedback: Exatamente. E essa precisão obriga-nos a explicitar decisões que normalmente ficam implícitas.
+          - text: Uma competência exclusivamente matemática.
+            feedback: A programação envolve lógica, mas grande parte do trabalho em CSH é organizar, limpar e descrever texto e dados.
+      - id: primeiro-print
+        type: code
+        title: Apresenta a tua investigação
+        prompt: |
+          Escreve um programa que mostre **pelo menos duas linhas**:
+          a tua área disciplinar e uma pergunta de investigação que te interesse.
+        starter: |
+          # Escreve aqui as tuas instruções print()
+
+        tests: |
+          linhas = [l for l in __saida__.strip().split("\n") if l.strip()]
+          assert len(linhas) >= 2, "O programa deve mostrar pelo menos duas linhas. Usa print() duas vezes."
+        hints:
+          - Cada print() mostra uma linha.
+          - 'O texto tem de estar entre aspas, por exemplo: print("História")'
+        solution: |
+          print("Área: Antropologia")
+          print("Como se transmitem saberes artesanais entre gerações?")
+    reflection:
+      question: >
+        Que partes do teu trabalho de investigação já seguem "algoritmos" implícitos
+        (procedimentos que repetes sempre da mesma forma)? O que se ganha — e o que
+        se perde — ao torná-los explícitos?
+      prompts:
+        - Pensa na forma como transcreves, codificas ou organizas fontes.
+        - Há decisões interpretativas que resistem a ser escritas como regras?
+
+  # -------------------------------------------------------------------------
+  - id: pensar-como-programador
+    title: Pensar como programador sem deixar de pensar como cientista social
+    duration: 25
+    skills: [logica, metodo]
+    question: >
+      Como transformar a pergunta "de que falam os inquiridos quando falam de
+      habitação?" num problema que um computador consiga ajudar a resolver?
+    intro: >
+      O pensamento computacional assenta em quatro operações — decomposição,
+      reconhecimento de padrões, abstração e algoritmos. Todas têm paralelos
+      profundos com a prática de investigação.
+    learn:
+      - type: text
+        md: |
+          ## Quatro operações do pensamento computacional
+
+          | Operação | Em programação | Na investigação social |
+          |---|---|---|
+          | **Decomposição** | Dividir um problema em partes menores | Operacionalizar um conceito em dimensões e indicadores |
+          | **Reconhecimento de padrões** | Identificar repetições e semelhanças | Identificar temas recorrentes em entrevistas |
+          | **Abstração** | Ignorar detalhes irrelevantes para o problema | Construir categorias analíticas e tipologias |
+          | **Algoritmo** | Sequência de passos precisa e finita | Protocolo de recolha ou de codificação |
+
+          Repara: não estás a aprender uma forma de pensar estranha às Ciências
+          Sociais e Humanidades. Estás a reconhecer, numa linguagem nova, operações
+          que já fazes.
+
+      - type: callout
+        variant: ethics
+        title: O que fica de fora da abstração?
+        md: |
+          Toda a abstração simplifica. Quando reduzimos uma entrevista a "menciona
+          renda: sim/não", ganhamos comparabilidade e perdemos nuance, tom e contexto.
+          Pensar como cientista social é manter essa perda sempre visível.
+
+      - type: text
+        md: |
+          ## Um exemplo decomposto
+
+          A pergunta *"quantos inquiridos falam do custo da habitação?"* pode ser
+          decomposta assim:
+
+          1. Ter as respostas guardadas numa lista.
+          2. Decidir que palavras indicam "custo" (uma decisão teórica!).
+          3. Percorrer cada resposta e verificar se contém alguma dessas palavras.
+          4. Contar as que contêm.
+
+          Ainda não precisas de perceber todo o código abaixo — repara apenas
+          como cada passo da decomposição corresponde a umas poucas linhas.
+
+      - type: code
+        runnable: true
+        code: |
+          # 1. As respostas
+          respostas = [
+              "A renda leva metade do meu salário.",
+              "Gosto muito do meu bairro e dos vizinhos.",
+              "O preço das casas é impossível para jovens.",
+              "Moro longe do trabalho.",
+          ]
+          # 2. Palavras que indicam custo (decisão teórica)
+          palavras_custo = ["renda", "preço", "caro", "salário"]
+          # 3 e 4. Percorrer e contar
+          contagem = 0
+          for resposta in respostas:
+              texto = resposta.lower()
+              if any(p in texto for p in palavras_custo):
+                  contagem = contagem + 1
+          print("Respostas sobre custo:", contagem, "de", len(respostas))
+
+    experiment:
+      md: |
+        Este é o mesmo programa. Acrescenta palavras à lista `palavras_custo`
+        (por exemplo, "pagar") ou novas respostas, e observa como o resultado
+        muda. Que palavras escolherias tu — e porquê?
+      code: |
+        respostas = [
+            "A renda leva metade do meu salário.",
+            "Gosto muito do meu bairro e dos vizinhos.",
+            "O preço das casas é impossível para jovens.",
+            "Moro longe do trabalho.",
+            "Não consigo pagar uma casa sozinho.",
+        ]
+        palavras_custo = ["renda", "preço"]
+        contagem = 0
+        for resposta in respostas:
+            if any(p in resposta.lower() for p in palavras_custo):
+                contagem = contagem + 1
+                print("✓", resposta)
+        print("Total:", contagem)
+      suggestions:
+        - Acrescenta "pagar" à lista. Quantas respostas passam a contar?
+        - A resposta "Moro longe do trabalho" fala de custo? Indiretamente? Como o saberias?
+
+    apply:
+      - id: decompor
+        type: quiz
+        question: >
+          Uma investigadora agrupa 40 profissões em "manuais", "intelectuais" e
+          "de serviços". Que operação do pensamento computacional está a realizar?
+        options:
+          - text: Decomposição
+            feedback: A decomposição divide um problema em partes. Aqui trata-se de agrupar casos em categorias.
+          - text: Abstração
+            correct: true
+            feedback: Sim — cria categorias que retêm o que é relevante para a análise e ignoram outros detalhes.
+          - text: Algoritmo
+            feedback: Um algoritmo é uma sequência de passos. A categorização em si é uma abstração.
+      - id: ordem-passos
+        type: order
+        prompt: Ordena os passos para descobrir que temas aparecem num conjunto de entrevistas.
+        items:
+          - Anonimizar as transcrições
+          - Ler uma amostra e propor categorias iniciais
+          - Definir palavras e critérios para cada categoria
+          - Aplicar os critérios a todas as entrevistas
+          - Rever casos ambíguos e ajustar as categorias
+        explanation: >
+          Repara que o processo é iterativo: a revisão final pode levar-te de volta à
+          definição de critérios. Algoritmos de investigação raramente são lineares.
+    reflection:
+      question: >
+        Escolhe um conceito da tua área (por exemplo, "precariedade", "memória",
+        "participação"). Como o decomporias em elementos observáveis? O que ficaria
+        de fora?
+      prompts:
+        - Que indicadores escolherias?
+        - Que dimensões do conceito resistem à operacionalização?
+
+  # -------------------------------------------------------------------------
+  - id: algoritmos
+    title: Algoritmos e instruções
+    duration: 25
+    skills: [logica]
+    question: >
+      Como escrever um protocolo de anonimização de entrevistas tão preciso que
+      qualquer pessoa — ou máquina — o aplique da mesma forma?
+    intro: >
+      Um algoritmo é uma sequência finita de instruções precisas. A ordem importa,
+      e a ambiguidade é o seu principal inimigo.
+    learn:
+      - type: text
+        md: |
+          ## Precisão e ordem
+
+          Um algoritmo tem três propriedades essenciais:
+
+          - **Precisão** — cada passo tem uma única interpretação possível.
+          - **Ordem** — os passos são executados numa sequência definida.
+          - **Finitude** — termina ao fim de um número finito de passos.
+
+          Compara duas instruções:
+
+          > *"Retira os nomes das entrevistas."*
+
+          > *"Para cada entrevista, substitui cada nome próprio de pessoa por um código
+          > (P1, P2…), regista a correspondência numa tabela guardada separadamente
+          > e verifica também alcunhas e nomes de locais que permitam identificar alguém."*
+
+          A segunda é muito mais próxima de um algoritmo. Ainda assim, "nome que permita
+          identificar alguém" exige julgamento: é aí que o investigador continua
+          indispensável.
+
+      - type: text
+        md: |
+          ## O Python executa de cima para baixo
+
+          Num programa, as instruções são executadas pela ordem em que aparecem.
+          Uma instrução só pode usar algo que já tenha sido criado antes.
+          Vê a animação abaixo, passo a passo.
+
+      - type: animation
+        title: Execução passo a passo
+        code: |
+          entrevistas = 12
+          anonimizadas = 5
+          em_falta = entrevistas - anonimizadas
+          print("Faltam", em_falta)
+        frames:
+          - line: 1
+            vars: { entrevistas: 12 }
+            note: Cria-se a variável entrevistas com o valor 12.
+          - line: 2
+            vars: { entrevistas: 12, anonimizadas: 5 }
+            note: Cria-se a variável anonimizadas.
+          - line: 3
+            vars: { entrevistas: 12, anonimizadas: 5, em_falta: 7 }
+            note: O Python calcula 12 - 5 e guarda o resultado em em_falta.
+          - line: 4
+            vars: { entrevistas: 12, anonimizadas: 5, em_falta: 7 }
+            out: Faltam 7
+            note: print() mostra o resultado.
+
+      - type: callout
+        variant: tip
+        title: Pseudocódigo
+        md: |
+          Antes de escrever código, escreve os passos em português, como comentários
+          (linhas que começam por `#`). Este "pseudocódigo" é uma ponte entre o teu
+          raciocínio metodológico e a linguagem de programação.
+
+    experiment:
+      md: |
+        Troca a ordem das linhas 1 e 3 e executa. Lê a mensagem de erro:
+        o Python queixa-se de um nome que ainda não conhece. Depois repõe a ordem.
+      code: |
+        total_documentos = 120
+        digitalizados = 85
+        percentagem = digitalizados / total_documentos * 100
+        print("Digitalizado:", round(percentagem, 1), "%")
+      suggestions:
+        - Move a linha do print() para o início. O que acontece?
+        - Altera o número de documentos digitalizados.
+
+    apply:
+      - id: ambiguidade
+        type: quiz
+        question: Qual destas instruções é menos ambígua (mais próxima de um algoritmo)?
+        options:
+          - text: Seleciona as respostas mais interessantes.
+            feedback: '"Interessante" depende de quem lê — não é um critério operacional.'
+          - text: Seleciona as respostas que tenham mais de 20 palavras e mencionem "renda" ou "senhorio".
+            correct: true
+            feedback: Critérios explícitos e verificáveis. Outra pessoa obteria a mesma seleção.
+          - text: Seleciona algumas respostas representativas.
+            feedback: '"Algumas" e "representativas" exigem definição (quantas? segundo que critério?).'
+      - id: reordenar
+        type: code
+        title: Repor a ordem
+        prompt: |
+          As linhas deste programa estão fora de ordem e por isso dá erro.
+          Reordena-as para que o programa calcule e mostre quantas cartas de um
+          arquivo ainda estão por catalogar. No fim, a variável `por_catalogar`
+          deve valer `340`.
+        starter: |
+          print("Cartas por catalogar:", por_catalogar)
+          por_catalogar = total_cartas - catalogadas
+          total_cartas = 1200
+          catalogadas = 860
+        tests: |
+          assert "por_catalogar" in dir(), "A variável por_catalogar não foi criada."
+          assert por_catalogar == 340, f"por_catalogar deveria ser 340, mas é {por_catalogar}."
+          assert "340" in __saida__, "O programa deve mostrar o resultado com print()."
+        hints:
+          - Uma variável só pode ser usada depois de ser criada.
+          - Primeiro os dados (total_cartas, catalogadas), depois o cálculo, por fim o print().
+        solution: |
+          total_cartas = 1200
+          catalogadas = 860
+          por_catalogar = total_cartas - catalogadas
+          print("Cartas por catalogar:", por_catalogar)
+    reflection:
+      question: >
+        Escreve, em 4 a 6 passos, o "algoritmo" de um procedimento que usas na tua
+        investigação. Onde é que a precisão se torna difícil?
+      prompts:
+        - Que passos exigem julgamento humano?
+        - Como documentarias esse julgamento para que outros o compreendam?
+
+  # -------------------------------------------------------------------------
+  - id: variaveis
+    title: Variáveis e tipos de dados
+    duration: 30
+    skills: [logica, dados]
+    question: >
+      Como guardar a informação de um inquirido — idade, região, rendimento,
+      satisfação — de forma que o computador a possa tratar corretamente?
+    intro: >
+      Variáveis são nomes que guardam valores. Cada valor tem um tipo (texto,
+      número inteiro, número decimal, verdadeiro/falso) — e o tipo determina
+      o que podemos fazer com ele.
+    learn:
+      - type: text
+        md: |
+          ## Uma etiqueta numa caixa de arquivo
+
+          Uma variável funciona como uma etiqueta colada numa caixa. Escrevemos o
+          nome à esquerda, o sinal `=` e o valor à direita:
+
+          ```python
+          regiao = "Porto"
+          idade = 34
+          ```
+
+          O sinal `=` **não** significa igualdade matemática: significa *"guarda
+          na caixa com esta etiqueta"*. Por isso podemos escrever `contagem = contagem + 1`
+          (pega no valor atual, soma 1, guarda de novo).
+
+      - type: animation
+        title: Atribuir e atualizar
+        code: |
+          entrevistas = 0
+          entrevistas = entrevistas + 1
+          entrevistas = entrevistas + 1
+          print(entrevistas)
+        frames:
+          - line: 1
+            vars: { entrevistas: 0 }
+            note: A caixa "entrevistas" recebe o valor 0.
+          - line: 2
+            vars: { entrevistas: 1 }
+            note: Lê-se o valor atual (0), soma-se 1 e guarda-se o resultado.
+          - line: 3
+            vars: { entrevistas: 2 }
+            note: O mesmo procedimento — é assim que se fazem contagens.
+          - line: 4
+            vars: { entrevistas: 2 }
+            out: "2"
+
+      - type: text
+        md: |
+          ## Tipos de dados
+
+          | Tipo | Exemplo | Uso típico em CSH |
+          |---|---|---|
+          | `str` (texto) | `"Lisboa"` | respostas abertas, nomes, categorias |
+          | `int` (inteiro) | `34` | idades, contagens, anos |
+          | `float` (decimal) | `1250.5` | rendimentos, percentagens |
+          | `bool` (lógico) | `True` / `False` | "tem contrato?", "respondeu?" |
+
+          A função `type()` diz-te o tipo de um valor. E podes converter:
+          `int("34")` transforma o texto `"34"` no número `34`.
+
+      - type: code
+        runnable: true
+        code: |
+          nome = "P07"            # código anonimizado
+          idade = 34
+          rendimento = 1250.50
+          tem_contrato = False
+          print(type(nome), type(idade), type(rendimento), type(tem_contrato))
+          # f-strings: texto com valores inseridos entre chavetas
+          print(f"O inquirido {nome} tem {idade} anos.")
+
+      - type: callout
+        variant: method
+        title: Tipo de dados ≠ nível de medida
+        md: |
+          Uma escala de satisfação de 1 a 5 é guardada como `int`, mas é uma variável
+          **ordinal**: a distância entre 1 e 2 não é necessariamente igual à distância
+          entre 4 e 5. O Python deixa-te calcular a média — a decisão sobre se essa
+          média faz sentido é metodológica, não técnica.
+
+      - type: callout
+        variant: tip
+        title: Os dados chegam muitas vezes como texto
+        md: |
+          Quando lês um ficheiro, os números vêm como texto (`"1250"`). Somar
+          `"1250" + "800"` dá `"1250800"` — junta os textos! Converte primeiro com
+          `int()` ou `float()`.
+
+    experiment:
+      md: |
+        Experimenta somar texto com texto, número com número e texto com número.
+        Lê com atenção os erros: dizem-te exatamente que tipos estão em conflito.
+      code: |
+        rendimento_texto = "1250"
+        subsidio = 200
+        # Descomenta (remove o #) uma linha de cada vez:
+        # print(rendimento_texto + subsidio)
+        # print(rendimento_texto + "200")
+        print(int(rendimento_texto) + subsidio)
+      suggestions:
+        - Remove o # da primeira linha comentada. Que erro aparece?
+        - Experimenta float("1250,50") — com vírgula. Porque falha? (Dica - o Python usa ponto decimal.)
+
+    apply:
+      - id: tipo-escala
+        type: quiz
+        question: >
+          A variável "satisfação com a habitação" (1 = muito insatisfeito, 5 = muito
+          satisfeito) é guardada como número inteiro. Qual a afirmação correta?
+        options:
+          - text: Como é um int, a média é sempre a medida mais adequada.
+            feedback: O tipo técnico não determina o nível de medida. Para dados ordinais, a mediana e a distribuição são frequentemente mais adequadas.
+          - text: É uma variável ordinal guardada como inteiro; calcular a média exige justificação.
+            correct: true
+            feedback: Exato. O Python calcula a média — a interpretação é responsabilidade tua.
+          - text: Devia ser guardada como texto para evitar cálculos.
+            feedback: Guardar como texto dificultaria ordenar e comparar. O importante é usar os números com consciência.
+      - id: ficha-inquirido
+        type: code
+        title: Ficha de um inquirido
+        prompt: |
+          Cria quatro variáveis para descrever um inquirido:
+
+          - `codigo` com o texto `"R12"`
+          - `idade` com o número inteiro `27`
+          - `regiao` com o texto `"Algarve"`
+          - `rendimento` com o número decimal `980.0`
+
+          Depois mostra a frase: `R12 tem 27 anos e vive no Algarve.` usando uma f-string.
+        starter: |
+          # Cria as variáveis aqui
+
+
+          # Mostra a frase com uma f-string
+
+        tests: |
+          assert codigo == "R12", "codigo deve ser o texto 'R12'."
+          assert isinstance(idade, int) and idade == 27, "idade deve ser o número inteiro 27 (sem aspas)."
+          assert regiao == "Algarve", "regiao deve ser o texto 'Algarve'."
+          assert isinstance(rendimento, float) and rendimento == 980.0, "rendimento deve ser o decimal 980.0."
+          assert "R12 tem 27 anos e vive no Algarve." in __saida__, "A frase mostrada não corresponde ao pedido. Confirma espaços e pontuação."
+        hints:
+          - 'Texto entre aspas: codigo = "R12". Números sem aspas: idade = 27.'
+          - 'Uma f-string começa com f antes das aspas: print(f"{codigo} tem ...")'
+        solution: |
+          codigo = "R12"
+          idade = 27
+          regiao = "Algarve"
+          rendimento = 980.0
+          print(f"{codigo} tem {idade} anos e vive no {regiao}.")
+      - id: rendimento-anual
+        type: code
+        title: Do texto ao número
+        prompt: |
+          Num ficheiro, o rendimento mensal chegou como texto: `"1150"`.
+          Em Portugal, muitos salários são pagos 14 vezes por ano.
+          Converte o valor para número e guarda o rendimento anual na variável
+          `rendimento_anual`. Mostra-o com `print()`.
+        starter: |
+          rendimento_mensal = "1150"
+
+        tests: |
+          assert "rendimento_anual" in dir(), "Cria a variável rendimento_anual."
+          assert rendimento_anual == 16100, f"O rendimento anual deveria ser 16100, mas obtiveste {rendimento_anual!r}. Converteste o texto para número?"
+          assert "16100" in __saida__, "Mostra o resultado com print()."
+        hints:
+          - Usa int() para converter o texto em número.
+          - Multiplica por 14 com o operador *.
+        solution: |
+          rendimento_mensal = "1150"
+          rendimento_anual = int(rendimento_mensal) * 14
+          print(rendimento_anual)
+    reflection:
+      question: >
+        Pensa numa variável que uses (ou que gostarias de usar) na tua investigação.
+        Que tipo de dados teria? E que nível de medida? Há tensões entre as duas classificações?
+      prompts:
+        - Exemplos - escolaridade, classe social, religião, ano de publicação.
+        - Que informação se perde ao codificar uma categoria como número?
+
+  # -------------------------------------------------------------------------
+  - id: condicoes-ciclos
+    title: Condições e ciclos
+    duration: 35
+    skills: [logica, dados]
+    question: >
+      Como percorrer automaticamente centenas de respostas e aplicar a cada uma
+      o mesmo critério de classificação?
+    intro: >
+      Condições permitem tomar decisões (se… então…). Ciclos permitem repetir um
+      procedimento para cada elemento de um conjunto. Juntos, são o coração da
+      automatização.
+    learn:
+      - type: text
+        md: |
+          ## Condições: critérios explícitos
+
+          ```python
+          if idade < 30:
+              print("Jovem adulto")
+          elif idade < 65:
+              print("Adulto")
+          else:
+              print("Sénior")
+          ```
+
+          Repara em três detalhes de gramática: os **dois pontos** no fim da linha
+          da condição, o **recuo** (4 espaços) das linhas que pertencem ao bloco, e
+          a palavra `elif` (abreviatura de *else if*).
+
+          Operadores de comparação: `==` (igual), `!=` (diferente), `<`, `>`, `<=`, `>=`.
+          Para texto, `in` verifica se um texto contém outro: `"renda" in resposta`.
+          Podes combinar condições com `and` e `or`.
+
+      - type: callout
+        variant: method
+        title: Quem define os cortes?
+        md: |
+          Porquê 30 anos e não 35? Os limites de uma classificação são decisões
+          teóricas (ou institucionais, como as do INE). O código torna-os visíveis —
+          e, por isso, discutíveis. Isto é uma vantagem, não um problema.
+
+      - type: text
+        md: |
+          ## Ciclos: o mesmo procedimento, muitos casos
+
+          Um ciclo `for` lê-se como *"para cada… em…"*:
+
+          ```python
+          for resposta in respostas:
+              print(resposta)
+          ```
+
+          Um padrão muito comum é o **acumulador**: uma variável que começa em zero e
+          vai sendo atualizada dentro do ciclo.
+
+      - type: animation
+        title: O padrão acumulador
+        code: |
+          idades = [22, 41, 27]
+          jovens = 0
+          for idade in idades:
+              if idade < 30:
+                  jovens = jovens + 1
+          print(jovens)
+        frames:
+          - line: 1
+            vars: { idades: "[22, 41, 27]" }
+          - line: 2
+            vars: { idades: "[22, 41, 27]", jovens: 0 }
+            note: O acumulador começa em zero.
+          - line: 3
+            vars: { idades: "[22, 41, 27]", jovens: 0, idade: 22 }
+            note: Primeira volta do ciclo - idade = 22.
+          - line: 5
+            vars: { idades: "[22, 41, 27]", jovens: 1, idade: 22 }
+            note: 22 < 30 é verdadeiro, logo soma-se 1.
+          - line: 3
+            vars: { idades: "[22, 41, 27]", jovens: 1, idade: 41 }
+            note: Segunda volta - idade = 41.
+          - line: 4
+            vars: { idades: "[22, 41, 27]", jovens: 1, idade: 41 }
+            note: 41 < 30 é falso; o bloco do if é ignorado.
+          - line: 3
+            vars: { idades: "[22, 41, 27]", jovens: 1, idade: 27 }
+            note: Terceira volta - idade = 27.
+          - line: 5
+            vars: { idades: "[22, 41, 27]", jovens: 2, idade: 27 }
+            note: 27 < 30, soma-se 1.
+          - line: 6
+            vars: { idades: "[22, 41, 27]", jovens: 2, idade: 27 }
+            out: "2"
+            note: O ciclo terminou; mostra-se o resultado.
+
+      - type: callout
+        variant: tip
+        title: Cuidado com ciclos infinitos
+        md: |
+          Existe também o ciclo `while` ("enquanto"), que repete enquanto uma condição
+          for verdadeira. Se a condição nunca mudar, o ciclo nunca termina. Neste
+          ambiente, a execução é interrompida automaticamente ao fim de alguns segundos.
+
+    experiment:
+      md: |
+        Este programa classifica respostas como mencionando (ou não) o tema
+        "transportes". Altera as palavras-chave e as respostas. Consegues criar
+        uma resposta que fala de transportes mas escapa ao critério?
+      code: |
+        respostas = [
+            "Perco duas horas por dia em transportes.",
+            "O comboio à noite é raro e inseguro.",
+            "A renda subiu muito este ano.",
+            "Dependo do carro para tudo.",
+        ]
+        chaves = ["transporte", "comboio", "autocarro", "metro"]
+        for r in respostas:
+            texto = r.lower()
+            menciona = False
+            for chave in chaves:
+                if chave in texto:
+                    menciona = True
+            if menciona:
+                print("[TRANSPORTES]", r)
+            else:
+                print("[ -- ]", r)
+      suggestions:
+        - '"Dependo do carro para tudo" fala de mobilidade? Acrescenta "carro" às chaves.'
+        - Escreve uma resposta como "Vou a pé para o trabalho". Devia contar?
+
+    apply:
+      - id: contar-jovens
+        type: code
+        title: Quantos inquiridos têm menos de 30 anos?
+        prompt: |
+          Usando um ciclo `for` e o padrão acumulador, conta quantas idades da lista
+          `idades` são **inferiores a 30**. Guarda o resultado na variável `jovens`
+          e mostra-o.
+        starter: |
+          idades = [24, 37, 29, 52, 19, 30, 45, 22, 61, 28]
+          jovens = 0
+          # percorre as idades aqui
+
+          print(jovens)
+        tests: |
+          assert jovens == 5, f"Deviam ser 5 inquiridos com menos de 30 anos, mas obtiveste {jovens}. Atenção: 30 não é inferior a 30."
+          assert "for" in __codigo__, "Usa um ciclo for para percorrer a lista."
+        hints:
+          - 'Começa com: for idade in idades:'
+          - 'Dentro do ciclo (com recuo), testa: if idade < 30:'
+          - Dentro do if (com mais recuo), atualiza o acumulador - jovens = jovens + 1
+        solution: |
+          idades = [24, 37, 29, 52, 19, 30, 45, 22, 61, 28]
+          jovens = 0
+          for idade in idades:
+              if idade < 30:
+                  jovens = jovens + 1
+          print(jovens)
+      - id: mencoes-renda
+        type: code
+        title: Respostas que mencionam a renda
+        prompt: |
+          Percorre a lista `respostas` e conta quantas mencionam a palavra **"renda"**,
+          independentemente de maiúsculas ou minúsculas. Guarda o total em `total_renda`.
+          Mostra cada resposta que menciona a renda.
+        starter: |
+          respostas = [
+              "A Renda leva metade do salário.",
+              "Gosto do meu bairro.",
+              "Pago uma renda antiga que me protege.",
+              "O senhorio não faz obras.",
+              "RENDA, transportes, tudo caro!",
+          ]
+          total_renda = 0
+
+          print("Total:", total_renda)
+        tests: |
+          assert total_renda == 3, f"Deviam ser 3 respostas, obtiveste {total_renda}. Usaste .lower() para ignorar maiúsculas?"
+        hints:
+          - O método .lower() converte um texto para minúsculas - "RENDA".lower() dá "renda".
+          - 'Testa: if "renda" in resposta.lower():'
+        solution: |
+          respostas = [
+              "A Renda leva metade do salário.",
+              "Gosto do meu bairro.",
+              "Pago uma renda antiga que me protege.",
+              "O senhorio não faz obras.",
+              "RENDA, transportes, tudo caro!",
+          ]
+          total_renda = 0
+          for resposta in respostas:
+              if "renda" in resposta.lower():
+                  total_renda += 1
+                  print(resposta)
+          print("Total:", total_renda)
+      - id: quiz-limites
+        type: quiz
+        question: >
+          Um programa classifica como "precário" quem tem contrato inferior a 12 meses.
+          Qual é a crítica metodológica mais pertinente?
+        options:
+          - text: O código está errado porque devia usar while em vez de if.
+            feedback: Não se trata de uma questão técnica — if é adequado.
+          - text: A precariedade é multidimensional; um único corte na duração do contrato pode esconder outras formas de precariedade.
+            correct: true
+            feedback: Sim. A solução é tecnicamente correta, mas a operacionalização do conceito é discutível.
+          - text: Não há crítica possível, porque o computador é objetivo.
+            feedback: O computador executa critérios definidos por pessoas. A "objetividade" é a das escolhas que lá pusemos.
+    reflection:
+      question: >
+        Os critérios que escreveste nos exercícios (palavras-chave, cortes de idade)
+        são simples. Em que casos reais falhariam? Como poderias detetar esses falhanços?
+      prompts:
+        - Pensa em ironia, negações ("não pago renda"), sinónimos, erros ortográficos.
+        - Qual o papel da leitura qualitativa de uma amostra?
+
+  # -------------------------------------------------------------------------
+  - id: funcoes
+    title: Funções
+    duration: 30
+    skills: [logica, metodo]
+    question: >
+      Como garantir que o mesmo procedimento de classificação é aplicado de forma
+      idêntica a todos os casos — hoje, daqui a um ano, e por outra investigadora?
+    intro: >
+      Uma função é um procedimento com nome, que recebe dados de entrada e devolve
+      um resultado. É o equivalente computacional de um protocolo metodológico.
+    learn:
+      - type: text
+        md: |
+          ## Definir uma função
+
+          ```python
+          def faixa_etaria(idade):
+              if idade < 30:
+                  return "Jovem"
+              return "Não jovem"
+          ```
+
+          - `def` anuncia a definição de uma função.
+          - `faixa_etaria` é o nome; `idade` é o **parâmetro** (o dado de entrada).
+          - `return` devolve o resultado e termina a função.
+
+          Depois de definida, usa-se assim: `faixa_etaria(24)` devolve `"Jovem"`.
+
+          Já usaste funções feitas por outras pessoas: `print()`, `len()`, `int()`,
+          `type()`. Agora vais escrever as tuas.
+
+      - type: animation
+        title: Chamar uma função
+        code: |
+          def percentagem(parte, total):
+              return parte / total * 100
+
+          p = percentagem(15, 60)
+          print(p)
+        frames:
+          - line: 1
+            vars: {}
+            note: A função é definida, mas ainda não executada.
+          - line: 4
+            vars: {}
+            note: A função é chamada com parte = 15 e total = 60.
+          - line: 2
+            vars: { parte: 15, total: 60 }
+            note: Dentro da função, calcula-se 15 / 60 * 100.
+          - line: 4
+            vars: { p: 25.0 }
+            note: O valor devolvido (25.0) é guardado em p.
+          - line: 5
+            vars: { p: 25.0 }
+            out: "25.0"
+
+      - type: callout
+        variant: method
+        title: Funções e reprodutibilidade
+        md: |
+          Se a regra de classificação estiver escrita uma única vez numa função,
+          qualquer alteração (mudar o corte de 30 para 35 anos) aplica-se a todos os
+          casos de uma só vez — e fica registada. Escreve uma linha de documentação
+          (docstring) a explicar a decisão.
+
+      - type: code
+        runnable: true
+        code: |
+          def limpar(texto):
+              """Normaliza uma resposta: minúsculas e sem espaços nas pontas."""
+              return texto.lower().strip()
+
+          respostas = ["  Renda Cara ", "BAIRRO tranquilo", "transportes  "]
+          for r in respostas:
+              print(repr(limpar(r)))
+
+    experiment:
+      md: |
+        Esta função classifica o tipo de vínculo laboral a partir da duração do contrato.
+        Altera os cortes e acrescenta uma nova categoria. Repara como só precisas
+        de mudar um sítio para alterar todas as classificações.
+      code: |
+        def vinculo(meses):
+            """Classifica o vínculo pela duração do contrato (0 = sem contrato)."""
+            if meses == 0:
+                return "Sem contrato"
+            elif meses < 12:
+                return "Contrato curto"
+            else:
+                return "Contrato longo"
+
+        contratos = [0, 6, 24, 3, 36, 0, 12]
+        for m in contratos:
+            print(m, "meses ->", vinculo(m))
+      suggestions:
+        - Acrescenta a categoria "Efetivo" para contratos de 999 meses (sem termo).
+        - O que muda se o corte for 6 meses em vez de 12?
+
+    apply:
+      - id: funcao-faixa
+        type: code
+        title: Escrever faixa_etaria()
+        prompt: |
+          Escreve uma função `faixa_etaria(idade)` que devolva:
+
+          - `"18-29"` para idades até 29,
+          - `"30-44"` para idades de 30 a 44,
+          - `"45-64"` para idades de 45 a 64,
+          - `"65+"` para 65 ou mais.
+
+          A função deve **devolver** o texto com `return` (não basta fazer `print`).
+        starter: |
+          def faixa_etaria(idade):
+              # escreve aqui as condições
+              pass
+
+          print(faixa_etaria(24), faixa_etaria(44), faixa_etaria(50), faixa_etaria(70))
+        tests: |
+          assert faixa_etaria(18) == "18-29", "faixa_etaria(18) deveria devolver '18-29'."
+          assert faixa_etaria(29) == "18-29", "faixa_etaria(29) deveria devolver '18-29'."
+          assert faixa_etaria(30) == "30-44", "faixa_etaria(30) deveria devolver '30-44'."
+          assert faixa_etaria(44) == "30-44", "faixa_etaria(44) deveria devolver '30-44'."
+          assert faixa_etaria(45) == "45-64", "faixa_etaria(45) deveria devolver '45-64'."
+          assert faixa_etaria(64) == "45-64", "faixa_etaria(64) deveria devolver '45-64'."
+          assert faixa_etaria(65) == "65+", "faixa_etaria(65) deveria devolver '65+'."
+          assert faixa_etaria(90) == "65+", "faixa_etaria(90) deveria devolver '65+'."
+        hints:
+          - Usa if / elif / else, do grupo mais novo para o mais velho.
+          - '"Até 29" pode escrever-se idade < 30 ou idade <= 29.'
+          - Cada ramo termina com return e o texto da faixa.
+        solution: |
+          def faixa_etaria(idade):
+              if idade < 30:
+                  return "18-29"
+              elif idade < 45:
+                  return "30-44"
+              elif idade < 65:
+                  return "45-64"
+              else:
+                  return "65+"
+      - id: funcao-palavras
+        type: code
+        title: Quantas palavras tem uma resposta?
+        prompt: |
+          Escreve a função `contar_palavras(texto)` que devolve o número de palavras
+          de um texto. Usa o método `.split()`, que divide um texto nos espaços e
+          devolve uma lista, e a função `len()`.
+        starter: |
+          def contar_palavras(texto):
+              pass
+
+          print(contar_palavras("A renda leva metade do meu salário"))
+        tests: |
+          assert contar_palavras("A renda leva metade do meu salário") == 7, "A frase de exemplo tem 7 palavras."
+          assert contar_palavras("habitação") == 1, "Uma única palavra deve devolver 1."
+          assert contar_palavras("  muitos   espaços  aqui ") == 3, "O .split() sem argumentos ignora espaços repetidos — devia devolver 3."
+        hints:
+          - texto.split() devolve uma lista de palavras.
+          - len(lista) devolve o número de elementos.
+        solution: |
+          def contar_palavras(texto):
+              return len(texto.split())
+    reflection:
+      question: >
+        Se tivesses de partilhar com outra investigadora a tua função de classificação,
+        que informação incluirias na documentação para que ela compreendesse — e
+        pudesse contestar — as tuas decisões?
+      prompts:
+        - Fontes dos critérios (literatura, INE, decisão própria).
+        - Casos-limite e como foram tratados.
+
+  # -------------------------------------------------------------------------
+  - id: estruturas-dados
+    title: Estruturas de dados
+    duration: 35
+    skills: [dados, logica]
+    question: >
+      Como organizar um catálogo de cartas de um arquivo — com autor, destinatário,
+      ano e local — para depois o pesquisar e cruzar?
+    intro: >
+      Listas guardam sequências; dicionários associam chaves a valores; uma lista
+      de dicionários é, na prática, uma tabela. Escolher a estrutura certa é
+      escolher como pensar os dados.
+    learn:
+      - type: text
+        md: |
+          ## Listas
+
+          ```python
+          anos = [1885, 1891, 1902, 1910]
+          anos[0]        # 1885 — a contagem começa no 0!
+          len(anos)      # 4
+          anos.append(1923)
+          ```
+
+          ## Dicionários: o livro de códigos
+
+          Um dicionário associa **chaves** a **valores**, como um livro de códigos
+          (codebook) na análise qualitativa:
+
+          ```python
+          codebook = {
+              "renda": "Custo da habitação",
+              "senhorio": "Relação com proprietários",
+              "bairro": "Comunidade e território",
+          }
+          codebook["renda"]   # "Custo da habitação"
+          ```
+
+          ## Uma lista de dicionários é uma tabela
+
+          Cada dicionário é uma linha (um caso); as chaves são as colunas (as variáveis).
+
+      - type: code
+        runnable: true
+        code: |
+          cartas = [
+              {"autor": "Maria", "destinatario": "António", "ano": 1889, "local": "Porto"},
+              {"autor": "António", "destinatario": "Maria", "ano": 1890, "local": "Rio de Janeiro"},
+              {"autor": "Maria", "destinatario": "Irmã Luísa", "ano": 1902, "local": "Braga"},
+          ]
+          for carta in cartas:
+              print(carta["ano"], "-", carta["autor"], "escreve de", carta["local"])
+
+      - type: text
+        md: |
+          ## Contar com um dicionário
+
+          Um uso muito frequente: contar quantas vezes aparece cada categoria.
+
+          ```python
+          contagem = {}
+          for local in ["Porto", "Braga", "Porto"]:
+              contagem[local] = contagem.get(local, 0) + 1
+          # {'Porto': 2, 'Braga': 1}
+          ```
+
+          `contagem.get(local, 0)` devolve o valor atual — ou 0 se a chave ainda não existir.
+
+      - type: callout
+        variant: ethics
+        title: A estrutura também é uma teoria
+        md: |
+          Um campo "género" com apenas duas opções, ou um campo "profissão" que
+          regista só a ocupação do chefe de família, inscrevem na estrutura dos dados
+          uma visão do mundo. Nos arquivos históricos, estas escolhas foram muitas
+          vezes feitas por outros — conhecê-las faz parte da crítica das fontes.
+
+    experiment:
+      md: |
+        Explora o catálogo: filtra as cartas por local, conta autores, acrescenta
+        novas cartas. Os conjuntos (`set`) dão-te os valores únicos.
+      code: |
+        cartas = [
+            {"autor": "Maria", "ano": 1889, "local": "Porto"},
+            {"autor": "António", "ano": 1890, "local": "Rio de Janeiro"},
+            {"autor": "Maria", "ano": 1902, "local": "Braga"},
+            {"autor": "Joaquim", "ano": 1895, "local": "Rio de Janeiro"},
+            {"autor": "Maria", "ano": 1911, "local": "Porto"},
+        ]
+        autores_unicos = set(c["autor"] for c in cartas)
+        print("Autores:", autores_unicos)
+
+        por_local = {}
+        for c in cartas:
+            por_local[c["local"]] = por_local.get(c["local"], 0) + 1
+        print("Cartas por local:", por_local)
+      suggestions:
+        - Mostra só as cartas escritas antes de 1900.
+        - Conta cartas por autor em vez de por local.
+
+    apply:
+      - id: contar-situacoes
+        type: code
+        title: Contar categorias com um dicionário
+        prompt: |
+          Conta quantos inquiridos há em cada situação habitacional e guarda o
+          resultado no dicionário `contagem` (chave = situação, valor = número de casos).
+        starter: |
+          situacoes = ["Arrendamento", "Casa própria", "Arrendamento", "Casa dos pais",
+                       "Arrendamento", "Quarto partilhado", "Casa própria", "Arrendamento"]
+          contagem = {}
+
+          print(contagem)
+        tests: |
+          esperado = {"Arrendamento": 4, "Casa própria": 2, "Casa dos pais": 1, "Quarto partilhado": 1}
+          assert contagem == esperado, f"Esperava {esperado}, obtive {contagem}."
+        hints:
+          - Percorre a lista com for situacao in situacoes.
+          - contagem[situacao] = contagem.get(situacao, 0) + 1
+        solution: |
+          situacoes = ["Arrendamento", "Casa própria", "Arrendamento", "Casa dos pais",
+                       "Arrendamento", "Quarto partilhado", "Casa própria", "Arrendamento"]
+          contagem = {}
+          for situacao in situacoes:
+              contagem[situacao] = contagem.get(situacao, 0) + 1
+          print(contagem)
+      - id: filtrar-cartas
+        type: code
+        title: Pesquisar no arquivo
+        prompt: |
+          Cria uma lista `autores_seculo_xix` com o **autor** de cada carta escrita
+          **antes de 1900**, pela ordem em que aparecem no catálogo.
+        starter: |
+          cartas = [
+              {"autor": "Maria", "ano": 1889, "local": "Porto"},
+              {"autor": "António", "ano": 1890, "local": "Rio de Janeiro"},
+              {"autor": "Maria", "ano": 1902, "local": "Braga"},
+              {"autor": "Joaquim", "ano": 1895, "local": "Rio de Janeiro"},
+              {"autor": "Luísa", "ano": 1900, "local": "Lisboa"},
+          ]
+          autores_seculo_xix = []
+
+          print(autores_seculo_xix)
+        tests: |
+          assert autores_seculo_xix == ["Maria", "António", "Joaquim"], f"Esperava ['Maria', 'António', 'Joaquim'], obtive {autores_seculo_xix}. (1900 não é antes de 1900.)"
+        hints:
+          - Percorre as cartas e testa carta["ano"] < 1900.
+          - Usa autores_seculo_xix.append(carta["autor"]).
+        solution: |
+          cartas = [
+              {"autor": "Maria", "ano": 1889, "local": "Porto"},
+              {"autor": "António", "ano": 1890, "local": "Rio de Janeiro"},
+              {"autor": "Maria", "ano": 1902, "local": "Braga"},
+              {"autor": "Joaquim", "ano": 1895, "local": "Rio de Janeiro"},
+              {"autor": "Luísa", "ano": 1900, "local": "Lisboa"},
+          ]
+          autores_seculo_xix = []
+          for carta in cartas:
+              if carta["ano"] < 1900:
+                  autores_seculo_xix.append(carta["autor"])
+          print(autores_seculo_xix)
+      - id: quiz-estrutura
+        type: quiz
+        question: Qual a estrutura mais adequada para um livro de códigos que associa palavras-chave a temas?
+        options:
+          - text: Uma lista de números.
+            feedback: Uma lista guarda uma sequência; não associa diretamente termos a temas.
+          - text: Um dicionário (chave = palavra-chave, valor = tema).
+            correct: true
+            feedback: Sim. Permite consultar rapidamente o tema de qualquer palavra-chave.
+          - text: Uma única string com tudo escrito.
+            feedback: Seria difícil de consultar e manter.
+    reflection:
+      question: >
+        Pensa numa fonte com que trabalhas (entrevistas, processos, fotografias,
+        jornais). Que "colunas" terias de criar para a organizar numa tabela? Que
+        aspetos da fonte não cabem nessa estrutura?
+      prompts:
+        - Que identificador único usarias para cada caso?
+        - Como lidarias com informação incerta (datas aproximadas, autoria duvidosa)?
+
+  # -------------------------------------------------------------------------
+  - id: resolucao-problemas
+    title: Resolução de problemas
+    duration: 40
+    skills: [logica, texto, metodo]
+    question: >
+      Dado um conjunto de respostas abertas e um livro de códigos, como produzir
+      — e validar — uma primeira codificação temática automática?
+    intro: >
+      Nesta lição juntas tudo: decompor o problema, escolher estruturas de dados,
+      escrever funções e ciclos, testar com casos pequenos e ler os erros com calma.
+    learn:
+      - type: text
+        md: |
+          ## Um método em cinco passos
+
+          1. **Compreender** — o que tenho? o que quero obter? Escreve um exemplo do resultado esperado.
+          2. **Decompor** — escreve os passos em português, como comentários.
+          3. **Começar pequeno** — testa com 2 ou 3 casos que consegues verificar à mão.
+          4. **Construir aos poucos** — executa o código frequentemente; usa `print()` para ver valores intermédios.
+          5. **Validar** — compara o resultado com a tua leitura dos dados. Os números fazem sentido?
+
+      - type: callout
+        variant: tip
+        title: Ler mensagens de erro
+        md: |
+          A última linha de uma mensagem de erro diz o **tipo** de erro e a causa;
+          a referência `line N` diz **onde**. Os erros mais comuns no início:
+          `SyntaxError` (gramática), `IndentationError` (recuo), `NameError` (nome
+          desconhecido) e `TypeError` (tipos incompatíveis). O botão
+          **"Corrige comigo"** do tutor explica-te qualquer erro.
+
+      - type: text
+        md: |
+          ## Codificação temática assistida
+
+          Uma resposta pode tocar em **vários temas** ao mesmo tempo. Por isso, em vez
+          de atribuir um único tema, verificamos cada tema do livro de códigos
+          separadamente.
+
+      - type: code
+        runnable: true
+        code: |
+          codebook = {
+              "Custo": ["renda", "preço", "caro", "pagar"],
+              "Mobilidade": ["transporte", "comboio", "carro"],
+          }
+          resposta = "A renda é cara e perco horas no comboio."
+
+          def temas_de(texto, codebook):
+              texto = texto.lower()
+              encontrados = []
+              for tema, palavras in codebook.items():
+                  for p in palavras:
+                      if p in texto:
+                          encontrados.append(tema)
+                          break   # basta uma palavra para o tema contar
+              return encontrados
+
+          print(temas_de(resposta, codebook))
+
+      - type: callout
+        variant: method
+        title: Validação
+        md: |
+          Uma codificação automática é uma **hipótese de trabalho**. Lê uma amostra
+          das respostas codificadas — e das não codificadas — para identificar
+          falsos positivos ("não pago renda") e falsos negativos (sinónimos que
+          não previste). Em equipa, pode medir-se a concordância entre a codificação
+          automática e a humana.
+
+    experiment:
+      md: |
+        Aplica o livro de códigos a várias respostas. Encontra pelo menos um
+        falso positivo e um falso negativo, e ajusta o livro de códigos.
+      code: |
+        codebook = {
+            "Custo": ["renda", "preço", "caro"],
+            "Condições da casa": ["humidade", "frio", "bolor", "obras"],
+            "Comunidade": ["bairro", "vizinhos"],
+        }
+        respostas = [
+            "A renda é cara e o senhorio não faz obras.",
+            "Não tenho problemas com a renda, mas a casa é fria.",
+            "Os vizinhos antigos saíram todos.",
+            "Pago 900 euros por um T1.",
+        ]
+        for r in respostas:
+            texto = r.lower()
+            temas = [t for t, ps in codebook.items() if any(p in texto for p in ps)]
+            print(temas, "<-", r)
+      suggestions:
+        - '"Não tenho problemas com a renda" é codificada como Custo. É um falso positivo?'
+        - '"Pago 900 euros por um T1" fala de custo mas não é detetada. Que palavra acrescentarias?'
+        - '"fria" não é apanhada por "frio". Como resolverias?'
+
+    apply:
+      - id: codificar-temas
+        type: code
+        title: Contagem de temas
+        prompt: |
+          Usando o `codebook` e a lista `respostas`, cria o dicionário `contagem_temas`
+          com o **número de respostas** em que cada tema aparece. Uma resposta conta no
+          máximo uma vez por tema, mas pode contar para vários temas.
+          Ignora diferenças entre maiúsculas e minúsculas.
+        starter: |
+          codebook = {
+              "Custo": ["renda", "preço", "caro", "pagar"],
+              "Precariedade": ["contrato", "recibos verdes", "prazo"],
+              "Comunidade": ["bairro", "vizinhos"],
+          }
+          respostas = [
+              "A renda é cara e o contrato é a prazo.",
+              "Gosto do meu bairro e dos vizinhos.",
+              "Trabalho a recibos verdes e não consigo pagar casa.",
+              "O preço das casas expulsou os vizinhos do bairro.",
+              "Estou satisfeita com a minha casa.",
+          ]
+          contagem_temas = {}
+
+          print(contagem_temas)
+        tests: |
+          esperado = {"Custo": 3, "Precariedade": 2, "Comunidade": 2}
+          obtido = {k: v for k, v in contagem_temas.items() if v}
+          assert obtido == esperado, f"Esperava {esperado}, obtive {contagem_temas}. Uma resposta conta no máximo uma vez por tema."
+        hints:
+          - Começa por inicializar cada tema a zero - for tema in codebook - contagem_temas[tema] = 0
+          - Para cada resposta e cada tema, verifica se alguma palavra do tema está na resposta (usa any()).
+          - any(p in texto for p in palavras) devolve True se pelo menos uma palavra aparecer.
+        solution: |
+          codebook = {
+              "Custo": ["renda", "preço", "caro", "pagar"],
+              "Precariedade": ["contrato", "recibos verdes", "prazo"],
+              "Comunidade": ["bairro", "vizinhos"],
+          }
+          respostas = [
+              "A renda é cara e o contrato é a prazo.",
+              "Gosto do meu bairro e dos vizinhos.",
+              "Trabalho a recibos verdes e não consigo pagar casa.",
+              "O preço das casas expulsou os vizinhos do bairro.",
+              "Estou satisfeita com a minha casa.",
+          ]
+          contagem_temas = {tema: 0 for tema in codebook}
+          for r in respostas:
+              texto = r.lower()
+              for tema, palavras in codebook.items():
+                  if any(p in texto for p in palavras):
+                      contagem_temas[tema] += 1
+          print(contagem_temas)
+      - id: depurar
+        type: order
+        prompt: O teu programa produz um resultado estranho, mas não dá erro. Ordena uma boa estratégia de depuração.
+        items:
+          - Escrever qual era o resultado esperado
+          - Reduzir o problema a 2 ou 3 casos verificáveis à mão
+          - Acrescentar print() a valores intermédios
+          - Identificar a primeira linha onde o valor diverge do esperado
+          - Corrigir e voltar a testar com todos os casos
+        explanation: >
+          Depurar é investigar: formular hipóteses, recolher evidência (prints) e
+          testá-las. A estratégia de reduzir o problema é especialmente poderosa.
+      - id: quiz-validacao
+        type: quiz
+        question: A codificação automática atribuiu o tema "Custo" a 70% das respostas. O que fazes a seguir?
+        options:
+          - text: Reporto o resultado — o computador não se engana.
+            feedback: O computador aplica fielmente os critérios — mas os critérios podem estar errados.
+          - text: Leio uma amostra das respostas codificadas e não codificadas para procurar falsos positivos e negativos.
+            correct: true
+            feedback: Exato. A validação qualitativa é parte do método, não um extra.
+          - text: Retiro palavras ao livro de códigos até o valor descer.
+            feedback: Ajustar critérios para obter um resultado desejado é um enviesamento.
+    reflection:
+      question: >
+        Chegaste ao fim do percurso de Pensamento Computacional. Que pergunta da tua
+        investigação poderias agora decompor num problema computacional? Descreve os
+        passos e os riscos interpretativos.
+      prompts:
+        - Que dados terias? Que estrutura usarias?
+        - Onde entraria a leitura qualitativa e a validação?

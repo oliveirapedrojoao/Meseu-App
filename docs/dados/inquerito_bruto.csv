@@ -1,0 +1,21 @@
+id,idade,genero,regiao,rendimento
+1,29,Masculino, Lisboa,1120
+2,45,Mulher,LISBOA,840
+3,35,M,PORTO,800
+4,21,Homem,lisboa,700
+5,71,feminino,centro,2190
+6,37,Feminino,Algarve,1280
+7,33,F,Alentejo,1720
+8,32,Masculino,Porto,960
+9,36,masculino,lisboa,860
+10,31,Feminino,Norte,1170
+11,37,Mulher,LISBOA,1310
+12,NS/NR,M,Centro,1450
+13,48,M,porto ,890
+14,24,M,Algarve,
+15,50,Feminino,Lisboa,1930
+16,NS/NR,Feminino,alentejo,1220
+17,NS/NR,Não binário,Porto,
+18,20,Feminino,LISBOA,1440
+19,47,feminino,centro,870
+20,34,masculino,Norte,830

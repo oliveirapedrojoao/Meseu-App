@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar um problema de segurança
+    url: https://github.com/oliveirapedrojoao/Meseu-App/security/advisories/new
+    about: Não reportes vulnerabilidades em issues públicas — usa o relatório privado.

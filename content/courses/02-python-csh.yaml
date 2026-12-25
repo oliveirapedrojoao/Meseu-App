@@ -1,0 +1,1240 @@
+id: python-csh
+order: 2
+title: Python para Ciências Sociais e Humanidades
+subtitle: Textos, inquéritos e dados para responder a perguntas de investigação
+description: >
+  Um curso introdutório de Python aplicado: ler entrevistas e ficheiros de dados,
+  limpar e organizar informação, analisar inquéritos, fazer estatística descritiva,
+  análise de conteúdo e visualizações — com dados reais de habitação, trabalho e
+  discurso político.
+level: Introdutório
+language: Python
+hours: 8
+prerequisite: pensamento-computacional
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: introducao-python
+    title: Introdução ao Python
+    duration: 25
+    skills: [logica, dados]
+    question: >
+      Num inquérito com 60 respostas, 28 pessoas vivem em casa arrendada.
+      Como passar destas contagens para resultados comunicáveis — percentagens,
+      frases, tabelas?
+    intro: >
+      O Python é hoje uma das linguagens mais usadas nas Ciências Sociais
+      computacionais e nas Humanidades Digitais. Começamos pelo essencial:
+      operações, texto formatado e a lógica de um script de análise.
+    learn:
+      - type: text
+        md: |
+          ## Porquê Python?
+
+          - **Legível**: a sintaxe aproxima-se da linguagem natural.
+          - **Comunidade científica**: bibliotecas como *pandas* (tabelas), *spaCy*
+            (linguagem natural), *networkx* (redes) ou *geopandas* (mapas).
+          - **Reprodutível**: um script documenta cada passo da análise.
+
+          Neste curso usamos a **biblioteca padrão** do Python (que vem sempre
+          instalada) a correr diretamente no teu navegador. Os conceitos transferem-se
+          tal e qual para as bibliotecas especializadas que vais usar mais tarde.
+
+          ## Python como calculadora
+
+          | Operação | Símbolo | Exemplo |
+          |---|---|---|
+          | soma / subtração | `+` `-` | `28 + 13` |
+          | multiplicação | `*` | `60 * 0.25` |
+          | divisão | `/` | `28 / 60` |
+          | divisão inteira / resto | `//` `%` | `60 // 7`, `60 % 7` |
+          | potência | `**` | `2 ** 10` |
+
+      - type: code
+        runnable: true
+        code: |
+          arrendamento = 28
+          total = 60
+          pct = arrendamento / total * 100
+          print(pct)
+          print(round(pct, 1))
+          print(f"{pct:.1f}% dos inquiridos vivem em casa arrendada (n = {total}).")
+
+      - type: callout
+        variant: method
+        title: Reporta sempre a base
+        md: |
+          Uma percentagem sem o número de casos (*n*) é difícil de avaliar:
+          47% de 60 pessoas e 47% de 6000 pessoas não têm o mesmo peso.
+          Boa prática: escrever sempre `(n = …)`.
+
+    experiment:
+      md: |
+        Muda os valores e o número de casas decimais. Experimenta a formatação
+        `{valor:.2f}` (duas casas) ou `{valor:,}` (separador de milhares).
+      code: |
+        respostas_validas = 57
+        total = 60
+        nao_resposta = total - respostas_validas
+        taxa = respostas_validas / total * 100
+        print(f"Taxa de resposta: {taxa:.1f}% ({respostas_validas} de {total})")
+        print(f"Não respostas: {nao_resposta}")
+      suggestions:
+        - Calcula a taxa de não resposta em percentagem.
+        - 'Experimenta print(f"{1234567:,}")'
+
+    apply:
+      - id: percentagem-situacao
+        type: code
+        title: Calcular uma percentagem
+        prompt: |
+          Dos 60 inquiridos, **13** vivem em casa própria. Calcula a percentagem,
+          arredondada a uma casa decimal, e guarda-a em `pct_propria`. Depois mostra
+          a frase: `Casa própria: 21.7% (n = 60)`.
+        starter: |
+          casa_propria = 13
+          total = 60
+
+        tests: |
+          assert abs(pct_propria - 21.7) < 0.01, f"pct_propria deveria ser 21.7, mas é {pct_propria}. Usaste round(..., 1)?"
+          assert "Casa própria: 21.7% (n = 60)" in __saida__, "A frase não corresponde exatamente ao pedido."
+        hints:
+          - A percentagem é parte / total * 100.
+          - round(valor, 1) arredonda a uma casa decimal.
+          - 'Na f-string: f"Casa própria: {pct_propria}% (n = {total})"'
+        solution: |
+          casa_propria = 13
+          total = 60
+          pct_propria = round(casa_propria / total * 100, 1)
+          print(f"Casa própria: {pct_propria}% (n = {total})")
+      - id: quiz-base
+        type: quiz
+        question: Um relatório diz "75% dos jovens entrevistados vivem com os pais". Que informação falta para avaliar este resultado?
+        options:
+          - text: O número de jovens entrevistados e como foram selecionados.
+            correct: true
+            feedback: Sem a base (n) e o método de amostragem não sabemos se 75% representa 3 em 4 pessoas ou 750 em 1000 — nem se pode ser generalizado.
+          - text: A cor do gráfico.
+            feedback: A apresentação importa, mas não é o que falta para avaliar o resultado.
+          - text: Nada; uma percentagem é sempre comparável.
+            feedback: Percentagens com bases muito diferentes não têm o mesmo peso.
+    reflection:
+      question: >
+        Que números costumas encontrar (ou produzir) na tua área? Como poderiam ser
+        apresentados de forma mais transparente?
+      prompts:
+        - Pensa em relatórios, notícias ou artigos que leste recentemente.
+
+  # -------------------------------------------------------------------------
+  - id: textos
+    title: Trabalhar com textos
+    duration: 35
+    skills: [texto]
+    question: >
+      Como ler quatro entrevistas sobre precariedade laboral e localizar, em cada
+      uma, as passagens que falam de contratos?
+    intro: >
+      Grande parte dos dados das Ciências Sociais e Humanidades é texto. Em Python,
+      texto é uma `str` — e as strings têm métodos poderosos para normalizar,
+      dividir, procurar e contar.
+    learn:
+      - type: text
+        md: |
+          ## Métodos essenciais de texto
+
+          | Método | O que faz | Exemplo |
+          |---|---|---|
+          | `.lower()` | minúsculas | `"Renda".lower()` → `"renda"` |
+          | `.strip()` | remove espaços nas pontas | `" Porto ".strip()` |
+          | `.replace(a, b)` | substitui | `"recibos-verdes".replace("-", " ")` |
+          | `.split()` | divide em lista | `"a b c".split()` → `["a","b","c"]` |
+          | `.count(x)` | conta ocorrências | `texto.count("contrato")` |
+          | `x in texto` | contém? | `"bolsa" in texto` |
+          | `"sep".join(lista)` | junta lista | `" ".join(palavras)` |
+
+          Podes também extrair partes com **índices**: `texto[0:50]` são os primeiros
+          50 caracteres.
+
+      - type: text
+        md: |
+          ## Ler um ficheiro de texto
+
+          ```python
+          with open("dados/entrevistas_precariedade.txt", encoding="utf-8") as f:
+              texto = f.read()
+          ```
+
+          `with` abre o ficheiro e fecha-o automaticamente. Indica sempre
+          `encoding="utf-8"` para preservar acentos.
+
+      - type: code
+        runnable: true
+        code: |
+          with open("dados/entrevistas_precariedade.txt", encoding="utf-8") as f:
+              texto = f.read()
+
+          blocos = texto.split("### ")[1:]   # cada entrevista começa por "### "
+          print("Número de entrevistas:", len(blocos))
+          for bloco in blocos:
+              cabecalho = bloco.split("\n")[0]
+              corpo = bloco.lower()
+              print(cabecalho, "| menções a 'contrato':", corpo.count("contrato"))
+
+      - type: callout
+        variant: ethics
+        title: Dados de entrevistas
+        md: |
+          As entrevistas deste curso são fictícias. Com dados reais, trabalha sempre
+          com versões anonimizadas, guarda as tabelas de correspondência separadamente
+          e respeita o que foi acordado no consentimento informado.
+
+    experiment:
+      md: |
+        Explora as entrevistas: procura outras palavras ("bolsa", "algoritmo",
+        "contrato", "incerteza"), conta palavras por entrevista, mostra excertos.
+      code: |
+        with open("dados/entrevistas_precariedade.txt", encoding="utf-8") as f:
+            texto = f.read()
+
+        palavra = "contrato"
+        for bloco in texto.split("### ")[1:]:
+            nome = bloco.split("\n")[0].split(",")[0]
+            for frase in bloco.replace("\n", " ").split(". "):
+                if palavra in frase.lower():
+                    print(f"[{nome}] ...{frase.strip()}...")
+      suggestions:
+        - Muda a palavra para "incerteza" ou "algoritmo".
+        - Mostra também quantas palavras tem cada entrevista (len(bloco.split())).
+
+    apply:
+      - id: contar-palavras-entrevista
+        type: code
+        title: Extensão de uma entrevista
+        prompt: |
+          A variável `excerto` contém parte de uma entrevista. Calcula:
+
+          - `n_palavras`: o número de palavras;
+          - `n_bolsa`: quantas vezes aparece a palavra "bolsa" (em minúsculas ou maiúsculas).
+        starter: |
+          excerto = "Trabalho há seis anos com bolsas sucessivas. Cada Bolsa dura um ou dois anos. Quando a bolsa acaba, não tenho subsídio."
+
+          print(n_palavras, n_bolsa)
+        tests: |
+          assert n_palavras == 21, f"O excerto tem 21 palavras; obtiveste {n_palavras}."
+          assert n_bolsa == 3, f"'bolsa' aparece 3 vezes (incluindo 'bolsas' e 'Bolsa'); obtiveste {n_bolsa}. Converteste para minúsculas antes de contar?"
+        hints:
+          - len(excerto.split()) dá o número de palavras.
+          - excerto.lower().count("bolsa") conta ignorando maiúsculas. Repara que "bolsas" também contém "bolsa".
+        solution: |
+          excerto = "Trabalho há seis anos com bolsas sucessivas. Cada Bolsa dura um ou dois anos. Quando a bolsa acaba, não tenho subsídio."
+          n_palavras = len(excerto.split())
+          n_bolsa = excerto.lower().count("bolsa")
+          print(n_palavras, n_bolsa)
+      - id: entrevistas-contrato
+        type: code
+        title: Que entrevistas falam de contratos?
+        prompt: |
+          Lê o ficheiro `dados/entrevistas_precariedade.txt`, divide-o em entrevistas
+          (separador `"### "`) e cria a lista `com_contrato` com o **número** de cada
+          entrevista (1, 2, 3 ou 4) que menciona a palavra "contrato".
+        starter: |
+          with open("dados/entrevistas_precariedade.txt", encoding="utf-8") as f:
+              texto = f.read()
+          entrevistas = texto.split("### ")[1:]
+          com_contrato = []
+          # dica: enumerate(entrevistas, start=1) dá-te o número e o texto
+
+          print(com_contrato)
+        tests: |
+          assert com_contrato == [1, 4], f"Esperava [1, 4], obtive {com_contrato}."
+        hints:
+          - 'for numero, entrevista in enumerate(entrevistas, start=1):'
+          - Testa se "contrato" in entrevista.lower() e acrescenta o número à lista.
+        solution: |
+          with open("dados/entrevistas_precariedade.txt", encoding="utf-8") as f:
+              texto = f.read()
+          entrevistas = texto.split("### ")[1:]
+          com_contrato = []
+          for numero, entrevista in enumerate(entrevistas, start=1):
+              if "contrato" in entrevista.lower():
+                  com_contrato.append(numero)
+          print(com_contrato)
+      - id: quiz-contrato
+        type: quiz
+        question: >
+          A entrevista 2 (estafeta de plataforma) não menciona a palavra "contrato".
+          O que podemos concluir?
+        options:
+          - text: Que o entrevistado não vive uma situação de precariedade contratual.
+            feedback: A ausência de uma palavra não equivale à ausência de um fenómeno. Ele descreve a dependência de um algoritmo e a falta de proteção.
+          - text: Que a pesquisa por palavra-chave capta formas de dizer, não necessariamente fenómenos — é preciso ler.
+            correct: true
+            feedback: Exato. O vocabulário dos entrevistados varia; a leitura qualitativa revela o que a pesquisa literal não vê.
+          - text: Que a entrevista deve ser excluída.
+            feedback: Excluir casos que não encaixam nos critérios enviesaria a análise.
+    reflection:
+      question: >
+        Que "palavras" do teu objeto de estudo têm múltiplos sentidos, sinónimos ou
+        formas indiretas de ser ditas? Como lidarias com isso numa análise computacional?
+      prompts:
+        - Pensa em eufemismos, gíria, termos técnicos ou históricos.
+
+  # -------------------------------------------------------------------------
+  - id: limpar-dados
+    title: Organizar e limpar dados
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      Num inquérito, a região aparece escrita como "Lisboa", "lisboa ", "LISBOA" e "Lx".
+      Como harmonizar os dados sem apagar informação relevante?
+    intro: >
+      A limpeza de dados ocupa frequentemente a maior parte do tempo de uma análise.
+      Não é uma tarefa menor: cada decisão de limpeza é uma decisão metodológica
+      e deve ficar documentada.
+    learn:
+      - type: text
+        md: |
+          ## Problemas típicos
+
+          - **Variações de escrita**: maiúsculas, espaços, abreviaturas ("Lx").
+          - **Categorias equivalentes**: "F", "Feminino", "Mulher".
+          - **Valores em falta**: células vazias, "NS/NR" (não sabe / não responde).
+          - **Tipos errados**: números guardados como texto.
+
+          ## Estratégia
+
+          1. Inspecionar: que valores existem? (`set(...)` mostra os valores únicos)
+          2. Normalizar: `.strip()`, `.lower()`, `.title()`.
+          3. Recodificar com um **dicionário de correspondência**.
+          4. Tratar valores em falta explicitamente (por exemplo, com `None`).
+          5. Documentar todas as decisões.
+
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          with open("dados/inquerito_bruto.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          print("Valores de região:", set(l["regiao"] for l in linhas))
+          print("Valores de género:", set(l["genero"] for l in linhas))
+          print("Idades:", [l["idade"] for l in linhas])
+
+      - type: text
+        md: |
+          ## Recodificar com um dicionário
+
+          ```python
+          RECODIFICAR_GENERO = {"f": "Feminino", "feminino": "Feminino", "mulher": "Feminino",
+                                "m": "Masculino", "masculino": "Masculino", "homem": "Masculino"}
+
+          def limpar_genero(valor):
+              chave = valor.strip().lower()
+              return RECODIFICAR_GENERO.get(chave, valor.strip())
+          ```
+
+          Repara no `.get(chave, valor.strip())`: se aparecer um valor que não
+          previste (como "Não binário"), ele é **mantido**, em vez de ser forçado
+          numa categoria errada.
+
+      - type: callout
+        variant: ethics
+        title: Limpar não é apagar
+        md: |
+          Recodificar "Mulher" em "Feminino" parece inofensivo, mas outras recodificações
+          apagam diferenças significativas (identidades de género, grafias históricas,
+          variantes dialetais). Guarda sempre os dados originais e um registo das
+          transformações.
+
+    experiment:
+      md: |
+        Limpa a coluna região do ficheiro bruto. Repara no "Lx": é uma abreviatura
+        que exige conhecimento do contexto — nenhum método genérico a resolveria.
+      code: |
+        import csv
+        with open("dados/inquerito_bruto.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+
+        ABREVIATURAS = {"Lx": "Lisboa"}
+
+        def limpar_regiao(valor):
+            v = valor.strip().title()
+            return ABREVIATURAS.get(v, v)
+
+        antes = set(l["regiao"] for l in linhas)
+        depois = set(limpar_regiao(l["regiao"]) for l in linhas)
+        print("Antes:", len(antes), sorted(antes))
+        print("Depois:", len(depois), sorted(depois))
+      suggestions:
+        - Retira "Lx" das abreviaturas e observa o resultado.
+        - Escreve uma função semelhante para o género.
+
+    apply:
+      - id: funcao-regiao
+        type: code
+        title: Normalizar regiões
+        prompt: |
+          Escreve a função `normalizar_regiao(valor)` que:
+
+          1. remove espaços nas pontas e põe a primeira letra maiúscula (`.strip().title()`);
+          2. converte a abreviatura `"Lx"` em `"Lisboa"`.
+        starter: |
+          def normalizar_regiao(valor):
+              pass
+
+          for v in ["lisboa", " Porto", "ALGARVE ", "Lx", "centro"]:
+              print(repr(v), "->", normalizar_regiao(v))
+        tests: |
+          casos = {"lisboa": "Lisboa", " Porto": "Porto", "ALGARVE ": "Algarve", "Lx": "Lisboa", "lx": "Lisboa", "centro": "Centro"}
+          for entrada, esperado in casos.items():
+              obtido = normalizar_regiao(entrada)
+              assert obtido == esperado, f"normalizar_regiao({entrada!r}) devolveu {obtido!r}; esperava {esperado!r}."
+        hints:
+          - Começa por v = valor.strip().title()
+          - Repara que "lx".title() dá "Lx" — por isso basta testar se v == "Lx".
+        solution: |
+          def normalizar_regiao(valor):
+              v = valor.strip().title()
+              if v == "Lx":
+                  return "Lisboa"
+              return v
+      - id: idades-validas
+        type: code
+        title: Tratar valores em falta
+        prompt: |
+          A lista `idades_brutas` tem números em texto, células vazias e "NS/NR".
+          Cria a lista `idades` em que os valores válidos são convertidos para `int`
+          e os inválidos passam a `None`. Depois guarda em `n_validas` o número de
+          idades válidas.
+        starter: |
+          idades_brutas = ["34", "NS/NR", "27", "", "51", "19", "NS/NR", "45"]
+          idades = []
+
+          n_validas = 0
+          print(idades, n_validas)
+        tests: |
+          assert idades == [34, None, 27, None, 51, 19, None, 45], f"Esperava [34, None, 27, None, 51, 19, None, 45], obtive {idades}."
+          assert n_validas == 5, f"Deviam ser 5 idades válidas, obtiveste {n_validas}."
+        hints:
+          - O método .isdigit() diz se um texto só tem algarismos - "34".isdigit() é True.
+          - Para cada valor, se v.isdigit() acrescenta int(v), senão acrescenta None.
+          - 'Para contar as válidas: len([i for i in idades if i is not None])'
+        solution: |
+          idades_brutas = ["34", "NS/NR", "27", "", "51", "19", "NS/NR", "45"]
+          idades = []
+          for v in idades_brutas:
+              if v.isdigit():
+                  idades.append(int(v))
+              else:
+                  idades.append(None)
+          n_validas = len([i for i in idades if i is not None])
+          print(idades, n_validas)
+    reflection:
+      question: >
+        Descreve uma decisão de limpeza de dados que tomaste (ou terias de tomar) na
+        tua investigação. Que alternativas existiam? Como a documentarias?
+      prompts:
+        - Que valores trataste como "em falta"? "NS/NR" é o mesmo que uma célula vazia?
+
+  # -------------------------------------------------------------------------
+  - id: ficheiros-csv
+    title: Trabalhar com ficheiros CSV
+    duration: 35
+    skills: [dados]
+    question: >
+      Como abrir o ficheiro de um inquérito sobre habitação, selecionar os inquiridos
+      de uma região e calcular o seu rendimento médio?
+    intro: >
+      O CSV é o formato universal para tabelas: texto simples, uma linha por caso,
+      colunas separadas por vírgulas. Excel, SPSS, R e Python leem e escrevem CSV.
+    learn:
+      - type: text
+        md: |
+          ## Ler um CSV com `csv.DictReader`
+
+          ```python
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          ```
+
+          `linhas` é uma **lista de dicionários**: cada elemento é um inquirido, e as
+          chaves são os nomes das colunas. Colunas deste ficheiro: `id`, `idade`,
+          `genero`, `regiao`, `situacao`, `rendimento`, `satisfacao`, `resposta`.
+
+          > Atenção: **todos os valores chegam como texto**. Converte com `int()` ou
+          > `float()` antes de fazer contas.
+
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          print("Número de inquiridos:", len(linhas))
+          print("Colunas:", list(linhas[0].keys()))
+          print("Primeiro caso:", linhas[0])
+
+      - type: text
+        md: |
+          ## Filtrar e calcular
+
+          ```python
+          porto = [l for l in linhas if l["regiao"] == "Porto"]
+          rendimentos = [int(l["rendimento"]) for l in porto]
+          media = sum(rendimentos) / len(rendimentos)
+          ```
+
+          A construção `[... for l in linhas if ...]` chama-se **compreensão de lista**:
+          é uma forma compacta de escrever um ciclo que constrói uma lista.
+
+      - type: callout
+        variant: tip
+        title: Excel e CSV
+        md: |
+          No Excel, usa "Guardar como → CSV UTF-8" para preservar acentos. Em
+          configurações portuguesas, o Excel pode usar `;` como separador: nesse caso
+          lê com `csv.DictReader(f, delimiter=";")`.
+
+      - type: code
+        runnable: true
+        caption: O módulo humancode mostra tabelas formatadas.
+        code: |
+          import csv
+          from humancode import tabela
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          tabela(linhas[:5], colunas=["id", "idade", "regiao", "situacao", "rendimento"])
+
+    experiment:
+      md: |
+        Explora o inquérito: filtra por região ou situação, calcula médias, mostra
+        respostas abertas de um subgrupo.
+      code: |
+        import csv
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+
+        grupo = [l for l in linhas if l["situacao"] == "Quarto partilhado"]
+        print(f"Quarto partilhado: {len(grupo)} inquiridos")
+        idades = [int(l["idade"]) for l in grupo]
+        print("Idade média:", round(sum(idades) / len(idades), 1))
+        for l in grupo[:3]:
+            print("-", l["resposta"])
+      suggestions:
+        - Muda o grupo para "Casa própria". A idade média é diferente?
+        - Filtra por duas condições - região "Lisboa" e situação "Arrendamento".
+
+    apply:
+      - id: contar-lisboa
+        type: code
+        title: Inquiridos de Lisboa
+        prompt: |
+          Lê o ficheiro `dados/inquerito_habitacao.csv` e guarda em `n_lisboa` o
+          número de inquiridos cuja região é `"Lisboa"`.
+        starter: |
+          import csv
+
+          print(n_lisboa)
+        tests: |
+          import csv as _csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as _f:
+              _esperado = sum(1 for _l in _csv.DictReader(_f) if _l["regiao"] == "Lisboa")
+          assert n_lisboa == _esperado, f"Esperava {_esperado}, obtive {n_lisboa}."
+        hints:
+          - Abre o ficheiro com with open(..., encoding="utf-8") as f e usa list(csv.DictReader(f)).
+          - Filtra as linhas com l["regiao"] == "Lisboa" e conta-as com len().
+        solution: |
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          n_lisboa = len([l for l in linhas if l["regiao"] == "Lisboa"])
+          print(n_lisboa)
+      - id: rendimento-medio
+        type: code
+        title: Rendimento médio de quem arrenda
+        prompt: |
+          Calcula o rendimento médio dos inquiridos em situação de `"Arrendamento"` e
+          guarda-o, arredondado às unidades, em `media_arrendamento`.
+        starter: |
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          print(media_arrendamento)
+        tests: |
+          _r = [int(l["rendimento"]) for l in linhas if l["situacao"] == "Arrendamento"]
+          _esperado = round(sum(_r) / len(_r))
+          assert media_arrendamento == _esperado, f"Esperava {_esperado}, obtive {media_arrendamento}. Converteste os rendimentos para int?"
+        hints:
+          - Cria a lista de rendimentos - [int(l["rendimento"]) for l in linhas if l["situacao"] == "Arrendamento"]
+          - A média é sum(lista) / len(lista); arredonda com round().
+        solution: |
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          rend = [int(l["rendimento"]) for l in linhas if l["situacao"] == "Arrendamento"]
+          media_arrendamento = round(sum(rend) / len(rend))
+          print(media_arrendamento)
+    reflection:
+      question: >
+        Os dados do inquérito chegam-te já em tabela. Que decisões foram tomadas
+        antes (na construção do questionário, na recolha, na codificação) que não
+        estão visíveis no ficheiro?
+      prompts:
+        - Quem definiu as categorias de "situação"? Que situações podem não caber nelas?
+
+  # -------------------------------------------------------------------------
+  - id: analisar-inqueritos
+    title: Analisar inquéritos
+    duration: 40
+    skills: [dados, metodo]
+    question: >
+      A satisfação com a habitação varia consoante a situação habitacional?
+      Como construir tabelas de frequências e cruzamentos para o investigar?
+    intro: >
+      Frequências, percentagens e tabelas cruzadas são as ferramentas base da análise
+      de inquéritos. Com `collections.Counter` e dicionários, consegues construí-las
+      de raiz — e perceber o que as bibliotecas fazem por ti.
+    learn:
+      - type: text
+        md: |
+          ## Frequências com `Counter`
+
+          ```python
+          from collections import Counter
+          freq = Counter(l["situacao"] for l in linhas)
+          freq.most_common()   # lista ordenada (categoria, contagem)
+          ```
+
+          ## Percentagens
+
+          ```python
+          total = sum(freq.values())
+          for categoria, n in freq.most_common():
+              print(f"{categoria}: {n} ({n/total*100:.1f}%)")
+          ```
+
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          freq = Counter(l["situacao"] for l in linhas)
+          total = sum(freq.values())
+          for situacao, n in freq.most_common():
+              print(f"{situacao:<20} {n:>3}  {n/total*100:5.1f}%")
+          print(f"{'Total':<20} {total:>3}  100.0%")
+
+      - type: text
+        md: |
+          ## Tabelas cruzadas
+
+          Para cruzar duas variáveis, usa um dicionário de `Counter`s:
+
+          ```python
+          cruz = {}
+          for l in linhas:
+              cruz.setdefault(l["regiao"], Counter())[l["situacao"]] += 1
+          ```
+
+          E para comparar médias entre grupos, agrupa os valores em listas:
+
+          ```python
+          por_grupo = {}
+          for l in linhas:
+              por_grupo.setdefault(l["situacao"], []).append(int(l["satisfacao"]))
+          ```
+
+      - type: callout
+        variant: method
+        title: Percentagens em linha ou em coluna?
+        md: |
+          Numa tabela cruzada, a pergunta determina a base da percentagem.
+          "Qual a situação habitacional de quem vive em Lisboa?" → percentagens
+          por região. "Onde vivem os que arrendam?" → percentagens por situação.
+          Escolher mal a base é um dos erros mais comuns na leitura de inquéritos.
+
+    experiment:
+      md: |
+        Cruza região e situação habitacional. Mostra percentagens por região.
+        Atenção às regiões com poucos casos.
+      code: |
+        import csv
+        from collections import Counter
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+
+        cruz = {}
+        for l in linhas:
+            cruz.setdefault(l["regiao"], Counter())[l["situacao"]] += 1
+
+        for regiao, cont in sorted(cruz.items()):
+            n = sum(cont.values())
+            partes = ", ".join(f"{s}: {c/n*100:.0f}%" for s, c in cont.most_common())
+            print(f"{regiao} (n={n}) -> {partes}")
+      suggestions:
+        - Inverte o cruzamento - percentagens por situação em vez de por região.
+        - Que regiões têm menos de 10 casos? Que cuidado exige isso?
+
+    apply:
+      - id: distribuicao-situacao
+        type: code
+        title: Distribuição percentual
+        prompt: |
+          Cria o dicionário `pct_situacao` em que a chave é a situação habitacional e o
+          valor é a **percentagem** de inquiridos nessa situação, arredondada a 1 casa decimal.
+        starter: |
+          import csv
+          from collections import Counter
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          print(pct_situacao)
+        tests: |
+          from collections import Counter as _C
+          _f = _C(l["situacao"] for l in linhas)
+          _t = sum(_f.values())
+          _esp = {k: round(v / _t * 100, 1) for k, v in _f.items()}
+          assert isinstance(pct_situacao, dict), "pct_situacao deve ser um dicionário."
+          assert set(pct_situacao) == set(_esp), f"As chaves deviam ser {sorted(_esp)}."
+          for k in _esp:
+              assert abs(pct_situacao[k] - _esp[k]) < 0.051, f"Percentagem de {k}: esperava {_esp[k]}, obtive {pct_situacao[k]}."
+        hints:
+          - Começa por freq = Counter(l["situacao"] for l in linhas) e total = sum(freq.values()).
+          - 'Constrói o dicionário: {s: round(n / total * 100, 1) for s, n in freq.items()}'
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          freq = Counter(l["situacao"] for l in linhas)
+          total = sum(freq.values())
+          pct_situacao = {s: round(n / total * 100, 1) for s, n in freq.items()}
+          print(pct_situacao)
+      - id: satisfacao-grupo
+        type: code
+        title: Satisfação média por situação
+        prompt: |
+          Cria o dicionário `satisfacao_media` com a satisfação média (arredondada a
+          2 casas decimais) para cada situação habitacional. Qual o grupo mais satisfeito?
+        starter: |
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          por_grupo = {}
+
+          satisfacao_media = {}
+          print(satisfacao_media)
+        tests: |
+          _g = {}
+          for l in linhas:
+              _g.setdefault(l["situacao"], []).append(int(l["satisfacao"]))
+          _esp = {k: round(sum(v) / len(v), 2) for k, v in _g.items()}
+          assert set(satisfacao_media) == set(_esp), f"As chaves deviam ser as situações: {sorted(_esp)}."
+          for k in _esp:
+              assert abs(satisfacao_media[k] - _esp[k]) < 0.006, f"Média de {k}: esperava {_esp[k]}, obtive {satisfacao_media[k]}."
+        hints:
+          - Agrupa - por_grupo.setdefault(l["situacao"], []).append(int(l["satisfacao"]))
+          - Depois, para cada grupo, calcula round(sum(valores) / len(valores), 2).
+        solution: |
+          import csv
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          por_grupo = {}
+          for l in linhas:
+              por_grupo.setdefault(l["situacao"], []).append(int(l["satisfacao"]))
+          satisfacao_media = {s: round(sum(v) / len(v), 2) for s, v in por_grupo.items()}
+          print(satisfacao_media)
+      - id: quiz-cruzamento
+        type: quiz
+        question: >
+          Quem vive em casa própria tem satisfação média mais alta. Qual a interpretação
+          mais prudente?
+        options:
+          - text: Ter casa própria causa maior satisfação.
+            feedback: Uma diferença entre grupos não estabelece causalidade — idade e rendimento, por exemplo, podem explicar ambas.
+          - text: Há uma associação, que pode refletir outras variáveis (idade, rendimento) e deve ser explorada com cautela, sobretudo com amostras pequenas.
+            correct: true
+            feedback: Sim. E com 60 casos (e grupos de 9 ou 10 pessoas), as diferenças podem ser frágeis.
+          - text: O resultado deve ser ignorado porque a satisfação é subjetiva.
+            feedback: A subjetividade não invalida a medida; exige interpretá-la como perceção.
+    reflection:
+      question: >
+        Que cruzamento entre variáveis gostarias de fazer num inquérito da tua área?
+        Que variáveis de controlo considerarias para não tirar conclusões apressadas?
+      prompts:
+        - Pensa em idade, classe social, território, género, escolaridade.
+
+  # -------------------------------------------------------------------------
+  - id: estatistica
+    title: Introdução à estatística
+    duration: 35
+    skills: [dados, metodo]
+    question: >
+      O rendimento "típico" dos inquiridos é melhor descrito pela média ou pela
+      mediana? E o que nos diz a dispersão?
+    intro: >
+      A estatística descritiva resume distribuições: medidas de tendência central
+      (média, mediana, moda) e de dispersão (desvio-padrão, amplitude, quartis).
+      Sem fórmulas assustadoras — o módulo `statistics` faz as contas.
+    learn:
+      - type: text
+        md: |
+          ## Tendência central
+
+          - **Média**: soma a dividir pelo número de casos. Sensível a valores extremos.
+          - **Mediana**: o valor do meio quando os dados estão ordenados. Robusta a extremos.
+          - **Moda**: o valor mais frequente. Útil para variáveis categoriais.
+
+          Em rendimentos, alguns valores muito altos "puxam" a média para cima — por
+          isso relatórios sobre rendimento usam frequentemente a mediana.
+
+      - type: code
+        runnable: true
+        code: |
+          import statistics as st
+          rendimentos = [700, 820, 900, 950, 1000, 1100, 1200, 6500]
+          print("Média:  ", round(st.mean(rendimentos)))
+          print("Mediana:", st.median(rendimentos))
+          print("Desvio-padrão:", round(st.stdev(rendimentos)))
+          print("Quartis:", st.quantiles(rendimentos, n=4))
+
+      - type: text
+        md: |
+          ## Dispersão
+
+          Duas regiões podem ter a mesma média e realidades muito diferentes.
+          O **desvio-padrão** mede o afastamento típico em relação à média;
+          os **quartis** dividem os casos ordenados em quatro partes iguais.
+
+      - type: callout
+        variant: method
+        title: Escalas ordinais
+        md: |
+          Para a satisfação (1 a 5), a **mediana** e a **distribuição** completa são
+          mais seguras do que a média. Se reportares médias, explica porquê e mostra
+          também as frequências.
+
+    experiment:
+      md: |
+        Compara média e mediana do rendimento por região no inquérito.
+        Em que regiões as duas medidas divergem mais? Porquê?
+      code: |
+        import csv, statistics as st
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+
+        por_regiao = {}
+        for l in linhas:
+            por_regiao.setdefault(l["regiao"], []).append(int(l["rendimento"]))
+
+        print(f"{'Região':<10}{'n':>4}{'Média':>8}{'Mediana':>9}{'DP':>7}")
+        for r, v in sorted(por_regiao.items()):
+            dp = st.stdev(v) if len(v) > 1 else 0
+            print(f"{r:<10}{len(v):>4}{st.mean(v):>8.0f}{st.median(v):>9.0f}{dp:>7.0f}")
+      suggestions:
+        - Acrescenta uma coluna com o rendimento mínimo e máximo (min(v), max(v)).
+        - Calcula as mesmas medidas para a idade.
+
+    apply:
+      - id: mediana-regiao
+        type: code
+        title: Mediana do rendimento por região
+        prompt: |
+          Cria o dicionário `mediana_regiao` com a mediana do rendimento para cada região.
+          Usa `statistics.median`.
+        starter: |
+          import csv, statistics as st
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          print(mediana_regiao)
+        tests: |
+          import statistics as _st
+          _g = {}
+          for l in linhas:
+              _g.setdefault(l["regiao"], []).append(int(l["rendimento"]))
+          _esp = {k: _st.median(v) for k, v in _g.items()}
+          assert set(mediana_regiao) == set(_esp), f"As chaves deviam ser as regiões: {sorted(_esp)}."
+          for k in _esp:
+              assert abs(mediana_regiao[k] - _esp[k]) < 0.01, f"Mediana de {k}: esperava {_esp[k]}, obtive {mediana_regiao[k]}."
+        hints:
+          - Agrupa os rendimentos por região num dicionário de listas (como na lição anterior).
+          - '{r: st.median(v) for r, v in por_regiao.items()}'
+        solution: |
+          import csv, statistics as st
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          por_regiao = {}
+          for l in linhas:
+              por_regiao.setdefault(l["regiao"], []).append(int(l["rendimento"]))
+          mediana_regiao = {r: st.median(v) for r, v in por_regiao.items()}
+          print(mediana_regiao)
+      - id: quiz-media-mediana
+        type: quiz
+        question: Numa freguesia, o rendimento médio é 2100 € e a mediana é 980 €. O que isto sugere?
+        options:
+          - text: Que a maioria das pessoas ganha cerca de 2100 €.
+            feedback: Se a mediana é 980 €, metade das pessoas ganha menos do que isso.
+          - text: Uma distribuição assimétrica, com alguns rendimentos muito altos a puxar a média para cima.
+            correct: true
+            feedback: Exato. A diferença entre média e mediana é, ela própria, um indicador de desigualdade.
+          - text: Um erro nos dados, porque média e mediana deviam ser iguais.
+            feedback: Só são iguais (ou próximas) em distribuições simétricas.
+    reflection:
+      question: >
+        Que medida de resumo usarias para descrever o fenómeno que estudas? Que
+        informação se perde ao resumir uma distribuição num único número?
+      prompts:
+        - Pensa em quem fica "invisível" quando se apresenta apenas a média.
+
+  # -------------------------------------------------------------------------
+  - id: analise-conteudo
+    title: Análise de conteúdo
+    duration: 45
+    skills: [texto, metodo]
+    question: >
+      Como mudou o vocabulário de discursos parlamentares entre 1976 e 2024?
+      Que palavras emergem — e quais desaparecem?
+    intro: >
+      A análise de conteúdo assistida por computador combina contagens (frequências,
+      palavras-chave) com a leitura em contexto. Vais aprender a tokenizar textos,
+      remover palavras vazias e construir concordâncias.
+    learn:
+      - type: text
+        md: |
+          ## Do texto às palavras (tokenização)
+
+          Tokenizar é dividir um texto em unidades — normalmente palavras.
+          O `.split()` é um começo, mas deixa a pontuação colada ("habitação,").
+          As **expressões regulares** (módulo `re`) permitem extrair só palavras:
+
+          ```python
+          import re
+          palavras = re.findall(r"\w+", texto.lower())
+          ```
+
+          ## Palavras vazias (stopwords)
+
+          Palavras como "a", "de", "que", "e" são as mais frequentes em qualquer texto
+          português — e dizem pouco sobre o conteúdo. Costumam ser removidas com uma
+          lista de *stopwords*.
+
+      - type: code
+        runnable: true
+        code: |
+          import csv, re
+          from collections import Counter
+
+          STOPWORDS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "é",
+                       "em", "no", "na", "nos", "nas", "um", "uma", "para", "por", "com",
+                       "que", "não", "se", "ao", "à", "são", "mas", "há", "pode", "sem"}
+
+          with open("dados/discursos_parlamentares.csv", encoding="utf-8") as f:
+              discursos = list(csv.DictReader(f))
+
+          todas = []
+          for d in discursos:
+              todas += [p for p in re.findall(r"\w+", d["excerto"].lower()) if p not in STOPWORDS]
+          print(Counter(todas).most_common(10))
+
+      - type: text
+        md: |
+          ## Palavras em contexto (concordância / KWIC)
+
+          Uma contagem diz *quantas vezes*; uma concordância (*keyword in context*)
+          mostra *como* uma palavra é usada:
+
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          with open("dados/discursos_parlamentares.csv", encoding="utf-8") as f:
+              discursos = list(csv.DictReader(f))
+
+          def kwic(palavra, textos, janela=30):
+              for d in textos:
+                  t = d["excerto"]
+                  i = t.lower().find(palavra)
+                  if i >= 0:
+                      esq = t[max(0, i - janela):i]
+                      dir_ = t[i + len(palavra):i + len(palavra) + janela]
+                      print(f"{d['ano']} {d['partido']}: ...{esq}[{t[i:i+len(palavra)]}]{dir_}...")
+
+          kwic("emprego", discursos)
+
+      - type: callout
+        variant: method
+        title: As stopwords são uma decisão teórica
+        md: |
+          Retirar "não" pode inverter o sentido de uma frase; retirar "nós" e "eles"
+          apaga marcadores de identidade política — fundamentais numa análise de
+          discurso. Revê sempre a lista de stopwords à luz da tua pergunta.
+
+      - type: callout
+        variant: ethics
+        title: Corpus pedagógico
+        md: |
+          Os discursos deste curso são **fictícios**, criados para fins pedagógicos,
+          e os partidos são designados genericamente (A e B).
+
+    experiment:
+      md: |
+        Compara o vocabulário por década. Que palavras aparecem só nos discursos
+        mais recentes?
+      code: |
+        import csv, re
+        from collections import Counter
+        STOP = {"a","o","as","os","de","da","do","das","dos","e","é","em","no","na",
+                "um","uma","para","por","com","que","não","se","ao","à","são","mas","há"}
+        with open("dados/discursos_parlamentares.csv", encoding="utf-8") as f:
+            discursos = list(csv.DictReader(f))
+
+        por_ano = {}
+        for d in discursos:
+            palavras = [p for p in re.findall(r"\w+", d["excerto"].lower()) if p not in STOP]
+            por_ano.setdefault(d["ano"], Counter()).update(palavras)
+
+        for ano, c in sorted(por_ano.items()):
+            print(ano, [p for p, n in c.most_common(5)])
+      suggestions:
+        - Usa a função kwic com "habitação" ou "democracia".
+        - Remove "não" da lista de stopwords. Muda alguma coisa?
+
+    apply:
+      - id: top-palavras
+        type: code
+        title: As palavras mais frequentes
+        prompt: |
+          Escreve a função `palavras_frequentes(texto, stopwords, n)` que devolve a lista
+          das `n` palavras mais frequentes (só as palavras, sem as contagens), ignorando
+          maiúsculas, pontuação e stopwords. Em caso de empate, mantém a ordem do `Counter.most_common`.
+        starter: |
+          import re
+          from collections import Counter
+
+          def palavras_frequentes(texto, stopwords, n):
+              pass
+
+          texto = "A habitação é um direito. A crise da habitação afeta os jovens; os jovens saem do centro."
+          print(palavras_frequentes(texto, {"a", "é", "um", "da", "os", "do"}, 2))
+        tests: |
+          _t = "A habitação é um direito. A crise da habitação afeta os jovens; os jovens saem do centro."
+          _r = palavras_frequentes(_t, {"a", "é", "um", "da", "os", "do"}, 2)
+          assert isinstance(_r, list), "A função deve devolver uma lista."
+          assert _r == ["habitação", "jovens"], f"Esperava ['habitação', 'jovens'], obtive {_r}."
+          _r2 = palavras_frequentes("Renda, renda, RENDA! Casa casa bairro.", set(), 3)
+          assert _r2 == ["renda", "casa", "bairro"], f"Para o segundo teste esperava ['renda', 'casa', 'bairro'], obtive {_r2}."
+        hints:
+          - re.findall(r"\w+", texto.lower()) devolve a lista de palavras sem pontuação.
+          - Filtra as stopwords com uma compreensão de lista.
+          - Counter(palavras).most_common(n) devolve pares (palavra, contagem); fica só com a palavra.
+        solution: |
+          import re
+          from collections import Counter
+
+          def palavras_frequentes(texto, stopwords, n):
+              palavras = [p for p in re.findall(r"\w+", texto.lower()) if p not in stopwords]
+              return [p for p, c in Counter(palavras).most_common(n)]
+      - id: emergencia-termo
+        type: code
+        title: Quando surge um tema?
+        prompt: |
+          Usando `discursos_parlamentares.csv`, cria a lista `anos_habitacao` com os anos
+          (como números inteiros, sem repetições, por ordem crescente) em que algum
+          excerto menciona a palavra **"habitação"**.
+        starter: |
+          import csv
+          with open("dados/discursos_parlamentares.csv", encoding="utf-8") as f:
+              discursos = list(csv.DictReader(f))
+
+          print(anos_habitacao)
+        tests: |
+          assert anos_habitacao == [2016, 2024], f"Esperava [2016, 2024], obtive {anos_habitacao}. Converteste os anos para int e removeste repetições?"
+        hints:
+          - Testa "habitação" in d["excerto"].lower() para cada discurso.
+          - Usa um set para evitar repetições e sorted() para ordenar.
+        solution: |
+          import csv
+          with open("dados/discursos_parlamentares.csv", encoding="utf-8") as f:
+              discursos = list(csv.DictReader(f))
+          anos_habitacao = sorted({int(d["ano"]) for d in discursos if "habitação" in d["excerto"].lower()})
+          print(anos_habitacao)
+      - id: quiz-frequencia
+        type: quiz
+        question: >
+          A palavra mais frequente num corpus de discursos é "desenvolvimento".
+          O que é metodologicamente mais adequado afirmar?
+        options:
+          - text: O desenvolvimento é o tema mais importante para os deputados.
+            feedback: Frequência não é sinónimo de importância — pode ser um termo ritual, polissémico ou usado com sentidos opostos.
+          - text: É o termo mais usado neste corpus; é preciso analisar os contextos de uso (concordâncias) para interpretar o seu sentido.
+            correct: true
+            feedback: Exato. A contagem é o ponto de partida para a leitura, não o seu fim.
+          - text: Os discursos são repetitivos.
+            feedback: Uma única palavra frequente não permite essa conclusão.
+    reflection:
+      question: >
+        Num corpus da tua área, que palavras incluirias ou retirarias da lista de stopwords?
+        Que "silêncios" (temas ausentes) seriam tão significativos quanto as palavras frequentes?
+      prompts:
+        - Os textos que não estão no corpus também contam uma história.
+
+  # -------------------------------------------------------------------------
+  - id: visualizacao
+    title: Visualização de dados
+    duration: 35
+    skills: [visualizacao, dados, metodo]
+    question: >
+      Como mostrar, de forma honesta e legível, a distribuição das situações
+      habitacionais e a satisfação de cada grupo?
+    intro: >
+      Uma visualização é um argumento visual. Vais aprender a produzir gráficos de
+      barras, linhas e tabelas — e a reconhecer as escolhas que tornam um gráfico
+      claro, ou enganador.
+    learn:
+      - type: text
+        md: |
+          ## O módulo `humancode`
+
+          Neste ambiente tens um pequeno módulo de visualização:
+
+          ```python
+          from humancode import grafico_barras, grafico_linhas, tabela
+          grafico_barras({"A": 10, "B": 4}, titulo="Título", unidade="pessoas")
+          grafico_linhas({1976: 2, 1986: 5, 1996: 3}, titulo="Evolução")
+          tabela(lista_de_dicionarios, colunas=["col1", "col2"])
+          ```
+
+          Quando avançares para o teu computador, o equivalente é o *matplotlib*,
+          o *seaborn* ou o *plotly* (Python), ou o *ggplot2* (R). Os princípios são os mesmos.
+
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          freq = Counter(l["situacao"] for l in linhas)
+          grafico_barras(freq, titulo="Situação habitacional dos inquiridos (n = 60)", unidade="inquiridos")
+
+      - type: text
+        md: |
+          ## Princípios de uma visualização honesta
+
+          1. **Eixos a partir de zero** em gráficos de barras — senão diferenças pequenas parecem enormes.
+          2. **Ordenar** as categorias (por valor) quando não têm ordem natural.
+          3. **Explicitar a base** (n) e a fonte no título ou na nota.
+          4. **Percentagens ou contagens?** Percentagens para comparar grupos de tamanhos diferentes.
+          5. **Menos é mais**: evita efeitos 3D, cores desnecessárias e gráficos circulares com muitas fatias.
+
+      - type: code
+        runnable: true
+        caption: Evolução de termos ao longo do tempo
+        code: |
+          import csv
+          from humancode import grafico_linhas
+          with open("dados/discursos_parlamentares.csv", encoding="utf-8") as f:
+              discursos = list(csv.DictReader(f))
+
+          termos = ["emprego", "habitação", "desenvolvimento"]
+          series = {t: {} for t in termos}
+          for d in discursos:
+              for t in termos:
+                  ano = int(d["ano"])
+                  series[t][ano] = series[t].get(ano, 0) + d["excerto"].lower().count(t)
+          grafico_linhas(series, titulo="Menções por ano (corpus fictício)")
+
+      - type: callout
+        variant: ethics
+        title: Visualizar pessoas
+        md: |
+          Por detrás de cada barra estão pessoas. Grupos muito pequenos num gráfico
+          podem permitir identificar indivíduos; categorias agregadas podem invisibilizar
+          minorias. A escolha do que mostrar é também uma escolha ética.
+
+    experiment:
+      md: |
+        Produz um gráfico de barras com a satisfação média por região — e depois
+        um com a distribuição de respostas (1 a 5). Qual comunica melhor?
+      code: |
+        import csv
+        from collections import Counter
+        from humancode import grafico_barras
+
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+
+        dist = Counter(int(l["satisfacao"]) for l in linhas)
+        rotulos = {1: "1 Muito insatisfeito", 2: "2", 3: "3", 4: "4", 5: "5 Muito satisfeito"}
+        grafico_barras({rotulos[k]: dist.get(k, 0) for k in range(1, 6)},
+                       titulo="Satisfação com a habitação (n = 60)", ordenar=False)
+      suggestions:
+        - Porque é que aqui usamos ordenar=False?
+        - Faz um gráfico da situação habitacional apenas para Lisboa.
+
+    apply:
+      - id: grafico-regioes
+        type: code
+        title: Inquiridos por região
+        prompt: |
+          Produz um gráfico de barras com o **número de inquiridos por região**, usando
+          `grafico_barras`. O título deve incluir o texto `"n = 60"`.
+        starter: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+        tests: |
+          import humancode as _hc
+          assert _hc._historico, "Não foi produzido nenhum gráfico. Chama grafico_barras(...)."
+          _g = _hc._historico[-1]
+          assert _g["kind"] == "bar", "Usa grafico_barras para este exercício."
+          from collections import Counter as _C
+          _esp = _C(l["regiao"] for l in linhas)
+          _obt = {k: v for k, v in _g["data"]}
+          assert _obt == {k: float(v) for k, v in _esp.items()}, f"Os dados do gráfico não correspondem à contagem por região."
+          assert "n = 60" in _g["title"], "O título deve incluir 'n = 60'."
+        hints:
+          - Conta as regiões com Counter(l["regiao"] for l in linhas).
+          - grafico_barras(contagem, titulo="Inquiridos por região (n = 60)")
+        solution: |
+          import csv
+          from collections import Counter
+          from humancode import grafico_barras
+          with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          grafico_barras(Counter(l["regiao"] for l in linhas), titulo="Inquiridos por região (n = 60)")
+      - id: quiz-eixo
+        type: quiz
+        question: >
+          Um gráfico de barras mostra a taxa de desemprego de duas regiões (8,1% e 8,9%)
+          com o eixo vertical a começar em 8%. Qual o problema?
+        options:
+          - text: Nenhum; o gráfico é mais legível assim.
+            feedback: A legibilidade ganha-se à custa de uma impressão visual enganadora.
+          - text: A diferença de 0,8 pontos parece enorme (a segunda barra fica quase 10 vezes maior).
+            correct: true
+            feedback: Em gráficos de barras, a altura codifica o valor — o eixo deve começar em zero.
+          - text: As barras deviam ser circulares.
+            feedback: Gráficos circulares são piores para comparar valores próximos.
+    reflection:
+      question: >
+        Pensa num gráfico que viste recentemente na imprensa ou num relatório.
+        Que escolhas (escala, categorias, título) moldavam a mensagem? Como o
+        redesenharias?
+      prompts:
+        - O que o gráfico mostrava? O que deixava de fora?

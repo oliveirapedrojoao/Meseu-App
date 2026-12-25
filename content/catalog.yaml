@@ -1,0 +1,140 @@
+# Catálogo de percursos. Os percursos com "course" apontam para um curso em content/courses.
+# Os restantes aparecem na biblioteca como "em preparação", com o programa previsto.
+paths:
+  - id: pensamento-computacional
+    number: 1
+    title: Pensamento Computacional
+    course: pensamento-computacional
+    summary: Pensar como um programador sem deixar de pensar como cientista social.
+    modules:
+      - O que é programar?
+      - Pensar como programador sem deixar de pensar como cientista social
+      - Algoritmos e instruções
+      - Variáveis e tipos de dados
+      - Condições e ciclos
+      - Funções
+      - Estruturas de dados
+      - Resolução de problemas
+
+  - id: python-csh
+    number: 2
+    title: Python para Ciências Sociais e Humanidades
+    course: python-csh
+    summary: Trabalhar com textos, inquéritos e ficheiros de dados para responder a perguntas de investigação.
+    modules:
+      - Introdução ao Python
+      - Trabalhar com textos
+      - Organizar e limpar dados
+      - Trabalhar com ficheiros CSV
+      - Analisar inquéritos
+      - Introdução à estatística
+      - Análise de conteúdo
+      - Visualização de dados
+      - Processamento de linguagem natural (em preparação)
+      - Web scraping responsável (em preparação)
+
+  - id: r-investigacao-social
+    number: 3
+    title: R para Investigação Social
+    summary: Estatística, análise de inquéritos e relatórios reproduzíveis com R e o tidyverse.
+    language: R
+    modules:
+      - Introdução ao R e RStudio
+      - Importação e organização de dados
+      - Estatística descritiva
+      - Análise de inquéritos
+      - Visualização com ggplot2
+      - Análise exploratória
+      - Regressão e inferência estatística
+      - Produção de relatórios reproduzíveis
+
+  - id: sql-bases-dados
+    number: 4
+    title: SQL e Bases de Dados
+    course: sql-arquivos
+    summary: Organizar, interrogar e cruzar arquivos, coleções e registos históricos.
+    modules:
+      - Do arquivo à base de dados
+      - Filtrar e ordenar registos
+      - Contar e agrupar
+      - Cruzar tabelas com JOIN
+      - Da base de dados à rede de correspondência
+      - Modelação de dados e normas de metadados (em preparação)
+
+  - id: humanidades-digitais
+    number: 5
+    title: Humanidades Digitais
+    summary: Text mining, redes, cartografia e narrativas digitais — o percurso que junta Python, SQL, TEI e JavaScript.
+    language: Python · SQL · TEI · JavaScript
+    modules:
+      - Introdução às Humanidades Digitais
+      - Corpora e análise computacional de textos
+      - Text mining e linguística de corpus
+      - Análise de redes sociais
+      - Digitalização e organização de arquivos (ver percurso 4)
+      - Edição digital de texto (ver percurso 7)
+      - Cartografia e sistemas de informação geográfica
+      - Narrativas digitais e storytelling (ver percurso 8)
+
+  - id: ia-metodos-computacionais
+    number: 6
+    title: Inteligência Artificial e Métodos Computacionais
+    summary: Usar IA como instrumento de investigação — com validação, transparência e sentido crítico.
+    language: Python
+    modules:
+      - Como funcionam os modelos de IA?
+      - Utilizar IA como assistente de programação
+      - Automatização de tarefas de investigação
+      - Classificação e análise de textos
+      - Modelos de linguagem
+      - Limitações, enviesamentos e ética algorítmica
+      - Reprodutibilidade e transparência científica
+
+  - id: edicao-digital
+    number: 7
+    title: Edição Digital e Codificação de Texto
+    course: edicao-digital-tei
+    summary: Transcrever, codificar e interrogar fontes textuais com XML, TEI e XPath — da carta manuscrita ao corpus digital.
+    modules:
+      - Marcar um texto com XML
+      - A estrutura de um documento TEI
+      - Codificar abreviaturas, rasuras e intervenções
+      - Interrogar documentos com XPath
+      - Do documento ao corpus
+      - Transformação e publicação com XSLT (em preparação)
+
+  - id: interfaces-web
+    number: 8
+    title: Interfaces Web e Visualização
+    course: javascript-interfaces
+    summary: JavaScript, JSON e HTML para criar páginas, fichas de coleção e visualizações que comunicam investigação.
+    modules:
+      - Primeiros passos em JavaScript
+      - Arrays e objetos — os registos de uma coleção
+      - Funções, filter, map e reduce
+      - Do dado à página — gerar HTML
+      - Visualizar uma coleção
+      - Mapas e cronologias interativos (em preparação)
+
+  - id: patrimonio-digital
+    number: 9
+    title: Património Cultural e Tecnologias Digitais
+    summary: Digitalização, modelos 3D, ambientes virtuais e gestão de projetos de património — com base nas unidades optativas do mestrado da UMinho.
+    language: Python · JavaScript
+    modules:
+      - Património e tecnologias digitais
+      - Criação de conteúdos em ambientes virtuais
+      - Localização e produção digital multilingue
+      - Terminologia e lexicografia computacional
+      - Gestão de projetos em Humanidades Digitais
+      - Direitos de propriedade intelectual e licenças abertas
+
+research_questions:
+  - Como analisar 500 respostas abertas a um inquérito?
+  - Como identificar os temas mais frequentes em entrevistas?
+  - Como estudar a evolução de palavras num conjunto de jornais históricos?
+  - Como visualizar desigualdades sociais numa cidade?
+  - Como identificar relações entre organizações numa rede?
+  - Como organizar e pesquisar um arquivo histórico?
+  - Como analisar discursos políticos ao longo do tempo?
+  - Como transformar dados de um inquérito numa visualização interativa?

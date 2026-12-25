@@ -1,0 +1,273 @@
+# Desafios curtos. O desafio diário roda por dia do ano; o semanal por semana.
+daily:
+  - id: d-iniciais
+    title: Anonimizar com iniciais
+    context: Ética de investigação
+    prompt: |
+      Escreve a função `iniciais(nome)` que transforma um nome completo nas suas
+      iniciais com pontos: `"Maria do Carmo Silva"` → `"M.C.S."`. Ignora as
+      partículas "de", "da", "do", "das", "dos" e "e".
+    starter: |
+      def iniciais(nome):
+          pass
+
+      print(iniciais("Maria do Carmo Silva"))
+    tests: |
+      assert iniciais("Maria do Carmo Silva") == "M.C.S.", f"Esperava 'M.C.S.', obtive {iniciais('Maria do Carmo Silva')!r}."
+      assert iniciais("João Pedro dos Santos e Costa") == "J.P.S.C.", "Para 'João Pedro dos Santos e Costa' esperava 'J.P.S.C.'."
+      assert iniciais("ana") == "A.", "As iniciais devem estar em maiúsculas."
+    hints:
+      - nome.split() dá a lista de palavras.
+      - p[0].upper() + "." dá a inicial de uma palavra.
+    solution: |
+      def iniciais(nome):
+          particulas = {"de", "da", "do", "das", "dos", "e"}
+          return "".join(p[0].upper() + "." for p in nome.split() if p.lower() not in particulas)
+
+  - id: d-seculo
+    title: Em que século?
+    context: História
+    prompt: |
+      Escreve `seculo(ano)` que devolve o século de um ano como número inteiro.
+      Atenção: o ano 1900 pertence ao século XIX (19) e 1901 ao século XX (20).
+    starter: |
+      def seculo(ano):
+          pass
+
+      print(seculo(1755), seculo(1900), seculo(1901), seculo(2024))
+    tests: |
+      for _a, _s in [(1755, 18), (1900, 19), (1901, 20), (2000, 20), (2024, 21), (1, 1), (100, 1), (101, 2)]:
+          assert seculo(_a) == _s, f"seculo({_a}) deveria ser {_s}, obtive {seculo(_a)}."
+    hints:
+      - Pensa na divisão inteira (//) e no caso especial dos anos terminados em 00.
+      - (ano - 1) // 100 + 1 resolve todos os casos.
+    solution: |
+      def seculo(ano):
+          return (ano - 1) // 100 + 1
+
+  - id: d-taxa-variacao
+    title: Taxa de variação
+    context: Demografia
+    prompt: |
+      Uma freguesia tinha 12 400 habitantes em 2011 e 10 850 em 2021.
+      Calcula a taxa de variação em percentagem (arredondada a 1 casa decimal)
+      e guarda-a em `taxa`.
+    starter: |
+      pop_2011 = 12400
+      pop_2021 = 10850
+
+      print(taxa)
+    tests: |
+      assert abs(taxa - (-12.5)) < 0.05, f"A taxa deveria ser -12.5, obtive {taxa}."
+    hints:
+      - Taxa de variação = (valor final - valor inicial) / valor inicial * 100.
+    solution: |
+      pop_2011 = 12400
+      pop_2021 = 10850
+      taxa = round((pop_2021 - pop_2011) / pop_2011 * 100, 1)
+      print(taxa)
+
+  - id: d-palavra-longa
+    title: A palavra mais longa
+    context: Estudos literários
+    prompt: |
+      Escreve `mais_longa(texto)` que devolve a palavra mais longa de um texto
+      (sem pontuação). Em caso de empate, devolve a primeira.
+    starter: |
+      import re
+      def mais_longa(texto):
+          pass
+
+      print(mais_longa("No meio do caminho tinha uma pedra, inesquecivelmente."))
+    tests: |
+      assert mais_longa("No meio do caminho tinha uma pedra, inesquecivelmente.") == "inesquecivelmente", "Esperava 'inesquecivelmente'."
+      assert mais_longa("casa lar sala") == "casa", "Em caso de empate, devolve a primeira palavra mais longa."
+    hints:
+      - re.findall(r"\w+", texto) extrai as palavras.
+      - max(palavras, key=len) devolve a primeira mais longa.
+    solution: |
+      import re
+      def mais_longa(texto):
+          return max(re.findall(r"\w+", texto), key=len)
+
+  - id: d-escala-likert
+    title: Recodificar uma escala
+    context: Inquéritos
+    prompt: |
+      Converte as respostas textuais de uma escala em números, guardando-as em
+      `numeros`: "Discordo totalmente" = 1, "Discordo" = 2, "Nem concordo nem discordo" = 3,
+      "Concordo" = 4, "Concordo totalmente" = 5. Respostas fora da escala passam a `None`.
+    starter: |
+      respostas = ["Concordo", "Discordo totalmente", "Não sei", "Concordo totalmente", "Discordo"]
+
+      print(numeros)
+    tests: |
+      assert numeros == [4, 1, None, 5, 2], f"Esperava [4, 1, None, 5, 2], obtive {numeros}."
+    hints:
+      - Cria um dicionário com a correspondência texto → número.
+      - escala.get(r) devolve None se r não estiver no dicionário.
+    solution: |
+      respostas = ["Concordo", "Discordo totalmente", "Não sei", "Concordo totalmente", "Discordo"]
+      escala = {"Discordo totalmente": 1, "Discordo": 2, "Nem concordo nem discordo": 3,
+                "Concordo": 4, "Concordo totalmente": 5}
+      numeros = [escala.get(r) for r in respostas]
+      print(numeros)
+
+  - id: d-datas
+    title: Datas de um arquivo
+    context: Arquivística
+    prompt: |
+      As datas de um catálogo estão no formato `"dia/mês/ano"`. Escreve `ano_de(data)`
+      que devolve o ano como número inteiro.
+    starter: |
+      def ano_de(data):
+          pass
+
+      print(ano_de("12/03/1887"))
+    tests: |
+      assert ano_de("12/03/1887") == 1887, "ano_de('12/03/1887') deveria devolver 1887."
+      assert ano_de("1/1/1910") == 1910, "ano_de('1/1/1910') deveria devolver 1910."
+    hints:
+      - data.split("/") divide a data em partes.
+      - O ano é a última parte; converte com int().
+    solution: |
+      def ano_de(data):
+          return int(data.split("/")[-1])
+
+  - id: d-proporcao
+    title: Índice de feminização
+    context: Estudos de género
+    prompt: |
+      Numa universidade há 1840 docentes, 712 dos quais mulheres. Calcula o
+      número de mulheres por cada 100 homens (arredondado às unidades) e guarda em `indice`.
+    starter: |
+      docentes = 1840
+      mulheres = 712
+
+      print(indice)
+    tests: |
+      assert indice == 63, f"O índice deveria ser 63, obtive {indice}."
+    hints:
+      - Primeiro calcula o número de homens.
+      - Índice = mulheres / homens * 100.
+    solution: |
+      docentes = 1840
+      mulheres = 712
+      homens = docentes - mulheres
+      indice = round(mulheres / homens * 100)
+      print(indice)
+
+weekly:
+  - id: s-concordancia
+    title: Uma concordância completa
+    context: Análise de discurso
+    prompt: |
+      Escreve a função `concordancia(texto, palavra, janela)` que devolve uma **lista**
+      de excertos no formato `"...esquerda [palavra] direita..."` para **todas** as
+      ocorrências da palavra (ignorando maiúsculas), com `janela` caracteres de cada lado.
+    starter: |
+      def concordancia(texto, palavra, janela=20):
+          resultados = []
+
+          return resultados
+
+      t = "A casa é cara. Sem casa não há futuro. Uma CASA é um direito."
+      for linha in concordancia(t, "casa", 10):
+          print(linha)
+    tests: |
+      _t = "A casa é cara. Sem casa não há futuro. Uma CASA é um direito."
+      _r = concordancia(_t, "casa", 10)
+      assert isinstance(_r, list) and len(_r) == 3, f"Deviam ser encontradas 3 ocorrências; obtive {len(_r) if isinstance(_r, list) else _r}."
+      assert _r[0] == "...A [casa] é cara. S...", f"Primeiro excerto inesperado: {_r[0]!r}"
+      assert "[CASA]" in _r[2], "Mantém a forma original da palavra dentro dos parênteses retos."
+    hints:
+      - Usa texto.lower().find(palavra, inicio) num ciclo while, atualizando inicio.
+      - O excerto esquerdo é texto[max(0, i - janela):i].
+    solution: |
+      def concordancia(texto, palavra, janela=20):
+          resultados = []
+          baixo = texto.lower()
+          i = baixo.find(palavra)
+          while i >= 0:
+              esq = texto[max(0, i - janela):i]
+              dir_ = texto[i + len(palavra):i + len(palavra) + janela]
+              resultados.append(f"...{esq}[{texto[i:i + len(palavra)]}]{dir_}...")
+              i = baixo.find(palavra, i + 1)
+          return resultados
+
+  - id: s-coocorrencia
+    title: Temas que andam juntos
+    context: Análise qualitativa
+    prompt: |
+      Dado um dicionário `codificacao` (resposta → lista de temas), cria o dicionário
+      `pares` que conta quantas vezes cada **par de temas** aparece na mesma resposta.
+      Usa tuplos ordenados alfabeticamente como chave, por exemplo `("Custo", "Mobilidade")`.
+    starter: |
+      codificacao = {
+          "r1": ["Custo", "Mobilidade"],
+          "r2": ["Custo", "Comunidade"],
+          "r3": ["Mobilidade", "Custo", "Comunidade"],
+          "r4": ["Comunidade"],
+      }
+      pares = {}
+
+      print(pares)
+    tests: |
+      _esp = {("Custo", "Mobilidade"): 2, ("Comunidade", "Custo"): 2, ("Comunidade", "Mobilidade"): 1}
+      assert pares == _esp, f"Esperava {_esp}, obtive {pares}."
+    hints:
+      - Para cada lista de temas, ordena-a com sorted().
+      - Percorre todos os pares (i < j) com dois ciclos, ou usa itertools.combinations(temas, 2).
+    solution: |
+      from itertools import combinations
+      codificacao = {
+          "r1": ["Custo", "Mobilidade"],
+          "r2": ["Custo", "Comunidade"],
+          "r3": ["Mobilidade", "Custo", "Comunidade"],
+          "r4": ["Comunidade"],
+      }
+      pares = {}
+      for temas in codificacao.values():
+          for par in combinations(sorted(temas), 2):
+              pares[par] = pares.get(par, 0) + 1
+      print(pares)
+
+  - id: s-crosstab
+    title: Uma tabela cruzada com percentagens
+    context: Inquéritos
+    prompt: |
+      Com o inquérito de habitação, cria o dicionário `tab` em que `tab[regiao][situacao]`
+      é a percentagem (1 casa decimal) de inquiridos daquela região naquela situação.
+      As percentagens de cada região devem somar (aproximadamente) 100.
+    starter: |
+      import csv
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      tab = {}
+
+      print(tab["Lisboa"])
+    tests: |
+      _c = {}
+      for l in linhas:
+          _c.setdefault(l["regiao"], {}).setdefault(l["situacao"], 0)
+          _c[l["regiao"]][l["situacao"]] += 1
+      for _r, _d in _c.items():
+          _n = sum(_d.values())
+          for _s, _v in _d.items():
+              assert abs(tab[_r][_s] - round(_v / _n * 100, 1)) < 0.051, f"tab[{_r!r}][{_s!r}] incorreto."
+    hints:
+      - Primeiro conta (região, situação) num dicionário de dicionários.
+      - Depois divide cada contagem pelo total da região.
+    solution: |
+      import csv
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      cont = {}
+      for l in linhas:
+          d = cont.setdefault(l["regiao"], {})
+          d[l["situacao"]] = d.get(l["situacao"], 0) + 1
+      tab = {}
+      for r, d in cont.items():
+          n = sum(d.values())
+          tab[r] = {s: round(v / n * 100, 1) for s, v in d.items()}
+      print(tab["Lisboa"])

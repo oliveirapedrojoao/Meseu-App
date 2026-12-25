@@ -1,0 +1,61 @@
+id,idade,genero,regiao,situacao,rendimento,satisfacao,resposta
+1,29,Masculino,Lisboa,Arrendamento,1120,2,A renda leva mais de metade do meu salário. Penso todos os meses em sair da cidade.
+2,45,Feminino,Lisboa,Quarto partilhado,840,1,"Partilho casa com três pessoas que não conheço. Não é o que imaginava aos 30 anos, mas a renda de um T1 é impossível."
+3,35,Masculino,Porto,Arrendamento,800,2,O senhorio não renovou o contrato porque vai pôr o apartamento em alojamento local. Tive dois meses para encontrar outra casa.
+4,21,Masculino,Lisboa,Casa dos pais,700,3,"Continuo a viver com os meus pais. Tenho trabalho, mas o contrato é a prazo e nenhum senhorio aceita."
+5,71,Feminino,Centro,Casa própria,2190,4,Comprei casa há quinze anos e sinto-me privilegiado. O problema é a humidade e o frio no inverno.
+6,37,Feminino,Algarve,Arrendamento,1280,2,No verão os preços triplicam por causa do turismo. Já mudei de casa três vezes em dois anos.
+7,33,Feminino,Alentejo,Casa própria,1720,4,"A casa é boa e barata, mas não há transportes públicos e dependo do carro para tudo."
+8,32,Masculino,Porto,Quarto partilhado,960,2,Sou estudante e pago 450 euros por um quarto sem janela. A bolsa não chega.
+9,36,Masculino,Lisboa,Arrendamento,860,2,"Moro longe do trabalho, perco quase duas horas por dia em transportes. Foi a única forma de pagar a renda."
+10,31,Feminino,Norte,Casa própria,1170,4,"Vivo numa aldeia, a casa é da família. Gostava de mais vizinhos jovens, a comunidade está a envelhecer."
+11,37,Feminino,Lisboa,Arrendamento,1310,2,O bairro mudou muito com o turismo. Os vizinhos antigos saíram e as lojas de bairro fecharam.
+12,36,Masculino,Centro,Arrendamento,1450,2,"A renda é razoável, mas a casa tem bolor e o senhorio nunca faz obras."
+13,48,Masculino,Porto,Casa dos pais,890,2,Saí de casa dos meus pais e tive de voltar quando perdi o emprego. Sinto que a minha vida está em pausa.
+14,24,Masculino,Algarve,Quarto partilhado,650,2,Trabalho na restauração e só consigo pagar um quarto. Muitos colegas vivem em autocaravanas.
+15,50,Feminino,Lisboa,Casa própria,1930,3,Tenho crédito à habitação e a subida dos juros aumentou a prestação em 300 euros. Estou preocupada.
+16,21,Feminino,Alentejo,Arrendamento,1220,2,Há poucas casas para arrendar e as que existem estão degradadas. Os jovens acabam por ir embora.
+17,29,Não binário,Porto,Arrendamento,900,2,"Gosto do meu bairro e dos vizinhos, mas a renda subiu 20% e não sei se consigo ficar."
+18,20,Feminino,Lisboa,Arrendamento,1440,2,Candidatei-me ao programa de renda acessível três vezes e nunca fui selecionado.
+19,47,Feminino,Centro,Casa dos pais,870,2,Trabalho a recibos verdes e os bancos não me dão crédito. Viver com os pais é a única opção.
+20,34,Masculino,Norte,Arrendamento,830,1,A casa é fria e a fatura da eletricidade no inverno é enorme. Passamos frio dentro de casa.
+21,27,Masculino,Lisboa,Quarto partilhado,1070,1,"Vim de outro país para estudar. Encontrar quarto foi uma experiência de discriminação, muitos senhorios não aceitam estrangeiros."
+22,65,Feminino,Algarve,Casa própria,1830,4,Herdei a casa dos meus avós. Recebo propostas de compra de estrangeiros quase todos os meses.
+23,45,Masculino,Porto,Arrendamento,1020,3,"Vivo bem, a casa é pequena mas está perto de tudo. Pago uma renda antiga que me protege."
+24,40,Feminino,Lisboa,Arrendamento,790,2,Tenho dois filhos e vivemos num T1. Não há dinheiro para uma casa maior.
+25,29,Feminino,Centro,Casa própria,1640,5,A casa é confortável e o bairro é tranquilo. Estou satisfeito com a minha situação.
+26,28,Masculino,Alentejo,Casa dos pais,1160,2,"Voltei para a terra durante a pandemia e fiquei. Trabalho remotamente, mas a internet é fraca."
+27,48,Masculino,Lisboa,Arrendamento,840,2,O contrato é de apenas um ano. Vivo com a ansiedade de não saber se fico ou se tenho de sair.
+28,36,Feminino,Porto,Quarto partilhado,1200,3,"Partilhar casa tem coisas boas, fiz amigos. Mas não tenho privacidade nenhuma."
+29,46,Feminino,Norte,Arrendamento,1390,3,"Pago pouco de renda, mas o salário também é baixo. O problema não é só a casa, é o trabalho precário."
+30,62,Masculino,Lisboa,Casa própria,2200,4,"Comprei casa nos subúrbios. O comboio é bom, mas sinto falta da vida de bairro que tinha na cidade."
+31,24,Masculino,Algarve,Arrendamento,970,2,Arrendamento de inverno: de outubro a maio. No verão tenho de sair para a casa voltar ao alojamento local.
+32,34,Masculino,Centro,Arrendamento,1000,2,"Estou numa casa municipal. A renda é justa e isso mudou a minha vida, finalmente tenho estabilidade."
+33,32,Feminino,Lisboa,Casa dos pais,1070,2,Tenho 34 anos e um mestrado. Ganho o salário mínimo e vivo no meu quarto de adolescente.
+34,23,Não binário,Porto,Arrendamento,1380,2,O prédio foi vendido a um fundo de investimento. Estamos todos à espera de saber se nos despejam.
+35,58,Feminino,Alentejo,Casa própria,1600,4,A casa precisa de obras e não há trabalhadores disponíveis na zona. Está tudo a ir para o litoral.
+36,46,Masculino,Lisboa,Quarto partilhado,870,1,"Trabalho por turnos num hospital. O quarto é caro e longe, chego a casa exausta."
+37,34,Masculino,Norte,Casa dos pais,670,2,"Vivo com os meus pais e cuido deles. Não é só uma questão de dinheiro, também é de cuidados."
+38,25,Masculino,Centro,Arrendamento,910,3,Mudei-me de Lisboa para Coimbra por causa das rendas. A qualidade de vida melhorou muito.
+39,20,Feminino,Lisboa,Arrendamento,770,2,A minha senhoria é uma senhora idosa que precisa da renda para complementar a reforma. Também a compreendo.
+40,22,Feminino,Algarve,Quarto partilhado,1010,1,Os trabalhadores sazonais são os que mais sofrem. Há quem durma no carro durante a época alta.
+41,32,Masculino,Porto,Casa própria,1230,4,Comprei com o meu companheiro depois de dez anos a poupar. O empréstimo é para quarenta anos.
+42,30,Feminino,Lisboa,Arrendamento,1190,2,"A casa não tem isolamento, no verão é um forno e no inverno é um frigorífico."
+43,34,Masculino,Alentejo,Arrendamento,1190,3,Arrendo uma casa grande por pouco dinheiro. Para quem trabalha à distância o interior é uma boa opção.
+44,23,Feminino,Centro,Quarto partilhado,1100,2,Sou investigador com bolsa e não tenho direito a crédito. Partilhar casa é a norma entre colegas.
+45,49,Masculino,Lisboa,Casa própria,1670,3,Vivo no mesmo bairro há quarenta anos. Hoje quase não conheço ninguém no meu prédio.
+46,35,Feminino,Norte,Arrendamento,900,2,O senhorio recusou-se a arrendar quando soube que tenho um filho pequeno.
+47,19,Feminino,Porto,Arrendamento,1630,2,"Encontrei casa através de amigos. Sem essa rede seria impossível, os anúncios desaparecem em horas."
+48,41,Feminino,Lisboa,Quarto partilhado,950,2,Já vi quartos anunciados em varandas fechadas. O mercado perdeu qualquer limite.
+49,30,Masculino,Algarve,Casa dos pais,1010,3,Os meus pais vivem do alojamento local e eu ajudo no negócio. Percebo os dois lados da questão.
+50,40,Masculino,Centro,Casa própria,1790,5,A minha casa é antiga mas bem conservada. Tenho bons vizinhos e uma horta. Sinto-me em casa.
+51,43,Não binário,Lisboa,Arrendamento,1520,3,Recebi uma carta de oposição à renovação. Vivi aqui doze anos e agora não encontro nada no bairro.
+52,45,Masculino,Alentejo,Casa dos pais,1160,2,"Quero sair de casa, mas na vila não há casas para arrendar, só para vender."
+53,35,Masculino,Porto,Quarto partilhado,840,1,"Pago o quarto em dinheiro, sem contrato. Não posso pedir apoio à renda porque o contrato não existe."
+54,20,Feminino,Norte,Casa própria,1620,3,"Construímos a casa com as nossas mãos, aos fins de semana, durante anos. É o projeto de uma vida."
+55,38,Feminino,Lisboa,Arrendamento,1160,3,"O apoio extraordinário à renda ajudou, mas é temporário e não resolve a falta de casas."
+56,30,Feminino,Centro,Arrendamento,840,2,A casa é razoável e o preço é justo. O problema é que o contrato não me permite ter animais.
+57,34,Masculino,Algarve,Arrendamento,1070,2,"Trabalho em turismo e vivo do turismo, mas é o turismo que me empurra para fora da minha terra."
+58,47,Feminino,Lisboa,Casa dos pais,980,3,"Somos três gerações na mesma casa. Há conflitos, mas também entreajuda."
+59,44,Feminino,Porto,Arrendamento,1500,2,Mudei para a periferia e o transporte é mau à noite. Deixei de sair com amigos.
+60,43,Masculino,Alentejo,Casa própria,1620,4,Comprei uma casa para recuperar. Os preços aqui ainda permitem sonhar com casa própria.

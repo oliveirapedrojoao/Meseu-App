@@ -1,0 +1,366 @@
+id: inquerito-habitacao
+order: 1
+status: available
+title: Analisar respostas abertas a um inquérito
+subtitle: O que dizem 60 pessoas sobre a sua situação habitacional?
+area: Sociologia · Estudos Urbanos
+duration: 2–3 horas
+level: Introdutório
+problem: >
+  Um inquérito sobre habitação incluiu uma pergunta aberta: "Descreva, por palavras
+  suas, a sua situação habitacional atual." As 60 respostas são ricas mas
+  heterogéneas. Como identificar os temas dominantes, compará-los entre grupos
+  (por situação habitacional) e fazê-lo de forma transparente, sem perder a
+  voz dos inquiridos?
+data:
+  - file: dados/inquerito_habitacao.csv
+    description: 60 inquiridos — id, idade, género, região, situação, rendimento, satisfação (1–5) e resposta aberta. Dados fictícios.
+skills:
+  - Ler ficheiros CSV
+  - Normalizar e tokenizar texto
+  - Contar frequências
+  - Construir e aplicar um livro de códigos
+  - Cruzar temas com variáveis
+  - Visualizar resultados
+  - Validar qualitativamente
+prerequisites: [pensamento-computacional]
+expected_result: >
+  Uma tabela e um gráfico com a prevalência de cada tema, um cruzamento dos temas
+  com a situação habitacional, excertos ilustrativos por tema e uma reflexão
+  crítica sobre os limites da codificação automática.
+
+steps:
+  - id: conhecer
+    title: 1. Conhecer os dados
+    instructions: |
+      Antes de qualquer contagem, **lê**. Carrega o ficheiro, confirma o número de
+      respostas e mostra algumas respostas completas. Toma notas mentais: que temas
+      te parecem recorrentes?
+
+      **Tarefa:** guarda as respostas abertas numa lista chamada `respostas` e mostra
+      as primeiras cinco.
+    starter: |
+      import csv
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+
+      print("Inquiridos:", len(linhas))
+      # Cria a lista respostas com o texto da coluna "resposta"
+      respostas = []
+
+      for r in respostas[:5]:
+          print("-", r)
+    tests: |
+      assert isinstance(respostas, list) and len(respostas) == 60, f"respostas deve ser uma lista com 60 textos; tem {len(respostas) if isinstance(respostas, list) else '?'}."
+      assert all(isinstance(r, str) for r in respostas), "Cada elemento de respostas deve ser um texto."
+      assert respostas[0].startswith("A renda leva"), "A lista deve seguir a ordem do ficheiro."
+    hints:
+      - 'Usa uma compreensão de lista: [l["resposta"] for l in linhas]'
+    expected: Uma lista com 60 respostas e as primeiras 5 impressas.
+    solution: |
+      import csv
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      print("Inquiridos:", len(linhas))
+      respostas = [l["resposta"] for l in linhas]
+      for r in respostas[:5]:
+          print("-", r)
+
+  - id: preparar
+    title: 2. Preparar o texto
+    instructions: |
+      Para contar palavras, precisamos de um procedimento de normalização explícito.
+      Escreve a função `tokenizar(texto)` que:
+
+      1. converte para minúsculas;
+      2. extrai apenas palavras (sem pontuação) com `re.findall(r"\w+", ...)`;
+      3. remove as palavras da lista `STOPWORDS`;
+      4. remove palavras com menos de 3 letras.
+
+      Repara que a lista de stopwords é tua: podes (e deves) ajustá-la.
+    starter: |
+      import csv, re
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      respostas = [l["resposta"] for l in linhas]
+
+      STOPWORDS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "é", "em",
+                   "no", "na", "nos", "nas", "um", "uma", "para", "por", "com", "que", "não",
+                   "se", "ao", "à", "mas", "meu", "minha", "meus", "minhas", "me", "eu",
+                   "mais", "muito", "há", "são", "foi", "tem", "tenho", "também", "quando"}
+
+      def tokenizar(texto):
+          pass
+
+      print(tokenizar(respostas[0]))
+    tests: |
+      _t = tokenizar("A renda é CARA, muito cara! Eu pago e não consigo.")
+      assert isinstance(_t, list), "tokenizar deve devolver uma lista."
+      assert _t == ["renda", "cara", "cara", "pago", "consigo"], f"Para o texto de teste esperava ['renda', 'cara', 'cara', 'pago', 'consigo'], obtive {_t}."
+    hints:
+      - palavras = re.findall(r"\w+", texto.lower())
+      - 'Filtra: [p for p in palavras if p not in STOPWORDS and len(p) >= 3]'
+    expected: Uma função que transforma uma resposta numa lista de palavras significativas.
+    solution: |
+      import csv, re
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      respostas = [l["resposta"] for l in linhas]
+      STOPWORDS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "é", "em",
+                   "no", "na", "nos", "nas", "um", "uma", "para", "por", "com", "que", "não",
+                   "se", "ao", "à", "mas", "meu", "minha", "meus", "minhas", "me", "eu",
+                   "mais", "muito", "há", "são", "foi", "tem", "tenho", "também", "quando"}
+
+      def tokenizar(texto):
+          palavras = re.findall(r"\w+", texto.lower())
+          return [p for p in palavras if p not in STOPWORDS and len(p) >= 3]
+
+      print(tokenizar(respostas[0]))
+
+  - id: frequencias
+    title: 3. Explorar frequências
+    instructions: |
+      Conta as palavras de todas as respostas e mostra as 15 mais frequentes num
+      gráfico de barras. Guarda o `Counter` na variável `freq`.
+
+      Olha para o resultado com olhos de investigador: que palavras são substantivas?
+      Quais são ruído que deverias acrescentar às stopwords?
+    starter: |
+      import csv, re
+      from collections import Counter
+      from humancode import grafico_barras
+
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      respostas = [l["resposta"] for l in linhas]
+      STOPWORDS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "é", "em",
+                   "no", "na", "nos", "nas", "um", "uma", "para", "por", "com", "que", "não",
+                   "se", "ao", "à", "mas", "meu", "minha", "meus", "minhas", "me", "eu",
+                   "mais", "muito", "há", "são", "foi", "tem", "tenho", "também", "quando"}
+
+      def tokenizar(texto):
+          return [p for p in re.findall(r"\w+", texto.lower()) if p not in STOPWORDS and len(p) >= 3]
+
+      freq = Counter()
+      # percorre as respostas e atualiza freq
+
+      print(freq.most_common(15))
+    tests: |
+      from collections import Counter as _C
+      assert isinstance(freq, _C) and sum(freq.values()) > 300, "freq deve ser um Counter com as palavras de todas as respostas. Usa freq.update(tokenizar(r))."
+      import humancode as _hc
+      assert _hc._historico and _hc._historico[-1]["kind"] == "bar", "Mostra as palavras mais frequentes com grafico_barras(...)."
+      assert len(_hc._historico[-1]["data"]) == 15, "O gráfico deve mostrar exatamente 15 palavras (freq.most_common(15))."
+    hints:
+      - 'for r in respostas: freq.update(tokenizar(r))'
+      - grafico_barras(dict(freq.most_common(15)), titulo="Palavras mais frequentes")
+    expected: Um gráfico com as 15 palavras mais frequentes.
+    solution: |
+      import csv, re
+      from collections import Counter
+      from humancode import grafico_barras
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      respostas = [l["resposta"] for l in linhas]
+      STOPWORDS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "é", "em",
+                   "no", "na", "nos", "nas", "um", "uma", "para", "por", "com", "que", "não",
+                   "se", "ao", "à", "mas", "meu", "minha", "meus", "minhas", "me", "eu",
+                   "mais", "muito", "há", "são", "foi", "tem", "tenho", "também", "quando"}
+
+      def tokenizar(texto):
+          return [p for p in re.findall(r"\w+", texto.lower()) if p not in STOPWORDS and len(p) >= 3]
+
+      freq = Counter()
+      for r in respostas:
+          freq.update(tokenizar(r))
+      print(freq.most_common(15))
+      grafico_barras(dict(freq.most_common(15)), titulo="Palavras mais frequentes (60 respostas)")
+
+  - id: codebook
+    title: 4. Construir um livro de códigos
+    instructions: |
+      A partir da leitura e das frequências, define temas e palavras-chave. Já tens
+      um livro de códigos inicial; **acrescenta pelo menos um tema novo** (por exemplo,
+      "Turismo" ou "Precariedade laboral") e as respetivas palavras.
+
+      Depois cria a função `codificar(resposta)` que devolve a lista de temas
+      presentes numa resposta, e o dicionário `prevalencia` com o número de respostas
+      por tema. Mostra-o num gráfico.
+
+      Dica: usar o início das palavras ("arrend", "precari") apanha variantes
+      ("arrendar", "arrendamento", "precário").
+    starter: |
+      import csv
+      from humancode import grafico_barras
+
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+
+      CODEBOOK = {
+          "Custo da habitação": ["renda", "preço", "pagar", "pago", "caro", "euros", "prestação", "juros"],
+          "Condições da casa": ["humidade", "frio", "fria", "bolor", "obras", "isolamento", "degradad"],
+          "Comunidade e bairro": ["bairro", "vizinh", "comunidade"],
+          "Mobilidade": ["transporte", "comboio", "carro", "longe", "periferia"],
+          # acrescenta aqui pelo menos um tema
+      }
+
+      def codificar(resposta):
+          texto = resposta.lower()
+          temas = []
+          # para cada tema, verifica se alguma palavra-chave aparece no texto
+          return temas
+
+      prevalencia = {tema: 0 for tema in CODEBOOK}
+      # conta quantas respostas têm cada tema
+
+      print(prevalencia)
+    tests: |
+      assert len(CODEBOOK) >= 5, "Acrescenta pelo menos um tema novo ao CODEBOOK."
+      _t = codificar("A renda é cara e o bairro mudou.")
+      assert "Custo da habitação" in _t and "Comunidade e bairro" in _t, f"codificar('A renda é cara e o bairro mudou.') devia incluir 'Custo da habitação' e 'Comunidade e bairro'; devolveu {_t}."
+      assert len(_t) == len(set(_t)), "Cada tema deve aparecer no máximo uma vez por resposta."
+      _esp = {t: sum(1 for l in linhas if t in codificar(l["resposta"])) for t in CODEBOOK}
+      assert prevalencia == _esp, f"prevalencia não corresponde à aplicação de codificar() a todas as respostas. Esperava {_esp}."
+      import humancode as _hc
+      assert _hc._historico and _hc._historico[-1]["kind"] == "bar", "Mostra a prevalência dos temas com grafico_barras(...)."
+    hints:
+      - 'Dentro de codificar: for tema, palavras in CODEBOOK.items(): if any(p in texto for p in palavras): temas.append(tema)'
+      - 'Para a prevalência: for l in linhas: for tema in codificar(l["resposta"]): prevalencia[tema] += 1'
+      - 'Exemplo de tema novo: "Turismo": ["turismo", "turistas", "alojamento local"]'
+    expected: Um livro de códigos com pelo menos 5 temas e um gráfico com a sua prevalência.
+    solution: |
+      import csv
+      from humancode import grafico_barras
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+
+      CODEBOOK = {
+          "Custo da habitação": ["renda", "preço", "pagar", "pago", "caro", "euros", "prestação", "juros"],
+          "Condições da casa": ["humidade", "frio", "fria", "bolor", "obras", "isolamento", "degradad"],
+          "Comunidade e bairro": ["bairro", "vizinh", "comunidade"],
+          "Mobilidade": ["transporte", "comboio", "carro", "longe", "periferia"],
+          "Turismo": ["turismo", "turistas", "alojamento local"],
+          "Precariedade laboral": ["contrato", "recibos verdes", "precári", "bolsa", "salário mínimo", "emprego"],
+      }
+
+      def codificar(resposta):
+          texto = resposta.lower()
+          temas = []
+          for tema, palavras in CODEBOOK.items():
+              if any(p in texto for p in palavras):
+                  temas.append(tema)
+          return temas
+
+      prevalencia = {tema: 0 for tema in CODEBOOK}
+      for l in linhas:
+          for tema in codificar(l["resposta"]):
+              prevalencia[tema] += 1
+      print(prevalencia)
+      grafico_barras(prevalencia, titulo="Respostas por tema (n = 60)", unidade="respostas")
+
+  - id: cruzar
+    title: 5. Cruzar temas com perfis
+    instructions: |
+      Os temas variam consoante a situação habitacional? Calcula, para cada situação,
+      a **percentagem** de respostas que menciona o tema "Custo da habitação".
+      Guarda o resultado em `pct_custo` (chave = situação, valor = percentagem com 1 casa decimal)
+      e mostra-o num gráfico, indicando o n de cada grupo no título ou nos rótulos.
+    starter: |
+      import csv
+      from humancode import grafico_barras
+
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+
+      CUSTO = ["renda", "preço", "pagar", "pago", "caro", "euros", "prestação", "juros"]
+
+      def menciona_custo(resposta):
+          return any(p in resposta.lower() for p in CUSTO)
+
+      pct_custo = {}
+      # para cada situação: número de respostas que mencionam custo / total do grupo * 100
+
+      print(pct_custo)
+    tests: |
+      _g = {}
+      for l in linhas:
+          _g.setdefault(l["situacao"], []).append(menciona_custo(l["resposta"]))
+      _esp = {s: round(sum(v) / len(v) * 100, 1) for s, v in _g.items()}
+      assert set(pct_custo) == set(_esp), f"As chaves de pct_custo deviam ser as situações: {sorted(_esp)}."
+      for s in _esp:
+          assert abs(pct_custo[s] - _esp[s]) < 0.051, f"{s}: esperava {_esp[s]}%, obtive {pct_custo[s]}."
+      import humancode as _hc
+      assert _hc._historico, "Mostra o resultado com grafico_barras(...)."
+    hints:
+      - 'Agrupa: grupos.setdefault(l["situacao"], []).append(menciona_custo(l["resposta"]))'
+      - Numa lista de True/False, sum(lista) conta os True.
+      - pct_custo[s] = round(sum(v) / len(v) * 100, 1)
+    expected: Percentagens de menção ao custo por situação habitacional, num gráfico.
+    solution: |
+      import csv
+      from humancode import grafico_barras
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+      CUSTO = ["renda", "preço", "pagar", "pago", "caro", "euros", "prestação", "juros"]
+
+      def menciona_custo(resposta):
+          return any(p in resposta.lower() for p in CUSTO)
+
+      grupos = {}
+      for l in linhas:
+          grupos.setdefault(l["situacao"], []).append(menciona_custo(l["resposta"]))
+      pct_custo = {s: round(sum(v) / len(v) * 100, 1) for s, v in grupos.items()}
+      print(pct_custo)
+      grafico_barras({f"{s} (n={len(grupos[s])})": p for s, p in pct_custo.items()},
+                     titulo="Menciona o custo da habitação, por situação (%)", unidade="%")
+
+  - id: validar
+    title: 6. Voltar aos textos
+    instructions: |
+      Uma codificação automática é uma hipótese. Escreve a função
+      `exemplos(tema_palavras, n)` que devolve as primeiras `n` respostas que contêm
+      alguma das palavras indicadas. Lê os excertos: há **falsos positivos**
+      (codificados mas fora do tema)? E respostas sobre o tema que escaparam?
+    starter: |
+      import csv
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+
+      def exemplos(tema_palavras, n):
+          resultado = []
+          # percorre as linhas e guarda as respostas que contêm alguma das palavras
+          return resultado
+
+      for r in exemplos(["renda", "pagar"], 5):
+          print("-", r)
+    tests: |
+      _r = exemplos(["humidade", "bolor"], 3)
+      assert isinstance(_r, list), "exemplos deve devolver uma lista."
+      _esp = [l["resposta"] for l in linhas if any(p in l["resposta"].lower() for p in ["humidade", "bolor"])][:3]
+      assert _r == _esp, f"Para ['humidade', 'bolor'] esperava {len(_esp)} respostas pela ordem do ficheiro; obtive {len(_r)}."
+      assert len(exemplos(["renda"], 2)) == 2, "O parâmetro n deve limitar o número de respostas devolvidas."
+    hints:
+      - Verifica cada resposta com any(p in resposta.lower() for p in tema_palavras).
+      - Para quando len(resultado) == n, ou devolve resultado[:n].
+    expected: Excertos ilustrativos por tema, usados para validar a codificação.
+    solution: |
+      import csv
+      with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+          linhas = list(csv.DictReader(f))
+
+      def exemplos(tema_palavras, n):
+          resultado = []
+          for l in linhas:
+              if any(p in l["resposta"].lower() for p in tema_palavras):
+                  resultado.append(l["resposta"])
+          return resultado[:n]
+
+      for r in exemplos(["renda", "pagar"], 5):
+          print("-", r)
+
+reflection:
+  - question: O que mostram os resultados? Descreve, em poucas frases, os principais temas e diferenças entre grupos.
+  - question: Que pressupostos estão incorporados no teu livro de códigos? Que temas poderão estar sub ou sobrerrepresentados por causa das palavras-chave escolhidas?
+  - question: Encontraste falsos positivos ou negativos? Como alterariam as conclusões?
+  - question: Que limitações decorrem da amostra (60 respostas, dados fictícios) e da forma como a pergunta foi feita?
+  - question: Que parte desta análise exigiu leitura e interpretação humana — e porquê é que isso não é um defeito do método?

@@ -1,0 +1,592 @@
+{
+ "fonte": "Coleção fictícia para fins pedagógicos",
+ "objetos": [
+  {
+   "id": "OBJ-001",
+   "titulo": "Painel de figura avulsa",
+   "tipo": "Azulejo",
+   "ano": 1755,
+   "seculo": 18,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Viana do Castelo",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "azulejo",
+    "faiança",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-002",
+   "titulo": "Vista do rio",
+   "tipo": "Fotografia",
+   "ano": 1939,
+   "seculo": 20,
+   "colecao": "Coleção Municipal",
+   "lugar": "Braga",
+   "estado": "frágil",
+   "digitalizado": false,
+   "tags": [
+    "fotografia",
+    "papel albuminado",
+    "século 20",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-003",
+   "titulo": "Carta de aforamento",
+   "tipo": "Manuscrito",
+   "ano": 1734,
+   "seculo": 18,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Viana do Castelo",
+   "estado": "bom",
+   "digitalizado": false,
+   "tags": [
+    "manuscrito",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-004",
+   "titulo": "Lenço de namorados",
+   "tipo": "Têxtil",
+   "ano": 1973,
+   "seculo": 20,
+   "colecao": "Coleção Municipal",
+   "lugar": "Braga",
+   "estado": "frágil",
+   "digitalizado": false,
+   "tags": [
+    "têxtil",
+    "linho",
+    "século 20",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-005",
+   "titulo": "Bilha de água",
+   "tipo": "Cerâmica",
+   "ano": 1791,
+   "seculo": 18,
+   "colecao": "Coleção Municipal",
+   "lugar": "Braga",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "cerâmica",
+    "barro vidrado",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-006",
+   "titulo": "Cartilha escolar",
+   "tipo": "Livro impresso",
+   "ano": 1811,
+   "seculo": 19,
+   "colecao": "Coleção Municipal",
+   "lugar": "Viana do Castelo",
+   "estado": "frágil",
+   "digitalizado": true,
+   "tags": [
+    "livro impresso",
+    "papel",
+    "século 19",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-007",
+   "titulo": "Carta corográfica",
+   "tipo": "Mapa",
+   "ano": 1863,
+   "seculo": 19,
+   "colecao": "Coleção Municipal",
+   "lugar": "Lisboa",
+   "estado": "frágil",
+   "digitalizado": true,
+   "tags": [
+    "mapa",
+    "papel",
+    "século 19",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-008",
+   "titulo": "Painel de figura avulsa",
+   "tipo": "Azulejo",
+   "ano": 1718,
+   "seculo": 18,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Coimbra",
+   "estado": "frágil",
+   "digitalizado": false,
+   "tags": [
+    "azulejo",
+    "faiança",
+    "século 18",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-009",
+   "titulo": "Feira de gado",
+   "tipo": "Fotografia",
+   "ano": 1929,
+   "seculo": 20,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Funchal",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "fotografia",
+    "papel albuminado",
+    "século 20"
+   ]
+  },
+  {
+   "id": "OBJ-010",
+   "titulo": "Caderno de contas",
+   "tipo": "Manuscrito",
+   "ano": 1664,
+   "seculo": 17,
+   "colecao": "Coleção Municipal",
+   "lugar": "Braga",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "manuscrito",
+    "papel",
+    "século 17"
+   ]
+  },
+  {
+   "id": "OBJ-011",
+   "titulo": "Lenço de namorados",
+   "tipo": "Têxtil",
+   "ano": 1876,
+   "seculo": 19,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Braga",
+   "estado": "razoável",
+   "digitalizado": false,
+   "tags": [
+    "têxtil",
+    "linho",
+    "século 19"
+   ]
+  },
+  {
+   "id": "OBJ-012",
+   "titulo": "Prato decorativo",
+   "tipo": "Cerâmica",
+   "ano": 1825,
+   "seculo": 19,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Funchal",
+   "estado": "frágil",
+   "digitalizado": false,
+   "tags": [
+    "cerâmica",
+    "barro vidrado",
+    "século 19",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-013",
+   "titulo": "Livro de horas",
+   "tipo": "Livro impresso",
+   "ano": 1759,
+   "seculo": 18,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Viana do Castelo",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "livro impresso",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-014",
+   "titulo": "Mapa de estradas",
+   "tipo": "Mapa",
+   "ano": 1838,
+   "seculo": 19,
+   "colecao": "Coleção Municipal",
+   "lugar": "Porto",
+   "estado": "bom",
+   "digitalizado": true,
+   "tags": [
+    "mapa",
+    "papel",
+    "século 19"
+   ]
+  },
+  {
+   "id": "OBJ-015",
+   "titulo": "Painel de figura avulsa",
+   "tipo": "Azulejo",
+   "ano": 1727,
+   "seculo": 18,
+   "colecao": "Coleção Municipal",
+   "lugar": "Viana do Castelo",
+   "estado": "bom",
+   "digitalizado": true,
+   "tags": [
+    "azulejo",
+    "faiança",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-016",
+   "titulo": "Vista do rio",
+   "tipo": "Fotografia",
+   "ano": 1943,
+   "seculo": 20,
+   "colecao": "Coleção Municipal",
+   "lugar": "Viana do Castelo",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "fotografia",
+    "papel albuminado",
+    "século 20"
+   ]
+  },
+  {
+   "id": "OBJ-017",
+   "titulo": "Livro de receitas",
+   "tipo": "Manuscrito",
+   "ano": 1726,
+   "seculo": 18,
+   "colecao": "Coleção Municipal",
+   "lugar": "Funchal",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "manuscrito",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-018",
+   "titulo": "Lenço de namorados",
+   "tipo": "Têxtil",
+   "ano": 1919,
+   "seculo": 20,
+   "colecao": "Coleção Municipal",
+   "lugar": "Lisboa",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "têxtil",
+    "linho",
+    "século 20"
+   ]
+  },
+  {
+   "id": "OBJ-019",
+   "titulo": "Bilha de água",
+   "tipo": "Cerâmica",
+   "ano": 1519,
+   "seculo": 16,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Lisboa",
+   "estado": "bom",
+   "digitalizado": true,
+   "tags": [
+    "cerâmica",
+    "barro vidrado",
+    "século 16"
+   ]
+  },
+  {
+   "id": "OBJ-020",
+   "titulo": "Almanaque",
+   "tipo": "Livro impresso",
+   "ano": 1768,
+   "seculo": 18,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Coimbra",
+   "estado": "razoável",
+   "digitalizado": false,
+   "tags": [
+    "livro impresso",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-021",
+   "titulo": "Planta da cidade",
+   "tipo": "Mapa",
+   "ano": 1834,
+   "seculo": 19,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Coimbra",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "mapa",
+    "papel",
+    "século 19"
+   ]
+  },
+  {
+   "id": "OBJ-022",
+   "titulo": "Azulejo de padrão",
+   "tipo": "Azulejo",
+   "ano": 1765,
+   "seculo": 18,
+   "colecao": "Coleção Municipal",
+   "lugar": "Braga",
+   "estado": "bom",
+   "digitalizado": false,
+   "tags": [
+    "azulejo",
+    "faiança",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-023",
+   "titulo": "Vista do rio",
+   "tipo": "Fotografia",
+   "ano": 1805,
+   "seculo": 19,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Braga",
+   "estado": "bom",
+   "digitalizado": false,
+   "tags": [
+    "fotografia",
+    "papel albuminado",
+    "século 19"
+   ]
+  },
+  {
+   "id": "OBJ-024",
+   "titulo": "Caderno de contas",
+   "tipo": "Manuscrito",
+   "ano": 1728,
+   "seculo": 18,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Viana do Castelo",
+   "estado": "frágil",
+   "digitalizado": false,
+   "tags": [
+    "manuscrito",
+    "papel",
+    "século 18",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-025",
+   "titulo": "Toalha de altar",
+   "tipo": "Têxtil",
+   "ano": 1809,
+   "seculo": 19,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Lisboa",
+   "estado": "frágil",
+   "digitalizado": true,
+   "tags": [
+    "têxtil",
+    "linho",
+    "século 19",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-026",
+   "titulo": "Prato decorativo",
+   "tipo": "Cerâmica",
+   "ano": 1718,
+   "seculo": 18,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Lisboa",
+   "estado": "frágil",
+   "digitalizado": true,
+   "tags": [
+    "cerâmica",
+    "barro vidrado",
+    "século 18",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-027",
+   "titulo": "Cartilha escolar",
+   "tipo": "Livro impresso",
+   "ano": 1762,
+   "seculo": 18,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Porto",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "livro impresso",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-028",
+   "titulo": "Carta corográfica",
+   "tipo": "Mapa",
+   "ano": 1611,
+   "seculo": 17,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Porto",
+   "estado": "razoável",
+   "digitalizado": false,
+   "tags": [
+    "mapa",
+    "papel",
+    "século 17"
+   ]
+  },
+  {
+   "id": "OBJ-029",
+   "titulo": "Silhar com cena de caça",
+   "tipo": "Azulejo",
+   "ano": 1799,
+   "seculo": 18,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Lisboa",
+   "estado": "bom",
+   "digitalizado": false,
+   "tags": [
+    "azulejo",
+    "faiança",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-030",
+   "titulo": "Retrato de estúdio",
+   "tipo": "Fotografia",
+   "ano": 1805,
+   "seculo": 19,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Braga",
+   "estado": "frágil",
+   "digitalizado": true,
+   "tags": [
+    "fotografia",
+    "papel albuminado",
+    "século 19",
+    "conservação"
+   ]
+  },
+  {
+   "id": "OBJ-031",
+   "titulo": "Carta de aforamento",
+   "tipo": "Manuscrito",
+   "ano": 1766,
+   "seculo": 18,
+   "colecao": "Coleção Municipal",
+   "lugar": "Viana do Castelo",
+   "estado": "bom",
+   "digitalizado": false,
+   "tags": [
+    "manuscrito",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-032",
+   "titulo": "Toalha de altar",
+   "tipo": "Têxtil",
+   "ano": 1892,
+   "seculo": 19,
+   "colecao": "Coleção Municipal",
+   "lugar": "Coimbra",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "têxtil",
+    "linho",
+    "século 19"
+   ]
+  },
+  {
+   "id": "OBJ-033",
+   "titulo": "Bilha de água",
+   "tipo": "Cerâmica",
+   "ano": 1591,
+   "seculo": 16,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Lisboa",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "cerâmica",
+    "barro vidrado",
+    "século 16"
+   ]
+  },
+  {
+   "id": "OBJ-034",
+   "titulo": "Livro de horas",
+   "tipo": "Livro impresso",
+   "ano": 1737,
+   "seculo": 18,
+   "colecao": "Coleção Municipal",
+   "lugar": "Braga",
+   "estado": "bom",
+   "digitalizado": true,
+   "tags": [
+    "livro impresso",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-035",
+   "titulo": "Carta corográfica",
+   "tipo": "Mapa",
+   "ano": 1793,
+   "seculo": 18,
+   "colecao": "Casa-Museu Sarmento",
+   "lugar": "Funchal",
+   "estado": "razoável",
+   "digitalizado": true,
+   "tags": [
+    "mapa",
+    "papel",
+    "século 18"
+   ]
+  },
+  {
+   "id": "OBJ-036",
+   "titulo": "Azulejo de padrão",
+   "tipo": "Azulejo",
+   "ano": 1674,
+   "seculo": 17,
+   "colecao": "Arquivo Diocesano",
+   "lugar": "Braga",
+   "estado": "frágil",
+   "digitalizado": true,
+   "tags": [
+    "azulejo",
+    "faiança",
+    "século 17",
+    "conservação"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,701 @@
+id: sql-arquivos
+order: 3
+title: SQL para Arquivos e Património Digital
+subtitle: Organizar, interrogar e cruzar registos de arquivos, coleções e correspondência
+description: >
+  Um curso de bases de dados relacionais pensado para quem trabalha com fontes:
+  transformar fichas de arquivo em tabelas, filtrar e contar registos, cruzar
+  pessoas, cartas e lugares, e reconstruir uma rede de correspondência — sempre
+  com atenção aos silêncios do arquivo. Inspirado nas unidades "Edição Digital e
+  Arquivo Digital" e "Património e Tecnologias Digitais" do Mestrado em
+  Humanidades Digitais da Universidade do Minho.
+level: Introdutório
+language: SQL
+runtime: sql
+database: arquivo.sql
+hours: 5
+prerequisite: pensamento-computacional
+certificate: true
+
+lessons:
+  - id: do-arquivo-a-tabela
+    title: Do arquivo à base de dados
+    duration: 30
+    skills: [arquivos, dados]
+    question: >
+      Como transformar as fichas de um arquivo epistolar — quem escreveu a quem,
+      quando, de onde e sobre quê — numa estrutura que se possa interrogar?
+    intro: >
+      Uma base de dados relacional organiza a informação em tabelas ligadas entre
+      si. Cada tabela descreve um tipo de entidade (pessoas, cartas, lugares,
+      objetos); cada linha é um registo; cada coluna, uma variável. SQL é a
+      linguagem para perguntar coisas a essas tabelas.
+    learn:
+      - type: text
+        md: |
+          ## Fichas, tabelas e identificadores
+
+          Imagina o fichário de um arquivo. Cada ficha de **pessoa** tem um número,
+          um nome, uma profissão. Cada ficha de **carta** diz quem a enviou e quem a
+          recebeu — mas, em vez de repetir o nome completo, aponta para o **número**
+          da ficha da pessoa. É exatamente assim que funciona uma base de dados
+          relacional:
+
+          | Conceito | No arquivo | Na base de dados |
+          |---|---|---|
+          | Entidade | tipo de ficha | **tabela** (`pessoas`, `cartas`) |
+          | Registo | uma ficha | **linha** |
+          | Variável | um campo da ficha | **coluna** (`nome`, `data`) |
+          | Cota | número único da ficha | **chave primária** (`id`) |
+          | Remissão | "ver ficha n.º 3" | **chave estrangeira** (`remetente_id`) |
+
+          A base de dados deste curso, `arquivo.sql`, é fictícia: 12 pessoas,
+          48 cartas (1878–1915), 8 lugares e 36 objetos de uma pequena casa-museu.
+      - type: text
+        md: |
+          ## A primeira consulta
+
+          ```sql
+          SELECT nome, profissao
+          FROM pessoas
+          LIMIT 5;
+          ```
+
+          - `SELECT` escolhe as **colunas** (`*` significa todas);
+          - `FROM` indica a **tabela**;
+          - `LIMIT` mostra só as primeiras linhas — útil para espreitar uma tabela grande;
+          - o ponto e vírgula termina a instrução.
+
+          As palavras-chave em maiúsculas são uma convenção (o SQL não distingue),
+          mas tornam as consultas mais fáceis de ler.
+      - type: code
+        runnable: true
+        code: |
+          -- Que tabelas existem e como estão definidas?
+          SELECT name AS tabela, sql AS definicao
+          FROM sqlite_master
+          WHERE type = 'table';
+      - type: code
+        runnable: true
+        code: |
+          SELECT * FROM cartas LIMIT 5;
+      - type: callout
+        variant: method
+        title: Modelar é interpretar
+        md: |
+          Decidir que entidades existem e que campos têm é uma decisão teórica, não
+          apenas técnica. Uma coluna `genero` com dois valores, uma data obrigatória
+          ou um "assunto" único por carta são simplificações que moldam as perguntas
+          que poderás fazer depois. Documenta-as.
+    experiment:
+      md: |
+        Espreita as outras tabelas. Muda o nome da tabela, escolhe colunas
+        diferentes e altera o `LIMIT`.
+      code: |
+        SELECT id, titulo, tipo, seculo, colecao
+        FROM objetos
+        LIMIT 8;
+      suggestions:
+        - Mostra todas as colunas da tabela `lugares` (`SELECT * FROM lugares;`).
+        - Mostra apenas o nome e o ano de nascimento das pessoas.
+        - Experimenta `SELECT COUNT(*) FROM cartas;` para contar os registos.
+    apply:
+      - id: sql-pessoas-colunas
+        type: code
+        title: Ficha resumida de cada pessoa
+        prompt: |
+          Escreve uma consulta que mostre **apenas** as colunas `nome`, `profissao`
+          e `nascimento` de **todas** as pessoas, por esta ordem de colunas.
+        starter: |
+          SELECT *
+          FROM pessoas;
+        tests: |
+          assert(colunas.length === 3, `A consulta devolve ${colunas.length} colunas; pedem-se 3 (nome, profissao, nascimento).`);
+          assert(mesmoResultado("SELECT nome, profissao, nascimento FROM pessoas"), "Os valores não coincidem. Confirma a ordem das colunas: nome, profissao, nascimento.");
+        hints:
+          - Substitui o `*` pela lista de colunas, separadas por vírgulas.
+          - "`SELECT nome, profissao, nascimento FROM pessoas;`"
+        solution: |
+          SELECT nome, profissao, nascimento
+          FROM pessoas;
+      - id: sql-contar-objetos
+        type: code
+        title: Quantos objetos tem a coleção?
+        prompt: |
+          Usa `COUNT(*)` para obter, numa única linha, o número total de registos
+          da tabela `objetos`.
+        starter: |
+          SELECT * FROM objetos LIMIT 3;
+        tests: |
+          assert(linhas.length === 1, "O resultado deve ter uma única linha, com a contagem.");
+          assert(linhas[0][0] === 36, `Esperava 36 objetos; obtive ${linhas[0][0]}.`);
+        hints:
+          - "`COUNT(*)` conta as linhas de uma tabela: `SELECT COUNT(*) FROM tabela;`"
+        solution: |
+          SELECT COUNT(*) AS total FROM objetos;
+      - id: quiz-chave-primaria
+        type: quiz
+        question: >
+          Duas cartas foram escritas por "Rosa Teixeira". Porque é que a tabela
+          `cartas` guarda `remetente_id = 3` em vez do nome?
+        options:
+          - text: Porque os números ocupam menos espaço e isso é o mais importante.
+            feedback: O espaço é uma vantagem menor. A razão principal é outra.
+          - text: Para que cada pessoa seja descrita uma única vez e as cartas apontem para essa descrição, evitando grafias divergentes e permitindo cruzar tabelas.
+            correct: true
+            feedback: Exato. É o princípio da normalização — como uma remissão para a ficha n.º 3 em vez de copiar o nome em cada carta.
+          - text: Porque o SQL não consegue guardar texto.
+            feedback: Consegue (veja-se a coluna `nome`). A escolha é de organização, não de limitação técnica.
+    reflection:
+      question: >
+        Se tivesses de transformar as tuas fontes numa base de dados, que tabelas
+        criarias? Que informação ficaria de fora porque não cabe numa coluna?
+
+  - id: filtrar-ordenar
+    title: Filtrar e ordenar registos
+    duration: 35
+    skills: [arquivos, dados]
+    question: >
+      Que cartas foram escritas em francês antes de 1900? E que objetos do século
+      XVIII precisam de intervenção de conservação?
+    intro: >
+      Raramente queremos ver uma tabela inteira. `WHERE` filtra os registos que
+      cumprem uma condição e `ORDER BY` ordena o resultado — o equivalente a
+      folhear o fichário só nas gavetas certas, pela ordem certa.
+    learn:
+      - type: text
+        md: |
+          ## WHERE: só os registos que interessam
+
+          ```sql
+          SELECT data, assunto, palavras
+          FROM cartas
+          WHERE lingua = 'fr';
+          ```
+
+          | Operador | Significado | Exemplo |
+          |---|---|---|
+          | `=` / `<>` | igual / diferente | `lingua = 'pt'` |
+          | `<` `>` `<=` `>=` | comparações | `seculo >= 18` |
+          | `AND` / `OR` | combinar condições | `seculo = 18 AND estado = 'frágil'` |
+          | `BETWEEN a AND b` | intervalo | `ano BETWEEN 1700 AND 1799` |
+          | `IN (...)` | um de vários | `assunto IN ('saúde', 'família')` |
+          | `LIKE` | padrão de texto (`%` = qualquer coisa) | `titulo LIKE 'Mapa%'` |
+          | `IS NULL` | campo vazio | `lugar_id IS NULL` |
+
+          Os textos vão entre **aspas simples**. As datas estão no formato
+          `AAAA-MM-DD`, que tem uma vantagem preciosa: a ordem alfabética coincide
+          com a ordem cronológica, por isso `data < '1900-01-01'` funciona.
+      - type: text
+        md: |
+          ## ORDER BY: a ordem do resultado
+
+          ```sql
+          SELECT data, assunto FROM cartas
+          WHERE lingua = 'fr'
+          ORDER BY data;          -- crescente (ASC) por omissão
+          ```
+
+          Usa `DESC` para ordem decrescente e várias colunas para desempatar:
+          `ORDER BY seculo DESC, titulo`.
+      - type: code
+        runnable: true
+        code: |
+          SELECT data, lingua, assunto, palavras
+          FROM cartas
+          WHERE lingua <> 'pt'
+          ORDER BY data;
+      - type: callout
+        variant: tip
+        title: A ordem das cláusulas importa
+        md: |
+          `SELECT … FROM … WHERE … ORDER BY … LIMIT …` — por esta ordem. Trocá-las
+          dá um erro de sintaxe.
+    experiment:
+      md: |
+        Combina condições. Procura cartas sobre um assunto numa década, objetos de
+        uma coleção, títulos com uma palavra.
+      code: |
+        SELECT titulo, tipo, seculo, estado, colecao
+        FROM objetos
+        WHERE estado = 'frágil'
+        ORDER BY seculo, titulo;
+      suggestions:
+        - Acrescenta `AND colecao = 'Arquivo Diocesano'`.
+        - Procura títulos que contenham "Carta" com `titulo LIKE '%Carta%'`.
+        - "Cartas entre 1890 e 1899: `WHERE data BETWEEN '1890-01-01' AND '1899-12-31'`."
+    apply:
+      - id: sql-cartas-frances
+        type: code
+        title: Cartas em francês antes de 1900
+        prompt: |
+          Mostra a `data`, o `assunto` e o número de `palavras` das cartas escritas
+          em francês (`lingua = 'fr'`) **antes de 1900**, da mais antiga para a mais
+          recente.
+        starter: |
+          SELECT data, assunto, palavras
+          FROM cartas
+          WHERE lingua = 'fr';
+        tests: |
+          assert(linhas.length > 0, "A consulta não devolveu nenhuma carta.");
+          assert(mesmoResultado("SELECT data, assunto, palavras FROM cartas WHERE lingua = 'fr' AND data < '1900-01-01' ORDER BY data"), "Ainda não coincide. Confirma as duas condições (língua e data) e a ordenação por data.");
+        hints:
+          - Junta uma segunda condição com `AND`.
+          - "Como as datas são `AAAA-MM-DD`, podes escrever `data < '1900-01-01'`."
+          - Termina com `ORDER BY data`.
+        solution: |
+          SELECT data, assunto, palavras
+          FROM cartas
+          WHERE lingua = 'fr' AND data < '1900-01-01'
+          ORDER BY data;
+      - id: sql-objetos-conservacao
+        type: code
+        title: Prioridades de conservação
+        prompt: |
+          A conservadora quer a lista dos objetos em estado `'frágil'` **ou**
+          `'razoável'` anteriores ao século XIX (`seculo < 19`). Mostra `titulo`,
+          `tipo` e `seculo`, ordenados por século (mais antigos primeiro) e, dentro
+          do mesmo século, por título.
+        starter: |
+          SELECT titulo, tipo, seculo
+          FROM objetos
+          WHERE estado = 'frágil' OR estado = 'razoável' AND seculo < 19;
+        tests: |
+          assert(mesmoResultado("SELECT titulo, tipo, seculo FROM objetos WHERE estado IN ('frágil', 'razoável') AND seculo < 19 ORDER BY seculo, titulo"), "O resultado ainda não coincide. Atenção: AND tem prioridade sobre OR — usa parênteses ou IN (...). E não te esqueças do ORDER BY.");
+        hints:
+          - "Sem parênteses, `a OR b AND c` lê-se `a OR (b AND c)`."
+          - "Escreve `(estado = 'frágil' OR estado = 'razoável') AND seculo < 19`, ou usa `estado IN ('frágil', 'razoável')`."
+          - Ordena com `ORDER BY seculo, titulo`.
+        solution: |
+          SELECT titulo, tipo, seculo
+          FROM objetos
+          WHERE estado IN ('frágil', 'razoável') AND seculo < 19
+          ORDER BY seculo, titulo;
+      - id: quiz-datas-texto
+        type: quiz
+        question: >
+          Uma colega guardou as datas como `12/05/1891` (dia/mês/ano). O que acontece
+          a `ORDER BY data`?
+        options:
+          - text: Funciona igual, o SQL reconhece datas automaticamente.
+            feedback: Numa coluna de texto, o SQL ordena carácter a carácter. "01/12/1915" viria antes de "12/05/1891".
+          - text: Ordena alfabeticamente pelo dia, o que não corresponde à cronologia — por isso o formato AAAA-MM-DD (ISO 8601) é preferível.
+            correct: true
+            feedback: Exato. Normalizar datas para ISO 8601 é uma das primeiras tarefas ao digitalizar um arquivo (guardando a forma original noutra coluna).
+          - text: Dá um erro de sintaxe.
+            feedback: "Não dá erro — e é isso que torna o problema perigoso: o resultado parece correto."
+    reflection:
+      question: >
+        Que datas das tuas fontes são incertas, aproximadas ou expressas noutros
+        calendários? Como as representarias numa coluna sem apagar essa incerteza?
+
+  - id: contar-agrupar
+    title: Contar e agrupar
+    duration: 35
+    skills: [arquivos, dados]
+    question: >
+      Sobre que assuntos se escrevia mais nesta correspondência? As cartas em
+      francês são mais longas do que as em português?
+    intro: >
+      As funções de agregação resumem muitos registos num só valor; `GROUP BY`
+      calcula esse resumo para cada grupo. É a passagem da ficha individual para
+      o padrão — e também o momento de lembrar o que o padrão esconde.
+    learn:
+      - type: text
+        md: |
+          ## Funções de agregação
+
+          | Função | Devolve |
+          |---|---|
+          | `COUNT(*)` | número de linhas |
+          | `COUNT(DISTINCT coluna)` | número de valores diferentes |
+          | `SUM(coluna)` | soma |
+          | `AVG(coluna)` | média |
+          | `MIN(coluna)` / `MAX(coluna)` | menor / maior valor |
+
+          ```sql
+          SELECT MIN(data), MAX(data), COUNT(*) FROM cartas;
+          ```
+      - type: text
+        md: |
+          ## GROUP BY: um resumo por grupo
+
+          ```sql
+          SELECT lingua, COUNT(*) AS n
+          FROM cartas
+          GROUP BY lingua
+          ORDER BY n DESC;
+          ```
+
+          Lê-se: "agrupa as cartas por língua e, para cada grupo, mostra a língua e
+          quantas cartas tem". `AS n` dá um nome (alias) à coluna calculada, que
+          depois podes usar no `ORDER BY`.
+
+          Para filtrar **grupos** (e não registos) usa `HAVING`:
+          `GROUP BY assunto HAVING COUNT(*) >= 5`.
+      - type: code
+        runnable: true
+        code: |
+          SELECT assunto, COUNT(*) AS cartas, ROUND(AVG(palavras)) AS media_palavras
+          FROM cartas
+          GROUP BY assunto
+          ORDER BY cartas DESC;
+      - type: callout
+        variant: ethics
+        title: Contar o que sobreviveu
+        md: |
+          Estas contagens descrevem o **arquivo**, não necessariamente o passado.
+          Se as cartas de negócios foram guardadas com mais cuidado do que as de
+          família, a distribuição dos assuntos reflete políticas de conservação.
+          Interpreta frequências como indícios a explicar, não como factos sobre a
+          época.
+    experiment:
+      md: |
+        Agrupa por outras colunas e experimenta outras funções.
+      code: |
+        SELECT substr(data, 1, 3) || '0' AS decada, COUNT(*) AS cartas
+        FROM cartas
+        GROUP BY decada
+        ORDER BY decada;
+      suggestions:
+        - Conta os objetos por `tipo` e por `colecao`.
+        - "Usa `HAVING COUNT(*) >= 5` para mostrar só os assuntos com cinco ou mais cartas."
+        - Qual é a carta mais longa? (`MAX(palavras)`)
+    apply:
+      - id: sql-cartas-por-assunto
+        type: code
+        title: Assuntos mais frequentes
+        prompt: |
+          Conta as cartas por `assunto`. O resultado deve ter duas colunas — o
+          assunto e o número de cartas — ordenadas da maior para a menor contagem
+          e, em caso de empate, por ordem alfabética do assunto.
+        starter: |
+          SELECT assunto
+          FROM cartas;
+        tests: |
+          assert(colunas.length === 2, "O resultado deve ter duas colunas: o assunto e a contagem.");
+          assert(mesmoResultado("SELECT assunto, COUNT(*) AS n FROM cartas GROUP BY assunto ORDER BY n DESC, assunto"), "Ainda não coincide. Usaste GROUP BY assunto e ORDER BY contagem DESC, assunto?");
+        hints:
+          - "`SELECT assunto, COUNT(*) AS n FROM cartas GROUP BY assunto`"
+          - "Ordena com `ORDER BY n DESC, assunto`."
+        solution: |
+          SELECT assunto, COUNT(*) AS n
+          FROM cartas
+          GROUP BY assunto
+          ORDER BY n DESC, assunto;
+      - id: sql-media-palavras-lingua
+        type: code
+        title: Extensão média por língua
+        prompt: |
+          Calcula, para cada `lingua`, o número de cartas e a média de `palavras`
+          arredondada às unidades (`ROUND(AVG(palavras))`). Ordena por língua.
+          As colunas devem ser: língua, número de cartas, média.
+        starter: |
+          SELECT lingua, AVG(palavras)
+          FROM cartas;
+        tests: |
+          assert(colunas.length === 3, "Pedem-se três colunas: língua, número de cartas e média.");
+          assert(mesmoResultado("SELECT lingua, COUNT(*), ROUND(AVG(palavras)) FROM cartas GROUP BY lingua ORDER BY lingua"), "Ainda não coincide. Sem GROUP BY, AVG calcula uma só média para toda a tabela.");
+        hints:
+          - Falta `GROUP BY lingua`.
+          - "`SELECT lingua, COUNT(*), ROUND(AVG(palavras)) FROM cartas GROUP BY lingua ORDER BY lingua;`"
+        solution: |
+          SELECT lingua, COUNT(*) AS cartas, ROUND(AVG(palavras)) AS media
+          FROM cartas
+          GROUP BY lingua
+          ORDER BY lingua;
+      - id: quiz-pequenos-grupos
+        type: quiz
+        question: >
+          Há apenas uma carta em alemão, com 1054 palavras. A média das cartas em
+          alemão é, portanto, a mais alta. O que concluir?
+        options:
+          - text: Que os correspondentes alemães escreviam cartas mais longas.
+            feedback: Com um único caso, a "média" é esse caso. Não permite generalizar.
+          - text: Nada de geral — um grupo com n = 1 não sustenta comparações; mostra sempre a contagem ao lado da média.
+            correct: true
+            feedback: Exato. Por isso a consulta pede o número de cartas e a média lado a lado.
+          - text: Que houve um erro na base de dados.
+            feedback: "Não há erro: o problema é interpretativo, não técnico."
+    reflection:
+      question: >
+        Que contagens costumas apresentar nos teus trabalhos? Indicas sempre o
+        número de casos em que se baseiam?
+
+  - id: cruzar-tabelas
+    title: Cruzar tabelas com JOIN
+    duration: 40
+    skills: [arquivos, dados]
+    question: >
+      Quem escreveu cada carta, de que cidade, e quais são as cidades de onde
+      partiu mais correspondência?
+    intro: >
+      A força das bases de dados relacionais está em cruzar tabelas. `JOIN`
+      emparelha os registos de duas tabelas através de uma coluna comum — como
+      seguir a remissão de uma ficha de carta para a ficha da pessoa.
+    learn:
+      - type: text
+        md: |
+          ## JOIN … ON
+
+          ```sql
+          SELECT c.data, p.nome AS remetente, c.assunto
+          FROM cartas AS c
+          JOIN pessoas AS p ON p.id = c.remetente_id
+          ORDER BY c.data
+          LIMIT 10;
+          ```
+
+          - `AS c` e `AS p` são **aliases**: nomes curtos para as tabelas;
+          - `ON p.id = c.remetente_id` diz que registos combinam: a pessoa cujo `id`
+            é igual ao `remetente_id` da carta;
+          - `c.data` significa "a coluna `data` da tabela `c`" — necessário quando
+            duas tabelas têm colunas com o mesmo nome (como `id` ou `lugar_id`).
+      - type: text
+        md: |
+          ## A mesma tabela duas vezes
+
+          Cada carta tem um remetente **e** um destinatário, ambos na tabela
+          `pessoas`. Juntamos essa tabela duas vezes, com aliases diferentes:
+
+          ```sql
+          SELECT r.nome AS de, d.nome AS para, c.data
+          FROM cartas AS c
+          JOIN pessoas AS r ON r.id = c.remetente_id
+          JOIN pessoas AS d ON d.id = c.destinatario_id;
+          ```
+      - type: code
+        runnable: true
+        code: |
+          SELECT c.data, r.nome AS de, d.nome AS para, l.nome AS escrita_em
+          FROM cartas AS c
+          JOIN pessoas AS r ON r.id = c.remetente_id
+          JOIN pessoas AS d ON d.id = c.destinatario_id
+          JOIN lugares AS l ON l.id = c.lugar_id
+          ORDER BY c.data
+          LIMIT 12;
+      - type: callout
+        variant: tip
+        title: JOIN e LEFT JOIN
+        md: |
+          `JOIN` só mostra os pares que combinam. `LEFT JOIN` mantém **todos** os
+          registos da tabela da esquerda, mesmo sem correspondência (com `NULL` nas
+          colunas da direita) — essencial para encontrar ausências, como pessoas que
+          nunca escreveram.
+    experiment:
+      md: |
+        Cruza objetos com lugares, ou cartas com lugares, e agrupa o resultado.
+      code: |
+        SELECT l.nome AS lugar, COUNT(*) AS objetos
+        FROM objetos AS o
+        JOIN lugares AS l ON l.id = o.lugar_id
+        GROUP BY l.nome
+        ORDER BY objetos DESC;
+      suggestions:
+        - Mostra o nome do destinatário das cartas em francês.
+        - "Quem nunca enviou uma carta? `SELECT p.nome FROM pessoas p LEFT JOIN cartas c ON c.remetente_id = p.id WHERE c.id IS NULL;`"
+    apply:
+      - id: sql-cartas-remetente
+        type: code
+        title: Cartas com o nome do remetente
+        prompt: |
+          Lista as cartas sobre `'saúde'` com três colunas: a `data`, o **nome** do
+          remetente e o **nome** do destinatário, por ordem cronológica.
+        starter: |
+          SELECT data, remetente_id, destinatario_id
+          FROM cartas
+          WHERE assunto = 'saúde'
+          ORDER BY data;
+        tests: |
+          assert(colunas.length === 3, "Pedem-se três colunas: data, remetente e destinatário.");
+          assert(mesmoResultado("SELECT c.data, r.nome, d.nome FROM cartas c JOIN pessoas r ON r.id = c.remetente_id JOIN pessoas d ON d.id = c.destinatario_id WHERE c.assunto = 'saúde' ORDER BY c.data"), "Ainda não coincide. Juntaste a tabela pessoas duas vezes (uma para o remetente, outra para o destinatário)?");
+        hints:
+          - Precisas de dois JOIN com a tabela `pessoas`, cada um com o seu alias (por exemplo `r` e `d`).
+          - "`JOIN pessoas AS r ON r.id = c.remetente_id` e `JOIN pessoas AS d ON d.id = c.destinatario_id`."
+          - Com aliases, escreve `c.data`, `c.assunto`, `r.nome`, `d.nome`.
+        solution: |
+          SELECT c.data, r.nome AS remetente, d.nome AS destinatario
+          FROM cartas AS c
+          JOIN pessoas AS r ON r.id = c.remetente_id
+          JOIN pessoas AS d ON d.id = c.destinatario_id
+          WHERE c.assunto = 'saúde'
+          ORDER BY c.data;
+      - id: sql-cartas-por-cidade
+        type: code
+        title: De onde partiam as cartas?
+        prompt: |
+          Conta as cartas por **nome** do lugar onde foram escritas
+          (`cartas.lugar_id` → `lugares`). Duas colunas: nome do lugar e número de
+          cartas, da maior para a menor contagem; em caso de empate, por nome.
+        starter: |
+          SELECT lugar_id, COUNT(*) AS n
+          FROM cartas
+          GROUP BY lugar_id;
+        tests: |
+          assert(mesmoResultado("SELECT l.nome, COUNT(*) AS n FROM cartas c JOIN lugares l ON l.id = c.lugar_id GROUP BY l.nome ORDER BY n DESC, l.nome"), "Ainda não coincide. Junta a tabela lugares, agrupa pelo nome do lugar e ordena por contagem decrescente e nome.");
+        hints:
+          - "`FROM cartas AS c JOIN lugares AS l ON l.id = c.lugar_id`"
+          - "Agrupa com `GROUP BY l.nome` e ordena com `ORDER BY n DESC, l.nome`."
+        solution: |
+          SELECT l.nome AS lugar, COUNT(*) AS n
+          FROM cartas AS c
+          JOIN lugares AS l ON l.id = c.lugar_id
+          GROUP BY l.nome
+          ORDER BY n DESC, l.nome;
+      - id: order-join
+        type: order
+        prompt: Ordena as partes de uma consulta que conta as cartas enviadas por cada profissão.
+        items:
+          - SELECT p.profissao, COUNT(*) AS cartas
+          - FROM cartas AS c
+          - JOIN pessoas AS p ON p.id = c.remetente_id
+          - GROUP BY p.profissao
+          - ORDER BY cartas DESC;
+        explanation: >
+          A ordem é fixa: escolher colunas, indicar a tabela principal, juntar a
+          segunda, agrupar e, por fim, ordenar o resultado agregado.
+    reflection:
+      question: >
+        Nas tuas fontes, que entidades se ligam a outras (pessoas a lugares,
+        documentos a instituições)? Que perguntas só consegues responder cruzando-as?
+
+  - id: rede-correspondencia
+    title: Da base de dados à rede de correspondência
+    duration: 40
+    skills: [arquivos, metodo]
+    question: >
+      Quem está no centro desta rede epistolar — e quem quase não aparece? O que
+      a estrutura da base de dados nos deixa (ou não) ver?
+    intro: >
+      Uma tabela de cartas é também uma lista de ligações entre pessoas. Com SQL
+      podemos extrair essa rede — pares remetente → destinatário com o número de
+      cartas — e prepará-la para análise de redes ou visualização. É também a
+      altura de pensar nos silêncios.
+    learn:
+      - type: text
+        md: |
+          ## Arestas de uma rede
+
+          Na análise de redes, as pessoas são **nós** e as cartas são **arestas**
+          (ligações dirigidas, de quem escreve para quem recebe). Contar as cartas
+          por par dá o **peso** de cada ligação:
+
+          ```sql
+          SELECT r.nome AS origem, d.nome AS destino, COUNT(*) AS peso
+          FROM cartas c
+          JOIN pessoas r ON r.id = c.remetente_id
+          JOIN pessoas d ON d.id = c.destinatario_id
+          GROUP BY origem, destino
+          ORDER BY peso DESC;
+          ```
+
+          Esta tabela pode ser exportada para ferramentas como o Gephi ou
+          visualizada numa página web (como vais fazer no curso de JavaScript).
+      - type: text
+        md: |
+          ## Subconsultas: perguntas dentro de perguntas
+
+          Uma consulta pode usar o resultado de outra entre parênteses:
+
+          ```sql
+          -- Pessoas que escreveram mais cartas do que a média por remetente
+          SELECT remetente_id, COUNT(*) AS n FROM cartas
+          GROUP BY remetente_id
+          HAVING n > (SELECT COUNT(*) * 1.0 / COUNT(DISTINCT remetente_id) FROM cartas);
+          ```
+      - type: code
+        runnable: true
+        code: |
+          -- Grau de cada pessoa: cartas enviadas e recebidas
+          SELECT p.nome,
+                 (SELECT COUNT(*) FROM cartas WHERE remetente_id = p.id) AS enviadas,
+                 (SELECT COUNT(*) FROM cartas WHERE destinatario_id = p.id) AS recebidas
+          FROM pessoas p
+          ORDER BY enviadas + recebidas DESC;
+      - type: callout
+        variant: ethics
+        title: Os silêncios do arquivo
+        md: |
+          Uma pessoa com poucas ligações pode ter sido periférica — ou ter tido as
+          suas cartas destruídas, dispersas ou nunca catalogadas. As mulheres, as
+          pessoas não alfabetizadas e os grupos subalternos estão muitas vezes
+          sub-representados nos arquivos. Uma rede construída a partir de um fundo
+          documental é a rede **desse fundo**, não necessariamente a das pessoas.
+    experiment:
+      md: |
+        Explora a rede: pares mais fortes, ligações recíprocas, pessoas isoladas.
+      code: |
+        SELECT r.nome AS origem, d.nome AS destino, COUNT(*) AS peso
+        FROM cartas c
+        JOIN pessoas r ON r.id = c.remetente_id
+        JOIN pessoas d ON d.id = c.destinatario_id
+        GROUP BY origem, destino
+        ORDER BY peso DESC, origem;
+      suggestions:
+        - Filtra só as ligações com peso 3 ou mais (`HAVING peso >= 3`).
+        - Restringe a rede a uma década com `WHERE c.data LIKE '189%'`.
+    apply:
+      - id: sql-arestas
+        type: code
+        title: A tabela de arestas
+        prompt: |
+          Produz a lista de ligações da rede: **nome** do remetente, **nome** do
+          destinatário e número de cartas (peso), ordenada por peso decrescente e,
+          em caso de empate, pelo nome do remetente e depois do destinatário.
+        starter: |
+          SELECT remetente_id, destinatario_id
+          FROM cartas;
+        tests: |
+          assert(colunas.length === 3, "Pedem-se três colunas: origem, destino e peso.");
+          assert(mesmoResultado("SELECT r.nome AS o, d.nome AS de, COUNT(*) AS peso FROM cartas c JOIN pessoas r ON r.id = c.remetente_id JOIN pessoas d ON d.id = c.destinatario_id GROUP BY o, de ORDER BY peso DESC, o, de"), "Ainda não coincide. Precisas de dois JOIN com pessoas, GROUP BY pelos dois nomes e ORDER BY peso DESC, origem, destino.");
+        hints:
+          - Começa pelos dois JOIN da lição anterior.
+          - Agrupa pelos dois nomes e conta com `COUNT(*)`.
+          - "`ORDER BY peso DESC, origem, destino`"
+        solution: |
+          SELECT r.nome AS origem, d.nome AS destino, COUNT(*) AS peso
+          FROM cartas AS c
+          JOIN pessoas AS r ON r.id = c.remetente_id
+          JOIN pessoas AS d ON d.id = c.destinatario_id
+          GROUP BY origem, destino
+          ORDER BY peso DESC, origem, destino;
+      - id: sql-nunca-escreveram
+        type: code
+        title: Quem nunca escreveu?
+        prompt: |
+          Usa `LEFT JOIN` para listar, por ordem alfabética, o `nome` das pessoas
+          que **não enviaram nenhuma carta** neste fundo documental.
+        starter: |
+          SELECT p.nome
+          FROM pessoas AS p
+          JOIN cartas AS c ON c.remetente_id = p.id
+          ORDER BY p.nome;
+        tests: |
+          assert(mesmoResultado("SELECT p.nome FROM pessoas p WHERE p.id NOT IN (SELECT remetente_id FROM cartas) ORDER BY p.nome"), "Ainda não coincide. Com LEFT JOIN, as pessoas sem cartas ficam com c.id a NULL: filtra com WHERE c.id IS NULL.");
+          assert(/left\s+join/i.test(consulta), "O resultado está certo, mas o exercício pede que uses LEFT JOIN.");
+        hints:
+          - Troca `JOIN` por `LEFT JOIN`.
+          - "Acrescenta `WHERE c.id IS NULL` antes do `ORDER BY`."
+        solution: |
+          SELECT p.nome
+          FROM pessoas AS p
+          LEFT JOIN cartas AS c ON c.remetente_id = p.id
+          WHERE c.id IS NULL
+          ORDER BY p.nome;
+      - id: quiz-rede-arquivo
+        type: quiz
+        question: >
+          Na rede, Clara Vasconcelos tem apenas ligações com Henrique Lacerda. Qual
+          é a interpretação mais prudente?
+        options:
+          - text: Clara Vasconcelos tinha uma vida social muito restrita.
+            feedback: É uma afirmação sobre a pessoa que os dados não sustentam — só conhecemos as cartas que este arquivo conservou.
+          - text: No fundo documental conservado, Clara aparece apenas ligada a Henrique; é preciso saber como o fundo foi constituído antes de interpretar.
+            correct: true
+            feedback: Exato. A história custodial do arquivo (quem guardou, doou, selecionou) faz parte da interpretação.
+          - text: A base de dados está incompleta e deve ser descartada.
+            feedback: Todas as fontes são parciais. O que importa é explicitar essa parcialidade.
+    reflection:
+      question: >
+        Como foi constituído o arquivo ou o corpus com que trabalhas? Que vozes
+        ficaram de fora e como podes torná-lo explícito nos teus resultados?
