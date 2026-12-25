@@ -65,7 +65,7 @@ const METHODS: Method[] = [
     reframing: "Estás a lidar com muitas entidades relacionadas (pessoas, documentos, lugares, datas). Uma base de dados relacional permite organizá-las, interrogá-las e cruzá-las com precisão.",
     languages: ["SQL", "Python"],
     tools: ["SQLite / DB Browser for SQLite", "SQL", "OpenRefine para limpeza", "Normas de metadados (Dublin Core)"],
-    paths: ["pensamento-computacional", "sql-bases-dados", "humanidades-digitais"],
+    paths: ["pensamento-computacional", "sql-bases-dados", "patrimonio-digital"],
     steps: [
       "Identificar as entidades (pessoa, documento, lugar) e as relações entre elas.",
       "Desenhar tabelas e definir identificadores únicos.",
@@ -142,7 +142,7 @@ const METHODS: Method[] = [
     reframing: "Queres comunicar resultados de forma interativa. JavaScript e ferramentas web permitem criar visualizações, cronologias e narrativas exploráveis pelo público.",
     languages: ["JavaScript", "HTML/CSS"],
     tools: ["HTML/CSS/JavaScript", "D3.js ou Observable Plot", "TimelineJS / StoryMapJS", "Leaflet"],
-    paths: ["pensamento-computacional", "humanidades-digitais"],
+    paths: ["pensamento-computacional", "interfaces-web", "humanidades-digitais"],
     steps: [
       "Definir a história e o público antes da tecnologia.",
       "Preparar os dados num formato simples (CSV/JSON).",
@@ -151,6 +151,26 @@ const METHODS: Method[] = [
     ],
     cautions: [
       "Toda a visualização é uma argumentação: torna explícitas as escolhas de enquadramento.",
+    ],
+  },
+  {
+    id: "edicao",
+    label: "Edição digital e codificação de fontes textuais",
+    keywords: ["edição", "edição crítica", "edição digital", "manuscrito", "manuscritos", "transcrever", "tei", "xml", "codificação", "codificar", "anotar", "anotação", "epistolário", "correspondência", "fontes textuais", "património textual", "paleografia", "variantes", "testemunhos", "abreviaturas", "marginália", "diplomática"],
+    reframing: "Trabalhas com fontes textuais cuja forma importa. Codificá-las em XML/TEI torna explícitas as tuas decisões editoriais (abreviaturas, rasuras, entidades) e permite interrogar e publicar o texto sem perder a fidelidade à fonte.",
+    languages: ["XML/TEI", "XPath"],
+    tools: ["Diretrizes TEI P5", "Oxygen XML Editor ou VS Code", "XPath/XSLT", "TEI Publisher ou EVT para publicação"],
+    paths: ["pensamento-computacional", "edicao-digital", "sql-bases-dados"],
+    steps: [
+      "Definir os critérios de transcrição e edição (desdobrar abreviaturas? regularizar grafias?).",
+      "Codificar o cabeçalho TEI com a proveniência da fonte.",
+      "Marcar a estrutura do texto e os fenómenos relevantes (pessoas, lugares, datas, rasuras).",
+      "Interrogar o documento ou o corpus com XPath.",
+      "Publicar versões diplomática e interpretativa a partir do mesmo ficheiro.",
+    ],
+    cautions: [
+      "A marcação é interpretação: documenta os critérios para que outros possam discordar com conhecimento de causa.",
+      "Uma codificação inconsistente produz contagens silenciosamente erradas.",
     ],
   },
   {
@@ -176,13 +196,16 @@ const METHODS: Method[] = [
 
 const PATH_TITLES: Record<string, string> = {
   "pensamento-computacional": "Pensamento Computacional",
+  "edicao-digital": "Edição Digital e Codificação de Texto",
+  "interfaces-web": "Interfaces Web e Visualização",
+  "patrimonio-digital": "Património Cultural e Tecnologias Digitais",
   "python-csh": "Python para Ciências Sociais e Humanidades",
   "r-investigacao-social": "R para Investigação Social",
   "sql-bases-dados": "SQL e Bases de Dados",
   "humanidades-digitais": "Humanidades Digitais",
   "ia-metodos-computacionais": "Inteligência Artificial e Métodos Computacionais",
 };
-const AVAILABLE = new Set(["pensamento-computacional", "python-csh"]);
+const AVAILABLE = new Set(["pensamento-computacional", "python-csh", "sql-bases-dados", "edicao-digital", "interfaces-web"]);
 
 function normalize(s: string) {
   return " " + s.toLowerCase().replace(/[.,;:!?()"'«»]/g, " ").replace(/\s+/g, " ") + " ";

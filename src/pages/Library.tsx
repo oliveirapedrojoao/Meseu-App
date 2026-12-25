@@ -12,7 +12,10 @@ export default function Library() {
       <header className="page-head">
         <p className="eyebrow">Biblioteca</p>
         <h1>Percursos de aprendizagem</h1>
-        <p className="lead">Organizados por linguagens, competências e problemas de investigação. Dois percursos completos já disponíveis; os restantes estão em preparação.</p>
+        <p className="lead">
+          Organizados por linguagens, competências e problemas de investigação.{" "}
+          {catalog ? `${catalog.paths.filter((p) => courses.some((c) => c.id === p.course)).length} percursos completos já disponíveis — Python, SQL, XML/TEI e JavaScript; os restantes estão em preparação.` : ""}
+        </p>
       </header>
       <div className="paths">
         {catalog?.paths.map((p) => {

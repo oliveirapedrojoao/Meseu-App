@@ -46,8 +46,14 @@ test("registo, sessão, perfil e progresso", async () => {
 
 test("conteúdos são servidos", async () => {
   const cs = await call("/courses");
-  assert.equal(cs.body.length, 2);
+  assert.equal(cs.body.length, 5);
   assert.equal(cs.body[0].lessons.length, 8);
+  assert.deepEqual(
+    cs.body.map((c: { runtime?: string }) => c.runtime ?? "python"),
+    ["python", "python", "sql", "xml", "javascript"]
+  );
+  const tei = await call("/courses/edicao-digital-tei");
+  assert.equal(tei.body.lessons.find((l: { id: string }) => l.id === "interrogar-xpath").runtime, "xpath");
   const c = await call("/courses/python-csh");
   assert.ok(c.body.lessons[0].learn.length > 0);
   assert.equal((await call("/courses/nao-existe")).status, 404);
@@ -69,6 +75,10 @@ test("recomendação parte da pergunta", () => {
   assert.ok(r.paths.some((p) => p.id === "python-csh" && p.available));
   const a = recommend("Organizar registos paroquiais do século XIX num arquivo");
   assert.equal(a.methods[0].id, "arquivo");
+  assert.ok(a.paths.some((p) => p.id === "sql-bases-dados" && p.available));
+  const e = recommend("Fazer a edição digital de um epistolário manuscrito em TEI");
+  assert.equal(e.methods[0].id, "edicao");
+  assert.ok(e.paths.some((p) => p.id === "edicao-digital" && p.available));
   const m = recommend("Mapa das desigualdades de rendimento por freguesia");
   assert.ok(m.methods.some((x) => x.id === "espaco"));
 });

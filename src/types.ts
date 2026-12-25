@@ -21,11 +21,19 @@ export interface User {
 
 export type ProgressMap = Record<string, Record<string, Record<string, any>>>;
 
+export type Runtime = "python" | "javascript" | "sql" | "xml" | "xpath";
+/** Onde e como executar código: linguagem, base de dados (SQL) e documento (XPath). */
+export interface RunSpec {
+  runtime?: Runtime;
+  database?: string;
+  document?: string;
+}
+
 export interface QuizOption { text: string; correct?: boolean; feedback?: string }
 
 export interface QuizExercise { id: string; type: "quiz"; question: string; options: QuizOption[] }
 export interface OrderExercise { id: string; type: "order"; prompt: string; items: string[]; explanation?: string }
-export interface CodeExercise {
+export interface CodeExercise extends RunSpec {
   id: string;
   type: "code";
   title?: string;
@@ -39,7 +47,7 @@ export type Exercise = QuizExercise | OrderExercise | CodeExercise;
 
 export type LearnBlock =
   | { type: "text"; md: string }
-  | { type: "code"; code: string; caption?: string; runnable?: boolean }
+  | ({ type: "code"; code: string; caption?: string; runnable?: boolean } & RunSpec)
   | { type: "callout"; variant: "method" | "ethics" | "tip"; title: string; md: string }
   | {
       type: "animation";
@@ -48,7 +56,7 @@ export type LearnBlock =
       frames: { line: number; vars: Record<string, unknown>; out?: string; note?: string }[];
     };
 
-export interface Lesson {
+export interface Lesson extends RunSpec {
   id: string;
   title: string;
   duration: number;
@@ -56,7 +64,7 @@ export interface Lesson {
   question: string;
   intro?: string;
   learn: LearnBlock[];
-  experiment?: { md: string; code: string; suggestions?: string[] };
+  experiment?: { md: string; code: string; suggestions?: string[] } & RunSpec;
   apply: Exercise[];
   reflection?: { question: string; prompts?: string[] };
 }
@@ -70,7 +78,7 @@ export interface LessonSummary {
   exerciseIds: string[];
 }
 
-export interface CourseMeta {
+export interface CourseMeta extends RunSpec {
   id: string;
   order: number;
   title: string;
@@ -137,7 +145,7 @@ export interface Project extends ProjectMeta {
   reflection: { question: string }[];
 }
 
-export interface Challenge {
+export interface Challenge extends RunSpec {
   id: string;
   title: string;
   context: string;

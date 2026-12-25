@@ -12,6 +12,8 @@ export interface TutorContextData {
   code?: string;
   output?: string;
   error?: string;
+  /** Linguagem do código atual: python, javascript, sql, xml ou xpath. */
+  language?: string;
 }
 
 interface TutorApi {

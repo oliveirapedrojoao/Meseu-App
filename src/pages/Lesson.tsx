@@ -15,6 +15,7 @@ import { OrderExercise } from "../components/OrderExercise";
 import { CodeExerciseView } from "../components/CodeExerciseView";
 import { Reflection } from "../components/Reflection";
 import { usePythonStatus } from "../components/usePythonStatus";
+import { mergeSpec } from "../lib/runtime";
 
 const TABS = [
   { id: "aprender", label: "Aprender", letter: "A" },
@@ -29,7 +30,6 @@ export default function Lesson() {
   const { progress, saveProgress } = useApp();
   const [course, setCourse] = useState<Course | null>(null);
   const [error, setError] = useState("");
-  usePythonStatus(true); // aquece o Python em segundo plano
   const tab = (params.get("aba") as Tab) || "aprender";
   const setTab = (t: Tab) => {
     setParams(t === "aprender" ? {} : { aba: t }, { replace: true });
@@ -45,6 +45,8 @@ export default function Lesson() {
   const lesson = course && idx >= 0 ? course.lessons[idx] : null;
   const prev = course && idx > 0 ? course.lessons[idx - 1] : null;
   const next = course && idx >= 0 && idx < course.lessons.length - 1 ? course.lessons[idx + 1] : null;
+  const baseSpec = mergeSpec(course, lesson);
+  usePythonStatus(Boolean(course), baseSpec.runtime ?? "python"); // aquece o ambiente em segundo plano
   const lk = lessonKey(courseId, lessonId);
   const status = progress.lesson?.[lk]?.status;
 
@@ -130,9 +132,9 @@ export default function Lesson() {
               if (b.type === "animation") return <Animation key={i} title={b.title} code={b.code} frames={b.frames} />;
               if (b.type === "code")
                 return b.runnable ? (
-                  <RunnableCode key={i} initialCode={b.code} caption={b.caption} />
+                  <RunnableCode key={i} initialCode={b.code} caption={b.caption} spec={mergeSpec(baseSpec, b)} />
                 ) : (
-                  <div key={i}><CodeEditor value={b.code} readOnly minHeight="40px" />{b.caption && <p className="caption">{b.caption}</p>}</div>
+                  <div key={i}><CodeEditor value={b.code} readOnly minHeight="40px" runtime={mergeSpec(baseSpec, b).runtime} />{b.caption && <p className="caption">{b.caption}</p>}</div>
                 );
               return null;
             })}
@@ -147,7 +149,7 @@ export default function Lesson() {
         {tab === "experimentar" && lesson.experiment && (
           <div className="experiment">
             <Markdown text={lesson.experiment.md} />
-            <RunnableCode initialCode={lesson.experiment.code} layout="split" minHeight="260px" />
+            <RunnableCode initialCode={lesson.experiment.code} layout="split" minHeight="260px" spec={mergeSpec(baseSpec, lesson.experiment)} />
             {lesson.experiment.suggestions && (
               <div className="suggestions">
                 <p className="exercise-kicker">Experimenta</p>
@@ -176,6 +178,7 @@ export default function Lesson() {
                   tests={ex.tests}
                   hints={ex.hints}
                   solution={ex.solution}
+                  spec={mergeSpec(baseSpec, ex)}
                   savedCode={saved?.code as string | undefined}
                   passed={p}
                   onResult={(ok, code) => {

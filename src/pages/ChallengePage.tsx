@@ -45,6 +45,7 @@ export default function ChallengePage() {
             tests={ch.tests}
             hints={ch.hints}
             solution={ch.solution}
+            spec={ch}
             savedCode={progress.challenge?.[key]?.code as string | undefined}
             passed={Boolean(progress.challenge?.[key]?.passed)}
             onResult={(ok, code) => saveProgress("challenge", key, ok ? { passed: true, code, title: ch.title } : { code, title: ch.title })}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { python, type RunResult } from "../py/runner";
+import { runCode, type RunResult } from "../py/runner";
+import type { RunSpec } from "../types";
 import { CodeEditor } from "./CodeEditor";
 import { OutputPanel } from "./OutputPanel";
 import { Markdown } from "./Markdown";
@@ -17,16 +18,18 @@ interface Props {
   savedCode?: string;
   passed: boolean;
   onResult: (passed: boolean, code: string) => void;
+  spec?: RunSpec;
 }
 
-export function CodeExerciseView({ title, kicker = "Exercício de código", prompt, starter, tests, hints = [], solution, savedCode, passed, onResult }: Props) {
+export function CodeExerciseView({ title, kicker = "Exercício de código", prompt, starter, tests, hints = [], solution, savedCode, passed, onResult, spec = {} }: Props) {
+  const runtime = spec.runtime ?? "python";
   const [code, setCode] = useState(savedCode ?? starter);
   const [result, setResult] = useState<RunResult | null>(null);
   const [running, setRunning] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
   const [attempts, setAttempts] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
-  const status = usePythonStatus();
+  const status = usePythonStatus(false, runtime);
   const tutor = useTutor();
 
   useEffect(() => {
@@ -39,23 +42,23 @@ export function CodeExerciseView({ title, kicker = "Exercício de código", prom
 
   const exerciseText = `${title ? title + "\n" : ""}${prompt}`;
   useEffect(() => {
-    tutor.patchContext({ exercisePrompt: exerciseText, hints });
+    tutor.patchContext({ exercisePrompt: exerciseText, hints, language: runtime });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exerciseText]);
 
   const run = useCallback(
     async (withTests: boolean) => {
       setRunning(true);
-      const r = await python.run(code, withTests ? tests : null);
+      const r = await runCode(runtime, code, withTests ? tests : null, { database: spec.database, document: spec.document });
       setResult(r);
       setRunning(false);
-      tutor.patchContext({ code, output: r.stdout, error: r.error ?? undefined, exercisePrompt: exerciseText, hints });
+      tutor.patchContext({ code, output: r.stdout, error: r.error ?? undefined, exercisePrompt: exerciseText, hints, language: runtime });
       if (withTests) {
         setAttempts((a) => a + 1);
         onResult(Boolean(r.test?.passed), code);
       }
     },
-    [code, tests, onResult, tutor, exerciseText, hints]
+    [code, tests, onResult, tutor, exerciseText, hints, runtime, spec.database, spec.document]
   );
 
   return (
@@ -65,7 +68,7 @@ export function CodeExerciseView({ title, kicker = "Exercício de código", prom
       </p>
       {title && <h4 className="exercise-title">{title}</h4>}
       <Markdown text={prompt} className="exercise-question" />
-      <CodeEditor value={code} onChange={setCode} onRun={() => run(true)} minHeight="140px" />
+      <CodeEditor value={code} onChange={setCode} onRun={() => run(true)} minHeight="140px" runtime={runtime} />
       <div className="runnable-actions">
         <button className="btn btn-primary btn-small" onClick={() => run(true)} disabled={running}>
           ✓ Verificar
@@ -81,7 +84,7 @@ export function CodeExerciseView({ title, kicker = "Exercício de código", prom
         <span className="push-right" />
         <button
           className="btn btn-ghost btn-small"
-          onClick={() => tutor.ask("help", "Estou com dificuldades neste exercício. Por onde começo?", { code, exercisePrompt: exerciseText, hints })}
+          onClick={() => tutor.ask("help", "Estou com dificuldades neste exercício. Por onde começo?", { code, exercisePrompt: exerciseText, hints, language: runtime })}
         >
           Ajuda-me
         </button>
@@ -97,7 +100,7 @@ export function CodeExerciseView({ title, kicker = "Exercício de código", prom
         </div>
       )}
       {(result || running) && (
-        <OutputPanel result={result} running={running} status={status.status === "loading" ? status.text : undefined} code={code} />
+        <OutputPanel result={result} running={running} status={status.status === "loading" ? status.text : undefined} code={code} runtime={runtime} />
       )}
 
       {hints.length > 0 && (
@@ -123,7 +126,7 @@ export function CodeExerciseView({ title, kicker = "Exercício de código", prom
           ) : (
             <>
               <p className="caption">Uma solução possível — há sempre várias. Compara-a com a tua.</p>
-              <CodeEditor value={solution} readOnly minHeight="60px" />
+              <CodeEditor value={solution} readOnly minHeight="60px" runtime={runtime} />
               {!passed && (
                 <button className="btn btn-ghost btn-small" onClick={() => setCode(solution)}>
                   Copiar para o editor

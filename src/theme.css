@@ -592,3 +592,22 @@ label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing
   .hero-specimen { padding: 8px 0 0; }
   .hero-specimen .anno, .hero-specimen .id-box, .hero-specimen .node { display: none; }
 }
+
+/* ---------- Linguagens (landing) ---------- */
+.lang-head { margin-top: clamp(40px, 6vw, 72px); }
+.lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); margin-top: 24px; }
+.lang-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 44px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); color: var(--ink); text-decoration: none; background: var(--bg); transition: background 0.15s, color 0.15s; min-height: 190px; }
+.lang-card:hover, .lang-card:focus-visible { background: var(--blue); color: #fff; }
+.lang-card h3 { font-family: "Archivo HC", var(--font-display, sans-serif); font-stretch: 70%; font-weight: 800; text-transform: uppercase; font-size: 1.15rem; line-height: 1.05; margin: 0; letter-spacing: 0.01em; }
+.lang-card p { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+.lang-n, .lang-code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.lang-code { color: var(--blue); font-weight: 700; }
+.lang-card:hover .lang-code, .lang-card:focus-visible .lang-code { color: var(--cyan); }
+.lang-arrow { position: absolute; right: 16px; bottom: 12px; font-size: 1.3rem; }
+.lang-source { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; color: var(--muted, #555); margin: 14px 0 0; max-width: 70ch; }
+
+/* ---------- Laboratório: seletor de linguagem ---------- */
+.lab-langs { margin-bottom: 12px; flex-wrap: wrap; }
+
+/* ---------- Pré-visualização HTML (JavaScript) ---------- */
+.html-preview iframe { width: 100%; min-height: 260px; border: 1px solid var(--line, #ccd); background: #fff; }

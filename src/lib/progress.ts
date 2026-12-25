@@ -6,6 +6,9 @@ export const SKILLS: Record<string, { label: string; description: string }> = {
   texto: { label: "Análise de texto", description: "Normalização, contagens, codificação, concordâncias" },
   visualizacao: { label: "Visualização", description: "Gráficos honestos e legíveis" },
   metodo: { label: "Reflexão metodológica", description: "Pressupostos, limites, validação e ética" },
+  arquivos: { label: "Bases de dados e arquivos", description: "Tabelas, consultas SQL, cruzamentos, redes" },
+  edicao: { label: "Edição digital", description: "XML, TEI, metadados e XPath" },
+  web: { label: "Interfaces web", description: "JavaScript, JSON, HTML acessível" },
 };
 
 export const LEVELS = [

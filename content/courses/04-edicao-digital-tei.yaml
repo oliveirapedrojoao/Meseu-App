@@ -1,0 +1,835 @@
+id: edicao-digital-tei
+order: 4
+title: Edição Digital de Texto com XML/TEI
+subtitle: Codificar, descrever e interrogar fontes textuais com XML, TEI e XPath
+description: >
+  Da transcrição à edição digital: marcar um texto em XML, estruturar um
+  documento segundo as diretrizes da Text Encoding Initiative (TEI), codificar
+  abreviaturas, rasuras e intervenções editoriais, e interrogar documentos e
+  corpora com XPath. Inspirado nas unidades "Edição Digital e Arquivo Digital",
+  "Edição de Património Textual" e "Corpora nas Humanidades Digitais" do Mestrado
+  em Humanidades Digitais da Universidade do Minho.
+level: Introdutório
+language: XML/TEI · XPath
+runtime: xml
+hours: 5
+prerequisite: pensamento-computacional
+certificate: true
+
+lessons:
+  - id: marcar-um-texto
+    title: Marcar um texto com XML
+    duration: 30
+    skills: [edicao, texto]
+    question: >
+      Como tornar explícito, para uma máquina, que "Rosa" é uma pessoa, "Braga" um
+      lugar e "12 de Maio de 1891" uma data — sem alterar o texto da fonte?
+    intro: >
+      XML é uma linguagem de marcação: acrescenta ao texto etiquetas que dizem o
+      que cada parte é. Não executa nada — descreve. É a base da edição digital
+      académica, porque separa o texto da sua interpretação e da sua apresentação.
+    learn:
+      - type: text
+        md: |
+          ## Elementos, atributos e texto
+
+          ```xml
+          <carta>
+            <p>Recebi a tua carta de <date when="1891-04-28">28 do mez passado</date>.</p>
+            <p>Um abraço da tua <persName>Amélia</persName>.</p>
+          </carta>
+          ```
+
+          | Peça | Exemplo | Função |
+          |---|---|---|
+          | **Elemento** | `<persName>Amélia</persName>` | marca uma porção de texto |
+          | Etiqueta de abertura / fecho | `<p>` … `</p>` | delimitam o elemento |
+          | **Atributo** | `when="1891-04-28"` | informação sobre o elemento |
+          | Elemento vazio | `<lb/>` | marca um ponto (ex.: quebra de linha) |
+
+          Repara no atributo `when`: o texto conserva a forma da fonte ("28 do mez
+          passado") e o atributo guarda a interpretação normalizada. **Transcrição e
+          interpretação coexistem.**
+      - type: text
+        md: |
+          ## Boa formação: as regras que não se negociam
+
+          Um documento XML só é legível por máquinas se estiver **bem-formado**:
+
+          1. Há **um único** elemento raiz que contém todos os outros.
+          2. Cada elemento aberto é **fechado** (`<p>…</p>` ou `<lb/>`).
+          3. Os elementos **encaixam** sem se cruzar: `<p><hi>…</hi></p>` ✓, `<p><hi>…</p></hi>` ✗.
+          4. Os valores dos atributos vão **entre aspas**.
+          5. Maiúsculas contam: `<P>` e `<p>` são elementos diferentes.
+
+          Neste curso, quando executas um documento, o HumanCode verifica a boa
+          formação e mostra que elementos usaste.
+      - type: code
+        runnable: true
+        code: |
+          <carta>
+            <p>Em <placeName>Braga</placeName>, a <date when="1891-05-12">12 de Maio de 1891</date>.</p>
+            <p>Minha querida <persName>Rosa</persName>, recebi a tua carta.</p>
+          </carta>
+      - type: callout
+        variant: method
+        title: Marcar é interpretar
+        md: |
+          Decidir que "Madame Duval" é uma pessoa (e qual) já é um ato
+          interpretativo. A grande vantagem da marcação explícita é que essas
+          decisões ficam visíveis, discutíveis e reutilizáveis por outros
+          investigadores.
+    experiment:
+      md: |
+        Edita o documento: marca mais nomes e lugares, acrescenta atributos e
+        experimenta "estragar" a boa formação para ver a mensagem de erro.
+      code: |
+        <carta>
+          <p>O Sr. Joaquim Ferraz prometeu levar os exemplares para o Porto
+            na próxima semana.</p>
+          <p>Escreve-me sobre Madame Duval e a tradução para Paris.</p>
+        </carta>
+      suggestions:
+        - Marca "Joaquim Ferraz" e "Madame Duval" com `<persName>`.
+        - Marca "Porto" e "Paris" com `<placeName>`.
+        - Apaga um `</p>` e executa — lê a mensagem de erro.
+    apply:
+      - id: xml-corrigir-boa-formacao
+        type: code
+        title: Corrigir um documento mal formado
+        prompt: |
+          Este documento tem **dois** problemas de boa formação: um atributo sem
+          aspas e elementos que se cruzam. Corrige-os sem alterar o texto.
+        starter: |
+          <carta>
+            <p>Escrevo de <placeName>Coimbra</placeName> a <date when=1892-02-03>3 de Fevereiro</date>.</p>
+            <p>Cumprimentos ao <persName>Dr. Lacerda</p></persName>
+          </carta>
+        tests: |
+          assert(texto("//date/@when") === "1892-02-03", "O atributo when deve valer 1892-02-03 (entre aspas).");
+          assert(contar("//p/persName") === 1, "O <persName> deve estar dentro do segundo <p>.");
+          assert(texto("//persName") === "Dr. Lacerda", "O texto do <persName> deve ser 'Dr. Lacerda'.");
+        hints:
+          - "Os valores dos atributos vão entre aspas: `when=\"1892-02-03\"`."
+          - "Fecha primeiro o elemento que abriste por último: `<persName>…</persName></p>`."
+        solution: |
+          <carta>
+            <p>Escrevo de <placeName>Coimbra</placeName> a <date when="1892-02-03">3 de Fevereiro</date>.</p>
+            <p>Cumprimentos ao <persName>Dr. Lacerda</persName></p>
+          </carta>
+      - id: xml-marcar-entidades
+        type: code
+        title: Marcar pessoas e lugares
+        prompt: |
+          Marca com `<persName>` as **duas** pessoas e com `<placeName>` os **dois**
+          lugares mencionados nesta frase. Não alteres o texto.
+        starter: |
+          <carta>
+            <p>A Luísa Meireles tirou o retrato em Lisboa e Ernesto Valadares levou-o para o Funchal.</p>
+          </carta>
+        tests: |
+          assert(contar("//persName") === 2, `Encontrei ${contar("//persName")} elementos <persName>; esperava 2.`);
+          assert(contar("//placeName") === 2, `Encontrei ${contar("//placeName")} elementos <placeName>; esperava 2.`);
+          const nomes = xpath("//persName").join("|");
+          assert(nomes.includes("Luísa Meireles") && nomes.includes("Ernesto Valadares"), "Os <persName> devem conter 'Luísa Meireles' e 'Ernesto Valadares'.");
+          const lugares = xpath("//placeName").join("|");
+          assert(lugares.includes("Lisboa") && lugares.includes("Funchal"), "Os <placeName> devem conter 'Lisboa' e 'Funchal'.");
+          assert(texto("//p").replace(/\s+/g, " ") === "A Luísa Meireles tirou o retrato em Lisboa e Ernesto Valadares levou-o para o Funchal.", "O texto da frase foi alterado: a marcação deve envolvê-lo sem o mudar.");
+        hints:
+          - "Envolve cada nome: `<persName>Luísa Meireles</persName>`."
+          - "Faz o mesmo para os lugares: `<placeName>Lisboa</placeName>`. Repara que \"o Funchal\" — o artigo fica fora da marcação."
+        solution: |
+          <carta>
+            <p>A <persName>Luísa Meireles</persName> tirou o retrato em <placeName>Lisboa</placeName> e <persName>Ernesto Valadares</persName> levou-o para o <placeName>Funchal</placeName>.</p>
+          </carta>
+      - id: quiz-atributo-when
+        type: quiz
+        question: >
+          Porque se escreve `<date when="1891-04-28">28 do mez passado</date>` em vez
+          de substituir o texto por "1891-04-28"?
+        options:
+          - text: Porque o XML não aceita números no texto.
+            feedback: Aceita. A razão é editorial.
+          - text: Para preservar a forma da fonte (grafia e expressão originais) e, ao mesmo tempo, registar uma interpretação normalizada e pesquisável.
+            correct: true
+            feedback: Exato. É um princípio central da edição digital — fidelidade à fonte e interpretação explícita, lado a lado.
+          - text: Por razões estéticas de apresentação.
+            feedback: A apresentação é tratada à parte (por exemplo com CSS ou XSLT). Aqui trata-se de informação.
+    reflection:
+      question: >
+        Que elementos das tuas fontes gostarias de marcar (pessoas, lugares,
+        datas, conceitos, falas)? Que decisões interpretativas isso implicaria?
+
+  - id: estrutura-tei
+    title: A estrutura de um documento TEI
+    duration: 35
+    skills: [edicao, metodo]
+    question: >
+      Como descrever, no próprio ficheiro, de onde vem uma carta, quem a
+      transcreveu e onde está o original?
+    intro: >
+      A TEI (Text Encoding Initiative) é o padrão internacional para codificar
+      textos nas Humanidades. Define um vocabulário comum de elementos e obriga a
+      separar os metadados (o `teiHeader`) do texto (`text`).
+    learn:
+      - type: text
+        md: |
+          ## O esqueleto mínimo
+
+          ```xml
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>…</title></titleStmt>
+                <publicationStmt><p>…</p></publicationStmt>
+                <sourceDesc><p>…</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <p>…</p>
+              </body>
+            </text>
+          </TEI>
+          ```
+
+          - `xmlns` declara que os elementos pertencem ao vocabulário TEI;
+          - `titleStmt`: título e responsabilidades (autor, transcritor);
+          - `publicationStmt`: quem publica a edição digital e em que condições;
+          - `sourceDesc`: a **fonte** — o manuscrito, a sua cota, o arquivo;
+          - `body`: o texto propriamente dito.
+      - type: text
+        md: |
+          ## Cartas: `correspDesc` e a estrutura da carta
+
+          Para correspondência, a TEI tem elementos próprios: no cabeçalho,
+          `correspDesc` com uma `correspAction type="sent"` (quem, onde, quando) e
+          outra `type="received"`; no corpo, `opener` (data tópica e saudação),
+          `closer` (despedida e assinatura) e `postscript`.
+
+          ```xml
+          <correspAction type="sent">
+            <persName ref="#AS">Amélia Sarmento</persName>
+            <placeName>Braga</placeName>
+            <date when="1891-05-12"/>
+          </correspAction>
+          ```
+
+          O atributo `ref="#AS"` liga o nome a um identificador único da pessoa —
+          tal como a chave estrangeira no curso de SQL.
+      - type: code
+        runnable: true
+        code: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt>
+                  <title>Bilhete de Joaquim Ferraz a Amélia Sarmento</title>
+                  <author>Joaquim Ferraz</author>
+                </titleStmt>
+                <publicationStmt><p>Edição de exercício (fictícia).</p></publicationStmt>
+                <sourceDesc>
+                  <msDesc>
+                    <msIdentifier>
+                      <repository>Casa-Museu Sarmento</repository>
+                      <idno>CMS-CART-0017</idno>
+                    </msIdentifier>
+                  </msDesc>
+                </sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <div type="letter">
+                  <opener><salute>Exma. Senhora,</salute></opener>
+                  <p>Envio as caixas de papel pedidas e a conta do mez de Fevereiro.</p>
+                  <closer><signed>Joaquim Ferraz</signed></closer>
+                </div>
+              </body>
+            </text>
+          </TEI>
+      - type: callout
+        variant: method
+        title: Metadados são parte da edição
+        md: |
+          Um texto sem `sourceDesc` é um texto sem proveniência. Indicar o arquivo,
+          a cota e quem transcreveu é o que permite verificar, citar e reutilizar
+          uma edição digital — os princípios FAIR (Findable, Accessible,
+          Interoperable, Reusable) começam aqui.
+    experiment:
+      md: |
+        Completa o cabeçalho deste bilhete e acrescenta `correspDesc` dentro de um
+        `profileDesc` (a seguir ao `fileDesc`).
+      code: |
+        <TEI xmlns="http://www.tei-c.org/ns/1.0">
+          <teiHeader>
+            <fileDesc>
+              <titleStmt><title>Bilhete</title></titleStmt>
+              <publicationStmt><p>Exercício.</p></publicationStmt>
+              <sourceDesc><p>Fonte por identificar.</p></sourceDesc>
+            </fileDesc>
+          </teiHeader>
+          <text>
+            <body>
+              <p>Chego amanhã no comboio das 5. — H.</p>
+            </body>
+          </text>
+        </TEI>
+      suggestions:
+        - Acrescenta `<author>Henrique Lacerda</author>` ao `titleStmt`.
+        - Substitui o `<p>` de `sourceDesc` por um `msDesc` com `repository` e `idno`.
+        - Acrescenta um `profileDesc` com `correspDesc` e duas `correspAction`.
+    apply:
+      - id: tei-completar-header
+        type: code
+        title: Completar o cabeçalho TEI
+        prompt: |
+          Completa o `teiHeader`:
+
+          - no `titleStmt`, acrescenta um `<author>` com o valor `Rosa Teixeira`;
+          - no `sourceDesc`, substitui o parágrafo por um `<msDesc>` com
+            `<msIdentifier>`, que contenha `<repository>Casa-Museu Sarmento</repository>`
+            e `<idno>CMS-CART-0071</idno>`.
+        starter: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt>
+                  <title>Carta de Rosa Teixeira a Ernesto Valadares</title>
+                </titleStmt>
+                <publicationStmt><p>Edição de exercício.</p></publicationStmt>
+                <sourceDesc><p>Carta manuscrita.</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <p>Li o seu artigo sobre as escolas operárias e concordo com quase tudo.</p>
+              </body>
+            </text>
+          </TEI>
+        tests: |
+          assert(existe("/tei:TEI"), "O elemento raiz deve ser <TEI> com xmlns=\"http://www.tei-c.org/ns/1.0\".");
+          assert(texto("//tei:titleStmt/tei:author") === "Rosa Teixeira", "Falta <author>Rosa Teixeira</author> dentro do <titleStmt>.");
+          assert(texto("//tei:sourceDesc/tei:msDesc/tei:msIdentifier/tei:repository") === "Casa-Museu Sarmento", "Falta o <repository> dentro de sourceDesc/msDesc/msIdentifier.");
+          assert(texto("//tei:sourceDesc/tei:msDesc/tei:msIdentifier/tei:idno") === "CMS-CART-0071", "Falta o <idno>CMS-CART-0071</idno> dentro do <msIdentifier>.");
+        hints:
+          - "`<author>` vai logo a seguir ao `<title>`, dentro de `<titleStmt>`."
+          - "Estrutura: `<sourceDesc><msDesc><msIdentifier><repository>…</repository><idno>…</idno></msIdentifier></msDesc></sourceDesc>`."
+        solution: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt>
+                  <title>Carta de Rosa Teixeira a Ernesto Valadares</title>
+                  <author>Rosa Teixeira</author>
+                </titleStmt>
+                <publicationStmt><p>Edição de exercício.</p></publicationStmt>
+                <sourceDesc>
+                  <msDesc>
+                    <msIdentifier>
+                      <repository>Casa-Museu Sarmento</repository>
+                      <idno>CMS-CART-0071</idno>
+                    </msIdentifier>
+                  </msDesc>
+                </sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <p>Li o seu artigo sobre as escolas operárias e concordo com quase tudo.</p>
+              </body>
+            </text>
+          </TEI>
+      - id: tei-corresp-desc
+        type: code
+        title: Descrever o envio e a receção
+        prompt: |
+          Acrescenta ao cabeçalho um `<profileDesc>` (a seguir ao `</fileDesc>`) com
+          um `<correspDesc>` que contenha:
+
+          - uma `<correspAction type="sent">` com `<persName>Marie Duval</persName>`,
+            `<placeName>Paris</placeName>` e `<date when="1893-11-20"/>`;
+          - uma `<correspAction type="received">` com `<persName>Rosa Teixeira</persName>`.
+        starter: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>Carta de Marie Duval a Rosa Teixeira</title></titleStmt>
+                <publicationStmt><p>Edição de exercício.</p></publicationStmt>
+                <sourceDesc><p>Casa-Museu Sarmento, CMS-CART-0058.</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <p xml:lang="fr">La traduction avance lentement, mais l'éditeur est patient.</p>
+              </body>
+            </text>
+          </TEI>
+        tests: |
+          const base = "//tei:teiHeader/tei:profileDesc/tei:correspDesc";
+          assert(existe(base), "Falta <profileDesc><correspDesc>…</correspDesc></profileDesc> dentro do <teiHeader>.");
+          assert(texto(base + "/tei:correspAction[@type='sent']/tei:persName") === "Marie Duval", "A correspAction type=\"sent\" deve conter <persName>Marie Duval</persName>.");
+          assert(texto(base + "/tei:correspAction[@type='sent']/tei:placeName") === "Paris", "A correspAction type=\"sent\" deve conter <placeName>Paris</placeName>.");
+          assert(texto(base + "/tei:correspAction[@type='sent']/tei:date/@when") === "1893-11-20", "A data de envio deve ser <date when=\"1893-11-20\"/>.");
+          assert(texto(base + "/tei:correspAction[@type='received']/tei:persName") === "Rosa Teixeira", "A correspAction type=\"received\" deve conter <persName>Rosa Teixeira</persName>.");
+        hints:
+          - "`<profileDesc>` fica dentro de `<teiHeader>`, depois de `</fileDesc>`."
+          - "`<correspAction type=\"sent\">…</correspAction>` e `<correspAction type=\"received\">…</correspAction>` vão dentro de `<correspDesc>`."
+        solution: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>Carta de Marie Duval a Rosa Teixeira</title></titleStmt>
+                <publicationStmt><p>Edição de exercício.</p></publicationStmt>
+                <sourceDesc><p>Casa-Museu Sarmento, CMS-CART-0058.</p></sourceDesc>
+              </fileDesc>
+              <profileDesc>
+                <correspDesc>
+                  <correspAction type="sent">
+                    <persName>Marie Duval</persName>
+                    <placeName>Paris</placeName>
+                    <date when="1893-11-20"/>
+                  </correspAction>
+                  <correspAction type="received">
+                    <persName>Rosa Teixeira</persName>
+                  </correspAction>
+                </correspDesc>
+              </profileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <p xml:lang="fr">La traduction avance lentement, mais l'éditeur est patient.</p>
+              </body>
+            </text>
+          </TEI>
+      - id: order-tei
+        type: order
+        prompt: Ordena os elementos do topo para o fundo de um documento TEI mínimo.
+        items:
+          - "<TEI xmlns=\"http://www.tei-c.org/ns/1.0\">"
+          - <teiHeader> com <fileDesc> (título, publicação, fonte)
+          - <profileDesc> (por exemplo, correspDesc)
+          - <text> com <body>
+          - </TEI>
+        explanation: >
+          Primeiro os metadados (teiHeader: descrição do ficheiro e, depois, do
+          perfil do texto), só então o texto. A raiz TEI envolve tudo.
+    reflection:
+      question: >
+        Que informação de proveniência das tuas fontes costumas perder quando as
+        transcreves para um processador de texto? Onde a colocarias num teiHeader?
+
+  - id: fenomenos-textuais
+    title: Codificar abreviaturas, rasuras e intervenções
+    duration: 40
+    skills: [edicao, texto]
+    question: >
+      Como registar, numa edição digital, que a autora escreveu "prox." e
+      queria dizer "próxima", que riscou uma palavra, ou que se enganou ao
+      escrever?
+    intro: >
+      Uma edição crítica não é uma simples cópia: regista as particularidades da
+      fonte e as intervenções do editor. A TEI tem elementos para isso, e
+      `<choice>` permite guardar várias leituras ao mesmo tempo.
+    learn:
+      - type: text
+        md: |
+          ## Leituras alternativas com `<choice>`
+
+          | Fenómeno | Codificação TEI |
+          |---|---|
+          | Abreviatura e desdobramento | `<choice><abbr>prox.</abbr><expan>próxima</expan></choice>` |
+          | Erro e correção do editor | `<choice><sic>Mandote</sic><corr>Mando-te</corr></choice>` |
+          | Grafia antiga e regularização | `<choice><orig>mez</orig><reg>mês</reg></choice>` |
+          | Palavra riscada pelo autor | `<del rend="strikethrough">Não sei</del>` |
+          | Palavra acrescentada pelo autor | `<add place="above">Ainda não sei</add>` |
+          | Nota do editor | `<note type="editorial">…</note>` |
+          | Trecho ilegível | `<unclear>…</unclear>` ou `<gap reason="illegible"/>` |
+
+          Com `<choice>`, a mesma edição pode ser apresentada de forma
+          **diplomática** (como está na fonte: "prox.", "Mandote") ou
+          **interpretativa** (regularizada: "próxima", "Mando-te"). O XML guarda as
+          duas; a apresentação escolhe.
+      - type: code
+        runnable: true
+        code: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader><fileDesc>
+              <titleStmt><title>Excerto</title></titleStmt>
+              <publicationStmt><p>Exercício.</p></publicationStmt>
+              <sourceDesc><p>Carta CMS-CART-0042 (excerto).</p></sourceDesc>
+            </fileDesc></teiHeader>
+            <text><body>
+              <p>levar os exemplares na <choice><abbr>prox.</abbr><expan>próxima</expan></choice> semana.
+                <del rend="strikethrough">Não sei</del><add place="above">Ainda não sei</add> se o inspector nos dará os livros.</p>
+              <postscript><p>P.S. — <choice><sic>Mandote</sic><corr>Mando-te</corr></choice> o retrato.</p></postscript>
+            </body></text>
+          </TEI>
+      - type: callout
+        variant: method
+        title: Critérios de edição
+        md: |
+          Que abreviaturas desdobrar? Regularizar a ortografia ou não? Estas opções
+          devem constar dos critérios de edição (por exemplo, num `encodingDesc` /
+          `editorialDecl` do cabeçalho) e ser aplicadas de forma consistente. Um
+          corpus codificado de forma inconsistente produz contagens enganadoras.
+    experiment:
+      md: |
+        Codifica os fenómenos deste excerto fictício: uma abreviatura ("Sr."), uma
+        grafia antiga ("mez"), uma palavra riscada e uma nota editorial.
+      code: |
+        <TEI xmlns="http://www.tei-c.org/ns/1.0">
+          <teiHeader><fileDesc>
+            <titleStmt><title>Excerto para codificar</title></titleStmt>
+            <publicationStmt><p>Exercício.</p></publicationStmt>
+            <sourceDesc><p>Fictícia.</p></sourceDesc>
+          </fileDesc></teiHeader>
+          <text><body>
+            <p>O Sr. Brandão diz que o livro sai no fim do mez, se o papel chegar a tempo.</p>
+          </body></text>
+        </TEI>
+      suggestions:
+        - "Desdobra \"Sr.\" com `<choice><abbr>Sr.</abbr><expan>Senhor</expan></choice>`."
+        - "Regulariza \"mez\" com `<choice><orig>mez</orig><reg>mês</reg></choice>`."
+        - "Acrescenta uma nota: `<note type=\"editorial\">António Brandão, tipógrafo.</note>`."
+    apply:
+      - id: tei-choice-abreviaturas
+        type: code
+        title: Desdobrar abreviaturas
+        prompt: |
+          Codifica as **duas** abreviaturas do parágrafo com
+          `<choice><abbr>…</abbr><expan>…</expan></choice>`:
+          "Exma." → "Excelentíssima" e "Snra." → "Senhora".
+        starter: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader><fileDesc>
+              <titleStmt><title>Saudação</title></titleStmt>
+              <publicationStmt><p>Exercício.</p></publicationStmt>
+              <sourceDesc><p>Fictícia.</p></sourceDesc>
+            </fileDesc></teiHeader>
+            <text><body>
+              <p>Exma. Snra. D. Amélia Sarmento</p>
+            </body></text>
+          </TEI>
+        tests: |
+          assert(contar("//tei:choice") === 2, `Encontrei ${contar("//tei:choice")} elementos <choice>; esperava 2.`);
+          assert(contar("//tei:choice[tei:abbr and tei:expan]") === 2, "Cada <choice> deve conter um <abbr> e um <expan>.");
+          const pares = xpath("//tei:choice").map((_, i) => texto(`(//tei:choice)[${i + 1}]/tei:abbr`) + "=" + texto(`(//tei:choice)[${i + 1}]/tei:expan`));
+          assert(pares.includes("Exma.=Excelentíssima"), "Falta o par <abbr>Exma.</abbr> / <expan>Excelentíssima</expan>.");
+          assert(pares.includes("Snra.=Senhora"), "Falta o par <abbr>Snra.</abbr> / <expan>Senhora</expan>.");
+        hints:
+          - "Substitui \"Exma.\" por `<choice><abbr>Exma.</abbr><expan>Excelentíssima</expan></choice>`."
+          - O mesmo para "Snra." — o espaço entre as duas abreviaturas fica fora dos elementos.
+        solution: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader><fileDesc>
+              <titleStmt><title>Saudação</title></titleStmt>
+              <publicationStmt><p>Exercício.</p></publicationStmt>
+              <sourceDesc><p>Fictícia.</p></sourceDesc>
+            </fileDesc></teiHeader>
+            <text><body>
+              <p><choice><abbr>Exma.</abbr><expan>Excelentíssima</expan></choice> <choice><abbr>Snra.</abbr><expan>Senhora</expan></choice> D. Amélia Sarmento</p>
+            </body></text>
+          </TEI>
+      - id: tei-del-add
+        type: code
+        title: Rasura e acrescento
+        prompt: |
+          Na fonte, a autora riscou "segunda" e escreveu por cima "terça". Codifica a
+          palavra riscada com `<del rend="strikethrough">` e a palavra acrescentada
+          com `<add place="above">`. Depois, acrescenta no fim do parágrafo uma
+          `<note type="editorial">` (com qualquer texto) a explicar a intervenção.
+        starter: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader><fileDesc>
+              <titleStmt><title>Aviso</title></titleStmt>
+              <publicationStmt><p>Exercício.</p></publicationStmt>
+              <sourceDesc><p>Fictícia.</p></sourceDesc>
+            </fileDesc></teiHeader>
+            <text><body>
+              <p>A escola reabre na segunda terça-feira de Outubro.</p>
+            </body></text>
+          </TEI>
+        tests: |
+          assert(texto("//tei:del") === "segunda", "O <del> deve conter exatamente a palavra riscada: 'segunda'.");
+          assert(texto("//tei:del/@rend") === "strikethrough", "O <del> deve ter rend=\"strikethrough\".");
+          assert(texto("//tei:add") === "terça", "O <add> deve conter exatamente 'terça'.");
+          assert(texto("//tei:add/@place") === "above", "O <add> deve ter place=\"above\".");
+          assert(existe("//tei:p/tei:note[@type='editorial']"), "Falta uma <note type=\"editorial\"> dentro do parágrafo.");
+        hints:
+          - "`<del rend=\"strikethrough\">segunda</del>` envolve a palavra riscada."
+          - "\"terça-feira\": só \"terça\" foi acrescentado — `<add place=\"above\">terça</add>-feira`."
+          - "No fim do parágrafo, antes de `</p>`: `<note type=\"editorial\">…</note>`."
+        solution: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader><fileDesc>
+              <titleStmt><title>Aviso</title></titleStmt>
+              <publicationStmt><p>Exercício.</p></publicationStmt>
+              <sourceDesc><p>Fictícia.</p></sourceDesc>
+            </fileDesc></teiHeader>
+            <text><body>
+              <p>A escola reabre na <del rend="strikethrough">segunda</del> <add place="above">terça</add>-feira de Outubro.<note type="editorial">A autora riscou "segunda" e escreveu "terça" na entrelinha superior.</note></p>
+            </body></text>
+          </TEI>
+      - id: quiz-diplomatica
+        type: quiz
+        question: >
+          Uma edição digital codifica `<choice><sic>Mandote</sic><corr>Mando-te</corr></choice>`.
+          Qual destas afirmações é correta?
+        options:
+          - text: O editor apagou o erro da autora, que deixa de estar documentado.
+            feedback: Pelo contrário — o erro fica registado em <sic>, ao lado da correção.
+          - text: A mesma codificação permite apresentar uma versão diplomática (Mandote) e uma interpretativa (Mando-te).
+            correct: true
+            feedback: Exato. A separação entre codificação e apresentação é uma das grandes vantagens da edição digital.
+          - text: <sic> e <corr> são sinónimos e podem ser usados indiferentemente.
+            feedback: "Não: <sic> marca o que está na fonte; <corr> a correção proposta pelo editor."
+    reflection:
+      question: >
+        Nas tuas fontes, que particularidades (grafias, abreviaturas, rasuras,
+        marginália) costumam desaparecer nas transcrições? Que se perde com isso?
+
+  - id: interrogar-xpath
+    title: Interrogar documentos com XPath
+    duration: 35
+    skills: [edicao, texto]
+    runtime: xpath
+    document: carta_tei.xml
+    question: >
+      Que pessoas são mencionadas na carta de Amélia Sarmento? Em que data foi
+      enviada e que abreviaturas o editor desdobrou?
+    intro: >
+      Depois de codificado, um documento TEI pode ser interrogado com XPath: uma
+      linguagem para apontar para partes de um documento XML, como um endereço.
+      Nesta lição consultas o ficheiro `carta_tei.xml` — uma carta completa e
+      codificada (podes ver a sua estrutura no primeiro exemplo).
+    learn:
+      - type: text
+        md: |
+          ## Caminhos
+
+          | Expressão | Seleciona |
+          |---|---|
+          | `/tei:TEI/tei:teiHeader` | o cabeçalho (caminho absoluto) |
+          | `//tei:persName` | **todos** os `persName`, em qualquer nível |
+          | `//tei:body//tei:persName` | os `persName` dentro do corpo do texto |
+          | `//tei:date/@when` | o **atributo** `when` de cada `date` |
+          | `//tei:title/text()` | o texto do título |
+          | `//tei:correspAction[@type='sent']` | só as ações de envio (**predicado**) |
+          | `count(//tei:placeName)` | o número de `placeName` |
+
+          Como os elementos TEI pertencem ao espaço de nomes TEI, escreve-se o
+          prefixo `tei:` antes de cada nome.
+
+          No editor desta lição escreves **uma expressão por linha**; o resultado de
+          cada uma aparece numa tabela. Linhas começadas por `(:` são comentários.
+      - type: code
+        runnable: true
+        code: |
+          (: Elementos de topo e título :)
+          /tei:TEI/*
+          //tei:titleStmt/tei:title
+          //tei:sourceDesc//tei:idno
+      - type: code
+        runnable: true
+        code: |
+          //tei:body//tei:persName
+          //tei:body//tei:persName/@ref
+          count(//tei:body//tei:placeName)
+      - type: callout
+        variant: tip
+        title: Predicados
+        md: |
+          Os parênteses retos filtram: `//tei:date[@when > '1891']` não funciona em
+          XPath 1.0 com texto, mas `//tei:persName[@ref='#AS']`,
+          `//tei:p[contains(., 'escola')]` ou `(//tei:p)[1]` (o primeiro parágrafo)
+          sim.
+    experiment:
+      md: |
+        Explora a carta: saudações, notas editoriais, abreviaturas e respetivos
+        desdobramentos, rasuras e acrescentos.
+      code: |
+        //tei:opener/tei:salute
+        //tei:choice/tei:abbr
+        //tei:choice/tei:expan
+        //tei:note[@type='editorial']
+      suggestions:
+        - "Que texto foi riscado? `//tei:del`"
+        - "Em que parágrafos aparece a palavra \"escola\"? `//tei:p[contains(., 'escola')]`"
+        - "Quantos elementos tem o documento? `count(//*)`"
+    apply:
+      - id: xpath-pessoas-corpo
+        type: code
+        title: Pessoas mencionadas no texto
+        prompt: |
+          Escreve uma expressão XPath que devolva o texto de todos os `persName`
+          que aparecem **no corpo** da carta (dentro de `body`), mas não no
+          cabeçalho.
+        starter: |
+          //tei:persName
+        tests: |
+          const esperado = xpath("//tei:body//tei:persName");
+          assert(resultados.length === esperado.length, `A expressão devolve ${resultados.length} resultados; no corpo da carta há ${esperado.length} persName.`);
+          assert(JSON.stringify(resultados) === JSON.stringify(esperado), "Os resultados não coincidem com os persName do corpo da carta.");
+        hints:
+          - "`//tei:persName` procura no documento inteiro, incluindo o teiHeader."
+          - "Começa pelo corpo: `//tei:body` e depois `//tei:persName` dentro dele."
+        solution: |
+          //tei:body//tei:persName
+      - id: xpath-data-envio
+        type: code
+        title: Data de envio
+        prompt: |
+          Escreve uma expressão que devolva o valor do atributo `when` da data que
+          está dentro da `correspAction` de **envio** (`type="sent"`).
+        starter: |
+          //tei:date/@when
+        tests: |
+          assert(resultados.length === 1, `A expressão devolve ${resultados.length} resultados; esperava apenas 1 (a data de envio).`);
+          assert(resultados[0] === "1891-05-12", `Esperava 1891-05-12; obtive ${resultados[0]}.`);
+        hints:
+          - "Filtra a correspAction com um predicado: `//tei:correspAction[@type='sent']`."
+          - "Depois desce até à data e ao atributo: `/tei:date/@when`."
+        solution: |
+          //tei:correspAction[@type='sent']/tei:date/@when
+      - id: xpath-contar-abreviaturas
+        type: code
+        title: Quantas intervenções editoriais?
+        prompt: |
+          Usa `count()` para contar **todos** os elementos `choice` da carta.
+        starter: |
+          //tei:choice
+        tests: |
+          assert(/count\s*\(/.test(expressao), "Usa a função count() na última expressão.");
+          assert(resultados[0] === String(contar("//tei:choice")), `O documento tem ${contar("//tei:choice")} elementos choice; a tua expressão devolveu ${resultados[0]}.`);
+        hints:
+          - "`count(expressão)` devolve o número de nós selecionados."
+        solution: |
+          count(//tei:choice)
+    reflection:
+      question: >
+        Que perguntas gostarias de fazer às tuas fontes se estivessem codificadas
+        em TEI? Que marcação seria necessária para as responder?
+
+  - id: do-documento-ao-corpus
+    title: Do documento ao corpus
+    duration: 35
+    skills: [edicao, metodo]
+    runtime: xpath
+    document: correspondencia_tei.xml
+    question: >
+      Num pequeno corpus de cartas codificadas, que cartas foram escritas em
+      francês, quem as enviou e sobre que assuntos?
+    intro: >
+      Quando muitos documentos seguem a mesma codificação, as perguntas passam a
+      ser feitas ao corpus inteiro. Nesta lição consultas `correspondencia_tei.xml`:
+      um `teiCorpus` com quatro cartas, cada uma com o seu cabeçalho (incluindo
+      língua e palavras-chave).
+    learn:
+      - type: text
+        md: |
+          ## Um corpus TEI
+
+          ```xml
+          <teiCorpus xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>…cabeçalho do corpus…</teiHeader>
+            <TEI xml:id="CMS-CART-0017">
+              <teiHeader>…correspDesc, textClass, langUsage…</teiHeader>
+              <text>…</text>
+            </TEI>
+            <TEI xml:id="CMS-CART-0042">…</TEI>
+          </teiCorpus>
+          ```
+
+          A consistência é tudo: se todas as cartas registam a língua em
+          `langUsage/language/@ident`, uma única expressão responde por todas.
+      - type: text
+        md: |
+          ## Predicados que olham para dentro
+
+          Um predicado pode testar descendentes. Esta expressão devolve o
+          identificador das cartas cujo cabeçalho diz que estão em francês:
+
+          ```
+          //tei:TEI[.//tei:language/@ident = 'fr']/@xml:id
+          ```
+
+          E esta, o remetente de cada carta sobre "negócios":
+
+          ```
+          //tei:TEI[.//tei:term = 'negócios']//tei:correspAction[@type='sent']/tei:persName
+          ```
+      - type: code
+        runnable: true
+        code: |
+          //tei:TEI/@xml:id
+          //tei:correspAction[@type='sent']/tei:persName
+          //tei:keywords/tei:term
+      - type: callout
+        variant: ethics
+        title: Pequenos corpora, grandes cuidados
+        md: |
+          Um corpus de quatro cartas é útil para aprender, mas qualquer conclusão
+          sobre "a correspondência da época" exigiria saber como as cartas foram
+          selecionadas. Documenta os critérios de constituição do corpus no seu
+          cabeçalho.
+    experiment:
+      md: |
+        Interroga o corpus: datas de envio, lugares de origem, cartas por pessoa.
+      code: |
+        //tei:correspAction[@type='sent']/tei:date/@when
+        //tei:correspAction[@type='sent']/tei:placeName
+        count(//tei:TEI)
+      suggestions:
+        - "Cartas recebidas por Rosa Teixeira: `//tei:TEI[.//tei:correspAction[@type='received']/tei:persName = 'Rosa Teixeira']/@xml:id`"
+        - "Cartas anteriores a 1890: `//tei:TEI[starts-with(.//tei:date/@when, '188')]/@xml:id`"
+    apply:
+      - id: xpath-cartas-frances
+        type: code
+        title: Cartas em francês
+        prompt: |
+          Escreve uma expressão que devolva o `xml:id` das cartas (`TEI`) cujo
+          cabeçalho indica a língua francesa (`language/@ident = 'fr'`).
+        starter: |
+          //tei:TEI/@xml:id
+        tests: |
+          const esperado = xpath("//tei:TEI[.//tei:language/@ident='fr']/@xml:id");
+          assert(JSON.stringify(resultados) === JSON.stringify(esperado), `Esperava ${JSON.stringify(esperado)}; obtive ${JSON.stringify(resultados)}.`);
+        hints:
+          - "Acrescenta um predicado a `//tei:TEI`: `[.//tei:language/@ident = 'fr']`."
+          - "O ponto (`.`) no início do predicado significa \"a partir deste TEI\"."
+        solution: |
+          //tei:TEI[.//tei:language/@ident = 'fr']/@xml:id
+      - id: xpath-remetentes-rosa
+        type: code
+        title: Quem escreveu a Rosa Teixeira?
+        prompt: |
+          Escreve uma expressão que devolva o **nome do remetente** (`persName` da
+          `correspAction` de envio) de cada carta **recebida** por Rosa Teixeira.
+        starter: |
+          //tei:correspAction[@type='sent']/tei:persName
+        tests: |
+          const esperado = xpath("//tei:TEI[.//tei:correspAction[@type='received']/tei:persName='Rosa Teixeira']//tei:correspAction[@type='sent']/tei:persName");
+          assert(JSON.stringify(resultados) === JSON.stringify(esperado), `Esperava ${JSON.stringify(esperado)}; obtive ${JSON.stringify(resultados)}.`);
+        hints:
+          - "Primeiro seleciona as cartas recebidas por Rosa: `//tei:TEI[.//tei:correspAction[@type='received']/tei:persName = 'Rosa Teixeira']`."
+          - "Depois desce até ao remetente: `//tei:correspAction[@type='sent']/tei:persName`."
+        solution: |
+          //tei:TEI[.//tei:correspAction[@type='received']/tei:persName = 'Rosa Teixeira']//tei:correspAction[@type='sent']/tei:persName
+      - id: quiz-corpus-consistencia
+        type: quiz
+        question: >
+          Numa das cartas, a língua foi registada como `<language ident="FR"/>` (em
+          maiúsculas). O que acontece à consulta `[.//tei:language/@ident = 'fr']`?
+        options:
+          - text: Encontra-a na mesma, o XPath ignora maiúsculas.
+            feedback: Não ignora — a comparação de texto é exata.
+          - text: A carta fica de fora sem qualquer aviso — por isso a codificação deve seguir critérios consistentes (e ser validada).
+            correct: true
+            feedback: Exato. Esquemas (ODD, RelaxNG) e validação automática ajudam a evitar estas inconsistências silenciosas.
+          - text: Dá um erro de sintaxe.
+            feedback: A expressão é válida; simplesmente não encontra essa carta.
+    reflection:
+      question: >
+        Se constituísses um corpus a partir das tuas fontes, que metadados
+        registarias de forma sistemática em cada documento, e porquê?

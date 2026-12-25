@@ -1,5 +1,13 @@
 import CodeMirror from "@uiw/react-codemirror";
 import { python } from "@codemirror/lang-python";
+import { sql, SQLite } from "@codemirror/lang-sql";
+import { javascript } from "@codemirror/lang-javascript";
+import { xml } from "@codemirror/lang-xml";
+import type { Runtime } from "../types";
+
+const LANG_LABEL: Record<Runtime, string> = { python: "Python", javascript: "JavaScript", sql: "SQL", xml: "XML", xpath: "XPath" };
+const langExtension = (r: Runtime) =>
+  r === "sql" ? [sql({ dialect: SQLite, upperCaseKeywords: true })] : r === "javascript" ? [javascript()] : r === "xml" ? [xml()] : r === "xpath" ? [] : [python()];
 import { EditorView, keymap } from "@codemirror/view";
 import { Prec } from "@codemirror/state";
 import { useMemo } from "react";
@@ -21,15 +29,17 @@ interface Props {
   readOnly?: boolean;
   minHeight?: string;
   label?: string;
+  runtime?: Runtime;
 }
 
-export function CodeEditor({ value, onChange, onRun, readOnly, minHeight = "160px", label = "Editor de código Python" }: Props) {
+export function CodeEditor({ value, onChange, onRun, readOnly, minHeight = "160px", label, runtime = "python" }: Props) {
+  const ariaLabel = label ?? `Editor de código ${LANG_LABEL[runtime]}`;
   const extensions = useMemo(
     () => [
-      python(),
+      ...langExtension(runtime),
       theme,
       EditorView.lineWrapping,
-      EditorView.contentAttributes.of({ "aria-label": label }),
+      EditorView.contentAttributes.of({ "aria-label": ariaLabel }),
       Prec.highest(
         keymap.of([
           {
@@ -49,7 +59,7 @@ export function CodeEditor({ value, onChange, onRun, readOnly, minHeight = "160p
         ])
       ),
     ],
-    [onRun, label]
+    [onRun, ariaLabel, runtime]
   );
   return (
     <div className="code-editor">
@@ -60,7 +70,7 @@ export function CodeEditor({ value, onChange, onRun, readOnly, minHeight = "160p
         editable={!readOnly}
         readOnly={readOnly}
         minHeight={minHeight}
-        basicSetup={{ foldGutter: false, highlightActiveLine: !readOnly, autocompletion: true, tabSize: 4 }}
+        basicSetup={{ foldGutter: false, highlightActiveLine: !readOnly, autocompletion: true, tabSize: runtime === "python" ? 4 : 2 }}
         indentWithTab
       />
     </div>

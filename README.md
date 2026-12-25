@@ -16,16 +16,41 @@ cada passo técnico uma reflexão metodológica e ética.
 | Diagnóstico inicial | 4 passos com mini-diagnóstico que recomenda por onde começar |
 | Curso 1 | **Pensamento Computacional** — 8 módulos, do "O que é programar?" à resolução de problemas |
 | Curso 2 | **Python para Ciências Sociais e Humanidades** — texto, limpeza, CSV, inquéritos, estatística, análise de conteúdo, visualização |
-| Editor interativo | Python real no navegador (Pyodide, num Web Worker isolado), exercícios com verificação automática |
+| Curso 3 | **SQL para Arquivos e Património Digital** — 5 lições: do fichário à tabela, filtros, agregação, JOIN, rede de correspondência |
+| Curso 4 | **Edição Digital de Texto com XML/TEI** — 5 lições: marcação XML, estrutura TEI, abreviaturas e rasuras, XPath, corpus TEI |
+| Curso 5 | **JavaScript para Interfaces Web e Visualização** — 5 lições: tipos, JSON, filter/map/reduce, gerar HTML acessível, visualizar uma coleção |
+| Editor interativo | Cinco linguagens executadas no navegador (Python, SQL, XML/TEI, XPath, JavaScript), em Web Workers isolados, com verificação automática dos exercícios |
 | Tutor de IA | Modos **Explica-me**, **Ajuda-me** e **Corrige comigo**; guia o raciocínio e distingue o correto do metodologicamente adequado |
 | Projeto prático | **Analisar respostas abertas a um inquérito** (6 passos + reflexão crítica) |
 | Painel | Progresso, nível, competências, próxima lição, desafio do dia/semana, recomendações |
 | "O que gostarias de investigar?" | Transforma uma pergunta de investigação em linguagens, ferramentas, passos e cuidados metodológicos |
-| Extras | Laboratório livre, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 6 percursos |
+| Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 9 percursos |
 
 Cada lição tem três separadores: **Aprender** (explicação, animações, código executável),
-**Experimentar** (exercícios) e **Aplicar** (problema de investigação + reflexão escrita).
+**Experimentar** (editor com sugestões) e **Aplicar** (exercícios verificados + reflexão escrita).
 Os dados de exemplo estão em `public/dados/` e são **fictícios**.
+
+## Linguagens e ambientes de execução
+
+| Linguagem | Motor (no navegador) | Dados de exemplo | Saída |
+| --- | --- | --- | --- |
+| Python | Pyodide (CPython em WebAssembly) | inquéritos, entrevistas, discursos (`.csv`, `.txt`) | texto, gráficos e tabelas (`humancode`) |
+| SQL | SQLite em WebAssembly ([sql.js](https://github.com/sql-js/sql.js)) | `arquivo.sql`: 48 cartas, 12 pessoas, 8 lugares, 36 objetos | tabela de resultados |
+| XML/TEI | [@xmldom/xmldom](https://github.com/xmldom/xmldom) | o próprio documento do aluno | verificação de boa formação + elementos usados |
+| XPath | [xpath](https://github.com/goto100/xpath) (XPath 1.0, prefixo `tei:`) | `carta_tei.xml`, `correspondencia_tei.xml` | resultados por expressão |
+| JavaScript | interpretador [Sval](https://github.com/Siubaak/sval) (sem `eval`, sem rede) | `colecao.json` (+ CSV/TXT) | `console.log`, `grafico.barras/linhas`, `tabela`, `html()` |
+
+Python corre num worker próprio; as outras quatro linguagens partilham um worker leve
+(`src/py/langWorker.ts` → `shared/langRunner.ts`). Ambos são terminados e recriados se uma
+execução exceder 10 s. A pré-visualização de HTML gerado em JavaScript abre num `iframe` com
+`sandbox` vazio (sem scripts).
+
+Os **testes** dos exercícios são escritos em Python (cursos 1–2) ou em JavaScript (cursos 3–5),
+com `assert(condição, mensagem)` e variáveis de contexto:
+
+- **SQL:** `linhas`, `colunas`, `registos`, `consulta`, `executar(sql)`, `mesmoResultado(sqlDeReferencia)`;
+- **XML/XPath:** `contar(xpath)`, `texto(xpath)`, `existe(xpath)`, `xpath(expr)` e, em XPath, `resultados`;
+- **JavaScript:** as variáveis do próprio aluno, `__saida__`, `__graficos__`, `__codigo__`.
 
 ## Arranque rápido
 
@@ -48,11 +73,18 @@ Conta de demonstração (criada automaticamente): `demo@humancode.app` / `humanc
 Em produção o cookie de sessão é `Secure`; para testar em `http://` local use
 `HUMANCODE_INSECURE_COOKIE=1 npm start`.
 
-### Versão estática (demonstração sem servidor)
+### Versão estática (demonstração sem servidor) e GitHub Pages
 
 ```bash
-npm run build:artifact   # gera dist-artifact/
+npm run build:docs       # gera docs/ (versão HTML pronta para o GitHub Pages)
+npm run build:artifact   # o mesmo, em dist-artifact/ (não versionado)
 ```
+
+A pasta **`docs/`** está no repositório: é a aplicação completa em HTML estático. Para a pôr
+online, em *Settings → Pages* escolha "Deploy from a branch", o ramo pretendido e a pasta
+`/docs`. Também pode abri-la localmente com qualquer servidor estático
+(`npx serve docs`); abrir o `index.html` diretamente (`file://`) não funciona, porque os
+navegadores bloqueiam Web Workers nesse modo.
 
 Gera uma versão que corre só no navegador, para publicar como página: a API é
 substituída por um módulo local (`src/static/backend.ts`) que guarda contas e progresso
@@ -85,19 +117,33 @@ ou copie `.env.example` e defina `ANTHROPIC_API_KEY`. Notas:
 - O tutor recebe o contexto da página (lição, exercício, código, erro) e está instruído a não dar
   soluções completas logo à partida.
 
-## Arquitetura
+## Estrutura do repositório
 
 ```
-content/            Cursos, projetos, desafios e catálogo em YAML (lidos a cada pedido)
-public/dados/       Conjuntos de dados de exemplo (gerados por scripts/gerar_dados.py)
+content/
+  courses/          5 cursos em YAML (01 Pensamento computacional … 05 JavaScript)
+  projects/         projetos práticos
+  challenges.yaml   desafios diários e semanais
+  catalog.yaml      biblioteca de 9 percursos
+docs/               versão HTML estática (gerada por `npm run build:docs`, pronta para GitHub Pages)
+public/dados/       dados de exemplo fictícios (CSV, TXT, SQL, XML/TEI, JSON) + manifest.json
+scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py) e cópia do Pyodide
 server/             API Express + SQLite (auth, progresso, tutor, recomendações)
-shared/             Executor Python (harness Pyodide) e explicação de erros em PT-PT
-src/                Cliente React + TypeScript (páginas, componentes, Web Worker do Python)
-tests/              Testes node:test
+shared/             código partilhado cliente/servidor/testes:
+                      pyRunner.ts (Python), langRunner.ts (SQL, XML, XPath, JavaScript),
+                      pyErrors.ts (erros explicados em PT-PT), tutorOffline.ts, contentCore.ts
+src/
+  pages/            páginas (Landing, Painel, Lição, Laboratório, Biblioteca, …)
+  components/       editor (CodeMirror), painel de resultados, gráficos, tutor, …
+  py/               Web Workers: worker.ts (Python) e langWorker.ts (restantes linguagens)
+  static/           backend no navegador usado na versão estática
+tests/              testes node:test (conteúdos em todas as linguagens, executor, API)
 ```
 
-- **Execução segura de código:** o Python corre no navegador do utilizador via WebAssembly
-  (Pyodide), dentro de um Web Worker, sem acesso à rede do servidor nem ao sistema de ficheiros.
+- **Execução segura de código:** todo o código corre no navegador do utilizador, dentro de Web
+  Workers, sem acesso ao servidor. O Python usa Pyodide (WebAssembly); o SQL corre sobre uma
+  cópia nova da base de dados a cada execução; o JavaScript corre num interpretador isolado, sem
+  `fetch`, `XMLHttpRequest` nem acesso à página.
   Cada execução tem um limite de 10 s; se for excedido, o worker é terminado e recriado.
   `input()` está desativado. Só está disponível a biblioteca padrão do Python, mais o módulo
   `humancode` (`grafico_barras`, `grafico_linhas`, `tabela`).
@@ -111,7 +157,11 @@ ficheiro e recarregar a página:
 
 - **Novo curso:** `content/courses/NN-nome.yaml` com `id`, `title`, `lessons[]`. Cada lição tem
   `question`, `learn` (blocos `text`, `code`, `callout`, `animation`), `experiment`
-  (exercícios `quiz`, `order` ou `code` com `starter`, `tests`, `hints`, `solution`) e `apply`.
+  (código para explorar + sugestões) e `apply` (exercícios `quiz`, `order` ou `code` com
+  `starter`, `tests`, `hints`, `solution`).
+- **Linguagem:** `runtime: python | sql | xml | xpath | javascript`, definido no curso e
+  herdado pelas lições, blocos e exercícios (que o podem substituir). Em SQL, `database:`
+  indica o ficheiro `.sql` que cria a base de dados; em XPath, `document:` indica o XML a consultar.
 - **Novo projeto:** `content/projects/NN-nome.yaml` com `problem`, `data`, `skills`,
   `expected_result`, `steps[]`, `reflection[]`.
 - **Desafios:** `content/challenges.yaml` (listas `daily` e `weekly`).
@@ -120,9 +170,24 @@ ficheiro e recarregar a página:
 Use os ficheiros existentes como modelo e corra `npm test`: o teste de conteúdo garante que cada
 solução passa nos seus testes e que cada ponto de partida ainda não passa.
 
+## Fontes dos novos cursos
+
+Os cursos de SQL, XML/TEI e JavaScript e o percurso "Património Cultural e Tecnologias
+Digitais" foram desenhados a partir do plano de estudos do
+[Mestrado em Humanidades Digitais da Universidade do Minho](https://www.elach.uminho.pt/en/Study/Pages/Master/Digital-Humanities.aspx)
+(120 ECTS): *Digital Editing and Digital Archive*, *Editing Textual Heritage*, *Corpora in the
+Digital Humanities*, *Web Interfaces*, *Data Analysis and Visualization*, *Introduction to
+Programming for Media Arts*, *Heritage and Digital Technologies*, *Creation of Content in Virtual
+Environments*, *Project Management in DH*, entre outras. A pesquisa do FindAMasters
+("digital humanities") não pôde ser consultada automaticamente (o site exige uma verificação
+anti-robô), pelo que não foi usada.
+
 ## Limitações conhecidas
 
-- Os percursos 3–6 da biblioteca e os projetos adicionais estão marcados como "em preparação".
+- Os percursos de R, Humanidades Digitais (geral), IA e Património Digital, e os projetos
+  adicionais, estão marcados como "em preparação".
+- O XPath é a versão 1.0 (sem `distinct-values` nem expressões regulares do XPath 2+); não há
+  validação de esquemas TEI (só boa formação).
 - Não estão disponíveis `pandas` nem `matplotlib` no editor (apenas a biblioteca padrão), para
   manter o arranque rápido; os gráficos usam o módulo `humancode`.
 - Todos os dados de exemplo são fictícios e destinam-se a fins pedagógicos.

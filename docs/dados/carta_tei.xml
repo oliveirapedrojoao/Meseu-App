@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Carta de Amélia Sarmento a Rosa Teixeira, Braga, 12 de maio de 1891</title>
+        <author>Amélia Sarmento</author>
+        <respStmt>
+          <resp>Transcrição e codificação</resp>
+          <name>Equipa HumanCode</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Documento fictício criado para fins pedagógicos.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Braga</settlement>
+            <repository>Casa-Museu Sarmento</repository>
+            <idno>CMS-CART-0042</idno>
+          </msIdentifier>
+          <physDesc>
+            <objectDesc><supportDesc><support>Papel de carta, duas folhas</support></supportDesc></objectDesc>
+          </physDesc>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <correspDesc>
+        <correspAction type="sent">
+          <persName ref="#AS">Amélia Sarmento</persName>
+          <placeName ref="#BRG">Braga</placeName>
+          <date when="1891-05-12">12 de maio de 1891</date>
+        </correspAction>
+        <correspAction type="received">
+          <persName ref="#RT">Rosa Teixeira</persName>
+          <placeName ref="#LIS">Lisboa</placeName>
+        </correspAction>
+      </correspDesc>
+      <langUsage><language ident="pt">Português</language></langUsage>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="letter">
+        <opener>
+          <dateline><placeName ref="#BRG">Braga</placeName>, <date when="1891-05-12">12 de Maio de 1891</date></dateline>
+          <salute>Minha querida <persName ref="#RT">Rosa</persName>,</salute>
+        </opener>
+        <p>Recebi a tua carta de <date when="1891-04-28">28 do mez passado</date> e fiquei muito contente com as noticias do teu livro.
+          O Sr. <persName ref="#JF">Joaquim Ferraz</persName> esteve cá em casa e prometeu levar os exemplares para o
+          <placeName ref="#OPO">Porto</placeName> na <choice><abbr>prox.</abbr><expan>próxima</expan></choice> semana.</p>
+        <p>A escola reabriu e tenho agora <num value="34">trinta e quatro</num> meninas.
+          <del rend="strikethrough">Não sei</del><add place="above">Ainda não sei</add> se o inspector nos dará os livros que pedimos.
+          Escreve-me sobre <persName ref="#MD">Madame Duval</persName> e a tradução para <placeName ref="#PAR">Paris</placeName>.</p>
+        <closer>
+          <salute>Um abraço muito apertado da tua</salute>
+          <signed><persName ref="#AS">Amélia</persName></signed>
+        </closer>
+        <postscript>
+          <p>P.S. — <choice><sic>Mandote</sic><corr>Mando-te</corr></choice> junto o retrato tirado pela
+            <persName ref="#LM">Luísa Meireles</persName>.<note type="editorial">A fotografia não se conserva junto da carta.</note></p>
+        </postscript>
+      </div>
+    </body>
+  </text>
+</TEI>

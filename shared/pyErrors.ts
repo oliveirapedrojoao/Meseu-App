@@ -114,8 +114,67 @@ const TABLE: Record<string, Omit<ErrorExplanation, "type">> = {
   },
 };
 
-export function explainError(type: string): ErrorExplanation {
-  const e = TABLE[type] ?? {
+// Erros das outras linguagens (SQL, XML/TEI, XPath) e variantes de JavaScript.
+const OTHER: Record<string, Omit<ErrorExplanation, "type">> = {
+  SQLError: {
+    title: "Erro na consulta SQL",
+    explanation:
+      "A base de dados não conseguiu interpretar ou executar a consulta. As causas mais comuns são uma palavra-chave mal escrita (`SELEC`), o nome de uma tabela ou coluna que não existe, aspas por fechar ou cláusulas fora de ordem (a ordem é `SELECT … FROM … WHERE … GROUP BY … ORDER BY … LIMIT`).",
+    questions: [
+      "As tabelas e colunas que usas existem mesmo? (Experimenta `SELECT * FROM tabela LIMIT 5;`.)",
+      "Os textos estão entre aspas simples, como em `WHERE lingua = 'fr'`?",
+      "As cláusulas estão pela ordem certa?",
+    ],
+  },
+  XMLError: {
+    title: "O documento XML não está bem-formado",
+    explanation:
+      "Um documento XML só é legível por máquinas se cumprir regras estritas: cada elemento aberto tem de ser fechado, os elementos não se podem cruzar (`<a><b></a></b>` não é permitido), há um único elemento raiz e os valores dos atributos vão entre aspas.",
+    questions: [
+      "Todos os elementos que abriste estão fechados pela ordem inversa?",
+      "Os valores dos atributos estão entre aspas, como em `when=\"1891-05-12\"`?",
+      "Existe um único elemento que contém todos os outros?",
+    ],
+  },
+  XPathError: {
+    title: "Expressão XPath inválida",
+    explanation:
+      "A expressão não segue a gramática do XPath. Verifica os parênteses retos dos predicados (`[...]`), as aspas nos valores e o prefixo `tei:` antes dos nomes dos elementos TEI.",
+    questions: [
+      "Fechaste todos os parênteses retos `[ ]` e curvos `( )`?",
+      "Usaste `@` antes dos nomes de atributos, como em `@when`?",
+    ],
+  },
+  ReferenceError: {
+    title: "Nome desconhecido",
+    explanation:
+      "Usaste uma variável ou função que ainda não existe neste ponto do programa. Pode ser um erro de escrita (maiúsculas contam: `total` ≠ `Total`) ou uma variável usada antes de ser criada com `let` ou `const`.",
+    questions: ["O nome está escrito exatamente como quando o criaste?", "A variável foi criada antes desta linha?"],
+  },
+  RangeError: {
+    title: "Valor fora do intervalo",
+    explanation: "Um valor está fora do intervalo permitido — por exemplo, uma função que se chama a si própria sem parar, ou um tamanho de lista negativo.",
+    questions: ["Há alguma função que se chama a si mesma sem condição de paragem?"],
+  },
+};
+
+const JS_OVERRIDES: Record<string, Omit<ErrorExplanation, "type">> = {
+  SyntaxError: {
+    title: "Erro de sintaxe",
+    explanation:
+      "O JavaScript não conseguiu ler o código: há algo na 'gramática' que não está certo — por exemplo, chavetas `{ }`, parênteses ou aspas por fechar, ou um operador sem valor dos dois lados.",
+    questions: ["Todas as chavetas, parênteses e aspas que abriste estão fechados?", "Há alguma vírgula ou operador a mais?"],
+  },
+  TypeError: {
+    title: "Operação impossível para este tipo de valor",
+    explanation:
+      "Tentaste usar um valor de uma forma que ele não permite — muitas vezes, ler uma propriedade de algo que é `undefined` (por exemplo, `objeto.campo` quando `objeto` não existe) ou chamar como função algo que não é uma função.",
+    questions: ["Que valor tem a variável nesta linha? Experimenta `console.log` antes dela.", "O nome da propriedade está escrito exatamente como nos dados?"],
+  },
+};
+
+export function explainError(type: string, runtime = "python"): ErrorExplanation {
+  const e = (runtime === "javascript" ? JS_OVERRIDES[type] : undefined) ?? OTHER[type] ?? TABLE[type] ?? {
     title: type,
     explanation:
       "Ocorreu um erro durante a execução. Lê a última linha da mensagem: indica o tipo de erro e, muitas vezes, a causa.",
@@ -132,5 +191,9 @@ export function parseTraceback(tb: string): { type: string; message: string; lin
   let line: number | null = null;
   const lineMatches = [...tb.matchAll(/File "<exec>", line (\d+)/g)];
   if (lineMatches.length) line = parseInt(lineMatches[lineMatches.length - 1][1], 10);
+  else {
+    const m2 = /^Linha (\d+)$/m.exec(tb);
+    if (m2) line = parseInt(m2[1], 10);
+  }
   return { type: m?.[1] ?? "Error", message: m?.[2] ?? last, line };
 }

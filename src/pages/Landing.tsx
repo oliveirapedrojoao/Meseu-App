@@ -125,7 +125,7 @@ export default function Landing() {
             </div>
             <div className="anno anno-bottom">
               <span>Execução isolada</span>
-              <span>Python · WebAssembly</span>
+              <span>Python · SQL · TEI · JS</span>
               <span>Sem instalar nada</span>
             </div>
           </div>
@@ -304,6 +304,27 @@ export default function Landing() {
               </li>
             ))}
           </ol>
+
+          <div className="rule-head dark lang-head">
+            <span>Linguagens / 03</span>
+            <span className="rule" aria-hidden />
+            <span className="slashes" aria-hidden>///</span>
+          </div>
+          <div className="lang-grid">
+            {courses.map((c, i) => (
+              <Link key={c.id} to={user ? `/cursos/${c.id}` : "/cursos"} className="lang-card">
+                <span className="lang-n">C.{pad(i + 1)}</span>
+                <span className="lang-code">{c.language}</span>
+                <h3>{c.title}</h3>
+                <p>{c.lessons.length} lições · cerca de {c.hours} h · {c.level}</p>
+                <span className="lang-arrow" aria-hidden>→</span>
+              </Link>
+            ))}
+          </div>
+          <p className="lang-source">
+            Cursos de SQL, XML/TEI e JavaScript desenhados a partir do plano de estudos do Mestrado em Humanidades
+            Digitais da Universidade do Minho (edição digital, arquivo digital, interfaces web, visualização de dados).
+          </p>
         </div>
         <div className="ticker" aria-label="Para quem">
           <div className="ticker-track">

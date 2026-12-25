@@ -136,7 +136,19 @@ export function DataTable({ spec }: { spec: ChartSpec }) {
   );
 }
 
+/** Pré-visualização de HTML gerado pelo aluno, num iframe isolado (sem scripts). */
+function HtmlPreview({ spec }: { spec: ChartSpec }) {
+  const doc = `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><style>body{font:15px/1.5 system-ui,sans-serif;margin:12px;color:#0a0b0e}img{max-width:100%}</style></head><body>${spec.html ?? ""}</body></html>`;
+  return (
+    <figure className="chart html-preview">
+      {spec.title && <figcaption>{spec.title}</figcaption>}
+      <iframe title={spec.title || "Pré-visualização"} sandbox="" srcDoc={doc} />
+    </figure>
+  );
+}
+
 export function ChartView({ spec }: { spec: ChartSpec }) {
+  if (spec.kind === "html") return <HtmlPreview spec={spec} />;
   if (spec.kind === "bar") return <BarChart spec={spec} />;
   if (spec.kind === "line") return <LineChart spec={spec} />;
   return <DataTable spec={spec} />;

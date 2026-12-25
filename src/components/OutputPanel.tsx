@@ -3,6 +3,15 @@ import { ChartView } from "./Charts";
 import { explainError, parseTraceback } from "../../shared/pyErrors";
 import { useTutor } from "../state/Tutor";
 import { Markdown } from "./Markdown";
+import type { Runtime } from "../types";
+
+const SHOW_HINT: Record<Runtime, string> = {
+  python: "Usa print() para ver valores.",
+  javascript: "Usa console.log() para ver valores.",
+  sql: "Usa SELECT para ver registos.",
+  xml: "",
+  xpath: "",
+};
 
 interface Props {
   result: RunResult | null;
@@ -10,6 +19,7 @@ interface Props {
   status?: string;
   code?: string;
   emptyText?: string;
+  runtime?: Runtime;
 }
 
 /** Intercala texto e gráficos pela ordem em que foram produzidos. */
@@ -27,10 +37,10 @@ function segments(result: RunResult) {
   return out;
 }
 
-export function OutputPanel({ result, running, status, code, emptyText = "Executa o código para ver o resultado aqui." }: Props) {
+export function OutputPanel({ result, running, status, code, emptyText = "Executa o código para ver o resultado aqui.", runtime = "python" }: Props) {
   const tutor = useTutor();
   const err = result?.error ? parseTraceback(result.error) : null;
-  const ex = err ? explainError(err.type) : null;
+  const ex = err ? explainError(err.type, runtime) : null;
   return (
     <div className="output" aria-live="polite" aria-busy={running}>
       <div className="output-head">
@@ -50,7 +60,7 @@ export function OutputPanel({ result, running, status, code, emptyText = "Execut
               )
             )}
             {!result.stdout && !result.charts.length && !result.error && (
-              <p className="output-empty">O código executou sem erros, mas não mostrou nada. Usa print() para ver valores.</p>
+              <p className="output-empty">O código executou sem erros, mas não mostrou nada. {SHOW_HINT[runtime]}</p>
             )}
             {result.error && ex && err && (
               <div className="error-box" role="alert">
@@ -63,7 +73,7 @@ export function OutputPanel({ result, running, status, code, emptyText = "Execut
                 <button
                   className="btn btn-small btn-ghost"
                   onClick={() =>
-                    tutor.ask("fix", "Ajuda-me a perceber e corrigir este erro.", { code, error: result.error ?? undefined, output: result.stdout })
+                    tutor.ask("fix", "Ajuda-me a perceber e corrigir este erro.", { code, error: result.error ?? undefined, output: result.stdout, language: runtime })
                   }
                 >
                   Corrige comigo

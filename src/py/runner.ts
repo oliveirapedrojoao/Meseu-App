@@ -1,11 +1,19 @@
 import type { RunResult } from "../../shared/pyRunner";
+import type { Runtime } from "../../shared/langRunner";
+
+export interface RunOptions {
+  database?: string;
+  document?: string;
+}
 
 type Status = "idle" | "loading" | "ready" | "error";
 type Listener = (status: Status, text?: string) => void;
 
 const TIMEOUT_MS = 10_000;
 
-class PythonRunner {
+class WorkerRunner {
+  constructor(private makeWorker: () => Worker, private label: string) {}
+
   private worker: Worker | null = null;
   private status: Status = "idle";
   private statusText = "";
@@ -32,8 +40,8 @@ class PythonRunner {
   /** Arranca o worker (pode ser chamado antecipadamente para "aquecer"). */
   warmup() {
     if (this.readyPromise) return this.readyPromise;
-    this.setStatus("loading", "A carregar o Python…");
-    this.worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+    this.setStatus("loading", `A carregar ${this.label}…`);
+    this.worker = this.makeWorker();
     this.readyPromise = new Promise<void>((resolve, reject) => {
       this.worker!.onmessage = (ev) => {
         const m = ev.data;
@@ -42,7 +50,7 @@ class PythonRunner {
           this.setStatus("ready");
           resolve();
         } else if (m.type === "fatal") {
-          this.setStatus("error", "Não foi possível carregar o Python.");
+          this.setStatus("error", `Não foi possível carregar ${this.label}.`);
           reject(new Error(m.error));
         } else if (m.type === "result") {
           const p = this.pending.get(m.id);
@@ -54,7 +62,7 @@ class PythonRunner {
         }
       };
       this.worker!.onerror = () => {
-        this.setStatus("error", "Não foi possível carregar o Python.");
+        this.setStatus("error", `Não foi possível carregar ${this.label}.`);
         reject(new Error("worker error"));
       };
     });
@@ -68,20 +76,20 @@ class PythonRunner {
     this.setStatus("idle");
   }
 
-  run(code: string, tests: string | null = null): Promise<RunResult> {
+  run(code: string, tests: string | null = null, extra: Record<string, unknown> = {}): Promise<RunResult> {
     // Execuções em série: uma de cada vez.
-    const job = this.queue.then(() => this.runNow(code, tests));
+    const job = this.queue.then(() => this.runNow(code, tests, extra));
     this.queue = job.catch(() => undefined);
     return job;
   }
 
-  private async runNow(code: string, tests: string | null): Promise<RunResult> {
+  private async runNow(code: string, tests: string | null, extra: Record<string, unknown>): Promise<RunResult> {
     try {
       await this.warmup();
     } catch {
       return {
         stdout: "",
-        error: "Não foi possível carregar o ambiente Python. Verifica a ligação e recarrega a página.",
+        error: `Não foi possível carregar ${this.label}. Verifica a ligação e recarrega a página.`,
         test: null,
         charts: [],
         durationMs: 0,
@@ -102,10 +110,24 @@ class PythonRunner {
         this.warmup().catch(() => undefined);
       }, TIMEOUT_MS);
       this.pending.set(id, { resolve, timer });
-      this.worker!.postMessage({ type: "run", id, code, tests });
+      this.worker!.postMessage({ type: "run", id, code, tests, ...extra });
     });
   }
 }
 
-export const python = new PythonRunner();
+export const python = new WorkerRunner(() => new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }), "o Python");
+/** JavaScript, SQL, XML e XPath partilham um worker leve. */
+export const languages = new WorkerRunner(
+  () => new Worker(new URL("./langWorker.ts", import.meta.url), { type: "module" }),
+  "o ambiente de execução"
+);
+
+export function runnerFor(runtime: Runtime = "python") {
+  return runtime === "python" ? python : languages;
+}
+
+export function runCode(runtime: Runtime = "python", code: string, tests: string | null = null, opts: RunOptions = {}) {
+  if (runtime === "python") return python.run(code, tests);
+  return languages.run(code, tests, { runtime, ...opts });
+}
 export type { RunResult };

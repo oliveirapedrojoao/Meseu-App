@@ -2,7 +2,7 @@
 // pelos testes automáticos em Node. Recebe uma instância do Pyodide já carregada.
 
 export interface ChartSpec {
-  kind: "bar" | "line" | "table";
+  kind: "bar" | "line" | "table" | "html";
   title: string;
   unit?: string;
   data?: [string, number][];
@@ -10,6 +10,7 @@ export interface ChartSpec {
   columns?: string[];
   rows?: string[][];
   truncated?: number;
+  html?: string;
   pos?: number | null;
 }
 

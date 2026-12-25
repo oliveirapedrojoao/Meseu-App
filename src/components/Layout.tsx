@@ -62,7 +62,7 @@ export function Layout() {
           </div>
           <dl className="footer-meta">
             <dt>Sistema</dt><dd>Literacia computacional / CSH</dd>
-            <dt>Ambiente</dt><dd>Python no navegador</dd>
+            <dt>Ambiente</dt><dd>Python, SQL, XML/TEI e JavaScript no navegador</dd>
             <dt>Dados</dt><dd>Fictícios, para fins pedagógicos</dd>
           </dl>
           <span className="footer-hatch" aria-hidden />
