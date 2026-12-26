@@ -65,6 +65,22 @@ test("conteúdos são servidos", async () => {
   assert.ok(ch.body.daily.id && ch.body.weekly.id);
 });
 
+test("apagar conta remove a conta, a sessão e o progresso", async () => {
+  let r = await call("/auth/register", "POST", { name: "Rui", email: "rui@exemplo.pt", password: "palavrapasse" });
+  assert.equal(r.status, 201);
+  await call("/progress", "POST", { kind: "exercise", key: "c/l/e", data: { passed: true } });
+  r = await call("/auth/account", "DELETE");
+  assert.equal(r.status, 200);
+  r = await call("/auth/me");
+  assert.equal(r.body.user, null);
+  r = await call("/auth/login", "POST", { email: "rui@exemplo.pt", password: "palavrapasse" });
+  assert.equal(r.status, 401);
+  assert.equal((await call("/auth/account", "DELETE")).status, 401);
+  // repõe a sessão da conta usada nos testes seguintes
+  r = await call("/auth/login", "POST", { email: "ana@exemplo.pt", password: "palavrapasse" });
+  assert.equal(r.status, 200);
+});
+
 test("tutor offline responde por SSE", async () => {
   const r = await call("/tutor", "POST", { mode: "explain", messages: [{ role: "user", content: "O que é uma lista?" }] });
   assert.equal(r.status, 200);

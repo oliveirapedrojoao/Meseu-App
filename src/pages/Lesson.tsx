@@ -5,7 +5,7 @@ import type { Course, Exercise } from "../types";
 import { useApp } from "../state/AppState";
 import { useTutorPageContext } from "../state/Tutor";
 import { exerciseKey, lessonKey, SKILLS } from "../lib/progress";
-import { Markdown } from "../components/Markdown";
+import { InlineMarkdown, Markdown } from "../components/Markdown";
 import { Callout } from "../components/Callout";
 import { Animation } from "../components/Animation";
 import { RunnableCode } from "../components/RunnableCode";
@@ -98,7 +98,7 @@ export default function Lesson() {
           <span className="rq-label">Pergunta de investigação</span>
           {lesson.question}
         </blockquote>
-        {lesson.intro && <p className="lead">{lesson.intro}</p>}
+        {lesson.intro && <InlineMarkdown as="p" className="lead" text={lesson.intro} />}
         {status === "completed" && <p className="ok-text">✓ Lição concluída</p>}
       </header>
 

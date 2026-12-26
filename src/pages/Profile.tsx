@@ -1,13 +1,19 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useApp } from "../state/AppState";
 import { useTutorPageContext } from "../state/Tutor";
 import { computeAchievements, computeLevel, computeSkills, courseProgress, LEVELS, SKILLS } from "../lib/progress";
 import { Bar } from "../components/ProgressRing";
 
+const SITE = "https://oliveirapedrojoao.github.io/Meseu-App/";
+declare const __APP_VERSION__: string;
+
 export default function Profile() {
-  const { user, setUser, progress, courses, projects } = useApp();
+  const { user, setUser, progress, courses, projects, deleteAccount } = useApp();
+  const navigate = useNavigate();
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
   useTutorPageContext({ where: "Perfil" }, []);
   const [name, setName] = useState(user?.name ?? "");
   const [goal, setGoal] = useState(user?.profile.goal ?? "");
@@ -129,6 +135,49 @@ export default function Profile() {
             {saved && <span className="ok-text small">✓ Guardado</span>}
           </div>
         </div>
+      </section>
+
+      <section className="section-block">
+        <h2>Privacidade e suporte</h2>
+        <p className="muted">
+          A tua conta e o teu progresso ficam apenas neste dispositivo: a HumanCode não envia nem partilha dados.
+        </p>
+        <ul className="plain-links">
+          <li><a href={`${SITE}privacidade.html`} target="_blank" rel="noopener noreferrer">Política de privacidade ↗</a></li>
+          <li><a href={`${SITE}suporte.html`} target="_blank" rel="noopener noreferrer">Suporte e perguntas frequentes ↗</a></li>
+        </ul>
+        <p className="small muted">HumanCode {__APP_VERSION__}</p>
+      </section>
+
+      <section className="section-block danger-zone" aria-labelledby="apagar-conta">
+        <h2 id="apagar-conta">Apagar conta</h2>
+        <p className="muted">
+          Apaga a tua conta e todo o teu progresso, reflexões e projetos. Esta ação não pode ser desfeita.
+        </p>
+        {!confirmDelete ? (
+          <button className="btn btn-ghost btn-small btn-danger" onClick={() => setConfirmDelete(true)}>Apagar a minha conta…</button>
+        ) : (
+          <div className="confirm-delete" role="alertdialog" aria-labelledby="apagar-conta" aria-describedby="apagar-conta-aviso">
+            <p id="apagar-conta-aviso"><strong>Tens a certeza?</strong> A conta {user.email} e todos os dados associados serão apagados definitivamente.</p>
+            <div className="runnable-actions">
+              <button
+                className="btn btn-primary btn-small btn-danger-solid"
+                onClick={async () => {
+                  try {
+                    await deleteAccount();
+                    navigate("/");
+                  } catch (e) {
+                    setDeleteError(e instanceof Error ? e.message : "Não foi possível apagar a conta.");
+                  }
+                }}
+              >
+                Sim, apagar definitivamente
+              </button>
+              <button className="btn btn-ghost btn-small" onClick={() => setConfirmDelete(false)}>Cancelar</button>
+            </div>
+            {deleteError && <p className="error-text small" role="alert">{deleteError}</p>}
+          </div>
+        )}
       </section>
     </div>
   );

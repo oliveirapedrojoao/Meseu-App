@@ -12,6 +12,28 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e o 
   modelos de *issues* e de *pull request*, verificação automática (GitHub Actions) e
   publicação opcional no GitHub Pages por Actions.
 
+## [1.0.0] — 2026-12-26
+
+### Acrescentado
+- **Aplicação móvel para Android e iOS** (Capacitor), pronta a submeter à Google Play e à App Store:
+  funciona sem internet, com o Python (Pyodide), o SQL e os dados de exemplo incluídos na app.
+- Compilação `npm run build:app`; projetos nativos em `android/` e `ios/`; botão "voltar" do
+  Android; áreas seguras (entalhe e barra de gestos); ícone adaptável e ecrã inicial.
+- **Apagar conta** no Perfil (conta, progresso e reflexões), na app, na versão web e no servidor.
+- Política de privacidade e página de suporte (`privacidade.html`, `suporte.html`), com ligações no Perfil.
+- Textos das lojas, capturas de ecrã (telemóvel, tablet, iPhone 6,9", iPad 13"), ícone 512 e gráfico
+  de destaque no formato fastlane; manifesto de privacidade iOS.
+- Workflow **Apps móveis**: compila o AAB e a app iOS em cada alteração; numa tag `v*` assina e envia
+  para os testes internos da Google Play e para o TestFlight.
+- Guia passo a passo em `SUBMISSAO.md`.
+
+### Corrigido
+- As introduções das lições passam a mostrar a formatação (negrito, itálico, código) em vez dos
+  símbolos `**` e `` ` ``.
+
+### Alterado
+- Novo ícone e favicon com a identidade azul.
+
 ## [0.4.0] — 2026-12-25
 
 ### Acrescentado

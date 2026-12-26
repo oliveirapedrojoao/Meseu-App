@@ -81,6 +81,19 @@ Todos os exercícios usam apenas a biblioteca padrão do Python (ou JavaScript/X
 dados fictícios em `public/dados/`, gerados por `scripts/gerar_dados_metodos.py`. As lições indicam
 as ferramentas profissionais equivalentes (spaCy, Gensim, Transkribus, QGIS, rdflib, Gephi…).
 
+## Aplicação móvel (Android e iOS)
+
+A mesma app, empacotada com [Capacitor](https://capacitorjs.com), funciona sem internet: o Python,
+o SQL e os dados de exemplo vão dentro da app. Os projetos nativos estão em `android/` e `ios/`; o
+workflow *Apps móveis* compila-os e, numa tag `v*`, envia-os para a Google Play e para o TestFlight.
+
+Passo a passo para submeter às lojas: **[SUBMISSAO.md](SUBMISSAO.md)**.
+
+```bash
+npm run cap:android   # Android Studio (requer Node.js 24)
+npm run cap:ios       # Xcode (macOS)
+```
+
 ## Arranque rápido
 
 Requer **Node.js 22.5+** (usa o módulo nativo `node:sqlite`).
@@ -149,12 +162,16 @@ ou copie `.env.example` e defina `ANTHROPIC_API_KEY`. Notas:
 ## Estrutura do repositório
 
 ```
+android/, ios/      projetos nativos da aplicação móvel (Capacitor)
+fastlane/           textos, capturas e configuração para enviar às lojas
+store/fonte/        fontes do ícone e do ecrã inicial
 content/
   courses/          13 cursos em YAML (01 Pensamento computacional … 13 Humanidades públicas)
   projects/         projetos práticos
   challenges.yaml   desafios diários e semanais
   catalog.yaml      biblioteca de 17 percursos
 .github/            verificação automática (CI), publicação no Pages, modelos de issues e de PR
+SUBMISSAO.md        guia para submeter à Google Play e à App Store
 docs/               versão HTML estática (gerada por `npm run build:docs`, pronta para GitHub Pages)
 public/dados/       dados de exemplo fictícios (CSV, TXT, SQL, XML/TEI, JSON) + manifest.json
 scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py, gerar_dados_metodos.py) e cópia do Pyodide
@@ -166,7 +183,8 @@ src/
   pages/            páginas (Landing, Painel, Lição, Laboratório, Biblioteca, …)
   components/       editor (CodeMirror), painel de resultados, gráficos, tutor, …
   py/               Web Workers: worker.ts (Python) e langWorker.ts (restantes linguagens)
-  static/           backend no navegador usado na versão estática
+  static/           backend no navegador usado na versão estática e na app móvel
+  native/           integração com Android/iOS (botão voltar, ecrã inicial)
 tests/              testes node:test (conteúdos em todas as linguagens, executor, API)
 ```
 
