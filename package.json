@@ -78,7 +78,7 @@
     "@capacitor/cli": "^9.2.1",
     "@capacitor/ios": "^9.2.1",
     "@types/cookie-parser": "^1.4.10",
-    "@types/dompurify": "^3.0.5",
+    "@types/dompurify": "^3.2.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
