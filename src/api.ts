@@ -6,8 +6,9 @@ export class ApiError extends Error {
   }
 }
 
-// Na versão estática (build com --mode artifact) a API corre no próprio navegador.
-const STATIC = import.meta.env.MODE === "artifact";
+import { STATIC } from "./lib/mode";
+
+// Na versão estática (--mode artifact) e na app móvel (--mode app) a API corre no próprio dispositivo.
 const loadStatic = () => import("./static/backend");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -37,6 +38,7 @@ export const api = {
   register: (name: string, email: string, password: string) =>
     post<{ user: User }>("/auth/register", { name, email, password }),
   logout: () => post<{ ok: true }>("/auth/logout", {}),
+  deleteAccount: () => request<{ ok: true }>("/auth/account", { method: "DELETE" }),
   updateProfile: (data: { name?: string; profile?: Partial<User["profile"]> }) =>
     request<{ user: User }>("/profile", { method: "PUT", body: JSON.stringify(data) }),
   catalog: () => request<Catalog>("/catalog"),

@@ -1,0 +1,1 @@
+Primeira versão: 13 cursos, 79 lições e 48 metodologias das Humanidades Digitais, com Python, SQL, XML/TEI e JavaScript executados no dispositivo, sem internet.

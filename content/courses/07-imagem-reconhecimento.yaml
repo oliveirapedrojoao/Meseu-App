@@ -1,0 +1,736 @@
+id: imagem-reconhecimento
+order: 7
+title: Imagem, Reconhecimento e Análise Cultural
+subtitle: Do OCR à análise multimodal — como os computadores "leem" documentos e imagens
+description: >
+  Seis metodologias para trabalhar com imagens e documentos digitalizados:
+  reconhecimento ótico de carateres (OCR), reconhecimento de texto manuscrito
+  (HTR), visão computacional, análise computacional de imagens, análise
+  computacional da cultura e análise multimodal. As imagens são pequenas
+  matrizes de píxeis (fictícias) para que vejas cada passo por dentro.
+level: Intermédio
+language: Python
+runtime: python
+hours: 6
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: ocr
+    title: Reconhecimento ótico de carateres
+    method: Optical Character Recognition – OCR
+    duration: 35
+    skills: [imagem, logica]
+    question: >
+      Uma linha de um jornal digitalizado é só uma grelha de píxeis. Como é que
+      um programa descobre que ali está escrita a palavra "CARTAS"?
+    intro: >
+      O OCR converte imagens de texto impresso em texto editável e pesquisável.
+      Os motores atuais (Tesseract, ABBYY, Kraken) usam redes neuronais, mas a
+      ideia de base é a mesma: segmentar a imagem e comparar cada forma com
+      modelos de letras.
+    learn:
+      - type: text
+        md: |
+          ## Uma imagem é uma matriz
+
+          Em `dados/imagens.json`, `linha_digitalizada` é uma lista de 7 linhas de
+          píxeis com valores de 0 (preto) a 255 (branco). Cada letra ocupa 5
+          colunas, separadas por 1 coluna branca. `glifos` tem os modelos de cada
+          letra ("1" = tinta).
+
+          O OCR clássico faz três passos:
+          1. **binarizar** (tinta / papel) com um limiar;
+          2. **segmentar** as letras;
+          3. **classificar** cada letra pelo modelo mais parecido.
+      - type: code
+        runnable: true
+        code: |
+          import json
+          from humancode import mostrar_imagem
+
+          img = json.load(open("dados/imagens.json", encoding="utf-8"))
+          linha = img["linha_digitalizada"]
+          print(len(linha), "linhas ×", len(linha[0]), "colunas")
+          mostrar_imagem(linha, titulo="Linha digitalizada (com ruído)")
+
+          binaria = [["#" if v < 128 else "." for v in fila] for fila in linha]
+          for fila in binaria:
+              print("".join(fila))
+      - type: callout
+        variant: method
+        title: Mede a qualidade do OCR
+        md: |
+          A **taxa de erro de carateres** (CER) é o número mínimo de inserções,
+          eliminações e substituições para passar do texto reconhecido ao texto
+          verdadeiro, dividido pelo comprimento do verdadeiro. Um CER de 5% num
+          jornal do século XIX já obriga a cuidado nas pesquisas por palavra.
+    experiment:
+      md: |
+        Compara o texto reconhecido por um OCR (`dados/ocr_jornal.txt`) com a
+        transcrição verificada (`dados/ocr_verdade.txt`). Que confusões são típicas?
+      code: |
+        verdade = open("dados/ocr_verdade.txt", encoding="utf-8").read().split()
+        ocr = open("dados/ocr_jornal.txt", encoding="utf-8").read().split()
+        for v, o in zip(verdade, ocr):
+            if v != o:
+                print(f"{v:>12} → {o}")
+      suggestions:
+        - Repara nos pares m→rn, l→1, e→c. Porque são confundidos?
+    apply:
+      - id: reconhecer-palavra
+        type: code
+        title: Reconhecer a palavra
+        prompt: |
+          Completa o reconhecimento: para cada letra da `linha` (5 colunas a partir
+          de `inicio = k * 6`), compara-a com cada modelo de `glifos` usando a
+          função `diferenca` e escolhe a letra com **menor** diferença.
+          Guarda a palavra reconhecida (string) em `reconhecido`.
+        starter: |
+          import json
+          img = json.load(open("dados/imagens.json", encoding="utf-8"))
+          linha, glifos = img["linha_digitalizada"], img["glifos"]
+
+          def recorte(k):
+              inicio = k * 6
+              return [fila[inicio:inicio + 5] for fila in linha]
+
+          def diferenca(bloco, modelo):
+              # soma das diferenças entre o píxel e o valor ideal (tinta = 0, papel = 255)
+              return sum(abs(bloco[r][c] - (0 if modelo[r][c] == "1" else 255))
+                         for r in range(7) for c in range(5))
+
+          n_letras = (len(linha[0]) + 1) // 6
+
+        tests: |
+          assert reconhecido == img["palavra_verdadeira"], f"Reconheceste '{reconhecido}'; a palavra é {img['palavra_verdadeira']}."
+        hints:
+          - Percorre k em range(n_letras) e obtém o bloco com recorte(k).
+          - min(glifos, key=lambda letra: diferenca(bloco, glifos[letra])) dá a letra mais parecida.
+          - Junta as letras com "".join(...).
+        solution: |
+          import json
+          img = json.load(open("dados/imagens.json", encoding="utf-8"))
+          linha, glifos = img["linha_digitalizada"], img["glifos"]
+
+          def recorte(k):
+              inicio = k * 6
+              return [fila[inicio:inicio + 5] for fila in linha]
+
+          def diferenca(bloco, modelo):
+              return sum(abs(bloco[r][c] - (0 if modelo[r][c] == "1" else 255))
+                         for r in range(7) for c in range(5))
+
+          n_letras = (len(linha[0]) + 1) // 6
+          letras = []
+          for k in range(n_letras):
+              bloco = recorte(k)
+              letras.append(min(glifos, key=lambda letra: diferenca(bloco, glifos[letra])))
+          reconhecido = "".join(letras)
+          print(reconhecido)
+      - id: quiz-ocr-pesquisa
+        type: quiz
+        question: Num arquivo de jornais com OCR, pesquisas "Municipal" e obténs poucos resultados. Qual é a explicação mais provável?
+        options:
+          - text: O OCR transcreveu a palavra com erros (ex. "Municipa1") em muitas páginas.
+            correct: true
+            feedback: Exato. Por isso se usam pesquisas aproximadas e se reporta a qualidade do OCR.
+          - text: A palavra era pouco usada na época.
+            feedback: Pode ser, mas antes de concluir isso é preciso descartar os erros de reconhecimento.
+          - text: O motor de pesquisa não aceita maiúsculas.
+            feedback: Pouco provável; o problema típico está no texto reconhecido.
+    reflection:
+      question: >
+        Que fontes da tua área existem apenas como imagens? Que erros de OCR
+        poderiam distorcer uma análise feita sobre elas?
+
+  # -------------------------------------------------------------------------
+  - id: htr
+    title: Reconhecimento de texto manuscrito
+    method: Handwritten Text Recognition – HTR
+    duration: 30
+    skills: [imagem, metodo]
+    question: >
+      Um modelo de HTR transcreveu seis linhas de uma escritura notarial de 1755.
+      Está bom o suficiente para pesquisar nomes de pessoas?
+    intro: >
+      O HTR (Transkribus, eScriptorium/Kraken) aprende a ler uma "mão" a partir de
+      páginas transcritas por pessoas (o *ground truth*). Os resultados são
+      avaliados linha a linha, comparando a transcrição automática com a humana.
+    learn:
+      - type: text
+        md: |
+          ## Avaliar uma transcrição automática
+
+          - **CER** (*character error rate*): distância de edição entre carateres ÷
+            comprimento da verdade.
+          - **WER** (*word error rate*): o mesmo, mas palavra a palavra.
+
+          Atenção: diferenças de **normalização** ("villa" / "vila") contam como
+          erro, embora o modelo possa ter modernizado de propósito. Decide antes
+          se transcreves de forma diplomática (como está) ou normalizada.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+
+          def distancia(a, b):
+              """Distância de Levenshtein (programação dinâmica)."""
+              anterior = list(range(len(b) + 1))
+              for i, ca in enumerate(a, 1):
+                  atual = [i]
+                  for j, cb in enumerate(b, 1):
+                      atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                  anterior = atual
+              return anterior[-1]
+
+          with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+          for l in linhas:
+              d = distancia(l["verdade"], l["htr"])
+              print(f"linha {l['linha']}: {d} edições — {l['htr']}")
+      - type: callout
+        variant: method
+        title: Ground truth é trabalho científico
+        md: |
+          As transcrições de treino devem seguir normas explícitas (abreviaturas,
+          maiúsculas, quebras de linha). Publicá-las permite que outros projetos
+          reutilizem o modelo e avaliem os resultados.
+    experiment:
+      md: |
+        Calcula o WER usando a mesma função `distancia` sobre listas de palavras.
+      code: |
+        import csv
+
+        def distancia(a, b):
+            anterior = list(range(len(b) + 1))
+            for i, ca in enumerate(a, 1):
+                atual = [i]
+                for j, cb in enumerate(b, 1):
+                    atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                anterior = atual
+            return anterior[-1]
+
+        with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+            for l in csv.DictReader(f):
+                v, h = l["verdade"].split(), l["htr"].split()
+                print(f"linha {l['linha']}: WER = {distancia(v, h) / len(v):.0%}")
+      suggestions:
+        - Porque é que o WER é sempre maior do que o CER?
+    apply:
+      - id: cer-htr
+        type: code
+        title: Taxa de erro por linha
+        prompt: |
+          Calcula, para cada linha, o CER = `distancia(verdade, htr) / len(verdade)`.
+          Guarda:
+
+          - `cer_por_linha`: dicionário `{número da linha (int): CER arredondado a 3 casas}`;
+          - `cer_medio`: média dos CER das 6 linhas, arredondada a 3 casas;
+          - `pior_linha`: o número (int) da linha com maior CER.
+        starter: |
+          import csv
+
+          def distancia(a, b):
+              anterior = list(range(len(b) + 1))
+              for i, ca in enumerate(a, 1):
+                  atual = [i]
+                  for j, cb in enumerate(b, 1):
+                      atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                  anterior = atual
+              return anterior[-1]
+
+          with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+        tests: |
+          _c = {int(l["linha"]): round(distancia(l["verdade"], l["htr"]) / len(l["verdade"]), 3) for l in linhas}
+          assert cer_por_linha == _c, f"cer_por_linha deveria ser {_c}."
+          assert abs(cer_medio - round(sum(_c.values()) / len(_c), 3)) < 0.0011, "cer_medio é a média dos 6 valores."
+          assert pior_linha == max(_c, key=_c.get), "pior_linha é a linha com maior CER."
+        hints:
+          - int(l["linha"]) converte o número da linha.
+          - sum(valores) / len(valores) dá a média.
+          - max(cer_por_linha, key=cer_por_linha.get)
+        solution: |
+          import csv
+
+          def distancia(a, b):
+              anterior = list(range(len(b) + 1))
+              for i, ca in enumerate(a, 1):
+                  atual = [i]
+                  for j, cb in enumerate(b, 1):
+                      atual.append(min(anterior[j] + 1, atual[j - 1] + 1, anterior[j - 1] + (ca != cb)))
+                  anterior = atual
+              return anterior[-1]
+
+          with open("dados/transcricoes_htr.csv", encoding="utf-8") as f:
+              linhas = list(csv.DictReader(f))
+
+          cer_por_linha = {int(l["linha"]): round(distancia(l["verdade"], l["htr"]) / len(l["verdade"]), 3) for l in linhas}
+          cer_medio = round(sum(cer_por_linha.values()) / len(cer_por_linha), 3)
+          pior_linha = max(cer_por_linha, key=cer_por_linha.get)
+          print(cer_por_linha, cer_medio, pior_linha)
+      - id: quiz-htr-normalizacao
+        type: quiz
+        question: O modelo escreveu "Barcelos" onde o manuscrito tem "Barcellos". Como tratar esta diferença na avaliação?
+        options:
+          - text: Depende da norma de transcrição; se a edição é diplomática, é um erro; se é normalizada, pode não ser.
+            correct: true
+            feedback: Exato — a métrica só faz sentido em relação a uma norma explícita.
+          - text: É sempre um erro grave do modelo.
+            feedback: Pode ser uma modernização consistente, aprendida com o ground truth.
+          - text: Não interessa, porque ninguém pesquisa nomes de lugares.
+            feedback: Os topónimos são das pesquisas mais comuns em arquivos.
+    reflection:
+      question: >
+        Se usasses HTR num fundo documental, que parte do orçamento de tempo
+        reservarias para corrigir e validar as transcrições?
+
+  # -------------------------------------------------------------------------
+  - id: visao-computacional
+    title: Visão computacional
+    method: Computer Vision (Visão Computacional)
+    duration: 35
+    skills: [imagem, modelacao]
+    question: >
+      Num arquivo de 16 fotografias sem descrição, consegue um programa separar
+      as paisagens dos retratos — e quantas vezes se engana?
+    intro: >
+      A visão computacional ensina computadores a extrair informação de imagens:
+      classificar, detetar objetos, segmentar. Os sistemas atuais usam redes
+      neuronais; aqui usamos **características** simples, desenhadas à mão, para
+      perceber a lógica da classificação e da avaliação.
+    learn:
+      - type: text
+        md: |
+          ## Características (features)
+
+          Cada fotografia em `imagens.json → fotografias` é uma matriz 10×10.
+          Duas características intuitivas:
+
+          - **céu**: brilho médio das 4 linhas de cima menos o das 4 de baixo
+            (paisagens têm céu claro e terra escura);
+          - **centro**: brilho médio do centro menos o das margens (retratos têm o
+            rosto claro ao centro).
+      - type: code
+        runnable: true
+        code: |
+          import json
+          from humancode import mostrar_imagem
+
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          media = lambda vals: sum(vals) / len(vals)
+
+          def ceu(px):
+              return media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+
+          for f in fotos[:4]:
+              print(f["id"], f["rotulo"], "céu =", round(ceu(f["pixels"])))
+          mostrar_imagem(fotos[0]["pixels"], titulo=f"{fotos[0]['id']} ({fotos[0]['rotulo']})")
+          mostrar_imagem(fotos[1]["pixels"], titulo=f"{fotos[1]['id']} ({fotos[1]['rotulo']})")
+      - type: callout
+        variant: ethics
+        title: Classificar pessoas
+        md: |
+          Sistemas de visão que classificam rostos (género, "etnia", emoções)
+          reproduzem enviesamentos dos dados de treino e levantam problemas
+          éticos e legais sérios. Em arquivos, prefere tarefas descritivas
+          (ex. "há pessoas na imagem") e valida com amostras.
+    experiment:
+      md: |
+        Vê a distribuição da característica "céu" por rótulo num gráfico de pontos.
+      code: |
+        import json
+        from humancode import grafico_pontos
+        fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+        media = lambda vals: sum(vals) / len(vals)
+        pontos = []
+        for f in fotos:
+            px = f["pixels"]
+            ceu = media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+            centro = media([px[r][c] for r in range(3, 7) for c in range(3, 7)]) - media([px[0][c] for c in range(10)])
+            pontos.append((ceu, centro, f["id"], f["rotulo"]))
+        grafico_pontos(pontos, titulo="Duas características por fotografia", eixo_x="céu", eixo_y="centro")
+      suggestions:
+        - Os dois grupos separam-se bem? Onde traçarias a fronteira?
+    apply:
+      - id: classificar-fotos
+        type: code
+        title: Um classificador por regra
+        prompt: |
+          Escreve `classificar(px)` que devolve `"paisagem"` se `ceu(px) > 50` e
+          `"retrato"` caso contrário. Aplica-a a todas as fotografias e guarda em
+          `exatidao` a proporção de fotografias bem classificadas (0 a 1).
+        starter: |
+          import json
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          media = lambda vals: sum(vals) / len(vals)
+
+          def ceu(px):
+              return media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+
+        tests: |
+          assert classificar(fotos[0]["pixels"]) in ("paisagem", "retrato"), "classificar deve devolver 'paisagem' ou 'retrato'."
+          _e = sum(("paisagem" if ceu(f["pixels"]) > 50 else "retrato") == f["rotulo"] for f in fotos) / len(fotos)
+          assert abs(exatidao - _e) < 1e-9, f"A exatidão deveria ser {_e}."
+        hints:
+          - Uma condição if/else dentro da função chega.
+          - Conta os acertos com sum(classificar(f["pixels"]) == f["rotulo"] for f in fotos).
+        solution: |
+          import json
+          fotos = json.load(open("dados/imagens.json", encoding="utf-8"))["fotografias"]
+          media = lambda vals: sum(vals) / len(vals)
+
+          def ceu(px):
+              return media([v for r in px[:4] for v in r]) - media([v for r in px[-4:] for v in r])
+
+          def classificar(px):
+              return "paisagem" if ceu(px) > 50 else "retrato"
+
+          acertos = sum(classificar(f["pixels"]) == f["rotulo"] for f in fotos)
+          exatidao = acertos / len(fotos)
+          print(f"Exatidão: {exatidao:.0%}")
+      - id: quiz-visao-treino
+        type: quiz
+        question: Um classificador acerta 100% nas 16 fotografias com que foi afinado. O que falta saber?
+        options:
+          - text: Como se comporta em fotografias novas, que não foram usadas para o afinar.
+            correct: true
+            feedback: Exato. Avalia-se sempre num conjunto de teste separado.
+          - text: Nada; 100% é a prova de que funciona.
+            feedback: Pode ter decorado as particularidades destas 16 imagens.
+          - text: Quanto tempo demorou a correr.
+            feedback: A eficiência importa, mas não diz se o classificador generaliza.
+    reflection:
+      question: >
+        Que pergunta sobre um acervo visual da tua área poderia ser respondida
+        com classificação automática? Que erros seriam aceitáveis?
+
+  # -------------------------------------------------------------------------
+  - id: analise-imagem
+    title: Análise computacional de imagens
+    method: Image Analysis (Análise Computacional de Imagens)
+    duration: 30
+    skills: [imagem, visualizacao]
+    question: >
+      Numa página digitalizada com manchas, onde estão as linhas de texto? Como
+      separar a tinta do papel envelhecido?
+    intro: >
+      A análise de imagem mede propriedades dos píxeis: histogramas de brilho,
+      limiares, contornos, perfis de projeção. São os passos que preparam uma
+      página para OCR ou que permitem estudar características visuais em série.
+    learn:
+      - type: text
+        md: |
+          ## Histograma e limiar
+
+          O **histograma** conta quantos píxeis há em cada intervalo de brilho. Numa
+          página, costuma ter dois "montes": tinta (escuro) e papel (claro). Um
+          bom **limiar** fica no vale entre eles.
+
+          O **perfil de projeção horizontal** conta, linha a linha, quantos píxeis
+          de tinta existem: os picos são linhas de texto.
+      - type: code
+        runnable: true
+        code: |
+          import json
+          from collections import Counter
+          from humancode import mostrar_imagem, grafico_barras
+
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+          mostrar_imagem(doc, titulo="Página digitalizada (24 × 40 píxeis)")
+
+          hist = Counter(v // 32 * 32 for fila in doc for v in fila)
+          grafico_barras({f"{k}–{k + 31}": hist[k] for k in sorted(hist)}, titulo="Histograma de brilho", unidade="píxeis", ordenar=False)
+      - type: code
+        runnable: true
+        caption: Binarizar com um limiar
+        code: |
+          import json
+          from humancode import mostrar_imagem
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+          limiar = 120
+          mostrar_imagem([[0 if v < limiar else 255 for v in fila] for fila in doc], titulo=f"Binarizada (limiar {limiar})")
+      - type: callout
+        variant: tip
+        title: Na prática
+        md: |
+          Bibliotecas como Pillow, scikit-image ou OpenCV fazem estes passos em
+          imagens reais (com o método de Otsu para escolher o limiar). A lógica é
+          exatamente esta.
+    experiment:
+      md: |
+        Muda o limiar. Com 180, a mancha (em baixo, à direita) passa a contar como
+        tinta. Com 60, perdes letras.
+      code: |
+        import json
+        from humancode import mostrar_imagem
+        doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+        for limiar in (60, 180):
+            mostrar_imagem([[0 if v < limiar else 255 for v in fila] for fila in doc], titulo=f"Limiar {limiar}")
+      suggestions:
+        - Experimenta 100 e 140.
+    apply:
+      - id: perfil-projecao
+        type: code
+        title: Encontrar as linhas de texto
+        prompt: |
+          Calcula o perfil de projeção: `tinta_por_linha` = lista com o número de
+          píxeis com valor **abaixo de 120** em cada linha da imagem `doc`.
+          Depois guarda em `linhas_texto` a lista dos índices das linhas com
+          **mais de 10** píxeis de tinta.
+        starter: |
+          import json
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+
+        tests: |
+          _t = [sum(1 for v in fila if v < 120) for fila in doc]
+          assert tinta_por_linha == _t, "tinta_por_linha deve ter, para cada linha, o número de píxeis < 120."
+          assert linhas_texto == [i for i, n in enumerate(_t) if n > 10], f"Esperava {[i for i, n in enumerate(_t) if n > 10]}."
+          assert linhas_texto == [4, 5, 11, 12, 18, 19], "As linhas de texto da página são 4–5, 11–12 e 18–19."
+        hints:
+          - "sum(1 for v in fila if v < 120) conta a tinta de uma linha."
+          - enumerate(tinta_por_linha) dá o índice e o valor.
+        solution: |
+          import json
+          from humancode import grafico_barras
+          doc = json.load(open("dados/imagens.json", encoding="utf-8"))["documento"]
+          tinta_por_linha = [sum(1 for v in fila if v < 120) for fila in doc]
+          linhas_texto = [i for i, n in enumerate(tinta_por_linha) if n > 10]
+          print(linhas_texto)
+          grafico_barras({str(i): n for i, n in enumerate(tinta_por_linha)}, titulo="Perfil de projeção", unidade="píxeis de tinta", ordenar=False)
+      - id: quiz-limiar
+        type: quiz
+        question: Numa página com o papel muito manchado, um limiar fixo para toda a imagem falha. Que alternativa faz sentido?
+        options:
+          - text: Um limiar adaptativo, calculado por zonas da página.
+            correct: true
+            feedback: Exato — cada zona tem o seu próprio "papel" e a sua "tinta".
+          - text: Converter a imagem para cores mais vivas.
+            feedback: Não resolve a variação de fundo.
+          - text: Desistir da digitalização.
+            feedback: Há técnicas próprias para documentos degradados.
+    reflection:
+      question: >
+        Que propriedades visuais (cor, brilho, composição) de um conjunto de
+        imagens da tua área gostarias de medir em série?
+
+  # -------------------------------------------------------------------------
+  - id: analise-cultural
+    title: Análise computacional da cultura
+    method: Cultural Analytics (Análise Computacional da Cultura)
+    duration: 30
+    skills: [imagem, visualizacao]
+    question: >
+      Em 120 pinturas de 1800 a 1939, as telas ficam mais claras e mais saturadas
+      depois do impressionismo? Como ver tendências em milhares de imagens?
+    intro: >
+      Lev Manovich chamou *cultural analytics* ao estudo de grandes coleções de
+      artefactos culturais através de medidas visuais e da sua visualização em
+      larga escala. Em vez de escolher obras-primas, olhamos para o conjunto.
+    learn:
+      - type: text
+        md: |
+          ## Medidas visuais
+
+          `dados/pinturas.csv` tem, para cada pintura (fictícia): `ano`, `genero`,
+          `brilho` (0–1), `saturacao` (0–1) e `matiz` (graus no círculo cromático).
+          Estas medidas obtêm-se automaticamente dos píxeis de cada imagem.
+
+          Um gráfico de pontos com **ano × brilho** mostra o conjunto inteiro.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_pontos
+
+          with open("dados/pinturas.csv", encoding="utf-8") as f:
+              pinturas = list(csv.DictReader(f))
+          grafico_pontos([(int(p["ano"]), float(p["brilho"]), p["id"], p["genero"]) for p in pinturas],
+                         titulo="Brilho das pinturas ao longo do tempo", eixo_x="ano", eixo_y="brilho")
+      - type: callout
+        variant: method
+        title: O que a coleção representa
+        md: |
+          Uma tendência numa coleção digitalizada pode refletir o que o museu
+          comprou e digitalizou, e não a história da pintura. Descreve sempre a
+          origem e os critérios da coleção.
+    experiment:
+      md: |
+        Média de saturação por década. A mudança é gradual ou abrupta?
+      code: |
+        import csv
+        from collections import defaultdict
+        from humancode import grafico_linhas
+        por_dec = defaultdict(list)
+        with open("dados/pinturas.csv", encoding="utf-8") as f:
+            for p in csv.DictReader(f):
+                por_dec[int(p["ano"]) // 10 * 10].append(float(p["saturacao"]))
+        grafico_linhas({d: round(sum(v) / len(v), 3) for d, v in sorted(por_dec.items())}, titulo="Saturação média por década", unidade="0–1")
+      suggestions:
+        - Troca "saturacao" por "brilho".
+        - Separa a série por género.
+    apply:
+      - id: brilho-periodos
+        type: code
+        title: Antes e depois de 1870
+        prompt: |
+          Calcula o brilho médio das pinturas com `ano <= 1870` (`brilho_antes`) e
+          com `ano > 1870` (`brilho_depois`), ambos arredondados a 3 casas. Guarda
+          em `diferenca` o valor `brilho_depois - brilho_antes`, arredondado a 3 casas.
+        starter: |
+          import csv
+          with open("dados/pinturas.csv", encoding="utf-8") as f:
+              pinturas = list(csv.DictReader(f))
+
+        tests: |
+          _a = [float(p["brilho"]) for p in pinturas if int(p["ano"]) <= 1870]
+          _d = [float(p["brilho"]) for p in pinturas if int(p["ano"]) > 1870]
+          _ma, _md = round(sum(_a) / len(_a), 3), round(sum(_d) / len(_d), 3)
+          assert abs(brilho_antes - _ma) < 0.0011, f"brilho_antes deveria ser {_ma}."
+          assert abs(brilho_depois - _md) < 0.0011, f"brilho_depois deveria ser {_md}."
+          assert abs(diferenca - round(_md - _ma, 3)) < 0.0021, "diferenca = brilho_depois - brilho_antes."
+        hints:
+          - Converte com int(p["ano"]) e float(p["brilho"]).
+          - Cria duas listas com list comprehensions e calcula as médias.
+        solution: |
+          import csv
+          with open("dados/pinturas.csv", encoding="utf-8") as f:
+              pinturas = list(csv.DictReader(f))
+          antes = [float(p["brilho"]) for p in pinturas if int(p["ano"]) <= 1870]
+          depois = [float(p["brilho"]) for p in pinturas if int(p["ano"]) > 1870]
+          brilho_antes = round(sum(antes) / len(antes), 3)
+          brilho_depois = round(sum(depois) / len(depois), 3)
+          diferenca = round(brilho_depois - brilho_antes, 3)
+          print(brilho_antes, brilho_depois, diferenca)
+      - id: quiz-cultural-analytics
+        type: quiz
+        question: O brilho médio sobe depois de 1870. Que conclusão é mais cautelosa?
+        options:
+          - text: Nesta coleção, as pinturas posteriores a 1870 são mais claras; falta verificar se a composição por géneros mudou.
+            correct: true
+            feedback: Exato — se houver mais paisagens depois de 1870, o efeito pode vir do género e não da época.
+          - text: O impressionismo tornou toda a pintura mais clara.
+            feedback: É uma generalização para além dos dados.
+          - text: As medidas de brilho não servem para estudar pintura.
+            feedback: Servem, desde que se reconheçam os seus limites.
+    reflection:
+      question: >
+        Que coleção visual (fotografias, cartazes, capas de livros, frames de
+        filmes) gostarias de analisar em conjunto? Que medida usarias?
+
+  # -------------------------------------------------------------------------
+  - id: analise-multimodal
+    title: Análise multimodal
+    method: Multimodal Analysis (Análise Multimodal)
+    duration: 30
+    skills: [imagem, texto]
+    question: >
+      Nos cartazes políticos de 1974 a 1990, como mudam juntos as palavras, as
+      cores e a presença de rostos?
+    intro: >
+      A análise multimodal estuda como diferentes modos — texto, imagem, cor, som,
+      gesto — constroem significado em conjunto. Computacionalmente, significa
+      juntar características de várias modalidades na mesma análise.
+    learn:
+      - type: text
+        md: |
+          ## Uma tabela, várias modalidades
+
+          `dados/cartazes.csv` combina, para 40 cartazes fictícios:
+
+          | modalidade | coluna |
+          |---|---|
+          | texto | `slogan`, `tema` |
+          | cor | `cor_dominante`, `brilho` |
+          | figura humana | `tem_rosto` (0/1) |
+
+          Uma **tabela cruzada** mostra como duas modalidades se combinam.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from collections import Counter
+          from humancode import tabela
+
+          with open("dados/cartazes.csv", encoding="utf-8") as f:
+              cartazes = list(csv.DictReader(f))
+          cruz = Counter((c["tema"], c["cor_dominante"]) for c in cartazes)
+          cores = sorted({c["cor_dominante"] for c in cartazes})
+          tabela([[t] + [cruz[(t, cor)] for cor in cores] for t in sorted({c["tema"] for c in cartazes})],
+                 colunas=["tema"] + cores, titulo="Tema do slogan × cor dominante")
+      - type: callout
+        variant: method
+        title: Codificar a imagem também é interpretar
+        md: |
+          "Cor dominante" ou "tem rosto" podem vir de visão computacional ou de
+          codificação manual. Em ambos os casos, define critérios e verifica a
+          concordância, como na análise de conteúdo.
+    experiment:
+      md: |
+        Lista os slogans por cor. Há palavras associadas a cada cor?
+      code: |
+        import csv
+        from collections import defaultdict
+        por_cor = defaultdict(set)
+        with open("dados/cartazes.csv", encoding="utf-8") as f:
+            for c in csv.DictReader(f):
+                por_cor[c["cor_dominante"]].add(c["slogan"])
+        for cor, s in por_cor.items():
+            print(cor, "→", "; ".join(sorted(s)))
+      suggestions:
+        - Cruza tema com tem_rosto.
+    apply:
+      - id: rostos-periodo
+        type: code
+        title: Rostos antes e depois de 1980
+        prompt: |
+          Calcula a **percentagem** de cartazes com rosto (`tem_rosto == "1"`) em
+          dois períodos e guarda-a, arredondada a 1 casa, em
+          `pct_rosto = {"1974-1979": ..., "1980-1990": ...}`.
+        starter: |
+          import csv
+          with open("dados/cartazes.csv", encoding="utf-8") as f:
+              cartazes = list(csv.DictReader(f))
+
+        tests: |
+          def _p(lst):
+              return round(sum(c["tem_rosto"] == "1" for c in lst) / len(lst) * 100, 1)
+          _e = {"1974-1979": _p([c for c in cartazes if int(c["ano"]) < 1980]),
+                "1980-1990": _p([c for c in cartazes if int(c["ano"]) >= 1980])}
+          assert set(pct_rosto) == set(_e), "As chaves devem ser '1974-1979' e '1980-1990'."
+          for k in _e:
+              assert abs(pct_rosto[k] - _e[k]) < 0.06, f"Para {k} esperava {_e[k]}%."
+        hints:
+          - Divide os cartazes em duas listas pelo ano.
+          - Percentagem = cartazes com rosto / total do período * 100.
+        solution: |
+          import csv
+          with open("dados/cartazes.csv", encoding="utf-8") as f:
+              cartazes = list(csv.DictReader(f))
+
+          def pct(lista):
+              return round(sum(c["tem_rosto"] == "1" for c in lista) / len(lista) * 100, 1)
+
+          pct_rosto = {
+              "1974-1979": pct([c for c in cartazes if int(c["ano"]) < 1980]),
+              "1980-1990": pct([c for c in cartazes if int(c["ano"]) >= 1980]),
+          }
+          print(pct_rosto)
+      - id: quiz-multimodal
+        type: quiz
+        question: Porque analisar texto e imagem em conjunto, e não separadamente?
+        options:
+          - text: Porque o significado de um cartaz resulta da relação entre slogan, cor e figura — não de cada um isolado.
+            correct: true
+            feedback: Exato. O mesmo slogan pode ganhar sentidos diferentes com imagens diferentes.
+          - text: Porque assim há mais colunas e a análise parece mais completa.
+            feedback: Mais variáveis não é o objetivo; a relação entre modos é.
+          - text: Porque as imagens não podem ser analisadas sozinhas.
+            feedback: Podem; mas perde-se a interação com o texto.
+    reflection:
+      question: >
+        Que objetos multimodais (vídeos, publicações em redes sociais, manuais
+        escolares) estudas ou gostarias de estudar? Que modos combinarias?

@@ -1,0 +1,201 @@
+documento,genero_autor,regiao,digitalizado
+DOC-001,M,Lisboa,0
+DOC-002,M,Porto,1
+DOC-003,M,Porto,0
+DOC-004,M,Lisboa,1
+DOC-005,M,Centro,0
+DOC-006,M,Lisboa,1
+DOC-007,M,Sul,0
+DOC-008,M,Norte interior,0
+DOC-009,M,Sul,0
+DOC-010,M,Centro,1
+DOC-011,M,Norte interior,1
+DOC-012,F,Lisboa,1
+DOC-013,M,Lisboa,1
+DOC-014,M,Porto,1
+DOC-015,M,Lisboa,1
+DOC-016,M,Porto,1
+DOC-017,M,Porto,0
+DOC-018,M,Centro,1
+DOC-019,F,Sul,1
+DOC-020,M,Lisboa,1
+DOC-021,M,Porto,1
+DOC-022,M,Lisboa,1
+DOC-023,M,Centro,0
+DOC-024,M,Sul,1
+DOC-025,F,Porto,1
+DOC-026,F,Norte interior,0
+DOC-027,M,Lisboa,1
+DOC-028,M,Lisboa,1
+DOC-029,M,Lisboa,0
+DOC-030,M,Lisboa,1
+DOC-031,F,Lisboa,1
+DOC-032,F,Porto,1
+DOC-033,M,Porto,0
+DOC-034,M,Porto,1
+DOC-035,F,Sul,0
+DOC-036,M,Lisboa,0
+DOC-037,M,Lisboa,0
+DOC-038,F,Lisboa,0
+DOC-039,M,Porto,1
+DOC-040,M,Porto,0
+DOC-041,M,Lisboa,0
+DOC-042,M,Porto,1
+DOC-043,M,Sul,1
+DOC-044,F,Lisboa,1
+DOC-045,M,Sul,0
+DOC-046,M,Lisboa,0
+DOC-047,M,Porto,0
+DOC-048,M,Porto,0
+DOC-049,M,Centro,1
+DOC-050,M,Sul,0
+DOC-051,M,Norte interior,1
+DOC-052,F,Lisboa,1
+DOC-053,M,Porto,1
+DOC-054,F,Centro,0
+DOC-055,M,Lisboa,1
+DOC-056,M,Norte interior,0
+DOC-057,F,Lisboa,1
+DOC-058,M,Norte interior,1
+DOC-059,M,Lisboa,1
+DOC-060,M,Lisboa,0
+DOC-061,M,Norte interior,1
+DOC-062,M,Centro,1
+DOC-063,M,Lisboa,1
+DOC-064,M,Centro,1
+DOC-065,M,Lisboa,1
+DOC-066,F,Porto,1
+DOC-067,M,Lisboa,0
+DOC-068,M,Porto,0
+DOC-069,M,Porto,1
+DOC-070,M,Lisboa,1
+DOC-071,M,Lisboa,1
+DOC-072,M,Porto,1
+DOC-073,F,Porto,1
+DOC-074,M,Lisboa,1
+DOC-075,M,Lisboa,1
+DOC-076,M,Lisboa,0
+DOC-077,M,Lisboa,0
+DOC-078,M,Centro,0
+DOC-079,M,Norte interior,0
+DOC-080,M,Centro,1
+DOC-081,M,Porto,1
+DOC-082,M,Centro,1
+DOC-083,M,Norte interior,0
+DOC-084,M,Lisboa,0
+DOC-085,M,Lisboa,1
+DOC-086,M,Porto,1
+DOC-087,M,Lisboa,0
+DOC-088,M,Lisboa,1
+DOC-089,M,Lisboa,1
+DOC-090,M,Lisboa,0
+DOC-091,F,Sul,0
+DOC-092,M,Norte interior,1
+DOC-093,M,Lisboa,1
+DOC-094,M,Porto,1
+DOC-095,M,Lisboa,1
+DOC-096,M,Porto,1
+DOC-097,F,Porto,1
+DOC-098,M,Norte interior,1
+DOC-099,M,Lisboa,1
+DOC-100,M,Centro,0
+DOC-101,F,Norte interior,1
+DOC-102,M,Porto,1
+DOC-103,M,Centro,1
+DOC-104,M,Porto,1
+DOC-105,F,Lisboa,1
+DOC-106,M,Porto,1
+DOC-107,F,Norte interior,0
+DOC-108,M,Porto,1
+DOC-109,M,Lisboa,0
+DOC-110,M,Norte interior,1
+DOC-111,M,Lisboa,1
+DOC-112,M,Porto,1
+DOC-113,M,Lisboa,0
+DOC-114,M,Lisboa,0
+DOC-115,M,Lisboa,1
+DOC-116,M,Porto,1
+DOC-117,M,Porto,0
+DOC-118,M,Lisboa,1
+DOC-119,M,Centro,0
+DOC-120,F,Porto,0
+DOC-121,F,Centro,1
+DOC-122,M,Centro,0
+DOC-123,M,Lisboa,0
+DOC-124,F,Lisboa,1
+DOC-125,M,Lisboa,1
+DOC-126,M,Lisboa,1
+DOC-127,M,Lisboa,1
+DOC-128,M,Lisboa,1
+DOC-129,M,Centro,0
+DOC-130,F,Sul,0
+DOC-131,M,Lisboa,1
+DOC-132,F,Centro,0
+DOC-133,M,Lisboa,0
+DOC-134,M,Lisboa,1
+DOC-135,F,Centro,0
+DOC-136,M,Porto,0
+DOC-137,M,Lisboa,1
+DOC-138,M,Porto,1
+DOC-139,M,Lisboa,1
+DOC-140,M,Lisboa,0
+DOC-141,M,Lisboa,1
+DOC-142,M,Lisboa,1
+DOC-143,M,Porto,0
+DOC-144,M,Sul,0
+DOC-145,M,Norte interior,0
+DOC-146,M,Porto,1
+DOC-147,M,Porto,1
+DOC-148,M,Lisboa,1
+DOC-149,F,Lisboa,0
+DOC-150,M,Lisboa,0
+DOC-151,M,Porto,1
+DOC-152,M,Lisboa,1
+DOC-153,F,Lisboa,0
+DOC-154,M,Norte interior,0
+DOC-155,F,Norte interior,0
+DOC-156,M,Centro,0
+DOC-157,M,Norte interior,0
+DOC-158,M,Norte interior,0
+DOC-159,M,Lisboa,1
+DOC-160,M,Porto,0
+DOC-161,M,Porto,1
+DOC-162,F,Porto,1
+DOC-163,F,Lisboa,1
+DOC-164,M,Lisboa,0
+DOC-165,M,Porto,1
+DOC-166,M,Lisboa,1
+DOC-167,M,Porto,0
+DOC-168,M,Sul,1
+DOC-169,M,Lisboa,1
+DOC-170,M,Centro,1
+DOC-171,M,Norte interior,1
+DOC-172,M,Sul,0
+DOC-173,M,Porto,0
+DOC-174,M,Norte interior,0
+DOC-175,M,Porto,0
+DOC-176,M,Porto,0
+DOC-177,M,Lisboa,1
+DOC-178,M,Lisboa,1
+DOC-179,M,Lisboa,1
+DOC-180,M,Porto,0
+DOC-181,M,Centro,1
+DOC-182,M,Lisboa,1
+DOC-183,M,Lisboa,1
+DOC-184,M,Lisboa,1
+DOC-185,M,Porto,1
+DOC-186,F,Lisboa,0
+DOC-187,M,Lisboa,1
+DOC-188,M,Porto,0
+DOC-189,M,Lisboa,0
+DOC-190,M,Sul,0
+DOC-191,M,Lisboa,1
+DOC-192,M,Lisboa,1
+DOC-193,M,Lisboa,1
+DOC-194,M,Norte interior,1
+DOC-195,M,Centro,1
+DOC-196,M,Centro,0
+DOC-197,M,Porto,1
+DOC-198,M,Lisboa,1
+DOC-199,M,Lisboa,1
+DOC-200,M,Porto,1

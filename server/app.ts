@@ -62,6 +62,13 @@ export function createApp() {
     res.json({ ok: true });
   });
 
+  // Apagar a conta e todos os dados associados (sessões e progresso, por ON DELETE CASCADE).
+  api.delete("/auth/account", requireAuth, (req, res) => {
+    db.prepare("DELETE FROM users WHERE id = ?").run(req.user!.id);
+    destroySession(req, res);
+    res.json({ ok: true });
+  });
+
   api.get("/auth/me", (req, res) => {
     const user = userFromRequest(req);
     res.json({ user: user ? publicUser(user) : null });

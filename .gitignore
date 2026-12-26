@@ -6,3 +6,12 @@ public/pyodide
 .env
 *.log
 dist-artifact
+dist-app
+
+# Chaves e perfis de assinatura (nunca no Git)
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.p8
+android/keystore.properties

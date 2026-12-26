@@ -6,6 +6,7 @@ import { pickChallenges, summarizeCourses, summarizeProjects } from "../../share
 import { DEMO_EMAIL, DEMO_NAME, DEMO_PASSWORD, DEMO_PROFILE, demoProgress } from "../../shared/demoSeed";
 import { offlineTutor, type TutorRequest } from "../../shared/tutorOffline";
 import { recommend } from "../../server/recommend";
+import { NATIVE_APP } from "../lib/mode";
 
 type Obj = Record<string, any>;
 
@@ -181,6 +182,14 @@ export async function staticApi(method: string, path: string, body: Obj = {}): P
       s.session = null;
       save();
       return ok({ ok: true });
+    case "DELETE /auth/account": {
+      if (!user) return fail(401, "Precisas de iniciar sessão.");
+      s.users = s.users.filter((u) => u.id !== user.id);
+      delete s.progress[user.id];
+      s.session = null;
+      save();
+      return ok({ ok: true });
+    }
     case "PUT /profile": {
       if (!user) return fail(401, "Precisas de iniciar sessão.");
       if (body.profile && typeof body.profile === "object") user.profile = { ...user.profile, ...body.profile };
@@ -238,8 +247,9 @@ export async function staticApi(method: string, path: string, body: Obj = {}): P
   return fail(404, "Rota inexistente.");
 }
 
-const STATIC_NOTE =
-  "\n\n---\n_Versão de demonstração: o tutor responde com regras pedagógicas, sem IA. Na aplicação instalada com uma chave da API, o tutor usa o Claude._";
+const STATIC_NOTE = NATIVE_APP
+  ? "\n\n---\n_O tutor funciona no dispositivo, sem rede: responde com regras pedagógicas, sem IA._"
+  : "\n\n---\n_Versão de demonstração: o tutor responde com regras pedagógicas, sem IA. Na aplicação instalada com uma chave da API, o tutor usa o Claude._";
 
 /** Tutor da versão estática: resposta offline, entregue aos poucos como um stream. */
 export async function staticTutor(

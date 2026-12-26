@@ -1,0 +1,45 @@
+# Grafo de conhecimento fictício (N-Triples)
+<http://exemplo.org/hc/AmeliaSarmento> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://exemplo.org/hc/AmeliaSarmento> <http://xmlns.com/foaf/0.1/name> "Amélia Sarmento" .
+<http://exemplo.org/hc/AmeliaSarmento> <http://exemplo.org/hc/voc/profissao> "Professora" .
+<http://exemplo.org/hc/AmeliaSarmento> <http://exemplo.org/hc/voc/nasceuEm> <http://exemplo.org/hc/Braga> .
+<http://exemplo.org/hc/RosaTeixeira> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://exemplo.org/hc/RosaTeixeira> <http://xmlns.com/foaf/0.1/name> "Rosa Teixeira" .
+<http://exemplo.org/hc/RosaTeixeira> <http://exemplo.org/hc/voc/profissao> "Escritora" .
+<http://exemplo.org/hc/RosaTeixeira> <http://exemplo.org/hc/voc/nasceuEm> <http://exemplo.org/hc/Lisboa> .
+<http://exemplo.org/hc/JoaquimFerraz> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://exemplo.org/hc/JoaquimFerraz> <http://xmlns.com/foaf/0.1/name> "Joaquim Ferraz" .
+<http://exemplo.org/hc/JoaquimFerraz> <http://exemplo.org/hc/voc/nasceuEm> <http://exemplo.org/hc/Porto> .
+<http://exemplo.org/hc/MarieDuval> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://exemplo.org/hc/MarieDuval> <http://xmlns.com/foaf/0.1/name> "Marie Duval" .
+<http://exemplo.org/hc/MarieDuval> <http://exemplo.org/hc/voc/nasceuEm> <http://exemplo.org/hc/Paris> .
+<http://exemplo.org/hc/Carta42> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Carta> .
+<http://exemplo.org/hc/Carta42> <http://exemplo.org/hc/voc/remetente> <http://exemplo.org/hc/AmeliaSarmento> .
+<http://exemplo.org/hc/Carta42> <http://exemplo.org/hc/voc/destinatario> <http://exemplo.org/hc/RosaTeixeira> .
+<http://exemplo.org/hc/Carta42> <http://purl.org/dc/terms/date> "1891-05-12" .
+<http://exemplo.org/hc/Carta42> <http://exemplo.org/hc/voc/menciona> <http://exemplo.org/hc/JoaquimFerraz> .
+<http://exemplo.org/hc/Carta42> <http://exemplo.org/hc/voc/menciona> <http://exemplo.org/hc/MarieDuval> .
+<http://exemplo.org/hc/Carta17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Carta> .
+<http://exemplo.org/hc/Carta17> <http://exemplo.org/hc/voc/remetente> <http://exemplo.org/hc/JoaquimFerraz> .
+<http://exemplo.org/hc/Carta17> <http://exemplo.org/hc/voc/destinatario> <http://exemplo.org/hc/AmeliaSarmento> .
+<http://exemplo.org/hc/Carta17> <http://purl.org/dc/terms/date> "1884-03-02" .
+<http://exemplo.org/hc/Carta58> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Carta> .
+<http://exemplo.org/hc/Carta58> <http://exemplo.org/hc/voc/remetente> <http://exemplo.org/hc/MarieDuval> .
+<http://exemplo.org/hc/Carta58> <http://exemplo.org/hc/voc/destinatario> <http://exemplo.org/hc/RosaTeixeira> .
+<http://exemplo.org/hc/Carta58> <http://purl.org/dc/terms/date> "1893-11-20" .
+<http://exemplo.org/hc/Braga> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Cidade> .
+<http://exemplo.org/hc/Lisboa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Cidade> .
+<http://exemplo.org/hc/Porto> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Cidade> .
+<http://exemplo.org/hc/Paris> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Cidade> .
+<http://exemplo.org/hc/Braga> <http://exemplo.org/hc/voc/pais> <http://exemplo.org/hc/Portugal> .
+<http://exemplo.org/hc/Lisboa> <http://exemplo.org/hc/voc/pais> <http://exemplo.org/hc/Portugal> .
+<http://exemplo.org/hc/Porto> <http://exemplo.org/hc/voc/pais> <http://exemplo.org/hc/Portugal> .
+<http://exemplo.org/hc/Paris> <http://exemplo.org/hc/voc/pais> <http://exemplo.org/hc/Franca> .
+<http://exemplo.org/hc/voc/Carta> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://exemplo.org/hc/voc/DocumentoEpistolar> .
+<http://exemplo.org/hc/voc/Bilhete> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://exemplo.org/hc/voc/DocumentoEpistolar> .
+<http://exemplo.org/hc/voc/DocumentoEpistolar> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://exemplo.org/hc/voc/Documento> .
+<http://exemplo.org/hc/voc/Cidade> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://exemplo.org/hc/voc/Lugar> .
+<http://exemplo.org/hc/Bilhete03> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exemplo.org/hc/voc/Bilhete> .
+<http://exemplo.org/hc/Bilhete03> <http://exemplo.org/hc/voc/remetente> <http://exemplo.org/hc/RosaTeixeira> .
+<http://exemplo.org/hc/Bilhete03> <http://exemplo.org/hc/voc/destinatario> <http://exemplo.org/hc/AmeliaSarmento> .
+<http://exemplo.org/hc/Bilhete03> <http://purl.org/dc/terms/date> "1895-01-08" .

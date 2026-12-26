@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, MemoryRouter, useLocation } from "react-router-dom";
-import { StrictMode, useEffect, type ReactNode } from "react";
+import { StrictMode, Suspense, lazy, useEffect, type ReactNode } from "react";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
@@ -13,7 +13,10 @@ import { TutorProvider } from "./state/Tutor";
 
 // Na versão estática (página publicada num frame) as rotas vivem em memória;
 // a rota atual é lembrada na sessão para sobreviver a um recarregamento.
-const STATIC = import.meta.env.MODE === "artifact";
+import { NATIVE_APP, STATIC } from "./lib/mode";
+
+// Só a app móvel carrega o código do Capacitor.
+const NativeBridge = NATIVE_APP ? lazy(() => import("./native/NativeBridge")) : null;
 const ROUTE_KEY = "humancode-route";
 
 function savedRoute() {
@@ -41,6 +44,11 @@ function Router({ children }: { children: ReactNode }) {
   return (
     <MemoryRouter initialEntries={[savedRoute()]}>
       <RememberRoute />
+      {NativeBridge && (
+        <Suspense fallback={null}>
+          <NativeBridge />
+        </Suspense>
+      )}
       {children}
     </MemoryRouter>
   );

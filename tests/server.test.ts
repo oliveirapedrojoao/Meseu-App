@@ -46,12 +46,16 @@ test("registo, sessão, perfil e progresso", async () => {
 
 test("conteúdos são servidos", async () => {
   const cs = await call("/courses");
-  assert.equal(cs.body.length, 5);
+  assert.equal(cs.body.length, 13);
   assert.equal(cs.body[0].lessons.length, 8);
   assert.deepEqual(
     cs.body.map((c: { runtime?: string }) => c.runtime ?? "python"),
-    ["python", "python", "sql", "xml", "javascript"]
+    ["python", "python", "sql", "xml", "javascript", "python", "python", "python", "python", "python", "python", "python", "python"]
   );
+  // 48 metodologias, cada uma com a sua lição
+  const metodos = cs.body.flatMap((c: { lessons: { method?: string }[] }) => c.lessons.map((l) => l.method).filter(Boolean));
+  assert.equal(metodos.length, 48);
+  assert.equal(new Set(metodos).size, 48);
   const tei = await call("/courses/edicao-digital-tei");
   assert.equal(tei.body.lessons.find((l: { id: string }) => l.id === "interrogar-xpath").runtime, "xpath");
   const c = await call("/courses/python-csh");
@@ -59,6 +63,22 @@ test("conteúdos são servidos", async () => {
   assert.equal((await call("/courses/nao-existe")).status, 404);
   const ch = await call("/challenges/today");
   assert.ok(ch.body.daily.id && ch.body.weekly.id);
+});
+
+test("apagar conta remove a conta, a sessão e o progresso", async () => {
+  let r = await call("/auth/register", "POST", { name: "Rui", email: "rui@exemplo.pt", password: "palavrapasse" });
+  assert.equal(r.status, 201);
+  await call("/progress", "POST", { kind: "exercise", key: "c/l/e", data: { passed: true } });
+  r = await call("/auth/account", "DELETE");
+  assert.equal(r.status, 200);
+  r = await call("/auth/me");
+  assert.equal(r.body.user, null);
+  r = await call("/auth/login", "POST", { email: "rui@exemplo.pt", password: "palavrapasse" });
+  assert.equal(r.status, 401);
+  assert.equal((await call("/auth/account", "DELETE")).status, 401);
+  // repõe a sessão da conta usada nos testes seguintes
+  r = await call("/auth/login", "POST", { email: "ana@exemplo.pt", password: "palavrapasse" });
+  assert.equal(r.status, 200);
 });
 
 test("tutor offline responde por SSE", async () => {
@@ -81,6 +101,11 @@ test("recomendação parte da pergunta", () => {
   assert.ok(e.paths.some((p) => p.id === "edicao-digital" && p.available));
   const m = recommend("Mapa das desigualdades de rendimento por freguesia");
   assert.ok(m.methods.some((x) => x.id === "espaco"));
+  const o = recommend("Fazer OCR de jornais digitalizados do século XIX");
+  assert.equal(o.methods[0].id, "imagem");
+  assert.ok(o.paths.some((p) => p.id === "imagem-reconhecimento" && p.available));
+  const w = recommend("Ligar o nosso inventário ao Wikidata como dados abertos ligados");
+  assert.equal(w.methods[0].id, "conhecimento");
 });
 
 test("tutor offline: corrige, ajuda com pistas e explica linha a linha", () => {

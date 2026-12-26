@@ -4,6 +4,7 @@
 import initSqlJs, { type SqlJsStatic } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import { runLang } from "../../shared/langRunner";
+import { STATIC } from "../lib/mode";
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -12,7 +13,7 @@ let files: Record<string, string> = {};
 
 async function init() {
   self.postMessage({ type: "status", text: "A preparar o ambiente…" });
-  const isStatic = import.meta.env.MODE === "artifact";
+  const isStatic = STATIC;
   const dados = isStatic ? new URL("../dados/", self.location.href).href : new URL("/dados/", self.location.origin).href;
   const [sql] = await Promise.all([
     initSqlJs({ locateFile: () => wasmUrl }),

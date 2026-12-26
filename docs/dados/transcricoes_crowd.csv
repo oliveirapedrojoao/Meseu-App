@@ -1,0 +1,37 @@
+registo,campo,voluntario,transcricao
+REG-01,nome,vol1,Joaquina Rosa
+REG-01,nome,vol2,Joaquina Rosa
+REG-01,nome,vol3,Joaquim Rosa
+REG-01,nome,vol4,Joaquina Roza
+REG-01,idade,vol1,34
+REG-01,idade,vol2,34
+REG-01,idade,vol3,54
+REG-01,idade,vol4,34
+REG-01,profissao,vol1,tecedeira
+REG-01,profissao,vol2,tecedeira
+REG-01,profissao,vol3,tecedeira
+REG-01,profissao,vol4,tesedeira
+REG-02,nome,vol1,António Gonçalves
+REG-02,nome,vol2,Antonio Gonçalves
+REG-02,nome,vol3,António Gonçalves
+REG-02,nome,vol4,António Gonçalves
+REG-02,idade,vol1,61
+REG-02,idade,vol2,67
+REG-02,idade,vol3,61
+REG-02,idade,vol4,61
+REG-02,profissao,vol1,lavrador
+REG-02,profissao,vol2,lavrador
+REG-02,profissao,vol3,lavrador
+REG-02,profissao,vol4,lavrador
+REG-03,nome,vol1,Custódia Maria
+REG-03,nome,vol2,Custodia Maria
+REG-03,nome,vol3,Custódia Maria
+REG-03,nome,vol4,Custódia Mária
+REG-03,idade,vol1,28
+REG-03,idade,vol2,23
+REG-03,idade,vol3,28
+REG-03,idade,vol4,28
+REG-03,profissao,vol1,criada
+REG-03,profissao,vol2,criada
+REG-03,profissao,vol3,cuidada
+REG-03,profissao,vol4,criada

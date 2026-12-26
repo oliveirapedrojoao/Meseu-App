@@ -1,0 +1,35 @@
+{
+ "nota": "Cronologia fictícia.",
+ "eventos": [
+  {
+   "ano": 1878,
+   "titulo": "Primeira carta conservada",
+   "texto": "Começa a correspondência de Amélia Sarmento."
+  },
+  {
+   "ano": 1885,
+   "titulo": "Abre a Escola de Meninas",
+   "texto": "Amélia funda uma escola em Braga."
+  },
+  {
+   "ano": 1891,
+   "titulo": "Carta a Rosa Teixeira",
+   "texto": "Notícias do livro de Rosa e da escola."
+  },
+  {
+   "ano": 1893,
+   "titulo": "A tradução francesa",
+   "texto": "Marie Duval traduz o livro de Rosa para francês."
+  },
+  {
+   "ano": 1909,
+   "titulo": "A cheia",
+   "texto": "O rio inunda o bairro; a casa sobrevive."
+  },
+  {
+   "ano": 1915,
+   "titulo": "Última carta",
+   "texto": "Termina a série de correspondência conservada."
+  }
+ ]
+}

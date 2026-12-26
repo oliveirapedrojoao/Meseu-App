@@ -1,0 +1,11 @@
+HumanCode is an educational app that teaches programming to students and researchers in the social sciences and humanities (UI in European Portuguese).
+
+How to review:
+- On the first screen, tap "Explorar a demonstração" to open a demo account with sample progress (or sign in with demo@humancode.app / humancode).
+- "Cursos" lists 13 courses; the Library ("Cursos") has a searchable index of 48 research methodologies. Open any lesson, tap "Executar" to run the example code, then the "Aplicar" tab to check an exercise.
+- Account deletion: Perfil → Apagar conta → Sim, apagar definitivamente.
+
+Technical notes:
+- The app works fully offline. Accounts, progress and code live only on the device (WebView local storage); there is no backend and no data is collected or transmitted.
+- The code the learner writes (Python via Pyodide/WebAssembly, SQL via sql.js, JavaScript via a sandboxed interpreter) runs locally inside the app's sandbox, for teaching purposes only (guideline 2.5.2). All runtimes are bundled in the app binary; no executable code is downloaded.
+- The tutor is a rule-based offline helper; it does not use AI or the network.

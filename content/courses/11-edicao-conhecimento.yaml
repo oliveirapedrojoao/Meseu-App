@@ -1,0 +1,958 @@
+id: edicao-conhecimento
+order: 11
+title: Edição Crítica, TEI e Representação do Conhecimento
+subtitle: Do texto com variantes ao grafo de conhecimento e aos dados abertos ligados
+description: >
+  Sete metodologias para editar textos e representar conhecimento de forma
+  explícita e reutilizável: edição crítica digital, codificação TEI-XML,
+  representação do conhecimento, engenharia de ontologias, grafos de
+  conhecimento, web semântica e dados abertos ligados. Continuamos com o
+  arquivo fictício da Casa-Museu Sarmento e o conto "A Cheia".
+level: Intermédio
+language: Python · XML/TEI
+runtime: python
+hours: 7
+prerequisite: edicao-digital-tei
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: edicao-critica-digital
+    title: Edição crítica digital
+    method: Digital Scholarly Editing (Edição Crítica Digital)
+    duration: 35
+    skills: [edicao, texto]
+    question: >
+      O início de "A Cheia" sobrevive em três testemunhos — manuscrito, primeira
+      edição e cópia tardia. Onde divergem, e como registar as variantes?
+    intro: >
+      A edição crítica estabelece um texto a partir de vários testemunhos e
+      documenta as suas diferenças num **aparato crítico**. A edição digital
+      permite mostrar todos os testemunhos lado a lado e gerar o aparato
+      automaticamente a partir da **colação** (comparação sistemática).
+    learn:
+      - type: text
+        md: |
+          ## Colação automática
+
+          `dados/testemunhos.json` tem três versões (A, B, C). O módulo `difflib`
+          compara duas sequências de palavras e devolve as operações que
+          transformam uma na outra: `equal`, `replace`, `insert`, `delete`.
+
+          Ferramentas como CollateX fazem colação de muitos testemunhos e exportam
+          o resultado em TEI (`<app>`, `<lem>`, `<rdg wit="#B">`).
+      - type: code
+        runnable: true
+        code: |
+          import json, difflib
+
+          t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+          a, b = t["A"].split(), t["B"].split()
+          sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+          for op, i1, i2, j1, j2 in sm.get_opcodes():
+              if op != "equal":
+                  print(f"{op:>8}: A «{' '.join(a[i1:i2])}» ] B «{' '.join(b[j1:j2])}»")
+          print("Semelhança A–B:", round(sm.ratio(), 3))
+      - type: callout
+        variant: method
+        title: Variante substantiva ou gráfica?
+        md: |
+          "quer" / "queria" muda o sentido (variante **substantiva**);
+          "Naquele" / "Naquelle" é só ortografia (variante **gráfica**). Muitas
+          edições registam só as primeiras no aparato — a decisão deve ser
+          explicada nos critérios de edição.
+    experiment:
+      md: |
+        Compara A com C. A cópia tardia é mais próxima do manuscrito ou da edição?
+      code: |
+        import json, difflib
+        t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+        for x, y in [("A", "B"), ("A", "C"), ("B", "C")]:
+            r = difflib.SequenceMatcher(a=t[x].split(), b=t[y].split(), autojunk=False).ratio()
+            print(f"{x}–{y}: {r:.3f}")
+      suggestions:
+        - Mostra as variantes entre B e C.
+    apply:
+      - id: aparato-ab
+        type: code
+        title: Gerar um aparato
+        prompt: |
+          Usa `difflib.SequenceMatcher` sobre as palavras de A e C. Guarda em
+          `aparato` a lista de strings, uma por operação diferente de `equal`, no
+          formato `"texto de A ] texto de C"` (palavras separadas por espaços; se
+          um dos lados estiver vazio, fica a string vazia).
+        starter: |
+          import json, difflib
+          t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+          a, c = t["A"].split(), t["C"].split()
+
+        tests: |
+          import difflib as _dl
+          _sm = _dl.SequenceMatcher(a=a, b=c, autojunk=False)
+          _e = [f"{' '.join(a[i1:i2])} ] {' '.join(c[j1:j2])}" for op, i1, i2, j1, j2 in _sm.get_opcodes() if op != "equal"]
+          assert aparato == _e, f"Esperava {_e}."
+          assert "Naquele ] Naquelle" in aparato
+        hints:
+          - sm = difflib.SequenceMatcher(a=a, b=c, autojunk=False)
+          - Percorre sm.get_opcodes() e ignora as operações "equal".
+          - "' '.join(a[i1:i2]) junta as palavras de A desse troço."
+        solution: |
+          import json, difflib
+          t = json.load(open("dados/testemunhos.json", encoding="utf-8"))["testemunhos"]
+          a, c = t["A"].split(), t["C"].split()
+          sm = difflib.SequenceMatcher(a=a, b=c, autojunk=False)
+          aparato = []
+          for op, i1, i2, j1, j2 in sm.get_opcodes():
+              if op != "equal":
+                  aparato.append(f"{' '.join(a[i1:i2])} ] {' '.join(c[j1:j2])}")
+          for linha in aparato:
+              print(linha)
+      - id: quiz-texto-base
+        type: quiz
+        question: Numa edição digital, porque se mantêm acessíveis todos os testemunhos e não apenas o texto crítico?
+        options:
+          - text: Para que o leitor possa verificar as escolhas do editor e estudar a história do texto.
+            correct: true
+            feedback: Exato — a edição digital torna o processo editorial transparente e reutilizável.
+          - text: Porque não existe texto crítico em edições digitais.
+            feedback: Existe; a diferença é que convive com os testemunhos.
+          - text: Para ocupar mais espaço no servidor.
+            feedback: O objetivo é científico, não técnico.
+    reflection:
+      question: >
+        Que texto da tua área existe em várias versões (rascunhos, edições,
+        traduções)? Que variantes interessaria registar?
+
+  # -------------------------------------------------------------------------
+  - id: codificacao-tei
+    title: Codificação e estruturação de textos com TEI
+    method: TEI-XML Encoding (Codificação e Estruturação de Textos)
+    duration: 35
+    skills: [edicao]
+    runtime: xml
+    question: >
+      Como codificar a estrutura de um conto — título, parágrafos, falas,
+      personagens — para que possa ser pesquisado, comparado e publicado?
+    intro: >
+      O curso de Edição Digital tratou cartas e manuscritos. Aqui codificamos a
+      **estrutura literária** de um texto narrativo com a TEI: divisões, títulos,
+      parágrafos, discurso direto (`<said>`) e referências a pessoas com
+      identificadores (`ref`), que ligam o texto a uma lista de personagens.
+    learn:
+      - type: text
+        md: |
+          ## Estrutura de um texto narrativo em TEI
+
+          ```xml
+          <text>
+            <body>
+              <div type="conto">
+                <head>A Cheia</head>
+                <p>… <persName ref="#mluz">Maria da Luz</persName> …</p>
+                <p><said who="#bombeiro">Venha, senhora, a casa fica.</said></p>
+              </div>
+            </body>
+          </text>
+          ```
+
+          - `ref="#mluz"` aponta para uma `<person xml:id="mluz">` declarada no cabeçalho.
+          - `<said who="…">` marca discurso direto e quem fala.
+      - type: code
+        runnable: true
+        code: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>A Cheia (conto, versão de demonstração)</title></titleStmt>
+                <publicationStmt><p>HumanCode — exemplo didático</p></publicationStmt>
+                <sourceDesc><p>Texto fictício.</p></sourceDesc>
+              </fileDesc>
+              <profileDesc>
+                <particDesc>
+                  <listPerson>
+                    <person xml:id="mluz"><persName>Maria da Luz</persName></person>
+                    <person xml:id="bombeiro"><persName>rapaz dos bombeiros</persName></person>
+                  </listPerson>
+                </particDesc>
+              </profileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <div type="conto">
+                  <head>A Cheia</head>
+                  <p>A <persName ref="#mluz">Maria da Luz</persName> viu a água chegar ao primeiro degrau.</p>
+                  <p><said who="#bombeiro">Venha, senhora, a casa fica.</said></p>
+                </div>
+              </body>
+            </text>
+          </TEI>
+      - type: callout
+        variant: method
+        title: Marcar é interpretar
+        md: |
+          Decidir que uma frase é discurso direto, ou que "a casa" é um lugar com
+          nome, são decisões interpretativas. Documenta-as nas normas de
+          codificação (`<encodingDesc>`), para que outros as possam discutir.
+    experiment:
+      md: |
+        Acrescenta um terceiro parágrafo com uma fala da Maria da Luz
+        (`<said who="#mluz">A casa fica.</said>`). O painel mostra os elementos usados.
+      code: |
+        <div type="conto">
+          <head>A Cheia</head>
+          <p>Ela olhou para a casa como quem olha para um filho.</p>
+          <p><said who="#mluz">A casa fica</said>, repetiu baixinho.</p>
+        </div>
+      suggestions:
+        - Marca "Maria da Luz" com persName e ref.
+    apply:
+      - id: codificar-conto
+        type: code
+        title: Codificar o final do conto
+        prompt: |
+          Codifica o excerto dentro do `<body>`:
+
+          - um `<div type="conto">` com um `<head>` cujo texto é `A Cheia`;
+          - dois `<p>`;
+          - no primeiro, "Maria da Luz" marcado com `<persName ref="#mluz">`;
+          - no segundo, a fala `Esta casa já sobreviveu a uma cheia.` marcada com
+            `<said who="#mluz">`.
+        starter: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>A Cheia — final</title></titleStmt>
+                <publicationStmt><p>HumanCode</p></publicationStmt>
+                <sourceDesc><p>Texto fictício.</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                A Cheia
+                Anos depois, a Maria da Luz foi à reunião.
+                Pousou a fotografia na mesa e disse apenas: Esta casa já sobreviveu a uma cheia.
+              </body>
+            </text>
+          </TEI>
+        tests: |
+          assert(existe("//tei:body/tei:div[@type='conto']"), "Falta <div type=\"conto\"> dentro do <body>.");
+          assert(texto("//tei:div[@type='conto']/tei:head") === "A Cheia", "O <head> deve conter exatamente 'A Cheia'.");
+          assert(contar("//tei:div[@type='conto']/tei:p") === 2, `Esperava 2 parágrafos <p> dentro do <div>; encontrei ${contar("//tei:div[@type='conto']/tei:p")}.`);
+          assert(texto("(//tei:div[@type='conto']/tei:p)[1]/tei:persName[@ref='#mluz']") === "Maria da Luz", "No primeiro <p>, marca 'Maria da Luz' com <persName ref=\"#mluz\">.");
+          assert(texto("(//tei:div[@type='conto']/tei:p)[2]/tei:said[@who='#mluz']").trim() === "Esta casa já sobreviveu a uma cheia.", "No segundo <p>, marca a fala com <said who=\"#mluz\">.");
+        hints:
+          - "Estrutura: `<div type=\"conto\"><head>A Cheia</head><p>…</p><p>…</p></div>`."
+          - "`<persName ref=\"#mluz\">Maria da Luz</persName>`"
+          - "`<said who=\"#mluz\">Esta casa já sobreviveu a uma cheia.</said>`"
+        solution: |
+          <TEI xmlns="http://www.tei-c.org/ns/1.0">
+            <teiHeader>
+              <fileDesc>
+                <titleStmt><title>A Cheia — final</title></titleStmt>
+                <publicationStmt><p>HumanCode</p></publicationStmt>
+                <sourceDesc><p>Texto fictício.</p></sourceDesc>
+              </fileDesc>
+            </teiHeader>
+            <text>
+              <body>
+                <div type="conto">
+                  <head>A Cheia</head>
+                  <p>Anos depois, a <persName ref="#mluz">Maria da Luz</persName> foi à reunião.</p>
+                  <p>Pousou a fotografia na mesa e disse apenas: <said who="#mluz">Esta casa já sobreviveu a uma cheia.</said></p>
+                </div>
+              </body>
+            </text>
+          </TEI>
+      - id: quiz-ref-tei
+        type: quiz
+        question: Para que serve o atributo ref="#mluz" num persName?
+        options:
+          - text: Liga cada menção à mesma pessoa, declarada uma vez, mesmo que o texto lhe chame "ela" ou "a senhora".
+            correct: true
+            feedback: Exato — permite contar menções, construir índices e ligar a fontes externas.
+          - text: Muda a cor do nome na publicação.
+            feedback: A apresentação é feita depois, com CSS ou XSLT.
+          - text: É obrigatório em todos os elementos TEI.
+            feedback: É opcional; usa-se quando interessa identificar entidades.
+    reflection:
+      question: >
+        Que elementos estruturais (falas, estrofes, notas, cenas) seriam
+        importantes codificar nos textos que estudas?
+
+  # -------------------------------------------------------------------------
+  - id: representacao-conhecimento
+    title: Representação do conhecimento
+    method: Knowledge Representation (Representação do Conhecimento)
+    duration: 30
+    skills: [edicao, logica]
+    question: >
+      "Amélia Sarmento, professora nascida em Braga, escreveu em 1891 a Rosa
+      Teixeira." Como dizer isto de forma que um computador possa raciocinar?
+    intro: >
+      Representar conhecimento é escolher **entidades**, **propriedades** e
+      **relações** e escrevê-las numa forma explícita. A forma mais simples e
+      flexível é o **triplo**: *sujeito — predicado — objeto*.
+    learn:
+      - type: text
+        md: |
+          ## Tabela vs. triplos
+
+          Numa tabela, as colunas fixam à partida o que se pode dizer. Com triplos,
+          qualquer afirmação nova é só mais uma linha:
+
+          | sujeito | predicado | objeto |
+          |---|---|---|
+          | AmeliaSarmento | profissao | "Professora" |
+          | AmeliaSarmento | nasceuEm | Braga |
+          | Carta42 | remetente | AmeliaSarmento |
+          | Carta42 | destinatario | RosaTeixeira |
+
+          Consultar é procurar triplos que encaixam num **padrão** (com lugares
+          "vazios" que funcionam como variáveis).
+      - type: code
+        runnable: true
+        code: |
+          triplos = [
+              ("AmeliaSarmento", "profissao", "Professora"),
+              ("AmeliaSarmento", "nasceuEm", "Braga"),
+              ("RosaTeixeira", "nasceuEm", "Lisboa"),
+              ("Carta42", "remetente", "AmeliaSarmento"),
+              ("Carta42", "destinatario", "RosaTeixeira"),
+              ("Carta42", "data", "1891-05-12"),
+              ("Carta17", "remetente", "JoaquimFerraz"),
+              ("Carta17", "destinatario", "AmeliaSarmento"),
+          ]
+          print("Quem nasceu onde?")
+          for s, p, o in triplos:
+              if p == "nasceuEm":
+                  print(" ", s, "→", o)
+          print("O que sabemos sobre a Carta42?")
+          for s, p, o in triplos:
+              if s == "Carta42":
+                  print(" ", p, "=", o)
+      - type: callout
+        variant: method
+        title: Afirmações têm fonte
+        md: |
+          "Nasceu em Braga" segundo quem? Em humanidades, é comum representar
+          também a **proveniência** e a **incerteza** de cada afirmação (por
+          exemplo, com modelos como CIDOC CRM ou com *named graphs*).
+    experiment:
+      md: |
+        Acrescenta triplos teus (uma nova carta, uma nova pessoa) e volta a consultar.
+      code: |
+        triplos = [("Carta42", "remetente", "AmeliaSarmento"), ("Carta42", "destinatario", "RosaTeixeira")]
+        triplos.append(("Carta99", "remetente", "RosaTeixeira"))
+        triplos.append(("Carta99", "destinatario", "AmeliaSarmento"))
+        enviadas = [s for s, p, o in triplos if p == "remetente" and o == "RosaTeixeira"]
+        print("Cartas enviadas por Rosa:", enviadas)
+      suggestions:
+        - Acrescenta a data da Carta99 e um lugar de escrita.
+    apply:
+      - id: consulta-padrao
+        type: code
+        title: Consultar por padrão
+        prompt: |
+          Escreve `consultar(s=None, p=None, o=None)` que devolve a lista dos triplos
+          em que cada valor dado é igual ao do triplo (`None` aceita qualquer valor).
+          Depois guarda em `cartas_amelia` a lista dos **sujeitos** dos triplos com
+          predicado `"remetente"` e objeto `"AmeliaSarmento"`.
+        starter: |
+          triplos = [
+              ("AmeliaSarmento", "profissao", "Professora"),
+              ("AmeliaSarmento", "nasceuEm", "Braga"),
+              ("Carta42", "remetente", "AmeliaSarmento"),
+              ("Carta42", "destinatario", "RosaTeixeira"),
+              ("Carta17", "remetente", "JoaquimFerraz"),
+              ("Carta17", "destinatario", "AmeliaSarmento"),
+              ("Carta51", "remetente", "AmeliaSarmento"),
+              ("Carta51", "destinatario", "JoaquimFerraz"),
+          ]
+
+        tests: |
+          assert consultar(s="AmeliaSarmento") == triplos[:2], "consultar(s='AmeliaSarmento') deve devolver os dois triplos sobre Amélia."
+          assert len(consultar()) == len(triplos), "Sem argumentos, consultar() devolve todos os triplos."
+          assert consultar(p="destinatario", o="AmeliaSarmento") == [("Carta17", "destinatario", "AmeliaSarmento")]
+          assert cartas_amelia == ["Carta42", "Carta51"], f"cartas_amelia deveria ser ['Carta42', 'Carta51']; é {cartas_amelia}."
+        hints:
+          - Um triplo encaixa se (s is None or s == ts) para cada uma das três posições.
+          - "[t[0] for t in consultar(p='remetente', o='AmeliaSarmento')]"
+        solution: |
+          triplos = [
+              ("AmeliaSarmento", "profissao", "Professora"),
+              ("AmeliaSarmento", "nasceuEm", "Braga"),
+              ("Carta42", "remetente", "AmeliaSarmento"),
+              ("Carta42", "destinatario", "RosaTeixeira"),
+              ("Carta17", "remetente", "JoaquimFerraz"),
+              ("Carta17", "destinatario", "AmeliaSarmento"),
+              ("Carta51", "remetente", "AmeliaSarmento"),
+              ("Carta51", "destinatario", "JoaquimFerraz"),
+          ]
+
+          def consultar(s=None, p=None, o=None):
+              return [t for t in triplos
+                      if (s is None or t[0] == s) and (p is None or t[1] == p) and (o is None or t[2] == o)]
+
+          cartas_amelia = [t[0] for t in consultar(p="remetente", o="AmeliaSarmento")]
+          print(cartas_amelia)
+      - id: quiz-triplos
+        type: quiz
+        question: Qual é a vantagem dos triplos em relação a uma tabela com colunas fixas?
+        options:
+          - text: Permitem acrescentar novos tipos de afirmação sem mudar a estrutura dos dados.
+            correct: true
+            feedback: Exato — é essa flexibilidade que os torna adequados a fontes heterogéneas.
+          - text: Ocupam sempre menos espaço.
+            feedback: Muitas vezes ocupam mais; a vantagem é a flexibilidade.
+          - text: Dispensam qualquer modelação.
+            feedback: Continua a ser preciso decidir entidades e predicados (ver ontologias).
+    reflection:
+      question: >
+        Escreve três afirmações da tua investigação como triplos. Que predicados
+        precisaste de inventar?
+
+  # -------------------------------------------------------------------------
+  - id: engenharia-ontologias
+    title: Engenharia de ontologias
+    method: Ontology Engineering (Engenharia de Ontologias)
+    duration: 35
+    skills: [edicao, logica]
+    question: >
+      Se toda a carta é um documento epistolar, e todo o documento epistolar é um
+      documento, como pode o computador concluir que a Carta42 é um documento
+      sem que ninguém o tenha escrito?
+    intro: >
+      Uma ontologia define formalmente as **classes** de um domínio, as suas
+      **hierarquias** (subclasses) e as **propriedades** que as ligam. Com ela,
+      um sistema pode fazer **inferências**. Em património, ontologias como o
+      CIDOC CRM permitem integrar dados de museus, arquivos e bibliotecas.
+    learn:
+      - type: text
+        md: |
+          ## Classes e subclasses
+
+          - `Carta ⊑ DocumentoEpistolar` (toda a carta é um documento epistolar)
+          - `Bilhete ⊑ DocumentoEpistolar`
+          - `DocumentoEpistolar ⊑ Documento`
+
+          A relação de subclasse é **transitiva**: se A ⊑ B e B ⊑ C, então A ⊑ C.
+          Se `Carta42` é uma `Carta`, é também um `Documento`.
+
+          Passos de engenharia de ontologias: definir o âmbito e as **perguntas de
+          competência** ("que documentos escreveu X?"), reutilizar ontologias
+          existentes, modelar, testar com dados reais.
+      - type: code
+        runnable: true
+        code: |
+          subclasse = {"Carta": "DocumentoEpistolar", "Bilhete": "DocumentoEpistolar",
+                       "DocumentoEpistolar": "Documento", "Cidade": "Lugar"}
+          tipo = {"Carta42": "Carta", "Carta17": "Carta", "Bilhete03": "Bilhete", "Braga": "Cidade"}
+
+          def superclasses(c):
+              res = []
+              while c in subclasse:
+                  c = subclasse[c]
+                  res.append(c)
+              return res
+
+          for inst, c in tipo.items():
+              print(f"{inst}: {c} → {' → '.join(superclasses(c)) or '(sem superclasse)'}")
+      - type: callout
+        variant: method
+        title: Reutilizar antes de inventar
+        md: |
+          Antes de criar classes novas, procura em vocabulários estabelecidos
+          (CIDOC CRM, FOAF, Dublin Core, schema.org). Uma ontologia própria só é
+          interoperável se se ligar às existentes.
+    experiment:
+      md: |
+        Acrescenta uma classe `Postal` subclasse de `DocumentoEpistolar` e uma
+        instância. A inferência funciona sem mais código?
+      code: |
+        subclasse = {"Carta": "DocumentoEpistolar", "DocumentoEpistolar": "Documento"}
+        subclasse["Postal"] = "DocumentoEpistolar"
+        tipo = {"Postal07": "Postal"}
+        c = tipo["Postal07"]
+        cadeia = [c]
+        while c in subclasse:
+            c = subclasse[c]; cadeia.append(c)
+        print(" ⊑ ".join(cadeia))
+      suggestions:
+        - Cria uma hierarquia para lugares (Freguesia ⊑ Concelho?). É uma boa modelação?
+    apply:
+      - id: instancias-inferidas
+        type: code
+        title: Inferir instâncias
+        prompt: |
+          Escreve `instancias_de(classe)` que devolve a lista **ordenada** das
+          instâncias cujo tipo é a classe **ou qualquer subclasse dela** (direta
+          ou indireta). Guarda em `epistolares` o resultado para
+          `"DocumentoEpistolar"` e em `documentos` o resultado para `"Documento"`.
+        starter: |
+          subclasse = {"Carta": "DocumentoEpistolar", "Bilhete": "DocumentoEpistolar",
+                       "DocumentoEpistolar": "Documento", "Livro": "Documento", "Cidade": "Lugar"}
+          tipo = {"Carta42": "Carta", "Carta17": "Carta", "Bilhete03": "Bilhete",
+                  "Almanaque1890": "Livro", "Braga": "Cidade"}
+
+        tests: |
+          assert epistolares == ["Bilhete03", "Carta17", "Carta42"], f"epistolares deveria ser ['Bilhete03', 'Carta17', 'Carta42']; é {epistolares}."
+          assert documentos == ["Almanaque1890", "Bilhete03", "Carta17", "Carta42"], f"documentos está {documentos}."
+          assert instancias_de("Lugar") == ["Braga"]
+        hints:
+          - Para cada instância, sobe a cadeia de superclasses do seu tipo (como em superclasses()).
+          - A instância pertence à classe se a classe for o tipo ou estiver na cadeia.
+          - sorted(...) ordena o resultado.
+        solution: |
+          subclasse = {"Carta": "DocumentoEpistolar", "Bilhete": "DocumentoEpistolar",
+                       "DocumentoEpistolar": "Documento", "Livro": "Documento", "Cidade": "Lugar"}
+          tipo = {"Carta42": "Carta", "Carta17": "Carta", "Bilhete03": "Bilhete",
+                  "Almanaque1890": "Livro", "Braga": "Cidade"}
+
+          def cadeia(c):
+              res = [c]
+              while c in subclasse:
+                  c = subclasse[c]
+                  res.append(c)
+              return res
+
+          def instancias_de(classe):
+              return sorted(i for i, c in tipo.items() if classe in cadeia(c))
+
+          epistolares = instancias_de("DocumentoEpistolar")
+          documentos = instancias_de("Documento")
+          print(epistolares, documentos)
+      - id: quiz-competencia
+        type: quiz
+        question: O que são "perguntas de competência" no desenho de uma ontologia?
+        options:
+          - text: Perguntas que a ontologia deve permitir responder, usadas para definir o âmbito e testar o modelo.
+            correct: true
+            feedback: Exato — por exemplo, "que cartas foram escritas em Braga antes de 1900?".
+          - text: Perguntas para avaliar a competência de quem programa.
+            feedback: Não; são requisitos do modelo.
+          - text: Perguntas que só um especialista em lógica entende.
+            feedback: Devem ser escritas na linguagem do domínio, pelos investigadores.
+    reflection:
+      question: >
+        Escreve três perguntas de competência para uma ontologia da tua área.
+        Que classes e propriedades seriam necessárias?
+
+  # -------------------------------------------------------------------------
+  - id: grafos-conhecimento
+    title: Grafos de conhecimento
+    method: Knowledge Graphs (Grafos de Conhecimento)
+    duration: 35
+    skills: [edicao, arquivos]
+    question: >
+      Num grafo com pessoas, cartas e cidades, quem é mencionado nas cartas
+      recebidas por Rosa Teixeira — e onde nasceram essas pessoas?
+    intro: >
+      Um grafo de conhecimento junta muitos triplos num grafo navegável: os nós
+      são entidades, as arestas são predicados. O Wikidata é o maior grafo de
+      conhecimento aberto e é muito usado em humanidades digitais.
+    learn:
+      - type: text
+        md: |
+          ## Ler um grafo em N-Triples
+
+          `dados/grafo_correspondencia.nt` usa o formato **N-Triples**: uma linha
+          por triplo, com identificadores entre `<…>` e textos entre aspas.
+
+          ```
+          <http://exemplo.org/hc/Carta42> <http://exemplo.org/hc/voc/remetente> <http://exemplo.org/hc/AmeliaSarmento> .
+          ```
+
+          Para ler mais facilmente, encurtamos cada identificador à sua última parte.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          def curto(t):
+              return t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+
+          triplos = []
+          for linha in open("dados/grafo_correspondencia.nt", encoding="utf-8"):
+              if linha.startswith("#") or not linha.strip():
+                  continue
+              m = re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', linha.strip())
+              triplos.append(tuple(curto(x) for x in m.groups()))
+          print(len(triplos), "triplos")
+
+          # Caminho em dois passos: carta → menciona → pessoa → nasceuEm → cidade
+          nasceu = {s: o for s, p, o in triplos if p == "nasceuEm"}
+          for s, p, o in triplos:
+              if p == "menciona":
+                  print(f"{s} menciona {o} (nascido/a em {nasceu.get(o, '?')})")
+      - type: callout
+        variant: tip
+        title: Na prática
+        md: |
+          A biblioteca *rdflib* (Python) lê RDF em vários formatos e executa
+          consultas SPARQL. Bases como Wikidata, Europeana ou o Arquivo.pt
+          disponibilizam pontos de acesso SPARQL ou APIs.
+    experiment:
+      md: |
+        Mostra o grafo das relações entre pessoas e cartas.
+      code: |
+        import re
+        from humancode import grafico_rede
+        curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+        T = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+             for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+        grafico_rede([(s, o) for s, p, o in T if p in ("remetente", "destinatario", "menciona")],
+                     titulo="Cartas, remetentes, destinatários e menções")
+      suggestions:
+        - Acrescenta o predicado nasceuEm ao filtro.
+    apply:
+      - id: remetentes-rosa
+        type: code
+        title: Quem escreveu a Rosa?
+        prompt: |
+          Com a lista `triplos` (já lida e encurtada), encontra as cartas cujo
+          `destinatario` é `RosaTeixeira` e, para cada uma, o seu `remetente`.
+          Guarda em `remetentes_rosa` a lista **ordenada e sem repetições** dos
+          **nomes** (`name`) desses remetentes.
+        starter: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+        tests: |
+          assert remetentes_rosa == ["Amélia Sarmento", "Marie Duval"], f"Esperava ['Amélia Sarmento', 'Marie Duval']; obtive {remetentes_rosa}."
+        hints:
+          - "Primeiro: cartas = [s for s, p, o in triplos if p == 'destinatario' and o == 'RosaTeixeira']"
+          - Depois, para cada carta, procura o triplo (carta, "remetente", pessoa).
+          - O nome está no triplo (pessoa, "name", "…"). Usa sorted(set(...)).
+        solution: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          cartas = {s for s, p, o in triplos if p == "destinatario" and o == "RosaTeixeira"}
+          pessoas = {o for s, p, o in triplos if p == "remetente" and s in cartas}
+          nomes = {s: o for s, p, o in triplos if p == "name"}
+          remetentes_rosa = sorted({nomes[p] for p in pessoas})
+          print(remetentes_rosa)
+      - id: quiz-grafo
+        type: quiz
+        question: Que pergunta é especialmente fácil num grafo de conhecimento e difícil numa tabela simples?
+        options:
+          - text: Perguntas com vários "saltos", como "onde nasceram as pessoas mencionadas nas cartas recebidas por Rosa?".
+            correct: true
+            feedback: Exato — percorrer relações encadeadas é o ponto forte dos grafos.
+          - text: Contar quantas linhas tem um ficheiro.
+            feedback: Isso é fácil em qualquer formato.
+          - text: Ordenar valores numéricos.
+            feedback: As tabelas fazem isso muito bem.
+    reflection:
+      question: >
+        Que perguntas "com vários saltos" gostarias de fazer às tuas fontes?
+
+  # -------------------------------------------------------------------------
+  - id: web-semantica
+    title: Web semântica
+    method: Semantic Web (Web Semântica)
+    duration: 35
+    skills: [edicao, logica]
+    question: >
+      Como escrever uma consulta que encontre "todas as cartas enviadas por
+      alguém nascido em Portugal, com a respetiva data" — à maneira do SPARQL?
+    intro: >
+      A web semântica, proposta por Tim Berners-Lee, é um conjunto de normas do
+      W3C para publicar dados que as máquinas entendem: **URI** para identificar
+      coisas, **RDF** para afirmar triplos, **RDFS/OWL** para ontologias e
+      **SPARQL** para consultar. Aqui implementamos o coração do SPARQL: padrões
+      de triplos com variáveis.
+    learn:
+      - type: text
+        md: |
+          ## Padrões com variáveis
+
+          Em SPARQL:
+
+          ```sparql
+          SELECT ?carta ?data WHERE {
+            ?carta ex:remetente ?pessoa .
+            ?pessoa ex:nasceuEm ?cidade .
+            ?cidade ex:pais ex:Portugal .
+            ?carta dc:date ?data .
+          }
+          ```
+
+          Cada linha é um padrão; os termos começados por `?` são **variáveis**. O
+          motor procura todas as combinações de valores que satisfazem todos os
+          padrões ao mesmo tempo.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          def consulta(padroes, ligacoes=None):
+              """Devolve todas as atribuições de variáveis que satisfazem os padrões."""
+              ligacoes = ligacoes or {}
+              if not padroes:
+                  return [ligacoes]
+              (s, p, o), resto = padroes[0], padroes[1:]
+              resultados = []
+              for t in triplos:
+                  nova = dict(ligacoes)
+                  ok = True
+                  for termo, valor in zip((s, p, o), t):
+                      if termo.startswith("?"):
+                          if nova.setdefault(termo, valor) != valor:
+                              ok = False
+                      elif termo != valor:
+                          ok = False
+                  if ok:
+                      resultados += consulta(resto, nova)
+              return resultados
+
+          for r in consulta([("?carta", "remetente", "?pessoa"), ("?pessoa", "nasceuEm", "?cidade"),
+                             ("?cidade", "pais", "Portugal"), ("?carta", "date", "?data")]):
+              print(r["?carta"], r["?data"], "—", r["?pessoa"], "de", r["?cidade"])
+      - type: callout
+        variant: method
+        title: URI em vez de nomes
+        md: |
+          "Porto" pode ser a cidade, o vinho ou um porto de mar. Na web semântica
+          cada coisa tem um **URI** único (por exemplo, a entrada do Wikidata), o
+          que elimina ambiguidades quando se juntam dados de fontes diferentes.
+    experiment:
+      md: |
+        Escreve outra consulta: que pessoas são mencionadas em cartas e qual a sua profissão?
+      code: |
+        import re
+        curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+        triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+                   for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+        def consulta(padroes, lig=None):
+            lig = lig or {}
+            if not padroes:
+                return [lig]
+            out = []
+            for t in triplos:
+                nova, ok = dict(lig), True
+                for termo, valor in zip(padroes[0], t):
+                    ok = ok and (nova.setdefault(termo, valor) == valor if termo.startswith("?") else termo == valor)
+                if ok:
+                    out += consulta(padroes[1:], nova)
+            return out
+
+        padroes = [("?carta", "menciona", "?p"), ("?p", "name", "?nome")]
+        for r in consulta(padroes):
+            print(r["?carta"], "menciona", r["?nome"])
+      suggestions:
+        - Junta o padrão ("?p", "nasceuEm", "?cidade").
+    apply:
+      - id: padroes-sparql
+        type: code
+        title: Escrever os padrões
+        prompt: |
+          A função `consulta` já está definida. Escreve a lista `padroes` para
+          obter as cartas (`?carta`) **recebidas** por pessoas nascidas em
+          **Braga** e a sua data (`?data`). Guarda em `resultado` a lista
+          **ordenada** de pares `(carta, data)`.
+        starter: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          def consulta(padroes, ligacoes=None):
+              ligacoes = ligacoes or {}
+              if not padroes:
+                  return [ligacoes]
+              (s, p, o), resto = padroes[0], padroes[1:]
+              out = []
+              for t in triplos:
+                  nova, ok = dict(ligacoes), True
+                  for termo, valor in zip((s, p, o), t):
+                      if termo.startswith("?"):
+                          ok = ok and nova.setdefault(termo, valor) == valor
+                      else:
+                          ok = ok and termo == valor
+                  if ok:
+                      out += consulta(resto, nova)
+              return out
+
+        tests: |
+          assert resultado == [("Bilhete03", "1895-01-08"), ("Carta17", "1884-03-02")], f"Esperava [('Bilhete03', '1895-01-08'), ('Carta17', '1884-03-02')]; obtive {resultado}."
+          assert any(p[1] == "destinatario" for p in padroes), "Usa o predicado destinatario (cartas recebidas)."
+        hints:
+          - "Padrões: (?carta, destinatario, ?pessoa), (?pessoa, nasceuEm, Braga), (?carta, date, ?data)."
+          - "resultado = sorted((r['?carta'], r['?data']) for r in consulta(padroes))"
+        solution: |
+          import re
+          curto = lambda t: t.strip('"') if t.startswith('"') else re.split(r"[/#]", t.strip("<>"))[-1]
+          triplos = [tuple(curto(x) for x in re.match(r'(<[^>]+>) (<[^>]+>) (<[^>]+>|"[^"]*") \.', l.strip()).groups())
+                     for l in open("dados/grafo_correspondencia.nt", encoding="utf-8") if l.startswith("<")]
+
+          def consulta(padroes, ligacoes=None):
+              ligacoes = ligacoes or {}
+              if not padroes:
+                  return [ligacoes]
+              (s, p, o), resto = padroes[0], padroes[1:]
+              out = []
+              for t in triplos:
+                  nova, ok = dict(ligacoes), True
+                  for termo, valor in zip((s, p, o), t):
+                      if termo.startswith("?"):
+                          ok = ok and nova.setdefault(termo, valor) == valor
+                      else:
+                          ok = ok and termo == valor
+                  if ok:
+                      out += consulta(resto, nova)
+              return out
+
+          padroes = [("?carta", "destinatario", "?pessoa"), ("?pessoa", "nasceuEm", "Braga"), ("?carta", "date", "?data")]
+          resultado = sorted((r["?carta"], r["?data"]) for r in consulta(padroes))
+          print(resultado)
+      - id: quiz-uri
+        type: quiz
+        question: Porque é que a web semântica usa URI em vez de nomes simples como "Porto"?
+        options:
+          - text: Para identificar cada coisa de forma única e global, evitando confusões ao juntar dados de várias fontes.
+            correct: true
+            feedback: Exato — dois projetos que usam o mesmo URI estão a falar da mesma coisa.
+          - text: Porque os nomes não podem ter acentos.
+            feedback: Os textos (literais) podem ter acentos; o problema é a ambiguidade.
+          - text: Para que os dados só funcionem dentro de um site.
+            feedback: É o contrário — os URI tornam os dados ligáveis em toda a web.
+    reflection:
+      question: >
+        Que entidades das tuas fontes são ambíguas (homónimos, lugares com o
+        mesmo nome)? Como as identificarias?
+
+  # -------------------------------------------------------------------------
+  - id: dados-abertos-ligados
+    title: Dados abertos ligados
+    method: Linked Open Data (Dados Abertos Ligados)
+    duration: 30
+    skills: [edicao, metodo]
+    question: >
+      Como publicar a ficha de uma pessoa do arquivo de forma que outros projetos
+      a possam ligar aos seus dados — e ela se ligue a autoridades como o Wikidata?
+    intro: >
+      Dados abertos ligados (*Linked Open Data*, LOD) são dados publicados com
+      licença aberta, em formatos normalizados (RDF), com URI e com **ligações** a
+      outros conjuntos de dados. A escala de 5 estrelas de Tim Berners-Lee mede
+      esse caminho.
+    learn:
+      - type: text
+        md: |
+          ## As 5 estrelas
+
+          | ★ | Requisito |
+          |---|---|
+          | 1 | disponível na web, com licença aberta (mesmo em PDF) |
+          | 2 | estruturado (ex. folha de cálculo) |
+          | 3 | formato aberto (CSV em vez de XLSX) |
+          | 4 | URI para identificar as coisas (RDF) |
+          | 5 | ligado a outros dados (`owl:sameAs`, `skos:exactMatch`) |
+
+          O **JSON-LD** é um formato de RDF fácil de produzir com Python: um JSON
+          com um `@context` que diz o que significa cada chave.
+      - type: code
+        runnable: true
+        code: |
+          import json
+
+          rosa = {
+              "@context": {
+                  "name": "http://xmlns.com/foaf/0.1/name",
+                  "birthPlace": {"@id": "http://schema.org/birthPlace", "@type": "@id"},
+                  "sameAs": {"@id": "http://www.w3.org/2002/07/owl#sameAs", "@type": "@id"},
+              },
+              "@id": "http://exemplo.org/hc/RosaTeixeira",
+              "@type": "http://xmlns.com/foaf/0.1/Person",
+              "name": "Rosa Teixeira",
+              "birthPlace": "http://www.wikidata.org/entity/Q597",
+          }
+          print(json.dumps(rosa, ensure_ascii=False, indent=2))
+          print("\nQ597 é o identificador de Lisboa no Wikidata: o local de nascimento liga-se a uma autoridade externa.")
+      - type: callout
+        variant: ethics
+        title: Aberto não significa sem cuidado
+        md: |
+          Antes de publicar dados sobre pessoas, verifica direitos, dados pessoais
+          (RGPD) e sensibilidades das comunidades representadas. Os princípios
+          **FAIR** (encontráveis, acessíveis, interoperáveis, reutilizáveis) e
+          **CARE** (para dados de povos indígenas) ajudam a decidir.
+    experiment:
+      md: |
+        Converte os lugares do gazetteer em JSON-LD (um objeto por lugar).
+      code: |
+        import csv, json
+        with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+            lugares = list(csv.DictReader(f))
+        grafo = [{"@id": f"http://exemplo.org/hc/lugar/{l['nome'].replace(' ', '_')}",
+                  "name": l["nome"], "latitude": float(l["latitude"]), "longitude": float(l["longitude"])} for l in lugares[:3]]
+        print(json.dumps({"@context": "http://schema.org/", "@graph": grafo}, ensure_ascii=False, indent=1))
+      suggestions:
+        - Acrescenta o tipo de lugar como propriedade.
+    apply:
+      - id: ficha-jsonld
+        type: code
+        title: Uma ficha em JSON-LD
+        prompt: |
+          Cria o dicionário `marie` em JSON-LD com:
+
+          - `"@context"` igual ao dicionário `contexto` dado;
+          - `"@id"`: `"http://exemplo.org/hc/MarieDuval"`;
+          - `"name"`: `"Marie Duval"`;
+          - `"birthPlace"`: o URI de Paris no Wikidata, `"http://www.wikidata.org/entity/Q90"`.
+
+          Depois guarda em `texto_jsonld` o resultado de `json.dumps(marie, ensure_ascii=False)`.
+        starter: |
+          import json
+          contexto = {
+              "name": "http://xmlns.com/foaf/0.1/name",
+              "birthPlace": {"@id": "http://schema.org/birthPlace", "@type": "@id"},
+          }
+
+        tests: |
+          import json as _j
+          assert marie["@context"] == contexto, "O @context deve ser o dicionário contexto."
+          assert marie["@id"] == "http://exemplo.org/hc/MarieDuval", "O @id deve ser o URI dado."
+          assert marie["name"] == "Marie Duval"
+          assert marie["birthPlace"] == "http://www.wikidata.org/entity/Q90", "birthPlace deve ser o URI de Paris no Wikidata."
+          assert _j.loads(texto_jsonld) == marie, "texto_jsonld deve ser o JSON de marie (json.dumps)."
+        hints:
+          - Um dicionário com as chaves "@context", "@id", "name" e "birthPlace".
+          - json.dumps(marie, ensure_ascii=False) converte para texto.
+        solution: |
+          import json
+          contexto = {
+              "name": "http://xmlns.com/foaf/0.1/name",
+              "birthPlace": {"@id": "http://schema.org/birthPlace", "@type": "@id"},
+          }
+          marie = {
+              "@context": contexto,
+              "@id": "http://exemplo.org/hc/MarieDuval",
+              "name": "Marie Duval",
+              "birthPlace": "http://www.wikidata.org/entity/Q90",
+          }
+          texto_jsonld = json.dumps(marie, ensure_ascii=False)
+          print(texto_jsonld)
+      - id: quiz-estrelas
+        type: quiz
+        question: Um arquivo publica o seu inventário em CSV com licença aberta, mas sem URI nem ligações. Quantas estrelas tem?
+        options:
+          - text: Três — está na web, estruturado e em formato aberto.
+            correct: true
+            feedback: Certo. Para chegar às 5, faltam URI (4) e ligações a outros dados (5).
+          - text: Cinco, porque é aberto.
+            feedback: A abertura é só a primeira estrela.
+          - text: Uma, porque CSV não conta.
+            feedback: CSV é estruturado e aberto — vale três estrelas.
+    reflection:
+      question: >
+        Que conjunto de dados da tua investigação poderias publicar como dados
+        abertos? Que autoridades externas (Wikidata, VIAF, GeoNames) usarias?

@@ -14,6 +14,7 @@ interface AppState {
   refreshProgress: () => Promise<void>;
   saveProgress: (kind: string, key: string, data: Record<string, unknown>) => Promise<void>;
   logout: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -82,9 +83,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setProgress({});
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    await api.deleteAccount();
+    setUserState(null);
+    setProgress({});
+  }, []);
+
   const value = useMemo(
-    () => ({ user, loading, aiEnabled, progress, courses, projects, catalog, setUser, refreshProgress, saveProgress, logout }),
-    [user, loading, aiEnabled, progress, courses, projects, catalog, setUser, refreshProgress, saveProgress, logout]
+    () => ({ user, loading, aiEnabled, progress, courses, projects, catalog, setUser, refreshProgress, saveProgress, logout, deleteAccount }),
+    [user, loading, aiEnabled, progress, courses, projects, catalog, setUser, refreshProgress, saveProgress, logout, deleteAccount]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

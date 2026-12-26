@@ -68,13 +68,14 @@ paths:
     language: Python · SQL · TEI · JavaScript
     modules:
       - Introdução às Humanidades Digitais
-      - Corpora e análise computacional de textos
-      - Text mining e linguística de corpus
-      - Análise de redes sociais
-      - Digitalização e organização de arquivos (ver percurso 4)
-      - Edição digital de texto (ver percurso 7)
-      - Cartografia e sistemas de informação geográfica
-      - Narrativas digitais e storytelling (ver percurso 8)
+      - Corpora, text mining e leitura distante (ver percurso 10)
+      - OCR, HTR e análise de imagem (ver percurso 11)
+      - História quantitativa e modelação (ver percurso 12)
+      - Análise de redes sociais (ver percurso 13)
+      - Cartografia e SIG histórico (ver percurso 14)
+      - Edição digital, TEI e dados ligados (ver percursos 7 e 15)
+      - Arquivos, preservação e curadoria (ver percursos 4 e 16)
+      - Humanidades públicas e narrativas digitais (ver percursos 8 e 17)
 
   - id: ia-metodos-computacionais
     number: 6
@@ -82,7 +83,7 @@ paths:
     summary: Usar IA como instrumento de investigação — com validação, transparência e sentido crítico.
     language: Python
     modules:
-      - Como funcionam os modelos de IA?
+      - Como funcionam os modelos de IA? (aprendizagem automática e profunda — ver percurso 12)
       - Utilizar IA como assistente de programação
       - Automatização de tarefas de investigação
       - Classificação e análise de textos
@@ -129,6 +130,111 @@ paths:
       - Gestão de projetos em Humanidades Digitais
       - Direitos de propriedade intelectual e licenças abertas
 
+  # --- Metodologias das Humanidades Digitais (um curso por família de métodos) ---
+  - id: texto-leitura-computacional
+    number: 10
+    title: "Texto, Linguagem e Leitura Computacional"
+    course: texto-leitura-computacional
+    summary: "Ler muitos textos e ler melhor um texto: mineração de texto, PLN, tópicos, sentimentos, leitura distante e aprofundada."
+    modules:
+      - "Text Mining (Mineração de Texto)"
+      - "Natural Language Processing (Processamento de Linguagem Natural)"
+      - "Topic Modeling (Modelação de Tópicos)"
+      - "Sentiment Analysis (Análise de Sentimentos)"
+      - "Content Analysis (Análise de Conteúdo)"
+      - "Distant Reading (Leitura Distante)"
+      - "Close Reading (Leitura Aprofundada)"
+      - "Digital Hermeneutics (Hermenêutica Digital)"
+
+  - id: imagem-reconhecimento
+    number: 11
+    title: "Imagem, Reconhecimento e Análise Cultural"
+    course: imagem-reconhecimento
+    summary: "Como os computadores leem documentos e imagens: OCR, HTR, visão computacional e análise visual de coleções."
+    modules:
+      - "Optical Character Recognition – OCR"
+      - "Handwritten Text Recognition – HTR"
+      - "Computer Vision (Visão Computacional)"
+      - "Image Analysis (Análise Computacional de Imagens)"
+      - "Cultural Analytics (Análise Computacional da Cultura)"
+      - "Multimodal Analysis (Análise Multimodal)"
+
+  - id: historia-quantitativa-modelacao
+    number: 12
+    title: "História Quantitativa, Estatística e Modelação"
+    course: historia-quantitativa-modelacao
+    summary: "Séries históricas, estatística, simulações e aprendizagem automática para estudar o passado e o social."
+    modules:
+      - "Quantitative History (História Quantitativa)"
+      - "Statistical Analysis (Análise Estatística)"
+      - "Time Series Analysis (Análise de Séries Temporais)"
+      - "Computational Modeling (Modelação Computacional)"
+      - "Agent-Based Modeling (Modelação Baseada em Agentes)"
+      - "Machine Learning (Aprendizagem Automática)"
+      - "Deep Learning (Aprendizagem Profunda)"
+
+  - id: redes-visualizacao
+    number: 13
+    title: "Redes e Visualização"
+    course: redes-visualizacao
+    summary: "Relações e estruturas: redes de correspondência e associações, e gráficos que comunicam com honestidade."
+    modules:
+      - "Network Analysis (Análise de Redes)"
+      - "Social Network Analysis (Análise de Redes Sociais)"
+      - "Data Visualization (Visualização de Dados)"
+      - "Information Visualization (Visualização de Informação)"
+
+  - id: humanidades-espaciais
+    number: 14
+    title: "Humanidades Espaciais e Cartografia Digital"
+    course: humanidades-espaciais
+    summary: "Lugares, mapas antigos e distâncias: SIG histórico, georreferenciação e cartografia digital."
+    modules:
+      - "Spatial Humanities (Humanidades Espaciais)"
+      - "Historical GIS (Sistemas de Informação Geográfica Históricos)"
+      - "Spatial Analysis (Análise Espacial)"
+      - "Georeferencing (Georreferenciação)"
+      - "Digital Mapping (Cartografia Digital)"
+
+  - id: edicao-conhecimento
+    number: 15
+    title: "Edição Crítica, TEI e Representação do Conhecimento"
+    course: edicao-conhecimento
+    summary: "Do texto com variantes ao grafo de conhecimento: edição crítica, TEI, ontologias, web semântica e dados abertos ligados."
+    modules:
+      - "Digital Scholarly Editing (Edição Crítica Digital)"
+      - "TEI-XML Encoding (Codificação e Estruturação de Textos)"
+      - "Knowledge Representation (Representação do Conhecimento)"
+      - "Ontology Engineering (Engenharia de Ontologias)"
+      - "Knowledge Graphs (Grafos de Conhecimento)"
+      - "Semantic Web (Web Semântica)"
+      - "Linked Open Data (Dados Abertos Ligados)"
+
+  - id: arquivos-preservacao-curadoria
+    number: 16
+    title: "Arquivística Digital, Preservação e Curadoria"
+    course: arquivos-preservacao-curadoria
+    summary: "Descrever, preservar, limpar e reproduzir: para que fontes e dados durem e possam ser verificados."
+    modules:
+      - "Digital Archiving (Arquivística Digital)"
+      - "Digital Preservation (Preservação Digital)"
+      - "Data Curation (Curadoria de Dados)"
+      - "Reproducible Research (Investigação Reprodutível)"
+
+  - id: humanidades-publicas-criticas
+    number: 17
+    title: "Humanidades Públicas, Participativas e Críticas"
+    course: humanidades-publicas-criticas
+    summary: "Investigar com e para públicos: participação, crowdsourcing, crítica, etnografia digital, jornalismo de dados e narrativa."
+    modules:
+      - "Digital Public Humanities (Humanidades Públicas Digitais)"
+      - "Participatory Humanities (Humanidades Participativas)"
+      - "Crowdsourcing (Produção Colaborativa de Dados)"
+      - "Critical Digital Humanities (Humanidades Digitais Críticas)"
+      - "Digital Ethnography (Etnografia Digital)"
+      - "Data Journalism (Jornalismo de Dados)"
+      - "Interactive Storytelling (Narrativa Digital Interativa)"
+
 research_questions:
   - Como analisar 500 respostas abertas a um inquérito?
   - Como identificar os temas mais frequentes em entrevistas?
@@ -138,3 +244,7 @@ research_questions:
   - Como organizar e pesquisar um arquivo histórico?
   - Como analisar discursos políticos ao longo do tempo?
   - Como transformar dados de um inquérito numa visualização interativa?
+  - Como descobrir os grandes temas de milhares de notícias sem as ler todas?
+  - Como transformar um mapa antigo em coordenadas?
+  - Como avaliar a qualidade de uma transcrição automática de manuscritos?
+  - Como publicar os dados de um arquivo como dados abertos ligados?

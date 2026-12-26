@@ -306,7 +306,7 @@ export default function Landing() {
           </ol>
 
           <div className="rule-head dark lang-head">
-            <span>Linguagens / 03</span>
+            <span>Cursos / {pad(courses.length)}</span>
             <span className="rule" aria-hidden />
             <span className="slashes" aria-hidden>///</span>
           </div>
@@ -324,6 +324,9 @@ export default function Landing() {
           <p className="lang-source">
             Cursos de SQL, XML/TEI e JavaScript desenhados a partir do plano de estudos do Mestrado em Humanidades
             Digitais da Universidade do Minho (edição digital, arquivo digital, interfaces web, visualização de dados).
+            Os cursos C.06 a C.13 cobrem {courses.reduce((n, c) => n + c.lessons.filter((l) => l.method).length, 0)} metodologias de
+            investigação — do text mining e do OCR à análise de redes, aos SIG históricos e aos dados abertos ligados —, uma lição
+            por metodologia.
           </p>
         </div>
         <div className="ticker" aria-label="Para quem">

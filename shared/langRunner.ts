@@ -177,6 +177,38 @@ export function runJavaScript(code: string, tests: string | null, ctx: LangConte
     console: { log: out.log, info: out.log, warn: out.log, error: out.log, table: (l: unknown[]) => out.chart(tableFrom(l)) },
     grafico: {
       barras: (dados: unknown, titulo = "", unidade = "") => out.chart({ kind: "bar", title: String(titulo), unit: String(unidade), data: toPairs(dados).slice(0, 60) }),
+      pontos: (pontos: unknown[], titulo = "", eixoX = "", eixoY = "", mapa = false) =>
+        out.chart({
+          kind: "scatter",
+          title: String(titulo),
+          xLabel: String(eixoX),
+          yLabel: String(eixoY),
+          map: Boolean(mapa),
+          points: (pontos as unknown[]).slice(0, 2000).map((p) => {
+            if (Array.isArray(p)) return [Number(p[0]), Number(p[1]), String(p[2] ?? ""), String(p[3] ?? "")];
+            const o = p as Record<string, unknown>;
+            return [Number(o.x), Number(o.y), String(o.rotulo ?? ""), String(o.grupo ?? "")];
+          }) as [number, number, string, string][],
+        }),
+      mapa: (lugares: unknown[], titulo = "") =>
+        out.chart({
+          kind: "scatter",
+          title: String(titulo),
+          xLabel: "longitude",
+          yLabel: "latitude",
+          map: true,
+          points: (lugares as unknown[][]).slice(0, 2000).map((p) => [Number(p[0]), Number(p[1]), String(p[2] ?? ""), String(p[3] ?? "")]) as [number, number, string, string][],
+        }),
+      rede: (arestas: unknown[][], titulo = "", dirigida = false) => {
+        const grau = new Map<string, number>();
+        const edges = arestas.slice(0, 600).map((a) => {
+          const w = a.length > 2 ? Number(a[2]) : 1;
+          grau.set(String(a[0]), (grau.get(String(a[0])) ?? 0) + w);
+          grau.set(String(a[1]), (grau.get(String(a[1])) ?? 0) + w);
+          return [String(a[0]), String(a[1]), w] as [string, string, number];
+        });
+        out.chart({ kind: "network", title: String(titulo), directed: Boolean(dirigida), edges, nodes: [...grau].slice(0, 150).map(([id, size]) => ({ id, size })) });
+      },
       linhas: (series: unknown, titulo = "", unidade = "") => {
         const s: Record<string, [string | number, number][]> =
           Array.isArray(series) ? { série: series as [string | number, number][] } : (series as Record<string, [string | number, number][]>);
@@ -184,6 +216,8 @@ export function runJavaScript(code: string, tests: string | null, ctx: LangConte
       },
     },
     tabela: (linhas: unknown[], colunas?: string[], titulo = "") => out.chart(tableFrom(linhas, colunas, titulo)),
+    imagem: (matriz: number[][], titulo = "") =>
+      out.chart({ kind: "image", title: String(titulo), pixels: matriz.slice(0, 96).map((l) => l.slice(0, 96).map((v) => Math.max(0, Math.min(255, Math.round(Number(v)))))) }),
     html: (markup: string, titulo = "Pré-visualização") => out.chart({ kind: "html", title: String(titulo), html: String(markup).slice(0, 50_000) }),
     dados: { texto: file, json: (n: string) => JSON.parse(file(n)), csv: (n: string) => parseCsv(file(n)), ficheiros: () => Object.keys(ctx.files) },
   };

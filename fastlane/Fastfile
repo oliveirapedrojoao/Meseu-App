@@ -1,0 +1,47 @@
+# Envio de textos, capturas e binários para as lojas com fastlane (https://docs.fastlane.tools).
+# Os textos e imagens estão em fastlane/metadata e fastlane/screenshots.
+#
+# Credenciais (nunca no Git):
+#   Google Play: SUPPLY_JSON_KEY = caminho para o JSON da conta de serviço da Google Play Console.
+#   App Store:   APP_STORE_CONNECT_API_KEY_PATH = caminho para um JSON com key_id, issuer_id e key (conteúdo do .p8),
+#                no formato descrito em https://docs.fastlane.tools/app-store-connect-api/
+default_platform(:android)
+
+platform :android do
+  desc "Envia os textos, o ícone, o gráfico de destaque e as capturas para a Google Play (sem binário)"
+  lane :metadata do
+    upload_to_play_store(
+      json_key: ENV.fetch("SUPPLY_JSON_KEY"),
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_changelogs: true
+    )
+  end
+
+  desc "Envia um AAB já compilado para a faixa de testes internos (ou outra: track:production)"
+  lane :upload do |options|
+    upload_to_play_store(
+      json_key: ENV.fetch("SUPPLY_JSON_KEY"),
+      aab: options[:aab] || "android/app/build/outputs/bundle/release/app-release.aab",
+      track: options[:track] || "internal",
+      release_status: options[:track] == "production" ? "draft" : "completed",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
+
+platform :ios do
+  desc "Envia os textos, as capturas e as informações para revisão para o App Store Connect (sem binário)"
+  lane :metadata do
+    deliver(
+      api_key_path: ENV.fetch("APP_STORE_CONNECT_API_KEY_PATH"),
+      skip_binary_upload: true,
+      overwrite_screenshots: true,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      submit_for_review: false
+    )
+  end
+end

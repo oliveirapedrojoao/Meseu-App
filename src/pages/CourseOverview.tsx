@@ -42,6 +42,7 @@ export default function CourseOverview() {
               <span className="lesson-num" aria-hidden>{done ? "✓" : i + 1}</span>
               <div className="lesson-info">
                 <Link to={`/cursos/${course.id}/${l.id}`} className="lesson-title">{l.title}</Link>
+                {l.method && <span className="method-chip">{l.method}</span>}
                 <p className="lesson-q">{l.question}</p>
                 <p className="small muted">
                   {l.duration} min · {exDone}/{l.exerciseIds.length} atividades · {l.skills.map((s) => SKILLS[s]?.label).filter(Boolean).join(", ")}

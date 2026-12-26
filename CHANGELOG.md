@@ -12,6 +12,66 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e o 
   modelos de *issues* e de *pull request*, verificação automática (GitHub Actions) e
   publicação opcional no GitHub Pages por Actions.
 
+## [1.0.0] — 2026-12-26
+
+### Acrescentado
+- **Aplicação móvel para Android e iOS** (Capacitor), pronta a submeter à Google Play e à App Store:
+  funciona sem internet, com o Python (Pyodide), o SQL e os dados de exemplo incluídos na app.
+- Compilação `npm run build:app`; projetos nativos em `android/` e `ios/`; botão "voltar" do
+  Android; áreas seguras (entalhe e barra de gestos); ícone adaptável e ecrã inicial.
+- **Apagar conta** no Perfil (conta, progresso e reflexões), na app, na versão web e no servidor.
+- Política de privacidade e página de suporte (`privacidade.html`, `suporte.html`), com ligações no Perfil.
+- Textos das lojas, capturas de ecrã (telemóvel, tablet, iPhone 6,9", iPad 13"), ícone 512 e gráfico
+  de destaque no formato fastlane; manifesto de privacidade iOS.
+- Workflow **Apps móveis**: compila o AAB e a app iOS em cada alteração; numa tag `v*` assina e envia
+  para os testes internos da Google Play e para o TestFlight.
+- Guia passo a passo em `SUBMISSAO.md`.
+
+### Corrigido
+- As introduções das lições passam a mostrar a formatação (negrito, itálico, código) em vez dos
+  símbolos `**` e `` ` ``.
+
+### Alterado
+- Novo ícone e favicon com a identidade azul.
+
+## [0.4.0] — 2026-12-25
+
+### Acrescentado
+- **48 metodologias de investigação**, cada uma com a sua lição completa (pergunta de investigação,
+  explicação, código executável, experimentação, exercício verificado automaticamente, questionário
+  e reflexão), organizadas em oito cursos novos:
+  - **Texto, Linguagem e Leitura Computacional**: Text Mining, NLP, Topic Modeling, Sentiment Analysis,
+    Content Analysis, Distant Reading, Close Reading, Digital Hermeneutics;
+  - **Imagem, Reconhecimento e Análise Cultural**: OCR, HTR, Computer Vision, Image Analysis,
+    Cultural Analytics, Multimodal Analysis;
+  - **História Quantitativa, Estatística e Modelação**: Quantitative History, Statistical Analysis,
+    Time Series Analysis, Computational Modeling, Agent-Based Modeling, Machine Learning, Deep Learning;
+  - **Redes e Visualização**: Network Analysis, Social Network Analysis, Data Visualization,
+    Information Visualization;
+  - **Humanidades Espaciais e Cartografia Digital**: Spatial Humanities, Historical GIS,
+    Spatial Analysis, Georeferencing, Digital Mapping;
+  - **Edição Crítica, TEI e Representação do Conhecimento**: Digital Scholarly Editing,
+    TEI-XML Encoding, Knowledge Representation, Ontology Engineering, Knowledge Graphs,
+    Semantic Web, Linked Open Data;
+  - **Arquivística Digital, Preservação e Curadoria**: Digital Archiving, Digital Preservation,
+    Data Curation, Reproducible Research;
+  - **Humanidades Públicas, Participativas e Críticas**: Digital Public Humanities,
+    Participatory Humanities, Crowdsourcing, Critical Digital Humanities, Digital Ethnography,
+    Data Journalism, Interactive Storytelling.
+- Campo `method` nas lições: etiqueta "Metodologia" no cabeçalho da lição e na lista do curso.
+- **Índice de metodologias** pesquisável na Biblioteca, com ligação direta a cada lição.
+- Novos gráficos em Python (`grafico_pontos`, `grafico_mapa`, `grafico_rede`, `mostrar_imagem`) e em
+  JavaScript (`grafico.pontos`, `grafico.mapa`, `grafico.rede`, `imagem`).
+- 27 ficheiros de dados fictícios novos (corpus de imprensa, registos paroquiais, redes, lugares
+  históricos, imagens em matriz, transcrições, triplos RDF, inventário arquivístico…), gerados por
+  `scripts/gerar_dados_metodos.py`.
+- Novas competências: Imagem e reconhecimento, Modelação e IA, Espaço e mapas.
+- Recomendações "Começar pela pergunta" para imagem/OCR, séries históricas e modelação,
+  dados ligados e participação; os percursos sugeridos apontam para os novos cursos.
+
+### Alterado
+- Biblioteca com 17 percursos (13 com curso completo).
+
 ## [0.3.0] — 2026-12-25
 
 ### Acrescentado

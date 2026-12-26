@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../state/AppState";
 import { courseProgress } from "../lib/progress";
@@ -7,6 +8,16 @@ import { useTutorPageContext } from "../state/Tutor";
 export default function Library() {
   const { catalog, courses, progress, user } = useApp();
   useTutorPageContext({ where: "Biblioteca de cursos" }, []);
+  const [filtro, setFiltro] = useState("");
+  const metodos = useMemo(
+    () =>
+      courses
+        .flatMap((c) => c.lessons.filter((l) => l.method).map((l) => ({ method: l.method!, lesson: l, course: c })))
+        .sort((a, b) => a.method.localeCompare(b.method, "pt")),
+    [courses]
+  );
+  const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const visiveis = metodos.filter((m) => !filtro || norm(`${m.method} ${m.lesson.title} ${m.course.title}`).includes(norm(filtro)));
   return (
     <div className="page library">
       <header className="page-head">
@@ -14,8 +25,9 @@ export default function Library() {
         <h1>Percursos de aprendizagem</h1>
         <p className="lead">
           Organizados por linguagens, competências e problemas de investigação.{" "}
-          {catalog ? `${catalog.paths.filter((p) => courses.some((c) => c.id === p.course)).length} percursos completos já disponíveis — Python, SQL, XML/TEI e JavaScript; os restantes estão em preparação.` : ""}
+          {catalog ? `${catalog.paths.filter((p) => courses.some((c) => c.id === p.course)).length} percursos completos já disponíveis — Python, SQL, XML/TEI e JavaScript — com ${metodos.length} metodologias de investigação, cada uma com a sua lição; os restantes percursos estão em preparação.` : ""}
         </p>
+        {metodos.length > 0 && <p><a className="btn btn-secondary btn-small" href="#metodologias">Ver o índice de metodologias ↓</a></p>}
       </header>
       <div className="paths">
         {catalog?.paths.map((p) => {
@@ -48,6 +60,30 @@ export default function Library() {
           );
         })}
       </div>
+      {metodos.length > 0 && (
+        <section className="section-block method-index" id="metodologias" aria-labelledby="metodologias-titulo">
+          <h2 id="metodologias-titulo">Índice de metodologias</h2>
+          <p className="muted">
+            {metodos.length} metodologias das Humanidades Digitais e das Ciências Sociais computacionais, cada uma com uma lição
+            prática: pergunta de investigação, explicação, código para experimentar, exercício verificado e reflexão.
+          </p>
+          <label className="method-search">
+            <span>Procurar metodologia</span>
+            <input type="search" value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="ex. redes, OCR, tópicos, mapas…" />
+          </label>
+          <p className="small muted" aria-live="polite">{visiveis.length} de {metodos.length}</p>
+          <ul className="method-list">
+            {visiveis.map(({ method, lesson, course }) => (
+              <li key={`${course.id}/${lesson.id}`}>
+                <Link to={user ? `/cursos/${course.id}/${lesson.id}` : "/registar"}>
+                  <strong>{method}</strong>
+                  <span className="small muted">{lesson.title} · {course.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {catalog?.research_questions && (
         <section className="section-block">
           <h2>Perguntas que vais aprender a responder</h2>

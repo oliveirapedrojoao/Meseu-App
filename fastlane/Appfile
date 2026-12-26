@@ -1,0 +1,3 @@
+# Identificadores da aplicação nas lojas (iguais ao appId em capacitor.config.json).
+app_identifier("io.github.oliveirapedrojoao.humancode") # App Store
+package_name("io.github.oliveirapedrojoao.humancode")   # Google Play

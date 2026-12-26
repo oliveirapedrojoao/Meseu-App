@@ -1,0 +1,608 @@
+id: humanidades-espaciais
+order: 10
+title: Humanidades Espaciais e Cartografia Digital
+subtitle: Lugares, mapas antigos e distâncias — pensar o espaço com dados
+description: >
+  Cinco metodologias espaciais: humanidades espaciais, sistemas de informação
+  geográfica históricos (SIG histórico), análise espacial, georreferenciação e
+  cartografia digital. Trabalhamos com 20 lugares do Norte e Centro de Portugal
+  (coordenadas aproximadas), um mapa antigo fictício e uma epidemia simulada de
+  1599. As quatro primeiras lições usam Python; a última usa JavaScript.
+level: Intermédio
+language: Python · JavaScript
+runtime: python
+hours: 5
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: humanidades-espaciais
+    title: Humanidades espaciais
+    method: Spatial Humanities (Humanidades Espaciais)
+    duration: 30
+    skills: [espaco, metodo]
+    question: >
+      O que muda numa investigação histórica quando cada sé, castelo, mosteiro ou
+      porto deixa de ser só um nome e passa a ser um ponto num mapa?
+    intro: >
+      As humanidades espaciais (*spatial turn*) tratam o espaço como categoria de
+      análise: onde as coisas acontecem ajuda a explicar porque acontecem. O
+      ponto de partida é um **gazetteer** — uma lista de lugares com nomes,
+      coordenadas e atributos.
+    learn:
+      - type: text
+        md: |
+          ## Um gazetteer mínimo
+
+          `dados/lugares_historicos.csv` tem `nome`, `latitude`, `longitude`,
+          `tipo` (sé, castelo, mosteiro, porto, feira) e `seculo_fundacao`
+          (fictício).
+
+          Convenção: **longitude** é o eixo horizontal (negativa a oeste de
+          Greenwich), **latitude** o vertical.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_mapa
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          grafico_mapa([(float(l["longitude"]), float(l["latitude"]), l["nome"], l["tipo"]) for l in lugares],
+                       titulo="Lugares históricos por tipo")
+      - type: callout
+        variant: method
+        title: Espaço vivido, não só coordenadas
+        md: |
+          Um ponto esconde muito: fronteiras que mudaram, nomes antigos, lugares
+          que desapareceram, a experiência de quem lá vivia. Os projetos de
+          humanidades espaciais combinam coordenadas com fontes e narrativas.
+    experiment:
+      md: |
+        Mostra só um tipo de lugar. Há padrões de localização (costa, fronteira, interior)?
+      code: |
+        import csv
+        from humancode import grafico_mapa
+        tipo = "castelo"
+        with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+            sel = [l for l in csv.DictReader(f) if l["tipo"] == tipo]
+        grafico_mapa([(float(l["longitude"]), float(l["latitude"]), l["nome"]) for l in sel], titulo=f"Lugares do tipo {tipo}")
+      suggestions:
+        - Muda para "porto" ou "mosteiro".
+    apply:
+      - id: lugares-por-tipo
+        type: code
+        title: Contar e localizar
+        prompt: |
+          Calcula `por_tipo`: dicionário `{tipo: número de lugares}`. Depois guarda
+          em `mais_ocidental` o **nome** do lugar com a longitude mais baixa (mais a oeste).
+        starter: |
+          import csv
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+
+        tests: |
+          from collections import Counter as _C
+          assert dict(por_tipo) == dict(_C(l["tipo"] for l in lugares)), "por_tipo deve contar os lugares de cada tipo."
+          assert mais_ocidental == min(lugares, key=lambda l: float(l["longitude"]))["nome"], "mais_ocidental é o lugar com menor longitude (converte para float!)."
+        hints:
+          - Counter(l["tipo"] for l in lugares)
+          - 'min(lugares, key=lambda l: float(l["longitude"]))'
+        solution: |
+          import csv
+          from collections import Counter
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          por_tipo = Counter(l["tipo"] for l in lugares)
+          mais_ocidental = min(lugares, key=lambda l: float(l["longitude"]))["nome"]
+          print(dict(por_tipo), mais_ocidental)
+      - id: quiz-coordenadas
+        type: quiz
+        question: Porque é que, em Portugal, as longitudes são negativas?
+        options:
+          - text: Porque Portugal fica a oeste do meridiano de Greenwich.
+            correct: true
+            feedback: Certo. As latitudes são positivas porque estamos a norte do Equador.
+          - text: Porque o mapa está ao contrário.
+            feedback: É apenas a convenção do sistema de coordenadas.
+          - text: Porque houve um erro no ficheiro.
+            feedback: Os valores estão corretos (aproximadamente).
+    reflection:
+      question: >
+        Que lugares da tua investigação gostarias de pôr num mapa? Que informação
+        perderias ao reduzi-los a pontos?
+
+  # -------------------------------------------------------------------------
+  - id: sig-historico
+    title: Sistemas de informação geográfica históricos
+    method: Historical GIS (Sistemas de Informação Geográfica Históricos)
+    duration: 35
+    skills: [espaco, dados]
+    question: >
+      Que lugares já existiam no século XII? E como cruzar a localização com os
+      casos de uma epidemia de 1599?
+    intro: >
+      Um SIG junta **geometria** (onde) e **atributos** (o quê) em camadas que se
+      podem cruzar. O SIG histórico acrescenta o **tempo**: os lugares, as
+      fronteiras e os nomes mudam, e cada camada tem uma data.
+    learn:
+      - type: text
+        md: |
+          ## Camadas e junções
+
+          - **Camada 1**: gazetteer (`lugares_historicos.csv`).
+          - **Camada 2**: epidemia de 1599 (`epidemia_1599.csv`: `populacao`, `casos`).
+          - **Junção por atributo**: as duas camadas partilham o nome do lugar.
+          - **Recorte temporal**: filtrar o que existia numa data.
+
+          Ferramentas como QGIS ou *geopandas* fazem isto com geometrias
+          complexas; a lógica é a mesma.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+          from humancode import grafico_mapa, tabela
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = {l["nome"]: l for l in csv.DictReader(f)}
+          with open("dados/epidemia_1599.csv", encoding="utf-8") as f:
+              epidemia = list(csv.DictReader(f))
+
+          linhas = []
+          for e in epidemia:
+              taxa = int(e["casos"]) / int(e["populacao"]) * 1000
+              linhas.append({"lugar": e["lugar"], "tipo": lugares[e["lugar"]]["tipo"], "casos por 1000": round(taxa, 1)})
+          linhas.sort(key=lambda l: -l["casos por 1000"])
+          tabela(linhas[:8], titulo="Taxa de casos por 1000 habitantes (1599)")
+          grafico_mapa([(float(e["longitude"]), float(e["latitude"]), e["lugar"],
+                         "mais de 20 por mil" if int(e["casos"]) / int(e["populacao"]) * 1000 > 20 else "até 20 por mil") for e in epidemia],
+                       titulo="Intensidade da epidemia de 1599")
+      - type: callout
+        variant: method
+        title: Incerteza espacial e temporal
+        md: |
+          Datas de fundação aproximadas, lugares com localização duvidosa,
+          fronteiras paroquiais desconhecidas: um SIG histórico deve registar a
+          **incerteza** (ex. uma coluna de precisão) em vez de a esconder.
+    experiment:
+      md: |
+        Vê a população de cada lugar em 1599. Usa a taxa, e não os casos
+        absolutos, para comparar lugares de tamanhos diferentes.
+      code: |
+        import csv
+        from humancode import grafico_barras
+        with open("dados/epidemia_1599.csv", encoding="utf-8") as f:
+            ep = list(csv.DictReader(f))
+        grafico_barras({e["lugar"]: int(e["casos"]) for e in ep}, titulo="Casos absolutos (enganador!)", unidade="casos")
+      suggestions:
+        - Compara com o gráfico de taxas. Que lugares mudam de posição?
+    apply:
+      - id: recorte-temporal
+        type: code
+        title: Um recorte temporal
+        prompt: |
+          Cria `existentes_xii`: lista **ordenada alfabeticamente** dos nomes dos
+          lugares com `seculo_fundacao` até 12 (inclusive). Desenha-os com
+          `grafico_mapa` e guarda em `n_existentes` quantos são.
+        starter: |
+          import csv
+          from humancode import grafico_mapa
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+
+        tests: |
+          _e = sorted(l["nome"] for l in lugares if int(l["seculo_fundacao"]) <= 12)
+          assert existentes_xii == _e, f"Esperava {_e}."
+          assert n_existentes == len(_e)
+          assert "grafico_mapa" in __codigo__, "Desenha os lugares com grafico_mapa."
+        hints:
+          - int(l["seculo_fundacao"]) <= 12
+          - sorted(...) ordena os nomes.
+        solution: |
+          import csv
+          from humancode import grafico_mapa
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          sel = [l for l in lugares if int(l["seculo_fundacao"]) <= 12]
+          existentes_xii = sorted(l["nome"] for l in sel)
+          n_existentes = len(existentes_xii)
+          grafico_mapa([(float(l["longitude"]), float(l["latitude"]), l["nome"], l["tipo"]) for l in sel],
+                       titulo="Lugares fundados até ao século XII")
+          print(n_existentes, existentes_xii)
+      - id: quiz-taxas
+        type: quiz
+        question: O Porto teve mais casos absolutos do que Arouca. Isso significa que a epidemia foi mais intensa no Porto?
+        options:
+          - text: Não necessariamente; é preciso comparar taxas (casos por habitante), porque o Porto tinha muito mais população.
+            correct: true
+            feedback: Exato — os mapas de valores absolutos tendem a mostrar apenas onde vive mais gente.
+          - text: Sim, mais casos significam sempre mais intensidade.
+            feedback: Sem dividir pela população, comparas sobretudo o tamanho dos lugares.
+          - text: Não se pode comparar lugares diferentes.
+            feedback: Pode, desde que com medidas comparáveis.
+    reflection:
+      question: >
+        Que camadas históricas (fronteiras, estradas, paróquias) precisarias para
+        a tua pergunta? Onde as encontrarias?
+
+  # -------------------------------------------------------------------------
+  - id: analise-espacial
+    title: Análise espacial
+    method: Spatial Analysis (Análise Espacial)
+    duration: 35
+    skills: [espaco, dados]
+    question: >
+      A epidemia de 1599 foi mais intensa perto do Porto? Como medir distâncias
+      sobre a superfície da Terra e relacioná-las com a intensidade?
+    intro: >
+      A análise espacial usa a localização como variável: distâncias, vizinhos
+      mais próximos, concentrações, padrões de difusão. A primeira lei da
+      geografia (Tobler) diz que tudo está relacionado, mas as coisas próximas
+      estão mais relacionadas.
+    learn:
+      - type: text
+        md: |
+          ## Distância de grande círculo
+
+          Graus de latitude e de longitude não medem o mesmo em quilómetros. A
+          **fórmula de haversine** calcula a distância sobre a esfera terrestre
+          (raio ≈ 6371 km).
+      - type: code
+        runnable: true
+        code: |
+          import csv, math, statistics as st
+          from humancode import grafico_pontos
+
+          def haversine(lat1, lon1, lat2, lon2):
+              p1, p2 = math.radians(lat1), math.radians(lat2)
+              dp, dl = p2 - p1, math.radians(lon2 - lon1)
+              a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+              return 2 * 6371 * math.asin(math.sqrt(a))
+
+          with open("dados/epidemia_1599.csv", encoding="utf-8") as f:
+              ep = list(csv.DictReader(f))
+          porto = next(e for e in ep if e["lugar"] == "Porto")
+          pts = []
+          for e in ep:
+              d = haversine(float(porto["latitude"]), float(porto["longitude"]), float(e["latitude"]), float(e["longitude"]))
+              pts.append((round(d, 1), round(int(e["casos"]) / int(e["populacao"]) * 1000, 1), e["lugar"]))
+          grafico_pontos(pts, titulo="Distância ao Porto × casos por 1000", eixo_x="km ao Porto", eixo_y="casos por 1000")
+          print("Correlação:", round(st.correlation([p[0] for p in pts], [p[1] for p in pts]), 2))
+      - type: callout
+        variant: method
+        title: Distância não é só quilómetros
+        md: |
+          Em 1599, um rio navegável ou uma estrada aproximavam lugares mais do que
+          a distância em linha reta. A análise espacial histórica usa também
+          distâncias por caminhos, tempos de viagem e redes de comunicação.
+    experiment:
+      md: |
+        Para cada lugar, qual é o vizinho mais próximo?
+      code: |
+        import csv, math
+        def haversine(lat1, lon1, lat2, lon2):
+            p1, p2 = math.radians(lat1), math.radians(lat2)
+            a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+            return 2 * 6371 * math.asin(math.sqrt(a))
+        with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+            L = [(l["nome"], float(l["latitude"]), float(l["longitude"])) for l in csv.DictReader(f)]
+        for nome, la, lo in L[:8]:
+            viz, d = min(((n2, haversine(la, lo, la2, lo2)) for n2, la2, lo2 in L if n2 != nome), key=lambda x: x[1])
+            print(f"{nome} → {viz} ({d:.0f} km)")
+      suggestions:
+        - Qual é a distância média ao vizinho mais próximo? Os lugares estão concentrados ou dispersos?
+    apply:
+      - id: distancias-braga
+        type: code
+        title: A que distância de Braga?
+        prompt: |
+          Usando `haversine`, calcula `dist_braga`: dicionário `{nome: distância a Braga em km}`
+          (arredondada a 1 casa) para todos os lugares **exceto** Braga. Guarda em
+          `a_menos_de_30` a lista ordenada alfabeticamente dos lugares a menos de 30 km.
+        starter: |
+          import csv, math
+
+          def haversine(lat1, lon1, lat2, lon2):
+              p1, p2 = math.radians(lat1), math.radians(lat2)
+              dp, dl = p2 - p1, math.radians(lon2 - lon1)
+              a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+              return 2 * 6371 * math.asin(math.sqrt(a))
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+
+        tests: |
+          _b = next(l for l in lugares if l["nome"] == "Braga")
+          _d = {l["nome"]: round(haversine(float(_b["latitude"]), float(_b["longitude"]), float(l["latitude"]), float(l["longitude"])), 1) for l in lugares if l["nome"] != "Braga"}
+          assert set(dist_braga) == set(_d), "dist_braga deve ter todos os lugares exceto Braga."
+          for k in _d:
+              assert abs(dist_braga[k] - _d[k]) < 0.11, f"A distância de {k} a Braga deveria ser {_d[k]} km."
+          assert a_menos_de_30 == sorted(k for k, v in _d.items() if v < 30), f"Esperava {sorted(k for k, v in _d.items() if v < 30)}."
+        hints:
+          - Encontra primeiro a linha de Braga (next(...) ou um ciclo).
+          - Converte latitude e longitude com float().
+          - sorted(n for n, d in dist_braga.items() if d < 30)
+        solution: |
+          import csv, math
+
+          def haversine(lat1, lon1, lat2, lon2):
+              p1, p2 = math.radians(lat1), math.radians(lat2)
+              dp, dl = p2 - p1, math.radians(lon2 - lon1)
+              a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+              return 2 * 6371 * math.asin(math.sqrt(a))
+
+          with open("dados/lugares_historicos.csv", encoding="utf-8") as f:
+              lugares = list(csv.DictReader(f))
+          braga = next(l for l in lugares if l["nome"] == "Braga")
+          dist_braga = {}
+          for l in lugares:
+              if l["nome"] != "Braga":
+                  d = haversine(float(braga["latitude"]), float(braga["longitude"]), float(l["latitude"]), float(l["longitude"]))
+                  dist_braga[l["nome"]] = round(d, 1)
+          a_menos_de_30 = sorted(n for n, d in dist_braga.items() if d < 30)
+          print(a_menos_de_30)
+      - id: quiz-tobler
+        type: quiz
+        question: A correlação entre distância ao Porto e taxa de casos é fortemente negativa. Como a interpretas?
+        options:
+          - text: Quanto mais perto do Porto, maior a taxa — compatível com uma difusão a partir do Porto, a confirmar com datas dos primeiros casos.
+            correct: true
+            feedback: Exato — o padrão espacial sugere uma hipótese que as fontes devem testar.
+          - text: O Porto causou a epidemia.
+            feedback: A correlação espacial não identifica a causa nem a origem.
+          - text: Os lugares longe do Porto eram mais saudáveis por natureza.
+            feedback: É uma explicação possível, mas não decorre dos dados.
+    reflection:
+      question: >
+        Que fenómeno da tua área poderia ter um padrão de difusão espacial? Que
+        dados precisarias para o testar?
+
+  # -------------------------------------------------------------------------
+  - id: georreferenciacao
+    title: Georreferenciação
+    method: Georeferencing (Georreferenciação)
+    duration: 40
+    skills: [espaco, logica]
+    question: >
+      Num mapa antigo sem coordenadas, como transformar a posição de cada vila
+      (em píxeis da digitalização) em longitude e latitude?
+    intro: >
+      Georreferenciar é alinhar uma imagem (mapa antigo, planta, fotografia
+      aérea) com um sistema de coordenadas, usando **pontos de controlo**:
+      lugares que reconhecemos no mapa e cujas coordenadas reais conhecemos.
+      Ferramentas como QGIS ou Map Warper fazem-no com uma transformação.
+    learn:
+      - type: text
+        md: |
+          ## Transformação afim
+
+          Com pontos de controlo suficientes (pelo menos 3), estimamos
+
+          - longitude = a · px + b · py + c
+          - latitude = d · px + e · py + f
+
+          pelo método dos mínimos quadrados. `dados/pontos_controlo.csv` tem 6
+          lugares com píxeis e coordenadas reais; `dados/mapa_antigo_lugares.csv`
+          tem outros 6 só com píxeis.
+
+          O **erro residual** (RMSE) nos pontos de controlo indica a qualidade do ajuste.
+      - type: code
+        runnable: true
+        code: |
+          import csv
+
+          with open("dados/pontos_controlo.csv", encoding="utf-8") as f:
+              pc = [{k: (v if k == "lugar" else float(v)) for k, v in l.items()} for l in csv.DictReader(f)]
+
+          def resolver(A, b):
+              """Eliminação de Gauss para um sistema pequeno A x = b."""
+              n = len(A)
+              M = [row[:] + [b[i]] for i, row in enumerate(A)]
+              for i in range(n):
+                  p = max(range(i, n), key=lambda r: abs(M[r][i]))
+                  M[i], M[p] = M[p], M[i]
+                  for r in range(n):
+                      if r != i:
+                          f = M[r][i] / M[i][i]
+                          M[r] = [x - f * y for x, y in zip(M[r], M[i])]
+              return [M[i][n] / M[i][i] for i in range(n)]
+
+          def ajustar(alvo):
+              X = [[p["px_x"], p["px_y"], 1.0] for p in pc]
+              y = [p[alvo] for p in pc]
+              XtX = [[sum(X[k][i] * X[k][j] for k in range(len(X))) for j in range(3)] for i in range(3)]
+              Xty = [sum(X[k][i] * y[k] for k in range(len(X))) for i in range(3)]
+              return resolver(XtX, Xty)
+
+          coef_lon, coef_lat = ajustar("longitude"), ajustar("latitude")
+          print("lon =", [round(c, 6) for c in coef_lon])
+          print("lat =", [round(c, 6) for c in coef_lat])
+          for p in pc:
+              lon = coef_lon[0] * p["px_x"] + coef_lon[1] * p["px_y"] + coef_lon[2]
+              lat = coef_lat[0] * p["px_x"] + coef_lat[1] * p["px_y"] + coef_lat[2]
+              print(f"{p['lugar']:>16}: erro {abs(lon - p['longitude']):.4f}° lon, {abs(lat - p['latitude']):.4f}° lat")
+      - type: callout
+        variant: method
+        title: Mapas antigos não são mapas modernos errados
+        md: |
+          Um mapa do século XVII pode ter outra projeção, outra orientação e
+          deformações intencionais. Uma transformação afim corrige escala, rotação
+          e translação; deformações locais pedem transformações polinomiais — e
+          reflexão sobre o que o mapa queria mostrar.
+    experiment:
+      md: |
+        Retira um ou dois pontos de controlo e vê como os coeficientes mudam.
+        Com menos de 3 pontos, o sistema deixa de ter solução única.
+      code: |
+        import csv
+        with open("dados/pontos_controlo.csv", encoding="utf-8") as f:
+            pc = list(csv.DictReader(f))
+        for p in pc:
+            print(f"{p['lugar']:>16}: ({p['px_x']}, {p['px_y']}) px → ({p['longitude']}, {p['latitude']})")
+      suggestions:
+        - No código de cima, usa pc[:3] em vez de pc e compara os erros.
+    apply:
+      - id: aplicar-transformacao
+        type: code
+        title: Georreferenciar as vilas do mapa antigo
+        prompt: |
+          Os coeficientes já estimados estão em `coef_lon` e `coef_lat`. Escreve
+          `aplicar(px, py)` que devolve o par `(longitude, latitude)` e cria
+          `coordenadas`: dicionário `{lugar: (lon, lat)}`, com valores arredondados
+          a 4 casas, para os lugares de `mapa_antigo`.
+        starter: |
+          import csv
+          coef_lon = [0.004776, 0.000152, -11.090016]
+          coef_lat = [-0.000098, -0.003794, 43.27522]
+          with open("dados/mapa_antigo_lugares.csv", encoding="utf-8") as f:
+              mapa_antigo = list(csv.DictReader(f))
+
+        tests: |
+          _c = {}
+          for _l in mapa_antigo:
+              _x, _y = float(_l["px_x"]), float(_l["px_y"])
+              _c[_l["lugar"]] = (round(coef_lon[0] * _x + coef_lon[1] * _y + coef_lon[2], 4), round(coef_lat[0] * _x + coef_lat[1] * _y + coef_lat[2], 4))
+          assert set(coordenadas) == set(_c), "coordenadas deve ter os 6 lugares do mapa antigo."
+          for k in _c:
+              assert all(abs(a - b) < 0.00011 for a, b in zip(coordenadas[k], _c[k])), f"As coordenadas de {k} deveriam ser {_c[k]}."
+          assert abs(coordenadas["Guimarães"][1] - 41.44) < 0.05, "Guimarães deve ficar perto da latitude 41,44."
+        hints:
+          - "lon = coef_lon[0] * px + coef_lon[1] * py + coef_lon[2]"
+          - Converte px_x e px_y com float().
+          - round(valor, 4) arredonda a 4 casas.
+        solution: |
+          import csv
+          from humancode import grafico_mapa
+          coef_lon = [0.004776, 0.000152, -11.090016]
+          coef_lat = [-0.000098, -0.003794, 43.27522]
+          with open("dados/mapa_antigo_lugares.csv", encoding="utf-8") as f:
+              mapa_antigo = list(csv.DictReader(f))
+
+          def aplicar(px, py):
+              lon = coef_lon[0] * px + coef_lon[1] * py + coef_lon[2]
+              lat = coef_lat[0] * px + coef_lat[1] * py + coef_lat[2]
+              return lon, lat
+
+          coordenadas = {}
+          for l in mapa_antigo:
+              lon, lat = aplicar(float(l["px_x"]), float(l["px_y"]))
+              coordenadas[l["lugar"]] = (round(lon, 4), round(lat, 4))
+          print(coordenadas)
+          grafico_mapa([(lon, lat, nome) for nome, (lon, lat) in coordenadas.items()], titulo="Vilas georreferenciadas a partir do mapa antigo")
+      - id: quiz-pontos-controlo
+        type: quiz
+        question: Que pontos de controlo dão uma georreferenciação mais fiável?
+        options:
+          - text: Lugares bem identificados e distribuídos por todo o mapa, não só num canto.
+            correct: true
+            feedback: Exato — pontos concentrados numa zona deixam o resto do mapa mal ajustado.
+          - text: Os três primeiros lugares que encontrares.
+            feedback: Três pontos próximos dão uma transformação instável fora dessa zona.
+          - text: Lugares que mudaram de sítio ao longo do tempo.
+            feedback: Esses são precisamente os que deves evitar como controlo.
+    reflection:
+      question: >
+        Que mapa, planta ou imagem antiga da tua área gostarias de
+        georreferenciar? Que pontos de controlo usarias?
+
+  # -------------------------------------------------------------------------
+  - id: cartografia-digital
+    title: Cartografia digital
+    method: Digital Mapping (Cartografia Digital)
+    duration: 35
+    skills: [espaco, web]
+    runtime: javascript
+    question: >
+      Como construir, para um público, um mapa interativo de lugares históricos,
+      com legenda e fichas — e que escolhas cartográficas comunicam melhor?
+    intro: >
+      A cartografia digital produz mapas para ecrã: interativos, ligados a dados
+      e a narrativas. Bibliotecas como Leaflet ou MapLibre fazem mapas com fundo
+      cartográfico; aqui usamos JavaScript com o mapa de pontos do HumanCode e
+      HTML para as fichas.
+    learn:
+      - type: text
+        md: |
+          ## Dos dados ao mapa
+
+          Em JavaScript:
+
+          - `dados.csv("lugares_historicos.csv")` lê o ficheiro como lista de objetos;
+          - `grafico.mapa(lugares, titulo)` desenha pontos `[longitude, latitude, nome, grupo]`;
+          - `html(...)` mostra uma pré-visualização de HTML (as fichas do mapa).
+
+          Escolhas cartográficas: **o que** mostrar (seleção), **como** distinguir
+          categorias (cor, forma), **que** legenda e fonte indicar.
+      - type: code
+        runnable: true
+        code: |
+          const lugares = dados.csv("lugares_historicos.csv");
+          const pontos = lugares.map((l) => [Number(l.longitude), Number(l.latitude), l.nome, l.tipo]);
+          grafico.mapa(pontos, "Lugares históricos do Norte e Centro");
+
+          const fichas = lugares
+            .filter((l) => l.tipo === "mosteiro")
+            .map((l) => `<article><h3>${l.nome}</h3><p>Mosteiro · século ${l.seculo_fundacao}</p></article>`)
+            .join("");
+          html(`<style>article{border-left:4px solid #1530e8;padding:4px 12px;margin:8px 0;font-family:sans-serif}</style>${fichas}`, "Fichas dos mosteiros");
+      - type: callout
+        variant: tip
+        title: Mapas acessíveis
+        md: |
+          Não uses só a cor para distinguir categorias (há quem não distinga
+          vermelho de verde); acompanha o mapa de uma lista ou tabela com a mesma
+          informação, legível por leitores de ecrã.
+    experiment:
+      md: |
+        Muda o critério dos grupos: em vez do tipo, agrupa por século de fundação.
+      code: |
+        const lugares = dados.csv("lugares_historicos.csv");
+        grafico.mapa(
+          lugares.map((l) => [Number(l.longitude), Number(l.latitude), l.nome, Number(l.seculo_fundacao) <= 12 ? "até ao séc. XII" : "depois do séc. XII"]),
+          "Lugares por época de fundação"
+        );
+      suggestions:
+        - Faz fichas HTML para os portos.
+    apply:
+      - id: mapa-portos
+        type: code
+        title: Um mapa dos portos
+        prompt: |
+          Cria `portos`: um array com os lugares de `tipo` `"porto"`, cada um no
+          formato `[longitude, latitude, nome]` (longitude e latitude como números).
+          Desenha-o com `grafico.mapa(portos, "Portos")`.
+        starter: |
+          const lugares = dados.csv("lugares_historicos.csv");
+
+        tests: |
+          const certos = dados.csv("lugares_historicos.csv").filter((l) => l.tipo === "porto");
+          assert(Array.isArray(portos) && portos.length === certos.length, `Esperava ${certos.length} portos.`);
+          assert(portos.every((p) => typeof p[0] === "number" && typeof p[1] === "number"), "Longitude e latitude devem ser números (usa Number()).");
+          assert(portos.every((p) => certos.some((c) => c.nome === p[2])), "O terceiro elemento deve ser o nome do lugar.");
+          assert(__graficos__.some((g) => g.kind === "scatter" && g.map), "Desenha o mapa com grafico.mapa.");
+        hints:
+          - lugares.filter((l) => l.tipo === "porto") seleciona os portos.
+          - .map((l) => [Number(l.longitude), Number(l.latitude), l.nome]) transforma cada um.
+        solution: |
+          const lugares = dados.csv("lugares_historicos.csv");
+          const portos = lugares
+            .filter((l) => l.tipo === "porto")
+            .map((l) => [Number(l.longitude), Number(l.latitude), l.nome]);
+          grafico.mapa(portos, "Portos");
+          console.log(portos.length, "portos");
+      - id: quiz-cartografia
+        type: quiz
+        question: Num mapa para o público, porque acompanhar os pontos com uma lista ou tabela?
+        options:
+          - text: Para que a informação seja acessível a quem não vê ou não distingue o mapa (leitores de ecrã, daltonismo).
+            correct: true
+            feedback: Exato — e uma tabela também permite ordenar e pesquisar.
+          - text: Porque os mapas digitais não mostram nomes.
+            feedback: Mostram; mas nem toda a gente os consegue ler.
+          - text: Para ocupar espaço na página.
+            feedback: A redundância aqui serve a acessibilidade.
+    reflection:
+      question: >
+        Para quem farias um mapa da tua investigação? Que escolhas (seleção,
+        cores, legenda) farias a pensar nesse público?

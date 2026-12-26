@@ -1,0 +1,32 @@
+A HumanCode ensina a programar a partir dos problemas, das perguntas e dos métodos das Ciências Sociais e Humanidades. Não começa por "o que é uma variável?", mas por "como analiso 200 entrevistas sobre habitação?" — e aprende o código necessário pelo caminho, sem perder de vista a interpretação e a crítica.
+
+APRENDE FAZENDO, NO PRÓPRIO TELEMÓVEL
+• Python, SQL, XML/TEI, XPath e JavaScript executados no dispositivo, sem instalar nada e sem internet.
+• Cada lição segue o mesmo percurso: pergunta de investigação → aprender → experimentar → aplicar → reflexão metodológica.
+• Exercícios verificados automaticamente, com pistas graduais e mensagens de erro explicadas.
+• Gráficos, tabelas, mapas, redes e imagens gerados pelo teu código.
+
+48 METODOLOGIAS DAS HUMANIDADES DIGITAIS
+Uma lição prática para cada metodologia, organizadas em 13 cursos e 79 lições:
+• Texto: mineração de texto, processamento de linguagem natural, modelação de tópicos, análise de sentimentos, análise de conteúdo, leitura distante e aprofundada, hermenêutica digital.
+• Imagem: OCR, HTR, visão computacional, análise de imagem, análise cultural, análise multimodal.
+• Números e modelos: história quantitativa, estatística, séries temporais, modelação computacional, modelos baseados em agentes, aprendizagem automática e profunda.
+• Relações e espaço: análise de redes e de redes sociais, visualização de dados e de informação, humanidades espaciais, SIG histórico, análise espacial, georreferenciação, cartografia digital.
+• Edição e conhecimento: edição crítica digital, codificação TEI-XML, representação do conhecimento, ontologias, grafos de conhecimento, web semântica, dados abertos ligados.
+• Arquivos e públicos: arquivística e preservação digital, curadoria de dados, investigação reprodutível, humanidades públicas e participativas, crowdsourcing, humanidades digitais críticas, etnografia digital, jornalismo de dados, narrativa interativa.
+
+COMEÇA PELA TUA PERGUNTA
+Escreve o que gostarias de investigar e a HumanCode sugere métodos, linguagens, ferramentas, passos e cuidados éticos e metodológicos.
+
+TUTOR QUE ENSINA A PENSAR
+Modos "Explica-me", "Ajuda-me" e "Corrige comigo": orienta o raciocínio em vez de dar a resposta.
+
+PROGRESSO E PORTEFÓLIO
+Painel com nível e competências, desafios diários e semanais, conquistas, certificados de conclusão, portefólio de projetos e diário metodológico.
+
+PRIVACIDADE
+A tua conta e o teu progresso ficam apenas no dispositivo. Sem publicidade, sem rastreio, sem recolha de dados. Os dados das lições são fictícios.
+
+Para estudantes, investigadores e profissionais de Sociologia, História, Antropologia, Ciência Política, Comunicação, Psicologia, Educação, Linguística, Literatura, Património e Humanidades Digitais.
+
+Formar utilizadores críticos e criativos das tecnologias computacionais — e não simplesmente programadores.

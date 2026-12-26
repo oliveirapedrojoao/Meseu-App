@@ -59,6 +59,8 @@ export type LearnBlock =
 export interface Lesson extends RunSpec {
   id: string;
   title: string;
+  /** Metodologia de investigação que a lição ensina (ex. "Text Mining (Mineração de Texto)"). */
+  method?: string;
   duration: number;
   skills: string[];
   question: string;
@@ -72,6 +74,7 @@ export interface Lesson extends RunSpec {
 export interface LessonSummary {
   id: string;
   title: string;
+  method?: string;
   question: string;
   duration: number;
   skills: string[];

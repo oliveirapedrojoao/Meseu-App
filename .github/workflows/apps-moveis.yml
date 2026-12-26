@@ -1,0 +1,134 @@
+# Compila a aplicação móvel (Android e iOS) e, quando pedido, envia-a para as lojas.
+#
+# - Em cada push que mexa na app: compila o AAB (Android) e a app iOS sem assinatura, para verificar.
+# - Numa tag v* (ex.: v1.0.0) ou ao correr manualmente com "publicar": assina e envia
+#   o Android para a faixa de testes internos da Google Play e o iOS para o TestFlight.
+#
+# Segredos necessários para publicar (Settings → Secrets and variables → Actions) — ver SUBMISSAO.md:
+#   Android: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD,
+#            PLAY_SERVICE_ACCOUNT_JSON
+#   iOS:     APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64
+name: Apps móveis
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    paths:
+      - "android/**"
+      - "ios/**"
+      - "capacitor.config.json"
+      - "src/**"
+      - "shared/**"
+      - "content/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - ".github/workflows/apps-moveis.yml"
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Assinar e enviar para as lojas (testes internos / TestFlight)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-moveis-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PUBLICAR: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.publicar == true }}
+  # Número de compilação crescente (versionCode / CFBundleVersion).
+  BUILD_NUMBER: ${{ github.run_number }}
+
+jobs:
+  android:
+    name: Android (AAB)
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Compilar a versão "app" (web) e copiar para o projeto Android
+        run: npm run build:app && npx cap sync android
+      - name: Preparar a chave de assinatura
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "HUMANCODE_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: Compilar o AAB
+        working-directory: android
+        env:
+          HUMANCODE_VERSION_CODE: ${{ env.BUILD_NUMBER }}
+          HUMANCODE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          HUMANCODE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          HUMANCODE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: humancode-android-${{ env.BUILD_NUMBER }}
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+      - name: Enviar para a Google Play (testes internos)
+        if: env.PUBLICAR == 'true' && env.HAS_KEYSTORE == 'true' && env.HAS_PLAY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: io.github.oliveirapedrojoao.humancode
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
+
+  ios:
+    name: iOS
+    runs-on: macos-26
+    env:
+      HAS_ASC: ${{ secrets.ASC_KEY_P8_BASE64 != '' && secrets.APPLE_TEAM_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compilar a versão "app" (web) e copiar para o projeto iOS
+        run: npm run build:app && npx cap sync ios
+      - name: Compilar sem assinatura (verificação)
+        if: env.PUBLICAR != 'true' || env.HAS_ASC != 'true'
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" build
+      - name: Arquivar, assinar e enviar para o TestFlight
+        if: env.PUBLICAR == 'true' && env.HAS_ASC == 'true'
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          echo "${{ secrets.ASC_KEY_P8_BASE64 }}" | base64 --decode > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/HumanCode.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            "${AUTH[@]}" archive
+          cp ios/App/ExportOptions.plist "$RUNNER_TEMP/ExportOptions.plist"
+          /usr/libexec/PlistBuddy -c "Add :teamID string $TEAM_ID" "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/HumanCode.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}"

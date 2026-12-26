@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 // Web Worker que executa Python (Pyodide) isolado da interface.
 import { setupPyodide, writeDataFiles, runPython } from "../../shared/pyRunner";
+import { NATIVE_APP, STATIC } from "../lib/mode";
 
 declare const self: DedicatedWorkerGlobalScope;
 declare const __PYODIDE_VERSION__: string;
@@ -11,8 +12,11 @@ let dataFiles: Record<string, string> = {};
 async function init() {
   self.postMessage({ type: "status", text: "A carregar o Python…" });
   // Versão estática: Pyodide vem do CDN oficial e os dados ficam ao lado da página.
-  const isStatic = import.meta.env.MODE === "artifact";
-  const base = isStatic
+  // App móvel: Pyodide vem incluído na própria app (funciona sem rede).
+  const isStatic = STATIC;
+  const base = NATIVE_APP
+    ? new URL("../pyodide/", self.location.href).href
+    : isStatic
     ? `https://cdn.jsdelivr.net/pyodide/v${__PYODIDE_VERSION__}/full/`
     : new URL("/pyodide/", self.location.origin).href;
   const dados = isStatic ? new URL("../dados/", self.location.href).href : new URL("/dados/", self.location.origin).href;

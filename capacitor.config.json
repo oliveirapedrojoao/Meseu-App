@@ -1,0 +1,29 @@
+{
+  "appId": "io.github.oliveirapedrojoao.humancode",
+  "appName": "HumanCode",
+  "webDir": "dist-app",
+  "loggingBehavior": "debug",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f2f3f5"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f2f3f5",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#f2f3f5",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#f2f3f5",
+      "overlaysWebView": false
+    }
+  }
+}
