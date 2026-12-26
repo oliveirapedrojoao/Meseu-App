@@ -28,3 +28,29 @@ jobs:
         run: npx vite build
       - name: Build estática (docs/)
         run: npm run build:docs
+
+  percurso:
+    name: Percurso na app (${{ matrix.parte }} ${{ matrix.fatia }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { parte: fluxo, fatia: 0/1 }
+          - { parte: licoes, fatia: 0/2 }
+          - { parte: licoes, fatia: 1/2 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Instalar o Chromium
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run build:app
+      - name: Percorrer a app
+        run: npm run test:e2e
+        env:
+          E2E_PART: ${{ matrix.parte }}
+          E2E_SLICE: ${{ matrix.fatia }}

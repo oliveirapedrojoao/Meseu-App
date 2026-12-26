@@ -3,6 +3,9 @@ import { useState } from "react";
 import { useApp } from "../state/AppState";
 import { api } from "../api";
 import { RunnableCode } from "../components/RunnableCode";
+import { NATIVE_APP, STATIC } from "../lib/mode";
+import { Glifo } from "../game/Glifo";
+import { Icon } from "../game/ui";
 import { IconBranch, IconVein, MeshWave, NetworkScan, PetalScan } from "../components/Specimen";
 
 const PRINCIPLES = [
@@ -45,17 +48,44 @@ export default function Landing() {
   const { user, loading, setUser, courses, projects } = useApp();
   const nav = useNavigate();
   const [demoErr, setDemoErr] = useState("");
-  if (!loading && user) return <Navigate to="/painel" replace />;
+  if (!loading && user) return <Navigate to="/aprender" replace />;
 
   const demo = async () => {
     try {
       const { user } = await api.login("demo@humancode.app", "humancode");
       setUser(user);
-      nav("/painel");
+      nav("/aprender");
     } catch (e) {
       setDemoErr((e as Error).message);
     }
   };
+
+  // Sem servidor, começa-se logo, com um perfil só deste dispositivo.
+  const start = async () => {
+    if (!STATIC) return nav("/registar");
+    try {
+      const { user } = await api.guest();
+      setUser(user);
+      nav(user.profile.onboarded ? "/aprender" : "/diagnostico");
+    } catch (e) {
+      setDemoErr((e as Error).message);
+    }
+  };
+
+  if (NATIVE_APP)
+    return (
+      <div className="play play-end welcome">
+        <Glifo size={170} mood="festa" />
+        <h1>Programar, uma lição curta de cada vez</h1>
+        <p>Python, SQL, XML e JavaScript com entrevistas, arquivos, mapas e textos.</p>
+        {demoErr && <p className="form-error" role="alert">{demoErr}</p>}
+        <div className="end-actions">
+          <button className="btn btn-blue btn-large" onClick={start}>Começar agora</button>
+          <Link to="/entrar" className="btn btn-secondary btn-large">Já tenho conta</Link>
+          <button className="btn btn-ghost" onClick={demo}>Explorar a demonstração</button>
+        </div>
+      </div>
+    );
 
   const first = courses[0];
   const lessons = courses.reduce((n, c) => n + c.lessons.length, 0);
@@ -77,15 +107,15 @@ export default function Landing() {
               recodificado.
             </h1>
             <p className="hero-sub">
-              Aprende a programar a partir das perguntas, dos dados e dos métodos das Ciências Sociais e Humanidades —
-              sem perder de vista a interpretação e a crítica.
+              Aprende a programar em lições de cinco minutos, com os dados e as perguntas das Ciências Sociais e
+              Humanidades.
             </p>
             <p className="mono-line">Learn to code. Learn to investigate differently.</p>
             <div className="hero-actions">
-              <button className="btn btn-primary btn-large" onClick={demo}>
-                Explorar a demonstração <span aria-hidden>→</span>
+              <button className="btn btn-blue btn-large" onClick={start}>
+                Começar agora <span aria-hidden>→</span>
               </button>
-              <Link to="/registar" className="btn btn-secondary btn-large">Começar um percurso</Link>
+              <button className="btn btn-secondary btn-large" onClick={demo}>Explorar a demonstração</button>
             </div>
             {demoErr && <p className="form-error">{demoErr}</p>}
 
@@ -129,6 +159,23 @@ export default function Landing() {
               <span>Sem instalar nada</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- Como se aprende ---------------- */}
+      <section className="sx how">
+        <div className="sx-in">
+          <div className="how-head">
+            <Glifo size={132} />
+            <h2 className="mega">Uma lição.<br />Todos os dias.</h2>
+          </div>
+          <ul className="how-grid">
+            <li><Icon name="percurso" size={34} /><h3>Segue o percurso</h3><p>{courses.length} unidades e {lessons} lições, cada uma com exercícios de um minuto: prever, completar, ordenar, encontrar o erro.</p></li>
+            <li><Icon name="codigo" size={34} /><h3>Executa código a sério</h3><p>O código dos exercícios corre no teu dispositivo. No fim da lição, escreves o teu.</p></li>
+            <li><Icon name="praticar" size={34} /><h3>Revê no momento certo</h3><p>O que erras volta logo; o que acertas volta dias depois, antes de o esqueceres.</p></li>
+            <li><Icon name="serie" size={34} /><h3>Mantém a série</h3><p>Missões, vidas e troféus ajudam-te a voltar. Se preferires calma, desliga as vidas.</p></li>
+          </ul>
+          <button className="btn btn-blue btn-large" onClick={start}>Fazer a primeira lição <span aria-hidden>→</span></button>
         </div>
       </section>
 

@@ -6,7 +6,31 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e o 
 
 ## [Por publicar]
 
+## [2.0.0] — 2026-12-26
+
+A HumanCode passa a ser um percurso de lições curtas, com regras de jogo.
+
 ### Acrescentado
+- **Percurso** (`/aprender`): 13 unidades e 79 lições em sequência, com testes para saltar em frente e
+  uma prova com troféu no fim de cada unidade.
+- **Sessões de exercícios**, um por ecrã: escolher, prever o resultado, verdadeiro ou falso, completar,
+  montar com blocos, escrever, ordenar, ligar pares e encontrar o erro. São 459 exercícios novos e
+  105 explicações curtas em `content/micro/`, a que se juntam 77 perguntas dos guias.
+- **Vidas**, **série de dias**, objetivo diário, **missões**, cristais (só se ganham a aprender) e
+  **modo calmo**, sem vidas.
+- **Praticar**: erros por acertar, revisão espaçada, treino misto e desafio do dia.
+- Início **sem criar conta**, com cinco perguntas curtas antes da primeira lição.
+- Glifo, a personagem da app; sons e vibração, que se podem desligar; **lembrete diário** opcional
+  em Android e iOS (notificação local, desligada por omissão).
+- Teste de ponta a ponta (`npm run test:e2e`), que percorre a app e resolve as 79 lições.
+
+### Alterado
+- O painel deu lugar ao percurso. Os guias completos, o projeto, a biblioteca e o laboratório estão em
+  **Explorar**, sem nada bloqueado.
+- O progresso das versões anteriores mantém-se.
+- Novo ícone, textos e capturas das lojas.
+
+### Repositório
 - Ficheiros do repositório: licenças (MIT para o código, CC BY-SA 4.0 para os conteúdos),
   guia de contribuição, código de conduta, política de segurança, citação (`CITATION.cff`),
   modelos de *issues* e de *pull request*, verificação automática (GitHub Actions) e

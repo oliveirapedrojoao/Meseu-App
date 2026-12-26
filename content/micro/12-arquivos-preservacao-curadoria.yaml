@@ -1,0 +1,140 @@
+course: arquivos-preservacao-curadoria
+lessons:
+  arquivistica-digital:
+    - learn: 'Do fundo ao documento'
+      md: 'A norma **ISAD(G)** descreve do geral para o particular. Cada nível herda o contexto do anterior.'
+    - match: { 'Fundo': 'todo o arquivo de um produtor', 'Série': 'documentos do mesmo tipo', 'Código de referência': 'identificador único', 'Proveniência': 'quem produziu' }
+      p: 'Liga cada termo ao significado.'
+    - out: |-
+        datas = "1878-1902"
+        print(int(datas.split("-")[1]) - int(datas.split("-")[0]))
+      a: '24'
+      x: ['1878', '-24', '2']
+      e: '1902 menos 1878.'
+    - build: 'Verifica se um item pertence à secção A.'
+      a: 'codigo|.startswith|(|"PT/CMS/A"|)'
+      x: ['.count', '==']
+      code: |-
+        codigo = "PT/CMS/A/01"
+        print(___)
+      e: 'O código do filho começa pelo código do pai.'
+    - q: 'Reorganizar as cartas por assunto, desfazendo a ordem original, viola…'
+      a: 'O respeito pela proveniência'
+      x: ['O direito de autor', 'A norma do CSV', 'Nada, é boa prática']
+      e: 'A pesquisa por assunto faz-se por cima, sem mexer na ordem.'
+    - bug: |-
+        datas = "1891"
+        partes = datas.split("-")
+        print(int(partes[0]), int(partes[1]))
+      line: 3
+      fix: 'print(int(partes[0]), int(partes[-1]))'
+      p: 'O programa falha quando só há um ano. Que linha corrigir?'
+      e: 'partes[-1] funciona com uma ou com duas datas.'
+    - tf: 'A descrição de uma série deve repetir tudo o que já está na do fundo.'
+      a: false
+      e: 'Não se repete: herda-se.'
+
+  preservacao-digital:
+    - learn: 'A impressão digital de um ficheiro'
+      md: 'Uma função de **hash** resume um ficheiro num código. Se mudar um só carater, o código muda todo.'
+      code: |-
+        import hashlib
+        print(hashlib.sha256(b"carta").hexdigest()[:8])
+    - q: 'O hash de hoje é diferente do registado em 2019. Então…'
+      a: 'O ficheiro foi alterado ou corrompeu-se'
+      x: ['O ficheiro está mais recente', 'Está tudo bem', 'O hash expirou']
+      e: 'É hora de recuperar uma cópia íntegra.'
+    - out: |-
+        manifesto = {"a.txt": "x1", "b.txt": "y2"}
+        atual = {"a.txt": "x1", "b.txt": "z9"}
+        print([f for f in manifesto if manifesto[f] != atual[f]])
+      a: "['b.txt']"
+      x: ["['a.txt']", '[]', "['a.txt', 'b.txt']"]
+      e: 'Só b.txt mudou.'
+    - match: { '3': 'cópias', '2': 'suportes diferentes', '1': 'noutro local' }
+      p: 'Regra 3-2-1: liga cada número.'
+    - build: 'Lista os ficheiros do manifesto que desapareceram.'
+      a: '[|f|for f in manifesto|if|f|not in|atual|]'
+      x: ['in', '==']
+      code: |-
+        manifesto, atual = ["a", "b"], ["a"]
+        print(___)
+      e: 'Um ficheiro em falta também é uma falha de preservação.'
+    - q: 'Que formato escolhes para guardar um texto por 50 anos?'
+      a: 'Texto simples em UTF-8'
+      x: ['O formato da aplicação da moda', 'Uma captura de ecrã', 'Um ficheiro com palavra-passe']
+      e: 'Aberto, documentado e legível sem programas especiais.'
+    - tf: 'Uma cópia de segurança no mesmo disco cumpre a regra 3-2-1.'
+      a: false
+      e: 'Se o disco avariar, perdem-se as duas.'
+
+  curadoria-dados:
+    - learn: 'Encontrar antes de corrigir'
+      md: 'Procura **duplicados**, **campos vazios** e **vocabulário inconsistente**. O ficheiro original nunca se altera.'
+    - out: |-
+        from collections import Counter
+        ids = ["A1", "A2", "A1"]
+        print([i for i, n in Counter(ids).items() if n > 1])
+      a: "['A1']"
+      x: ["['A2']", "['A1', 'A1']", '2']
+      e: 'Conta-se cada identificador e guarda-se o repetido.'
+    - match: { 'Duplicado': 'mesmo id duas vezes', 'Vazio': 'título em falta', 'Vocabulário': 'Fotografia / fotografia', 'Formato': '1735 / séc. XVIII' }
+      p: 'Liga o problema ao exemplo.'
+    - build: 'Encontra os registos sem título.'
+      a: '[|r|for r in registos|if|not|r["titulo"]|]'
+      x: ['and', '=']
+      code: |-
+        registos = [{"titulo": "Mapa"}, {"titulo": ""}]
+        print(___)
+      e: 'Um texto vazio conta como falso.'
+    - order: ['Copiar o ficheiro original', 'Listar os problemas', 'Corrigir com regras escritas', 'Verificar o resultado', 'Publicar o registo das alterações']
+      text: true
+      p: 'Ordena o trabalho de curadoria.'
+      e: 'As regras escritas permitem repetir e discutir.'
+    - fill: |-
+        t = ["Fotografia", "fotografia"]
+        print(len(set(x.___() for x in t)))
+      p: 'Uniformiza as maiúsculas para ficar um só tipo.'
+      a: 'lower'
+      x: ['split', 'strip', 'count']
+      r: '1'
+    - tf: '"c. 1939" deve ser trocado por "1939" para simplificar.'
+      a: false
+      e: 'Perdia-se a incerteza. Guarda a data original e uma versão normalizada.'
+
+  investigacao-reprodutivel:
+    - learn: 'O mesmo resultado, outra pessoa'
+      md: 'Uma análise é **reprodutível** se outra pessoa, com os teus dados e código, chegar ao mesmo resultado.'
+    - match: { 'git': 'histórico das versões', 'Semente': 'acaso repetível', 'assert': 'confirma um pressuposto', 'README': 'explica como correr' }
+      p: 'Liga cada ferramenta à função.'
+    - build: 'Confirma que há 60 inquiridos.'
+      a: 'assert|len(linhas)|==|60'
+      x: ['=', 'print']
+      code: |-
+        linhas = list(range(60))
+        ___
+        print("ok")
+      e: 'Se não for verdade, o programa para e avisa.'
+    - out: |-
+        import random
+        a = random.Random(42).random()
+        b = random.Random(42).random()
+        print(a == b)
+      a: 'True'
+      x: ['False', '42', '0']
+      e: 'Mesma semente, mesmo resultado.'
+    - q: 'Outra equipa chega a conclusões semelhantes com dados NOVOS. Isto é…'
+      a: 'Replicar'
+      x: ['Reproduzir', 'Copiar', 'Validar o hash']
+      e: 'Reproduzir usa os mesmos dados; replicar usa outros.'
+    - bug: |-
+        idades = [25, 41, 230]
+        assert max(idades) < 120
+        print("Dados verificados")
+      line: 1
+      fix: 'idades = [25, 41, 23]'
+      p: 'O assert parou o programa. Em que linha está o dado errado?'
+      e: 'Alguém escreveu 230 em vez de 23. O assert fez o seu trabalho.'
+    - tf: 'Basta publicar o código: a versão do Python não importa.'
+      a: false
+      e: 'Versões diferentes podem dar resultados diferentes.'

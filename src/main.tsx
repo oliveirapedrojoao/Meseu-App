@@ -7,6 +7,7 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "./styles.css";
 import "./theme.css";
+import "./game.css";
 import App from "./App";
 import { AppStateProvider } from "./state/AppState";
 import { TutorProvider } from "./state/Tutor";

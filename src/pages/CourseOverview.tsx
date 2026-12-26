@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../state/AppState";
-import { courseProgress, isLessonDone, lessonExercisesDone } from "../lib/progress";
+import { certificateStatus, courseProgress, isLessonDone, lessonExercisesDone } from "../lib/progress";
 import { ProgressRing } from "../components/ProgressRing";
 import { useTutorPageContext } from "../state/Tutor";
 import { SKILLS } from "../lib/progress";
@@ -13,7 +13,7 @@ export default function CourseOverview() {
   if (!course) return <div className="page"><h1>Curso não encontrado</h1><Link to="/cursos">Voltar à biblioteca</Link></div>;
   const cp = courseProgress(progress, course);
   const prereq = course.prerequisite ? courses.find((c) => c.id === course.prerequisite) : null;
-  const complete = cp.done === cp.total;
+  const cert = certificateStatus(progress, course);
 
   return (
     <div className="page course">
@@ -29,7 +29,10 @@ export default function CourseOverview() {
         <div className="course-ring">
           <ProgressRing value={cp.pct} size={110} stroke={9} />
           <p className="small muted">{cp.done} de {cp.total} lições</p>
-          {complete && course.certificate && <Link className="btn btn-primary btn-small" to={`/certificado/${course.id}`}>Ver certificado</Link>}
+          {course.certificate && (cert.earned
+            ? <Link className="btn btn-primary btn-small" to={`/certificado/${course.id}`}>Ver certificado</Link>
+            : cp.done === cp.total && <p className="small muted">Certificado: {cert.crowned}/{cert.total} lições com o código resolvido</p>)}
+          <Link className="btn btn-blue btn-small" to={`/aprender#unidade-${course.id}`}>Ver no percurso</Link>
         </div>
       </header>
       <ol className="lesson-list">

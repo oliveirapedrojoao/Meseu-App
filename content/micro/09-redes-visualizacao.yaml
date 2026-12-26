@@ -1,0 +1,130 @@
+course: redes-visualizacao
+lessons:
+  analise-redes:
+    - learn: 'Nós e arestas'
+      md: 'Pessoas são **nós**, cartas são **arestas**. O **grau** de uma pessoa é o número de ligações que tem.'
+    - match: { 'Grau de saída': 'a quantos escreve', 'Grau de entrada': 'de quantos recebe', 'Peso': 'quantas cartas', 'Densidade': 'ligações existentes ÷ possíveis' }
+      p: 'Liga cada medida ao significado.'
+    - out: |-
+        cartas = [("Ana", "Rui"), ("Ana", "Eva"), ("Rui", "Ana")]
+        print(sum(o == "Ana" for o, d in cartas))
+      a: '2'
+      x: ['3', '1', 'Ana']
+      e: 'Ana aparece duas vezes como origem.'
+    - q: 'Numa rede dirigida com 5 pessoas, quantas ligações são possíveis?'
+      a: '20'
+      x: ['5', '10', '25']
+      e: 'n × (n − 1): cada uma das 5 pode escrever às outras 4.'
+    - build: 'Calcula a densidade de uma rede dirigida.'
+      a: 'm|/|(|n * (n - 1)|)'
+      x: ['*', 'n * n']
+      code: |-
+        n, m = 5, 10
+        print(___)
+      e: 'Ligações existentes a dividir pelas possíveis.'
+    - bug: |-
+        cartas = [("Ana", "Rui", 3)]
+        for origem, destino in cartas:
+            print(origem, destino)
+      line: 2
+      fix: 'for origem, destino, n in cartas:'
+      e: 'Cada aresta tem três valores, por isso são precisos três nomes.'
+    - tf: 'Uma pessoa com poucas ligações no arquivo escrevia pouco.'
+      a: false
+      e: 'As cartas dessa pessoa podem não ter sido conservadas.'
+
+  analise-redes-sociais:
+    - learn: 'Quem faz a ponte?'
+      md: 'A **intermediação** mede quantos caminhos entre outras pessoas passam por alguém. É a medida dos mediadores.'
+    - out: |-
+        a = {"Clube", "Coro"}
+        b = {"Coro", "Jornal"}
+        print(a & b)
+      a: "{'Coro'}"
+      x: ["{'Clube', 'Coro', 'Jornal'}", "{'Clube'}", '1']
+      e: '& devolve o que os dois conjuntos têm em comum.'
+    - build: 'Verifica se duas pessoas partilham uma associação.'
+      a: 'len|(|a|&|b|)|>|0'
+      x: ['+', '|']
+      code: |-
+        a, b = {"Coro"}, {"Coro", "Jornal"}
+        print(___)
+      e: 'Se a interseção tem elementos, há um laço.'
+    - match: { 'Afiliação': 'pessoa pertence a associação', 'Projeção': 'pessoa ligada a pessoa', 'Intermediação': 'fazer a ponte', 'Comunidade': 'grupo muito ligado' }
+      p: 'Liga cada termo ao significado.'
+    - q: 'Uma pessoa tem 2 contactos, mas liga dois grupos separados. Tem…'
+      a: 'Grau baixo e intermediação alta'
+      x: ['Grau alto e intermediação baixa', 'Tudo baixo', 'Tudo alto']
+      e: 'Poucos contactos, mas insubstituíveis.'
+    - out: |-
+        from itertools import combinations
+        print(len(list(combinations(["Ana", "Rui", "Eva"], 2))))
+      a: '3'
+      x: ['6', '2', '9']
+      e: 'Ana–Rui, Ana–Eva e Rui–Eva.'
+    - tf: 'Publicar uma rede de pessoas vivas com nomes pode expô-las.'
+      a: true
+      e: 'Anonimiza, agrega e pede consentimento.'
+
+  visualizacao-dados:
+    - learn: 'Primeiro a pergunta'
+      md: 'O gráfico escolhe-se pela **pergunta**: comparar, evoluir, relacionar ou localizar.'
+    - match: { 'Comparar categorias': 'barras', 'Evolução no tempo': 'linhas', 'Relação entre dois números': 'pontos', 'Lugares': 'mapa' }
+      p: 'Liga a pergunta ao gráfico.'
+    - out: |-
+        d = {"A": 5, "B": 12, "C": 8}
+        print(sorted(d.values(), reverse=True))
+      a: '[12, 8, 5]'
+      x: ['[5, 8, 12]', "['B', 'C', 'A']", '[5, 12, 8]']
+      e: 'reverse=True ordena do maior para o menor.'
+    - q: 'Um gráfico de barras começa em 40%. O problema é…'
+      a: 'As diferenças parecem maiores do que são'
+      x: ['As barras ficam estreitas', 'Faltam cores', 'Não há problema']
+      e: 'O olho compara comprimentos.'
+    - build: 'Converte as contagens em percentagens.'
+      a: '{|k: v / n * 100|for k, v in|c.items()|}'
+      x: ['c.keys()', '[']
+      code: |-
+        c, n = {"Arrenda": 30, "Própria": 30}, 60
+        print(___)
+      e: 'items() dá a categoria e o valor.'
+    - q: 'Que título informa melhor?'
+      a: 'Quem arrenda está menos satisfeito (n = 60)'
+      x: ['Gráfico 1', 'Dados do inquérito', 'Satisfação!!!']
+      e: 'Diz a conclusão e a base.'
+    - tf: 'Doze fatias numa pizza leem-se tão bem como doze barras.'
+      a: false
+      e: 'Comparar ângulos é difícil; comparar barras é fácil.'
+
+  visualizacao-informacao:
+    - learn: 'Mostrar uma estrutura'
+      md: 'Um arquivo é uma **hierarquia**: fundo, secção, série, documento. O código de referência já a contém.'
+      code: |-
+        codigo = "PT/CMS/A/01"
+        print(codigo.count("/"))
+    - order: ['Visão geral', 'Zoom e filtro', 'Detalhe a pedido']
+      text: true
+      p: 'Ordena o mantra de Shneiderman.'
+      e: 'Primeiro o todo, no fim o documento.'
+    - out: 'print("PT/CMS/A/01".split("/")[-1])'
+      a: '01'
+      x: ['PT', 'A', 'PT/CMS/A']
+      e: 'O índice −1 é o último elemento.'
+    - order: ['Fundo', 'Secção', 'Série', 'Documento']
+      text: true
+      p: 'Do geral para o particular.'
+      e: 'Cada nível herda o contexto do anterior.'
+    - build: 'Recua o título conforme o nível.'
+      a: '"  "|*|nivel|+|titulo'
+      x: ['/', ',']
+      code: |-
+        nivel, titulo = 2, "Cartas"
+        print(___)
+      e: 'Multiplicar um texto repete-o.'
+    - q: 'Um treemap mostra bem…'
+      a: 'Partes de um todo organizadas em hierarquia'
+      x: ['A evolução no tempo', 'A distância entre cidades', 'Uma correlação']
+      e: 'A área de cada bloco é proporcional ao valor.'
+    - tf: 'Numa interface de arquivo, convém abrir logo com a lista de todos os documentos.'
+      a: false
+      e: 'Começa pela estrutura e deixa filtrar.'

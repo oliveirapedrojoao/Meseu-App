@@ -2,7 +2,7 @@
 // Uso: npm run build:app && npm run store:screenshots
 const { chromium } = require("playwright");
 const http = require("node:http");
-const { createReadStream, existsSync, mkdirSync, statSync } = require("node:fs");
+const { createReadStream, existsSync, mkdirSync, readdirSync, statSync, unlinkSync } = require("node:fs");
 const { extname, join, normalize } = require("node:path");
 
 const ROOT = join(__dirname, "..", "dist-app");
@@ -37,79 +37,99 @@ function serve() {
 async function shoot(browser, base, d) {
   const dir = join(FASTLANE, d.dir);
   mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({ viewport: d.viewport, deviceScaleFactor: d.scale, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: d.viewport, deviceScaleFactor: d.scale, isMobile: true, hasTouch: true, reducedMotion: "reduce", locale: "pt-PT" });
+  ctx.setDefaultTimeout(15000);
   const page = await ctx.newPage();
   const go = async (route) => {
     await page.evaluate((r) => sessionStorage.setItem("humancode-route", r), route);
     await page.reload();
   };
   const snap = async (n, name) => {
+    await page.addStyleTag({ content: ".tutor-fab{display:none!important}" });
     await page.waitForTimeout(500);
     await page.screenshot({ path: join(dir, `${d.prefix}${n}-${name}.png`) });
   };
-  // Põe um elemento logo abaixo da barra de topo.
-  const toTop = (loc, extra = 0) =>
-    loc.evaluate((el, extra) => {
-      const bar = document.querySelector(".topbar")?.getBoundingClientRect().height ?? 60;
-      const tabs = document.querySelector(".tabs")?.getBoundingClientRect().height ?? 0; // separadores fixos da lição
-      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - bar - tabs - 12 - extra);
-    }, extra);
-  const hideFab = () => page.addStyleTag({ content: ".tutor-fab{display:none!important}" });
+  // Responde aos exercícios até chegar a um do tipo pedido e deixa-o pronto para a fotografia.
+  const until = async (kind) => {
+    for (let i = 0; i < 40; i++) {
+      await page.waitForSelector(".step-kicker");
+      if ((await page.locator(".step-kicker").innerText()) === kind) return;
+      if (await page.locator(".step-learn").count()) await page.click(".play-go");
+      else await answer();
+    }
+    throw new Error(`não apareceu nenhum exercício «${kind}»`);
+  };
+  // As respostas certas vêm dos conteúdos; aqui só interessa avançar, por isso qualquer resposta serve.
+  const answer = async () => {
+    if (await page.locator(".match").count()) {
+      const [left, right] = [page.locator(".match > div").nth(0).locator("button"), page.locator(".match > div").nth(1).locator("button")];
+      const n = await left.count();
+      for (let l = 0; l < n; l++)
+        for (let r = 0; r < n && (await left.nth(l).isEnabled()); r++) if (await right.nth(r).isEnabled()) { await left.nth(l).click(); await right.nth(r).click(); }
+    } else if (await page.locator(".bank").count()) {
+      while (await page.locator(".bank .blk:not([disabled])").count()) await page.locator(".bank .blk:not([disabled])").first().click();
+      await page.click(".play-go");
+    } else if (await page.locator(".type-in").count()) {
+      await page.fill(".type-in input", "x");
+      await page.click(".play-go");
+    } else {
+      await page.locator(".opt, .bug-l").first().click();
+      await page.click(".play-go");
+    }
+    await page.waitForSelector(".play-foot.ok, .play-foot.ko");
+    await page.click(".play-go");
+  };
 
-  // 1. Início, com o exemplo de Python já executado
+  // 1. Percurso (conta de demonstração)
   await page.goto(base);
-  await page.waitForSelector(".hero-specimen .runnable");
-  await page.click('.hero-specimen button:has-text("Executar")');
-  await page.waitForSelector(".hero-specimen .stdout", { timeout: 120000 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await snap(1, "inicio");
-
-  // 2. Painel (conta de demonstração)
   await page.click("text=Explorar a demonstração");
-  await page.waitForSelector("text=O teu percurso");
-  await hideFab();
-  await snap(2, "painel");
+  await page.waitForSelector(".here");
+  await page.waitForTimeout(400);
+  await snap(1, "percurso");
 
-  // 3. Lição: pergunta de investigação e metodologia
-  await go("/cursos/redes-visualizacao/analise-redes-sociais");
-  await page.waitForSelector(".lesson-head");
-  await hideFab();
-  await snap(3, "licao");
+  // As páginas com vidas vão primeiro: os exercícios seguintes gastam algumas.
+  // 5. Missões, série e semana
+  await go("/missoes");
+  await page.waitForSelector(".quest-list");
+  await snap(5, "missoes");
 
-  // 4. Código executado com gráfico de rede
+  // 6. Código a sério, com gráfico
   await go("/cursos/redes-visualizacao/analise-redes");
   await page.waitForSelector(".runnable");
-  await hideFab();
   const run = page.locator(".runnable").first();
   await run.locator('button:has-text("Executar")').click();
-  await run.locator(".output svg").first().waitFor({ timeout: 120000 });
-  await toTop(run.locator(".output"));
-  await snap(4, "rede");
+  await run.locator(".output svg").first().waitFor({ timeout: 60000 });
+  await run.locator(".output").evaluate((el) => {
+    const bar = document.querySelector(".topbar").getBoundingClientRect().height + (document.querySelector(".tabs")?.getBoundingClientRect().height ?? 0);
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - bar - 12);
+  });
+  await snap(6, "codigo");
 
-  // 5. Mapa histórico
-  await go("/cursos/humanidades-espaciais/sig-historico");
-  await page.waitForSelector(".runnable");
-  await hideFab();
-  const run2 = page.locator(".runnable").first();
-  await run2.locator('button:has-text("Executar")').click();
-  await run2.locator(".output svg").first().waitFor({ timeout: 120000 });
-  await toTop(run2.locator(".output svg").first(), 50);
-  await snap(5, "mapa");
+  // 7. Praticar
+  await go("/praticar");
+  await page.waitForSelector(".prac");
+  await snap(7, "praticar");
 
-  // 6. Índice de metodologias
-  await go("/cursos");
-  await page.waitForSelector("#metodologias");
-  await hideFab();
-  await toTop(page.locator("#metodologias"));
-  await snap(6, "metodologias");
+  // 2. Prever o resultado do código, com a resposta certa assinalada
+  await go("/jogar/redes-visualizacao/analise-redes");
+  await until("Escolhe");
+  await page.locator(".opt", { hasText: /^\d?\s*2$/ }).click();
+  await page.click(".play-go");
+  await page.waitForSelector(".play-foot.ok");
+  await snap(2, "exercicio");
 
-  // 7. Exercício verificado automaticamente
-  await go("/cursos/texto-leitura-computacional/mineracao-texto?aba=aplicar");
-  const ex = page.locator(".code-exercise").first();
-  await ex.waitFor({ timeout: 30000 });
-  await hideFab();
-  await toTop(ex);
-  await snap(7, "exercicio");
+  // 3. Montar uma consulta SQL com blocos
+  await go("/jogar/sql-arquivos/do-arquivo-a-tabela");
+  await until("Constrói");
+  for (const t of ["SELECT", "nome", "FROM"]) await page.locator(".bank .blk", { hasText: new RegExp(`^${t}$`) }).first().click();
+  await snap(3, "construir");
+
+  // 4. Ligar pares
+  await go("/jogar/humanidades-espaciais/humanidades-espaciais");
+  await until("Liga");
+  await page.locator(".match > div").nth(0).locator("button").nth(0).click();
+  await page.locator(".match > div").nth(1).getByText("eixo vertical", { exact: true }).click();
+  await snap(4, "ligar");
 
   await ctx.close();
 }
@@ -118,11 +138,10 @@ async function shoot(browser, base, d) {
   if (!existsSync(join(ROOT, "index.html"))) throw new Error("Falta dist-app: corre primeiro npm run build:app");
   const server = await serve();
   const base = `http://localhost:${server.address().port}/`;
+  // Tira as capturas antigas: as lojas recebem tudo o que estiver nas pastas.
+  for (const { dir } of DEVICES) if (existsSync(join(FASTLANE, dir))) for (const f of readdirSync(join(FASTLANE, dir))) if (f.endsWith(".png")) unlinkSync(join(FASTLANE, dir, f));
   const browser = await chromium.launch();
-  for (const d of DEVICES) {
-    await shoot(browser, base, d);
-    console.log("✓", d.dir);
-  }
+  await Promise.all(DEVICES.map((d) => shoot(browser, base, d).then(() => console.log("✓", d.dir, d.prefix))));
   await browser.close();
   server.close();
 })().catch((e) => {

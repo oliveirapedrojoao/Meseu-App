@@ -2,7 +2,7 @@
 // Implementa as mesmas rotas que server/app.ts, mas guarda contas e progresso no
 // localStorage do próprio navegador. Nada sai do dispositivo de quem usa a página.
 import YAML from "yaml";
-import { pickChallenges, summarizeCourses, summarizeProjects } from "../../shared/contentCore";
+import { attachMicro, pickChallenges, summarizeCourses, summarizeProjects } from "../../shared/contentCore";
 import { DEMO_EMAIL, DEMO_NAME, DEMO_PASSWORD, DEMO_PROFILE, demoProgress } from "../../shared/demoSeed";
 import { offlineTutor, type TutorRequest } from "../../shared/tutorOffline";
 import { recommend } from "../../server/recommend";
@@ -16,7 +16,10 @@ const parseAll = (files: Record<string, string>) =>
     .sort()
     .map((k) => YAML.parse(files[k]) as Obj);
 
-const courses = parseAll(import.meta.glob("/content/courses/*.yaml", { query: "?raw", import: "default", eager: true }));
+const courses: Obj[] = attachMicro(
+  parseAll(import.meta.glob("/content/courses/*.yaml", { query: "?raw", import: "default", eager: true })),
+  parseAll(import.meta.glob("/content/micro/*.yaml", { query: "?raw", import: "default", eager: true }))
+);
 const projects = parseAll(import.meta.glob("/content/projects/*.yaml", { query: "?raw", import: "default", eager: true }));
 const single = import.meta.glob(["/content/catalog.yaml", "/content/challenges.yaml"], {
   query: "?raw",
@@ -46,6 +49,7 @@ interface Store {
 }
 
 const KEY = "humancode-demo-v1";
+export const GUEST_EMAIL = "convidado@neste-dispositivo";
 let memory: Store | null = null;
 
 function load(): Store {
@@ -126,7 +130,7 @@ function currentUser() {
 // ---------- Rotas ----------
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const KEY_RE = /^[\w\-:./]{1,200}$/;
-const KINDS = new Set(["exercise", "lesson", "reflection", "project_step", "project", "challenge", "playground"]);
+const KINDS = new Set(["exercise", "lesson", "reflection", "project_step", "project", "challenge", "playground", "game", "day", "srs", "unit"]);
 
 export interface StaticResponse {
   status: number;
@@ -168,6 +172,17 @@ export async function staticApi(method: string, path: string, body: Obj = {}): P
       s.session = created.id;
       save();
       return ok({ user: publicUser(created) }, 201);
+    }
+    // Começar sem registo: um perfil de convidado, só deste dispositivo. Voltar a entrar retoma-o.
+    case "POST /auth/guest": {
+      let guest = s.users.find((u) => u.email === GUEST_EMAIL);
+      if (!guest) {
+        guest = { id: s.nextId++, email: GUEST_EMAIL, name: "Convidado", passHash: "convidado", profile: {}, createdAt: sqlNow() };
+        s.users.push(guest);
+      }
+      s.session = guest.id;
+      save();
+      return ok({ user: publicUser(guest) });
     }
     case "POST /auth/login": {
       const lower = String(body.email ?? "").toLowerCase();

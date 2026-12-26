@@ -1,0 +1,313 @@
+course: python-csh
+lessons:
+  introducao-python:
+    - learn: 'Python como calculadora'
+      md: 'Usa `+`, `-`, `*` e `/`. Uma percentagem é a parte a dividir pelo total, vezes 100.'
+      code: |-
+        print(28 / 60 * 100)
+    - build: 'Calcula a percentagem de 15 em 60.'
+      a: '15|/|60|*|100'
+      x: ['%', '-']
+      code: 'print(___)'
+      e: 'Parte a dividir pelo total, vezes 100.'
+    - out: 'print(round(46.666, 1))'
+      a: '46.7'
+      x: ['46.6', '47', '46.666']
+      e: 'round arredonda ao número de casas indicado.'
+    - learn: 'Formatar um número'
+      md: 'Numa f-string, `:.1f` mostra **uma** casa decimal.'
+      code: |-
+        pct = 46.6667
+        print(f"{pct:.1f}%")
+    - fill: |-
+        pct = 12.3456
+        print(f"{pct:___}%")
+      p: 'Mostra 12.35%.'
+      a: '.2f'
+      x: ['.1f', '2', '.3f']
+      r: '12.35%'
+      e: 'O número antes do f é a quantidade de casas decimais.'
+    - out: |-
+        total = 60
+        jovens = 15
+        print(f"{jovens} de {total}")
+      a: '15 de 60'
+      x: ['jovens de total', '{jovens} de {total}', '0.25']
+      e: 'As chavetas são trocadas pelos valores.'
+    - tf: 'Uma percentagem deve vir sempre com o número de casos (n).'
+      a: true
+      e: '47% de 60 pessoas não pesa o mesmo que 47% de 6000.'
+
+  textos:
+    - learn: 'Métodos de texto'
+      md: 'Um método chama-se com um ponto. `.lower()` passa a minúsculas; `.strip()` tira espaços das pontas.'
+      code: 'print("  RENDA ".strip().lower())'
+    - match: { '.lower()': 'minúsculas', '.strip()': 'tira espaços das pontas', '.split()': 'divide em lista', '.count(x)': 'conta ocorrências' }
+      p: 'Liga cada método ao efeito.'
+    - out: 'print("O meu bairro mudou".split())'
+      a: "['O', 'meu', 'bairro', 'mudou']"
+      x: ['O meu bairro mudou', '4', "['O meu bairro mudou']"]
+      e: 'split corta nos espaços e devolve uma lista de palavras.'
+    - type: |-
+        texto = "contrato novo, contrato curto"
+        print(texto.___("contrato"))
+      p: 'Conta quantas vezes aparece "contrato".'
+      a: ['count']
+      r: '2'
+    - out: |-
+        texto = "Renda alta"
+        print("renda" in texto)
+      a: 'False'
+      x: ['True', 'Renda', '0']
+      e: 'R e r são diferentes. Normaliza primeiro com .lower().'
+    - learn: 'Ler um ficheiro'
+      md: '`with open(...)` abre e fecha o ficheiro sozinho. `encoding="utf-8"` preserva os acentos.'
+      code: |-
+        with open("dados/stopwords_pt.txt", encoding="utf-8") as f:
+            texto = f.read()
+        print(len(texto) > 0)
+    - build: 'Conta as palavras do texto.'
+      a: 'len|(|texto|.split()|)'
+      x: ['.lower()', 'count']
+      code: |-
+        texto = "três palavras aqui"
+        print(___)
+      e: 'Primeiro divide em palavras, depois mede a lista.'
+
+  limpar-dados:
+    - learn: 'Ver antes de limpar'
+      md: '`set()` mostra os valores **únicos**. É a forma mais rápida de detetar grafias diferentes.'
+      code: |-
+        print(len(set(["Porto", "porto", "Porto"])))
+    - out: 'print(len(set(["F", "F", "M"])))'
+      a: '2'
+      x: ['3', '1', "{'F', 'M'}"]
+      e: 'Um set não guarda repetidos.'
+    - build: 'Normaliza o valor: sem espaços e em minúsculas.'
+      a: 'valor|.strip()|.lower()'
+      alt: ['valor|.lower()|.strip()']
+      x: ['.split()', '.upper()']
+      code: |-
+        valor = "  LISBOA "
+        print(___)
+      e: 'Podes encadear métodos, um a seguir ao outro.'
+    - learn: 'Recodificar com um dicionário'
+      md: '`.get(chave, alternativa)` devolve o código ou, se não existir, a alternativa.'
+      code: |-
+        codigos = {"f": "Feminino"}
+        print(codigos.get("nb", "por rever"))
+    - out: |-
+        r = {"lx": "Lisboa"}
+        print(r.get("porto", "porto"))
+      a: 'porto'
+      x: ['Lisboa', 'None', 'lx']
+      e: 'A chave não existe, por isso devolve a alternativa.'
+    - fill: |-
+        idades = ["34", "", "51"]
+        validas = [int(i) for i in idades if i ___ ""]
+        print(validas)
+      p: 'Deixa de fora as células vazias.'
+      a: '!='
+      x: ['==', '<', 'in']
+      r: '[34, 51]'
+      e: '!= significa "diferente de".'
+    - match: { '"Lx"': 'variação de escrita', '""': 'valor em falta', '"trinta"': 'tipo errado', '"F" e "Mulher"': 'categorias equivalentes' }
+      p: 'Liga cada valor ao problema.'
+    - q: 'O que deves guardar sempre ao limpar dados?'
+      a: 'Os dados originais e as regras aplicadas'
+      x: ['Só a versão limpa', 'Só os casos completos', 'Apenas as médias']
+      e: 'Limpar é interpretar: tem de poder ser revisto.'
+
+  ficheiros-csv:
+    - learn: 'Uma linha, um dicionário'
+      md: '`csv.DictReader` transforma cada linha da tabela num dicionário, com os nomes das colunas como chaves.'
+      code: |-
+        import csv
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            linhas = list(csv.DictReader(f))
+        print(len(linhas))
+    - fill: |-
+        import csv
+        with open("dados/inquerito_habitacao.csv", encoding="utf-8") as f:
+            linhas = list(csv.___(f))
+        print(len(linhas))
+      p: 'Lê o CSV como lista de dicionários.'
+      a: 'DictReader'
+      x: ['open', 'read', 'split']
+      r: '60'
+    - tf: 'Ao ler um CSV, a coluna idade já vem como número.'
+      a: false
+      e: 'Tudo chega como texto. Converte com int() ou float().'
+    - learn: 'Filtrar numa só linha'
+      md: 'Uma **compreensão de lista** constrói uma lista a partir de outra, com um filtro opcional.'
+      code: |-
+        idades = [22, 45, 31]
+        print([i for i in idades if i > 30])
+    - out: |-
+        n = [5, 12, 8, 20]
+        print([x for x in n if x >= 10])
+      a: '[12, 20]'
+      x: ['[5, 8]', '[5, 12, 8, 20]', '2']
+      e: 'Fica só o que cumpre a condição.'
+    - build: 'Guarda só as linhas do Porto.'
+      a: '[|l|for|l|in|linhas|if|l["r"]|==|"Porto"|]'
+      x: ['=']
+      code: |-
+        linhas = [{"r": "Porto"}, {"r": "Faro"}]
+        print(___)
+      e: 'Para comparar usa-se ==, com dois sinais.'
+    - bug: |-
+        linha = {"nome": "P1", "idade": "34"}
+        print(linha["nome"])
+        print(linha["idade"] + 1)
+      line: 3
+      fix: 'print(int(linha["idade"]) + 1)'
+      e: 'A idade veio do ficheiro como texto: converte com int().'
+    - out: |-
+        r = [800, 1000, 1200]
+        print(sum(r) / len(r))
+      a: '1000.0'
+      x: ['3000', '1000', '3']
+      e: 'A divisão com / devolve sempre um número decimal.'
+
+  analisar-inqueritos:
+    - learn: 'Contar categorias'
+      md: '`Counter` conta quantas vezes aparece cada valor.'
+      code: |-
+        from collections import Counter
+        print(Counter(["casa", "quarto", "casa"])["casa"])
+    - out: |-
+        from collections import Counter
+        c = Counter(["sim", "não", "sim", "sim"])
+        print(c["sim"])
+      a: '3'
+      x: ['4', '1', 'sim']
+    - fill: |-
+        from collections import Counter
+        c = Counter(["a", "b", "a"])
+        print(c.___(1))
+      p: 'Mostra a categoria mais comum.'
+      a: 'most_common'
+      x: ['max', 'count', 'sort']
+      r: "[('a', 2)]"
+      e: 'most_common(1) devolve a primeira categoria da ordenação.'
+    - order: ['from collections import Counter', 'freq = Counter(["casa", "casa", "quarto", "casa"])', 'total = sum(freq.values())', 'print(freq["casa"] / total * 100)']
+      r: '75.0'
+      p: 'Ordena para calcular a percentagem.'
+      e: 'Importar, contar, somar o total e calcular.'
+    - learn: 'Cruzar duas variáveis'
+      md: 'A pergunta decide a base. "Dos que vivem em Lisboa, quantos arrendam?" pede percentagens **por região**.'
+    - q: '"Dos que arrendam, quantos são jovens?" A base da percentagem é…'
+      a: 'Os que arrendam'
+      x: ['Todos os inquiridos', 'Os jovens', 'Os proprietários']
+      e: 'A seguir a "dos que…" está quase sempre a base.'
+    - tf: 'Se duas variáveis variam juntas, uma causa a outra.'
+      a: false
+      e: 'Associação não é causalidade: pode haver outras variáveis.'
+
+  estatistica:
+    - learn: 'Três medidas do centro'
+      md: '**Média**: soma a dividir pelos casos. **Mediana**: valor do meio. **Moda**: o mais frequente.'
+      code: |-
+        import statistics as st
+        print(st.median([700, 900, 6500]))
+    - match: { 'Média': 'soma ÷ casos', 'Mediana': 'valor do meio', 'Moda': 'o mais frequente', 'Desvio-padrão': 'afastamento da média' }
+      p: 'Liga cada medida à definição.'
+    - out: |-
+        import statistics as st
+        print(st.median([10, 20, 900]))
+      a: '20'
+      x: ['310', '900', '10']
+      e: 'O valor extremo não altera o valor do meio.'
+    - out: |-
+        import statistics as st
+        print(st.mode(["arrenda", "própria", "arrenda"]))
+      a: 'arrenda'
+      x: ['própria', '2', '1.5']
+      e: 'A moda também funciona com categorias.'
+    - type: |-
+        import statistics as st
+        print(st.___([2, 4, 9]))
+      p: 'Calcula a média (em inglês).'
+      a: ['mean', 'fmean']
+      anyout: true
+    - q: 'Que medida resiste melhor a rendimentos muito altos?'
+      a: 'Mediana'
+      x: ['Média', 'Soma', 'Desvio-padrão']
+      e: 'A média é puxada pelos extremos; a mediana não.'
+    - tf: 'Duas regiões com a mesma média podem ter desigualdades muito diferentes.'
+      a: true
+      e: 'Por isso reportamos também a dispersão.'
+
+  analise-conteudo:
+    - learn: 'Partir o texto em palavras'
+      md: '`re.findall(r"\w+", texto)` extrai só as palavras e deixa a pontuação de fora.'
+      code: |-
+        import re
+        print(re.findall(r"\w+", "Casa, renda."))
+    - out: |-
+        import re
+        print(len(re.findall(r"\w+", "Trabalho, casa e futuro!")))
+      a: '4'
+      x: ['3', '6', '24']
+      e: 'Trabalho, casa, e, futuro.'
+    - bug: |-
+        texto = "Emprego, emprego."
+        palavras = re.findall(r"\w+", texto.lower())
+        print(len(palavras))
+      line: 2
+      fix: 'import re; palavras = re.findall(r"\w+", texto.lower())'
+      p: 'Que linha falha porque falta importar um módulo?'
+      e: 'Falta escrever import re antes de usar re.'
+    - learn: 'Palavras vazias'
+      md: '**Stopwords** são palavras muito frequentes e pouco informativas ("de", "a", "que"). Retirá-las é uma decisão a justificar.'
+    - fill: |-
+        vazias = {"a", "de"}
+        p = ["a", "crise", "de", "casa"]
+        print([x for x in p if x ___ vazias])
+      p: 'Fica só com as palavras informativas.'
+      a: 'not in'
+      x: ['in', '==', 'or']
+      r: "['crise', 'casa']"
+    - q: 'Porque é arriscado retirar "não" de um corpus político?'
+      a: 'Pode inverter o sentido das frases'
+      x: ['Torna a contagem lenta', 'É uma palavra rara', 'O Python não deixa']
+      e: '"Não há emprego" passaria a "há emprego".'
+    - q: 'Uma concordância (KWIC) mostra…'
+      a: 'Cada ocorrência com as palavras à volta'
+      x: ['Só o total de ocorrências', 'As palavras por ordem alfabética', 'A tradução do termo']
+      e: 'Contar diz quantas vezes; a concordância mostra como.'
+
+  visualizacao:
+    - learn: 'Um gráfico numa linha'
+      md: '`grafico_barras` recebe um dicionário de categorias e valores.'
+      code: |-
+        from humancode import grafico_barras
+        grafico_barras({"Arrenda": 28, "Própria": 21}, titulo="Habitação (n = 49)")
+    - match: { 'Barras': 'comparar categorias', 'Linhas': 'evolução no tempo', 'Mapa': 'distribuição no espaço', 'Rede': 'relações entre pessoas' }
+      p: 'Liga o gráfico ao que mostra melhor.'
+    - tf: 'Num gráfico de barras, o eixo dos valores deve começar em zero.'
+      a: true
+      e: 'O comprimento da barra representa o valor; cortar o eixo engana.'
+    - build: 'Cria um gráfico de barras com os dados.'
+      a: 'grafico_barras|(|dados|,|titulo="Regiões"|)'
+      x: ['print', 'grafico_linhas']
+      code: |-
+        from humancode import grafico_barras
+        dados = {"Norte": 12, "Sul": 7}
+        ___
+      e: 'Primeiro os dados, depois as opções com nome.'
+    - q: 'Queres comparar grupos de tamanhos muito diferentes. Usas…'
+      a: 'Percentagens, com o n de cada grupo'
+      x: ['Contagens simples', 'Um gráfico 3D', 'Só a categoria maior']
+      e: 'As contagens refletiriam o tamanho do grupo.'
+    - out: |-
+        d = {"Faro": 3, "Porto": 9, "Braga": 5}
+        print(sorted(d, key=d.get, reverse=True)[0])
+      a: 'Porto'
+      x: ['Faro', 'Braga', '9']
+      e: 'Ordenar por valor ajuda a ler o gráfico.'
+    - q: 'Que elemento não pode faltar num gráfico publicado?'
+      a: 'A fonte e o número de casos'
+      x: ['Um efeito 3D', 'Muitas cores', 'Uma animação']
+      e: 'Sem fonte e n, ninguém consegue avaliar o gráfico.'

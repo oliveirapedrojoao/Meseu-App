@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api } from "../api";
 import type { Catalog, CourseMeta, ProjectMeta, ProgressMap, User } from "../types";
 
@@ -66,12 +66,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [refreshProgress]
   );
 
+  const lastSave = useRef(new Map<string, number>());
   const saveProgress = useCallback(async (kind: string, key: string, data: Record<string, unknown>) => {
     // Atualização otimista; o servidor faz merge dos dados.
     setProgress((p) => ({ ...p, [kind]: { ...(p[kind] ?? {}), [key]: { ...(p[kind]?.[key] ?? {}), ...data } } }));
+    const id = `${kind}|${key}`;
+    const n = (lastSave.current.get(id) ?? 0) + 1;
+    lastSave.current.set(id, n);
     try {
       const saved = await api.saveProgress(kind, key, data);
-      setProgress((p) => ({ ...p, [kind]: { ...(p[kind] ?? {}), [key]: saved.data } }));
+      // Uma resposta atrasada não pode desfazer uma alteração mais recente do mesmo registo.
+      if (lastSave.current.get(id) === n) setProgress((p) => ({ ...p, [kind]: { ...(p[kind] ?? {}), [key]: saved.data } }));
     } catch (e) {
       console.warn("Falha ao guardar progresso", e);
     }

@@ -1,1 +1,1 @@
-Aprende a programar a partir das tuas perguntas de investigação: 48 metodologias das Humanidades Digitais, com Python, SQL e TEI executados no telemóvel, sem internet.
+Cinco minutos por dia chegam: lições curtas de Python, SQL e JavaScript, com exercícios, missões e código a correr no telemóvel, sem internet e sem anúncios.

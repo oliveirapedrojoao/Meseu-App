@@ -10,7 +10,7 @@ export function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  if (user) return <Navigate to="/painel" replace />;
+  if (user) return <Navigate to="/aprender" replace />;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -19,7 +19,7 @@ export function Login() {
     try {
       const { user } = await api.login(email, password);
       setUser(user);
-      nav(user.profile.onboarded ? "/painel" : "/diagnostico");
+      nav(user.profile.onboarded ? "/aprender" : "/diagnostico");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -51,7 +51,7 @@ export function Register() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  if (user) return <Navigate to="/painel" replace />;
+  if (user) return <Navigate to="/aprender" replace />;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -72,7 +72,7 @@ export function Register() {
     <div className="auth">
       <form className="auth-card" onSubmit={submit}>
         <h1>Criar conta</h1>
-        <p className="muted">Depois, um diagnóstico de 3 minutos adapta o percurso aos teus interesses.</p>
+        <p className="muted">Depois, quatro perguntas rápidas e a primeira lição.</p>
         <label>Nome<input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" /></label>
         <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" /></label>
         <label>

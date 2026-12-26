@@ -24,6 +24,10 @@
       "style": "LIGHT",
       "backgroundColor": "#f2f3f5",
       "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_glifo",
+      "iconColor": "#1530e8"
     }
   }
 }

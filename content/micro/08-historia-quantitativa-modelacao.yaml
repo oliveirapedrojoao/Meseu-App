@@ -1,0 +1,221 @@
+course: historia-quantitativa-modelacao
+lessons:
+  historia-quantitativa:
+    - learn: 'Da fonte à série'
+      md: 'Registos ano a ano formam uma **série**. O **saldo natural** são os batismos menos os óbitos.'
+    - out: |-
+        batismos, obitos = 80, 95
+        print(batismos - obitos)
+      a: '-15'
+      x: ['15', '175', '80 - 95']
+      e: 'Morreram mais pessoas do que nasceram.'
+    - build: 'Assinala uma crise: óbitos acima de 1,5 vezes a média.'
+      a: 'obitos|>|1.5|*|media'
+      x: ['<', '1,5']
+      code: |-
+        obitos, media = 180, 100
+        print(___)
+      e: 'Em Python o separador decimal é o ponto.'
+    - out: |-
+        anos = [1800, 1801, 1802, 1803]
+        print(anos[-2:])
+      a: '[1802, 1803]'
+      x: ['[1800, 1801]', '1802', '[1803, 1802]']
+      e: 'Índices negativos contam a partir do fim.'
+    - match: { 'Batismos': 'nascimentos (quase)', 'Óbitos': 'mortes registadas', 'Saldo negativo': 'mais mortes do que nascimentos', 'Lacuna': 'registo perdido' }
+      p: 'Liga cada termo ao que indica.'
+    - q: 'Porque é que batismos não são o mesmo que nascimentos?'
+      a: 'Crianças que morriam antes do batismo não aparecem'
+      x: ['Os batismos eram secretos', 'Havia batismos a mais', 'São exatamente o mesmo']
+      e: 'A fonte regista um ato religioso, não um facto demográfico.'
+    - tf: 'Uma queda brusca na série pode ser só um livro perdido.'
+      a: true
+      e: 'Verifica a fonte antes de explicar o passado.'
+
+  analise-estatistica:
+    - learn: 'Duas variáveis juntas'
+      md: 'A **correlação** vai de −1 a 1. Perto de 1 sobem juntas; perto de −1 uma sobe e a outra desce.'
+    - out: |-
+        import statistics as st
+        print(round(st.correlation([1, 2, 3], [10, 20, 30]), 1))
+      a: '1.0'
+      x: ['0.0', '-1.0', '20']
+      e: 'Sobem juntas, em linha reta.'
+    - match: { 'r = 0,9': 'sobem quase sempre juntas', 'r = −0,9': 'uma sobe, a outra desce', 'r = 0': 'sem relação linear' }
+      p: 'Liga cada valor à leitura.'
+    - fill: |-
+        import statistics as st
+        print(st.___([3, 5, 100]))
+      p: 'Calcula o valor central, resistente a extremos.'
+      a: 'median'
+      x: ['mean', 'mode', 'stdev']
+      r: '5'
+    - learn: 'A reta que melhor se ajusta'
+      md: 'A **regressão linear** diz quanto muda y, em média, quando x aumenta uma unidade: o **declive**.'
+    - q: 'Declive de 0,02 óbitos por real. Mais 100 réis correspondem, em média, a…'
+      a: 'Mais 2 óbitos'
+      x: ['Mais 0,02 óbitos', 'Mais 100 óbitos', 'Menos 2 óbitos']
+      e: '0,02 vezes 100.'
+    - tf: 'O preço do trigo e os óbitos sobem juntos, logo o preço causa as mortes.'
+      a: false
+      e: 'Uma má colheita ou uma guerra pode causar as duas coisas.'
+
+  series-temporais:
+    - learn: 'Três camadas'
+      md: 'Uma série tem **tendência** (o longo prazo), **sazonalidade** (repete-se todos os anos) e **resíduos** (o inesperado).'
+    - match: { 'Tendência': 'direção ao longo dos anos', 'Sazonalidade': 'repete-se todos os invernos', 'Resíduo': 'acontecimento invulgar', 'Média móvel': 'alisa a curva' }
+      p: 'Liga cada termo ao significado.'
+    - out: |-
+        v = [10, 20, 30]
+        print(sum(v) / 3)
+      a: '20.0'
+      x: ['60', '30.0', '10.0']
+      e: 'A média móvel é isto, repetido ao longo da série.'
+    - build: 'Seleciona os últimos 12 valores até à posição i.'
+      a: 'valores|[|i - 11|:|i + 1|]'
+      x: ['i + 12', ',']
+      code: |-
+        valores = list(range(20))
+        i = 15
+        print(len(___))
+      e: 'O fim não é incluído, por isso soma-se 1.'
+    - q: 'Queres ver a tendência sem os picos de inverno. Usas…'
+      a: 'Uma média móvel de 12 meses'
+      x: ['Só os meses de janeiro', 'O valor máximo', 'A soma de tudo']
+      e: 'Doze meses cobrem um ciclo completo.'
+    - q: 'Num só mês os óbitos são o triplo do esperado. Isto é…'
+      a: 'Um resíduo grande: procura um acontecimento'
+      x: ['Sazonalidade', 'Tendência', 'Um erro, apaga-se']
+      e: 'Pode ser uma epidemia, um naufrágio ou um erro de registo.'
+    - out: |-
+        mes = 13
+        print((mes - 1) % 12 + 1)
+      a: '1'
+      x: ['13', '12', '0']
+      e: 'O mês 13 volta a ser janeiro: % dá o resto da divisão.'
+
+  modelacao-computacional:
+    - learn: 'Um mundo em miniatura'
+      md: 'No modelo **SIR**, cada pessoa é **S**uscetível, **I**nfetada ou **R**ecuperada. Regras simples fazem a epidemia avançar.'
+    - match: { 'S': 'ainda pode adoecer', 'I': 'está infetado', 'R': 'recuperou', 'β': 'taxa de contágio' }
+      p: 'Liga cada letra ao que representa.'
+    - out: |-
+        I, gamma = 100, 0.1
+        print(gamma * I)
+      a: '10.0'
+      x: ['100.1', '1000', '0.1']
+      e: 'Neste dia recuperam 10 pessoas.'
+    - order: ['S, I = 990, 10', 'novos = 0.3 * S * I / 1000', 'I = I + novos', 'print(round(I, 1))']
+      r: '13.0'
+      p: 'Calcula os infetados do dia seguinte.'
+      e: 'Primeiro o estado inicial, depois os novos casos, depois a atualização.'
+    - q: 'Se cada pessoa recupera em média ao fim de 5 dias, γ vale…'
+      a: '0,2'
+      x: ['5', '0,5', '0,05']
+      e: 'γ é 1 a dividir pela duração.'
+    - build: 'Repete o cálculo durante 160 dias.'
+      a: 'for|dia|in|range|(160)|:'
+      x: ['while', 'len']
+      code: |-
+        n = 0
+        ___
+            n = n + 1
+        print(n)
+      e: 'range(160) gera os números de 0 a 159.'
+    - tf: 'Um modelo que imita bem a curva prova que foi assim que aconteceu.'
+      a: false
+      e: 'Mostra que é compatível. Outros modelos também podem ser.'
+
+  modelacao-agentes:
+    - learn: 'Regras pequenas, padrões grandes'
+      md: 'Cada **agente** decide só com o que vê à sua volta. O padrão coletivo **emerge**, sem ninguém o planear.'
+    - order: ['Colocar os agentes na grelha', 'Cada agente observa os vizinhos', 'Os insatisfeitos mudam de casa', 'Repetir até estabilizar', 'Medir o padrão final']
+      text: true
+      p: 'Ordena a simulação de Schelling.'
+      e: 'Observar, decidir, mudar, repetir.'
+    - out: |-
+        vizinhos = ["A", "A", "B", "A"]
+        print(vizinhos.count("A") / len(vizinhos))
+      a: '0.75'
+      x: ['3', '0.25', '1.0']
+      e: '3 de 4 vizinhos são do mesmo grupo.'
+    - fill: |-
+        semelhantes, limiar = 0.2, 1 / 3
+        print("muda" if semelhantes ___ limiar else "fica")
+      p: 'O agente muda quando tem poucos vizinhos semelhantes.'
+      a: '<'
+      x: ['>', '==', '>=']
+      r: 'muda'
+    - match: { 'Agente': 'quem decide', 'Limiar': 'mínimo aceitável', 'Vizinhança': 'o que o agente vê', 'Emergência': 'padrão sem plano' }
+      p: 'Liga cada termo ao significado.'
+    - q: 'Cada família tolera ser minoria até um terço. O resultado costuma ser…'
+      a: 'Muito mais segregação do que alguém queria'
+      x: ['Mistura perfeita', 'Nenhuma mudança', 'Uma só família por rua']
+      e: 'É a grande surpresa do modelo de Schelling.'
+    - tf: 'O modelo prova que a segregação real se deve só a preferências.'
+      a: false
+      e: 'Leis, preços e discriminação ficam fora do modelo.'
+
+  aprendizagem-automatica:
+    - learn: 'Aprender com exemplos'
+      md: 'O modelo aprende com exemplos **rotulados** (treino) e avalia-se com exemplos **novos** (teste).'
+    - build: 'Guarda os artigos com número par para o treino.'
+      a: '[|i|for i in|ids|if|i % 2 == 0|]'
+      x: ['i % 2 == 1', '/']
+      code: |-
+        ids = [1, 2, 3, 4]
+        print(___)
+      e: 'O resto da divisão por 2 é zero nos pares.'
+    - out: |-
+        real = ["a", "b", "a", "a"]
+        prev = ["a", "b", "b", "a"]
+        print(sum(r == p for r, p in zip(real, prev)) / 4)
+      a: '0.75'
+      x: ['0.25', '3', '1.0']
+      e: 'Acertou 3 em 4: é a exatidão.'
+    - match: { 'Treino': 'exemplos para aprender', 'Teste': 'exemplos nunca vistos', 'Exatidão': 'proporção de acertos', 'Matriz de confusão': 'que temas se trocam' }
+      p: 'Liga cada termo ao significado.'
+    - q: '90% dos artigos são de política. Um modelo que diz sempre "política" tem…'
+      a: '90% de exatidão, e não aprendeu nada'
+      x: ['0% de exatidão', '50% de exatidão', 'Um resultado excelente']
+      e: 'Compara sempre com esta linha de base.'
+    - tf: 'O modelo pode aprender os preconceitos de quem rotulou os dados.'
+      a: true
+      e: 'Documenta quem rotulou e com que critérios.'
+    - q: 'Acerta 99% no treino e 60% no teste. O que se passa?'
+      a: 'Decorou os exemplos em vez de generalizar'
+      x: ['O teste está errado', 'É um bom modelo', 'Faltam categorias']
+      e: 'Chama-se sobreajuste (overfitting).'
+
+  aprendizagem-profunda:
+    - learn: 'Um neurónio'
+      md: 'Multiplica cada entrada por um **peso**, soma tudo com um **viés** e passa o resultado por uma função de ativação.'
+    - out: |-
+        x = [1, 2]
+        w = [3, 4]
+        print(sum(a * b for a, b in zip(x, w)))
+      a: '11'
+      x: ['10', '24', '[3, 8]']
+      e: '1×3 + 2×4 = 11.'
+    - match: { 'Peso': 'importância da entrada', 'Viés': 'ajuste de base', 'Sigmoide': 'valor entre 0 e 1', 'Camada': 'grupo de neurónios' }
+      p: 'Liga cada termo ao papel.'
+    - fill: |-
+        import math
+        sig = lambda z: 1 / (1 + math.exp(-z))
+        print(sig(___))
+      p: 'Que entrada dá exatamente 0.5?'
+      a: '0'
+      x: ['1', '0.5', '-1']
+      r: '0.5'
+      e: 'Zero fica no meio da sigmoide.'
+    - order: ['Calcular a saída da rede', 'Medir o erro', 'Ajustar os pesos um pouco', 'Repetir muitas vezes']
+      text: true
+      p: 'Ordena o ciclo de treino.'
+      e: 'Treinar é corrigir pesos, passo a passo.'
+    - q: 'A rede tem milhões de pesos. O maior problema para a investigação é…'
+      a: 'Ser difícil explicar porque decidiu assim'
+      x: ['Ocupar um ecrã grande', 'Só funcionar com texto', 'Não usar matemática']
+      e: 'Por isso se avalia e documenta com cuidado redobrado.'
+    - tf: 'Numa rede profunda, as características são aprendidas a partir dos dados.'
+      a: true
+      e: 'Na visão clássica, és tu que as escolhes.'
