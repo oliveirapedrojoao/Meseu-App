@@ -1,3 +1,5 @@
+import { addDays, dayKey } from "./game.ts";
+
 // Conta de demonstração: perfil e progresso iniciais (servidor e versão estática).
 export const DEMO_EMAIL = "demo@humancode.app";
 export const DEMO_PASSWORD = "humancode";
@@ -31,5 +33,21 @@ export function demoProgress(now = new Date().toISOString()) {
     data: { text: "Programar obriga-me a tornar explícitas decisões que normalmente ficam implícitas na minha análise." },
   });
   entries.push({ kind: "lesson", key: "pensamento-computacional/algoritmos", data: { status: "started" } });
+  // Jogo: uma série de quatro dias (hoje por fazer), XP e dois exercícios para rever.
+  const today = dayKey(new Date(now));
+  [35, 20, 45, 30, 0, 15, 40].forEach((xp, i) => {
+    if (xp)
+      entries.push({
+        kind: "day",
+        key: addDays(today, -1 - (i > 3 ? i + 1 : i)),
+        data: { xp, lessons: Math.ceil(xp / 20), perfect: xp > 30 ? 1 : 0, correct: xp / 2, practice: 1, code: 0, combo: 6, claimed: [] },
+      });
+  });
+  entries.push({ kind: "game", key: "state", data: { gems: 140, freezes: 1, goal: 30, course: "pensamento-computacional" } });
+  entries.push({
+    kind: "srs",
+    key: "pensamento-computacional/o-que-e-programar",
+    data: { items: { m2: { b: 0, d: today }, m3: { b: 1, d: today }, m4: { b: 1, d: today } } },
+  });
   return entries;
 }

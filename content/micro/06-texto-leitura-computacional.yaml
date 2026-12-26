@@ -1,0 +1,281 @@
+course: texto-leitura-computacional
+lessons:
+  mineracao-texto:
+    - learn: 'Do texto à contagem'
+      md: 'Quatro passos: **tokenizar**, **normalizar**, **filtrar** palavras vazias e **contar**.'
+    - order: ['Partir o texto em palavras', 'Passar a minúsculas', 'Retirar palavras vazias', 'Contar o que resta', 'Voltar a ler os contextos']
+      text: true
+      p: 'Ordena o processo.'
+      e: 'A contagem dá pistas; a leitura confirma-as.'
+    - out: |-
+        import re
+        print(re.findall(r"\w+", "Casa, casa!".lower()))
+      a: "['casa', 'casa']"
+      x: ["['Casa', 'casa']", "['casa,', 'casa!']", '2']
+      e: 'Minúsculas primeiro; a pontuação fica de fora.'
+    - fill: |-
+        from collections import ___
+        c = Counter(["renda", "casa", "renda"])
+        print(c["renda"])
+      p: 'Importa a ferramenta de contagem.'
+      a: 'Counter'
+      x: ['Count', 'counter', 'dict']
+      r: '2'
+    - build: 'Fica só com as palavras que não são vazias.'
+      a: '[|p|for p in|palavras|if|p not in vazias|]'
+      x: ['p in vazias', 'print']
+      code: |-
+        vazias = {"de", "a"}
+        palavras = ["preço", "de", "casa"]
+        print(___)
+      e: 'Primeiro o que guardas, depois o ciclo e por fim o filtro.'
+    - q: 'A palavra mais frequente de um jornal é "ontem". O que nos diz?'
+      a: 'Provavelmente só um tique do género jornalístico'
+      x: ['Que o jornal fala do passado', 'Que o corpus está errado', 'Que é o tema principal']
+      e: 'Frequência não é significado.'
+    - tf: 'A lista de palavras vazias serve para qualquer investigação sem adaptações.'
+      a: false
+      e: '"Nós" pode ser vazia num estudo e central noutro.'
+
+  processamento-linguagem-natural:
+    - learn: 'A linha de montagem'
+      md: 'O PLN trata o texto por etapas: frases, palavras, formas base, classes gramaticais e entidades.'
+    - match: { 'Tokenização': 'dividir em palavras', 'Lematização': 'rendas → renda', 'Etiquetagem': 'subiu → verbo', 'Entidades': 'Braga → lugar' }
+      p: 'Liga cada etapa ao exemplo.'
+    - out: |-
+        lemas = {"rendas": "renda", "subiu": "subir"}
+        print([lemas.get(p, p) for p in ["rendas", "em", "Braga"]])
+      a: "['renda', 'em', 'Braga']"
+      x: ["['renda']", "['renda', None, None]", "['rendas', 'em', 'Braga']"]
+      e: 'get devolve a própria palavra quando não há lema.'
+    - learn: 'Precisão e cobertura'
+      md: '**Precisão**: do que encontrei, quanto está certo? **Cobertura**: do que existe, quanto encontrei?'
+    - q: 'Encontraste 10 nomes e 9 estão certos. A precisão é…'
+      a: '90%'
+      x: ['10%', '9%', 'Não se pode saber']
+      e: '9 certos em 10 encontrados.'
+    - q: 'Existem 20 nomes no texto e encontraste 9. A cobertura é…'
+      a: '45%'
+      x: ['90%', '9%', '55%']
+      e: '9 em 20 são 45%.'
+    - build: 'Verifica se a palavra começa por maiúscula.'
+      a: 'palavra|[0]|.isupper()'
+      x: ['.upper()', '[1]']
+      code: |-
+        palavra = "Braga"
+        print(___)
+      e: 'Olha para a primeira letra e pergunta se é maiúscula.'
+
+  modelacao-topicos:
+    - learn: 'O que é um tópico'
+      md: 'Um **tópico** é uma lista de palavras que costumam aparecer juntas. O número de tópicos, *K*, és tu que o escolhes.'
+    - order: ['Escolher o número de tópicos K', 'Atribuir cada palavra a um tópico ao acaso', 'Reatribuir as palavras muitas vezes', 'Ler as palavras de cada tópico', 'Dar um nome a cada tópico']
+      text: true
+      p: 'Ordena o processo.'
+      e: 'O nome do tópico é a última decisão, e é humana.'
+    - out: |-
+        mistura = {"habitação": 0.7, "turismo": 0.2, "cultura": 0.1}
+        print(max(mistura, key=mistura.get))
+      a: 'habitação'
+      x: ['0.7', 'turismo', 'cultura']
+      e: 'max com key devolve a chave com o maior valor.'
+    - q: 'Quem dá o nome "habitação" a um tópico?'
+      a: 'A pessoa que investiga, depois de ler'
+      x: ['O algoritmo', 'O dicionário', 'O autor do texto']
+      e: 'O algoritmo só devolve palavras com pesos.'
+    - fill: |-
+        import random
+        r = random.Random(___)
+        print(r.randrange(100) == random.Random(7).randrange(100))
+      p: 'Fixa a semente para repetir o mesmo resultado (True).'
+      a: '7'
+      x: ['1', '2', '3']
+      r: 'True'
+      e: 'A mesma semente dá sempre a mesma sequência.'
+    - tf: 'Mudar o número de tópicos pode mudar a interpretação do corpus.'
+      a: true
+      e: 'Experimenta vários K e explica a tua escolha.'
+    - match: { 'K': 'número de tópicos', 'Semente': 'torna o acaso repetível', 'Mistura': 'peso dos tópicos num texto', 'Peso': 'importância da palavra' }
+      p: 'Liga cada termo ao significado.'
+
+  analise-sentimentos:
+    - learn: 'Um léxico com sinais'
+      md: 'Cada palavra tem uma **polaridade**: +1 positiva, −1 negativa. A pontuação do texto é a soma.'
+      code: |-
+        lexico = {"bom": 1, "crise": -1}
+        print(sum(lexico.get(p, 0) for p in ["bom", "ano"]))
+    - out: |-
+        lexico = {"bom": 1, "crise": -1}
+        p = ["crise", "e", "crise", "bom"]
+        print(sum(lexico.get(x, 0) for x in p))
+      a: '-1'
+      x: ['1', '0', '-2']
+      e: '−1 −1 +1 = −1. O "e" vale zero.'
+    - q: '"Excelente, mais um despejo." O léxico vai errar porque…'
+      a: 'Não reconhece a ironia'
+      x: ['A frase é curta', 'Tem uma vírgula', 'Despejo é positivo']
+      e: '"Excelente" soma, mas o sentido é negativo.'
+    - bug: |-
+        lexico = {"bom": 1}
+        for p in ["bom", "dia"]:
+            print(lexico[p])
+      line: 3
+      fix: '    print(lexico.get(p, 0))'
+      p: 'O programa falha na palavra "dia". Que linha corrigir?'
+      e: 'Com get(p, 0), as palavras fora do léxico valem 0.'
+    - build: 'Inverte o valor quando a palavra anterior é "não".'
+      a: 'if|anterior|==|"não"|:'
+      x: ['=', 'for']
+      code: |-
+        anterior, v = "não", 1
+        ___
+            v = -v
+        print(v)
+      e: 'Comparar usa dois sinais de igual.'
+    - match: { 'Negação': 'não é bom', 'Ironia': 'que maravilha, outra greve', 'Domínio': 'crescimento de um tumor' }
+      p: 'Liga cada problema ao exemplo.'
+    - tf: 'O tom de um jornal mede o que a população sente.'
+      a: false
+      e: 'Mede o tom do jornal, segundo um léxico.'
+
+  analise-conteudo-fiabilidade:
+    - learn: 'Duas pessoas, o mesmo código?'
+      md: 'A **fiabilidade** mede se pessoas diferentes codificam o mesmo excerto da mesma maneira.'
+    - out: |-
+        ana   = ["E", "S", "S", "I"]
+        bruno = ["E", "S", "I", "I"]
+        iguais = sum(a == b for a, b in zip(ana, bruno))
+        print(iguais / len(ana))
+      a: '0.75'
+      x: ['0.25', '3', '1.0']
+      e: 'Concordam em 3 de 4 excertos.'
+    - fill: |-
+        a = ["E", "S"]
+        b = ["E", "I"]
+        for x, y in ___(a, b):
+            print(x, y)
+      p: 'Percorre as duas listas em paralelo.'
+      a: 'zip'
+      x: ['len', 'sum', 'list']
+      r: "E E\nS I"
+      e: 'zip junta os elementos aos pares, como um fecho.'
+    - learn: 'Descontar o acaso'
+      md: 'O **kappa de Cohen** retira a concordância que aconteceria por acaso: `(po − pe) / (1 − pe)`.'
+    - type: |-
+        po, pe = 0.8, 0.5
+        print(round((po - pe) / (1 - ___), 1))
+      p: 'Completa a fórmula do kappa.'
+      a: ['pe', '0.5']
+      r: '0.6'
+      e: 'pe é a concordância esperada por acaso.'
+    - match: { 'po': 'concordância observada', 'pe': 'concordância esperada', 'kappa 1': 'acordo perfeito', 'kappa 0': 'igual ao acaso' }
+      p: 'Liga cada valor ao sentido.'
+    - q: 'Há muitos desacordos entre "económico" e "social". O que fazes?'
+      a: 'Clarifico as definições e volto a codificar'
+      x: ['Escolho sempre a primeira pessoa', 'Apago esses excertos', 'Ignoro, é normal']
+      e: 'O desacordo mostra onde o livro de códigos é ambíguo.'
+
+  leitura-distante:
+    - learn: 'Ver a floresta'
+      md: 'A **leitura distante** procura padrões em muitos textos. Para comparar períodos, usa a frequência **por 1000 palavras**.'
+    - out: |-
+        ocorrencias = 12
+        palavras = 4000
+        print(ocorrencias / palavras * 1000)
+      a: '3.0'
+      x: ['0.003', '12', '333.3']
+      e: '12 em 4000 é o mesmo que 3 em 1000.'
+    - build: 'Descobre a década de um ano.'
+      a: 'ano|//|10|*|10'
+      x: ['%', '/']
+      code: |-
+        ano = 1987
+        print(___)
+      e: '1987 // 10 dá 198; vezes 10 dá 1980.'
+    - q: 'Anos 80: 10 ocorrências em 2000 palavras. Anos 90: 15 em 6000. Onde é mais frequente?'
+      a: 'Nos anos 80'
+      x: ['Nos anos 90', 'É igual', 'Não se pode comparar']
+      e: '5 por mil contra 2,5 por mil.'
+    - fill: |-
+        p = "turismo turista casa".split()
+        print(sum(1 for x in p if x.___("turis")))
+      p: 'Conta as palavras que começam por "turis".'
+      a: 'startswith'
+      x: ['endswith', 'lower', 'split']
+      r: '2'
+    - tf: 'Uma subida na curva pode dever-se apenas a novos jornais digitalizados.'
+      a: true
+      e: 'A curva fala do arquivo tanto como do mundo.'
+    - match: { 'Leitura distante': 'padrões em muitos textos', 'Leitura aprofundada': 'atenção a um texto', 'Corpus': 'conjunto de textos', 'Frequência relativa': 'ocorrências por mil palavras' }
+      p: 'Liga cada termo à definição.'
+
+  leitura-aprofundada:
+    - learn: 'A palavra no seu contexto'
+      md: 'Uma **concordância** mostra cada ocorrência com as palavras à esquerda e à direita.'
+      code: |-
+        p = ["ficou", "o", "silêncio", "da", "casa"]
+        i = p.index("silêncio")
+        print(p[i-1:i+2])
+    - out: |-
+        p = ["a", "água", "subiu", "depressa"]
+        print(p[1:3])
+      a: "['água', 'subiu']"
+      x: ["['a', 'água', 'subiu']", "['água', 'subiu', 'depressa']", 'água']
+      e: 'Começa no índice 1 e para antes do 3.'
+    - fill: |-
+        p = ["a", "água", "subiu"]
+        for i, x in ___(p):
+            print(i, x)
+      p: 'Percorre a lista com a posição de cada palavra.'
+      a: 'enumerate'
+      x: ['range', 'len', 'zip']
+      r: "0 a\n1 água\n2 subiu"
+      e: 'enumerate dá a posição e o valor.'
+    - build: 'Mostra as duas palavras anteriores.'
+      a: 'p|[|i - 2|:|i|]'
+      x: ['i + 2', ',']
+      code: |-
+        p = ["só", "não", "levantou", "a", "voz"]
+        i = 3
+        print(___)
+      e: 'Do início pretendido até i, sem o incluir.'
+    - q: 'As frases ficam muito curtas numa cena. O que fazes com isso?'
+      a: 'Volto à cena e leio o que o ritmo produz'
+      x: ['Concluo que o autor tinha pressa', 'Corrijo o texto', 'Retiro as frases curtas']
+      e: 'O número aponta; a interpretação faz-se a ler.'
+    - tf: 'max(0, i - 5) evita índices negativos no início do texto.'
+      a: true
+      e: 'Sem isso, a janela podia começar no fim da lista.'
+
+  hermeneutica-digital:
+    - learn: 'O método também interpreta'
+      md: 'Cada decisão de limpeza muda o que se vê. A **hermenêutica digital** torna essas decisões visíveis e discutíveis.'
+    - out: |-
+        p = ["renda", "rendas", "casa"]
+        print([x[:5] for x in p])
+      a: "['renda', 'renda', 'casa']"
+      x: ["['renda', 'rendas', 'casa']", "['r', 'r', 'c']", "['rend', 'rend', 'casa']"]
+      e: 'Cortar aos 5 carateres junta renda e rendas.'
+    - q: 'Cortar aos 5 carateres também junta, sem querer…'
+      a: '"partido" e "partilha"'
+      x: ['"renda" e "aluguer"', '"casa" e "lar"', '"rio" e "mar"']
+      e: 'Ambas passam a "parti", apesar de terem sentidos diferentes.'
+    - q: 'O que regista um diário de decisões?'
+      a: 'A escolha feita, a alternativa e o efeito observado'
+      x: ['Só os resultados finais', 'As horas de trabalho', 'O nome dos ficheiros']
+      e: 'É o que permite a outra pessoa discutir o teu percurso.'
+    - fill: |-
+        from collections import Counter
+        a = Counter(["renda", "rendas"])
+        b = Counter(x[:5] for x in ["renda", "rendas"])
+        print(a["renda"] ___ b["renda"])
+      p: 'Confirma que as duas contagens são diferentes (True).'
+      a: '!='
+      x: ['==', '>', '+']
+      r: 'True'
+      e: '1 numa pipeline, 2 na outra. Nenhuma é "a certa".'
+    - match: { 'Corpus': 'que textos entram', 'Limpeza': 'o que se retira', 'Parâmetros': 'valores que escolhes', 'Leitura': 'o sentido que dás' }
+      p: 'Liga cada etapa à decisão que implica.'
+    - tf: 'Se duas pipelines dão resultados diferentes, uma tem de estar errada.'
+      a: false
+      e: 'Cada uma faz ver coisas diferentes.'

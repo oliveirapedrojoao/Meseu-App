@@ -1,0 +1,198 @@
+course: imagem-reconhecimento
+lessons:
+  ocr:
+    - learn: 'Uma imagem é uma grelha'
+      md: 'Cada píxel é um número: **0** é preto, **255** é branco. O OCR compara essas grelhas com modelos de letras.'
+    - order: ['Separar tinta de papel', 'Recortar cada letra', 'Comparar com os modelos', 'Escolher a letra mais parecida', 'Medir os erros']
+      text: true
+      p: 'Ordena os passos do OCR.'
+      e: 'Medir a qualidade faz parte do trabalho.'
+    - out: |-
+        linha = [250, 30, 240, 10]
+        print("".join("#" if v < 128 else "." for v in linha))
+      a: '.#.#'
+      x: ['#.#.', '####', '2']
+      e: 'Os valores baixos são tinta.'
+    - fill: |-
+        v = 40
+        print("tinta" if v ___ 128 else "papel")
+      p: 'Um píxel escuro deve dar "tinta".'
+      a: '<'
+      x: ['>', '==', '>=']
+      r: 'tinta'
+      e: 'Escuro significa um valor baixo.'
+    - q: 'Que mede a taxa CER?'
+      a: 'A proporção de carateres errados'
+      x: ['As páginas por minuto', 'O brilho da imagem', 'O número de letras']
+      e: 'CER vem de "character error rate".'
+    - match: { 'Binarizar': 'só preto e branco', 'Segmentar': 'recortar letras', 'Glifo': 'forma de uma letra', 'CER': 'taxa de erro' }
+      p: 'Liga cada termo ao significado.'
+    - tf: 'Se a pesquisa num jornal digitalizado não dá resultados, a palavra não está lá.'
+      a: false
+      e: 'O OCR pode tê-la lido mal.'
+
+  htr:
+    - learn: 'Ler letra manuscrita'
+      md: 'O **HTR** aprende com páginas já transcritas por pessoas: o *ground truth*. A **distância de edição** conta quantas letras é preciso mudar.'
+    - q: 'Quantas edições separam "villa" de "vila"?'
+      a: '1'
+      x: ['0', '2', '5']
+      e: 'Basta eliminar um l.'
+    - out: |-
+        verdade = "Braga"
+        erros = 1
+        print(erros / len(verdade))
+      a: '0.2'
+      x: ['5.0', '0.1', '1']
+      e: '1 erro em 5 carateres: 20%.'
+    - match: { 'Inserção': 'faltava uma letra', 'Eliminação': 'sobrava uma letra', 'Substituição': 'letra trocada', 'WER': 'erro por palavra' }
+      p: 'Liga cada termo ao que mede.'
+    - build: 'Conta as posições com letras diferentes.'
+      a: 'sum|(|a != b|for a, b in|zip(x, y)|)'
+      x: ['a == b', 'len']
+      code: |-
+        x, y = "Rosa", "Rasa"
+        print(___)
+      e: 'Cada diferença vale 1 e sum soma-as.'
+    - q: 'Edição diplomática: o manuscrito diz "Barcellos" e o modelo "Barcelos". É…'
+      a: 'Um erro, porque a norma é conservar a grafia'
+      x: ['Correto, porque é a forma atual', 'Irrelevante', 'Um erro do manuscrito']
+      e: 'A avaliação depende da norma de transcrição.'
+    - tf: 'Transcrições de treino publicadas permitem que outros reutilizem o modelo.'
+      a: true
+      e: 'O ground truth é trabalho científico e merece crédito.'
+
+  visao-computacional:
+    - learn: 'Descrever com números'
+      md: 'Uma **característica** resume a imagem num número. Exemplo: o brilho de cima menos o de baixo.'
+    - out: |-
+        cima = [200, 220]
+        baixo = [60, 80]
+        media = lambda v: sum(v) / len(v)
+        print(media(cima) - media(baixo))
+      a: '140.0'
+      x: ['210.0', '70.0', '-140.0']
+      e: '210 menos 70.'
+    - q: 'Céu claro em cima e terra escura em baixo sugerem…'
+      a: 'Uma paisagem'
+      x: ['Um retrato', 'Uma página de texto', 'Um mapa']
+      e: 'É uma pista, não uma certeza.'
+    - build: 'Classifica como paisagem se a diferença for maior do que 50.'
+      a: '"paisagem"|if|ceu|>|50|else|"retrato"'
+      x: ['<', 'for']
+      code: |-
+        ceu = 140
+        print(___)
+      e: 'Lê-se quase como em português.'
+    - match: { 'Característica': 'número que descreve a imagem', 'Rótulo': 'resposta dada por uma pessoa', 'Treino': 'exemplos para afinar', 'Teste': 'exemplos novos' }
+      p: 'Liga cada termo ao papel.'
+    - q: 'Afinaste a regra com 16 fotografias e acertou em todas. Agora…'
+      a: 'Testo com fotografias que a regra nunca viu'
+      x: ['Publico: 100% é 100%', 'Junto mais regras', 'Retiro as difíceis']
+      e: 'Acertar no que já se conhece prova pouco.'
+    - tf: 'Classificar o género ou a etnia a partir do rosto levanta problemas éticos.'
+      a: true
+      e: 'E reproduz os enviesamentos dos dados de treino.'
+
+  analise-imagem:
+    - learn: 'Histograma e limiar'
+      md: 'O **histograma** conta os píxeis de cada brilho. O bom **limiar** fica no vale entre a tinta e o papel.'
+    - out: |-
+        fila = [20, 240, 35, 250, 245]
+        print(sum(v < 120 for v in fila))
+      a: '2'
+      x: ['3', '5', '55']
+      e: 'Só 20 e 35 são tinta.'
+    - fill: |-
+        pagina = [[0, 255], [0, 0]]
+        print([sum(v ___ 0 for v in fila) for fila in pagina])
+      p: 'Conta os píxeis pretos de cada linha.'
+      a: '=='
+      x: ['!=', '>', '=']
+      r: '[1, 2]'
+      e: 'Este é o perfil de projeção da página.'
+    - q: 'Num perfil horizontal, os picos indicam…'
+      a: 'Linhas de texto'
+      x: ['Margens', 'Manchas de humidade', 'O fim da página']
+      e: 'Onde há texto há muitos píxeis de tinta.'
+    - match: { 'Limiar baixo': 'perde tinta clara', 'Limiar alto': 'apanha manchas', 'Vale': 'melhor limiar', 'Pico': 'brilho muito comum' }
+      p: 'Liga cada situação ao efeito.'
+    - build: 'Agrupa o brilho em classes de 32.'
+      a: 'v|//|32|*|32'
+      x: ['/', '%']
+      code: |-
+        v = 100
+        print(___)
+      e: '100 // 32 dá 3; vezes 32 dá 96.'
+    - tf: 'Numa página muito manchada, um limiar por zonas funciona melhor.'
+      a: true
+      e: 'Chama-se limiar adaptativo.'
+
+  analise-cultural:
+    - learn: 'Medir muitas obras'
+      md: '**Brilho**, **saturação** e **matiz** permitem comparar centenas de pinturas num só gráfico.'
+    - match: { 'Brilho': 'claro ou escuro', 'Saturação': 'intensidade da cor', 'Matiz': 'posição no círculo de cores' }
+      p: 'Liga cada medida ao que descreve.'
+    - out: |-
+        obras = [{"ano": 1850, "b": 0.3}, {"ano": 1890, "b": 0.6}]
+        print([o["b"] for o in obras if o["ano"] >= 1870])
+      a: '[0.6]'
+      x: ['[0.3]', '[0.3, 0.6]', '0.9']
+      e: 'Só a obra de 1890 cumpre a condição.'
+    - build: 'Desenha um gráfico de pontos com ano e brilho.'
+      a: 'grafico_pontos|(|pontos|,|titulo="Brilho"|)'
+      x: ['grafico_barras', 'print']
+      code: |-
+        from humancode import grafico_pontos
+        pontos = [(1850, 0.3), (1890, 0.6)]
+        ___
+      e: 'Pontos servem para relacionar dois números.'
+    - q: 'Cada ponto do gráfico representa…'
+      a: 'Uma pintura'
+      x: ['Um museu', 'Uma década', 'Uma cor']
+      e: 'O conjunto inteiro fica visível de uma vez.'
+    - tf: 'Se o brilho sobe nesta coleção, sobe em toda a pintura da época.'
+      a: false
+      e: 'A coleção mostra o que foi comprado e digitalizado.'
+    - fill: |-
+        b = [0.2, 0.4, 0.6]
+        print(round(sum(b) / ___(b), 1))
+      p: 'Calcula o brilho médio.'
+      a: 'len'
+      x: ['max', 'sum', 'min']
+      r: '0.4'
+
+  analise-multimodal:
+    - learn: 'Texto, cor e figura'
+      md: 'Um cartaz comunica por várias **modalidades** ao mesmo tempo. A **tabela cruzada** mostra como se combinam.'
+    - out: |-
+        from collections import Counter
+        c = Counter([("greve", "vermelho"), ("festa", "azul"), ("greve", "vermelho")])
+        print(c[("greve", "vermelho")])
+      a: '2'
+      x: ['1', '3', 'vermelho']
+      e: 'A chave é o par: tema e cor.'
+    - match: { 'Slogan': 'texto', 'Cor dominante': 'imagem', 'Rosto presente': 'figura humana', 'Ano': 'contexto' }
+      p: 'Liga cada coluna à modalidade.'
+    - q: 'Qual pergunta exige cruzar modalidades?'
+      a: 'Os slogans de protesto usam mais vermelho?'
+      x: ['Quantos cartazes há?', 'Qual é o slogan mais longo?', 'De que ano é o cartaz?']
+      e: 'Junta o tema do texto com a cor da imagem.'
+    - build: 'Conta os cartazes com rosto.'
+      a: 'sum|(|int(c["rosto"])|for c in|cartazes|)'
+      x: ['len', '=']
+      code: |-
+        cartazes = [{"rosto": "1"}, {"rosto": "0"}, {"rosto": "1"}]
+        print(___)
+      e: 'Os 0 e 1 vêm como texto: converte e soma.'
+    - fill: |-
+        com, total = 12, 40
+        print(f"{com / total:.0___}")
+      p: 'Mostra 30%.'
+      a: '%'
+      x: ['f', 'd', 'e']
+      r: '30%'
+      e: ':.0% multiplica por 100 e junta o símbolo.'
+    - tf: 'Decidir qual é a "cor dominante" exige um critério explícito.'
+      a: true
+      e: 'Codificar imagens também é interpretar.'

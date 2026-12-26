@@ -1,0 +1,161 @@
+course: humanidades-espaciais
+lessons:
+  humanidades-espaciais:
+    - learn: 'Lugares com coordenadas'
+      md: 'Um **gazetteer** é uma lista de lugares com **latitude** (norte–sul) e **longitude** (este–oeste).'
+    - match: { 'Latitude': 'eixo vertical', 'Longitude': 'eixo horizontal', 'Gazetteer': 'lista de lugares', 'Greenwich': 'longitude zero' }
+      p: 'Liga cada termo ao significado.'
+    - q: 'Braga: 41,55 e −8,42. Qual é a longitude?'
+      a: '−8,42'
+      x: ['41,55', '8,42', '−41,55']
+      e: 'Negativa, porque fica a oeste de Greenwich.'
+    - out: |-
+        l = {"Braga": 41.55, "Faro": 37.02}
+        print(max(l, key=l.get))
+      a: 'Braga'
+      x: ['Faro', '41.55', '37.02']
+      e: 'Maior latitude: mais a norte.'
+    - build: 'Cria um ponto para o mapa: longitude primeiro.'
+      a: '(|lon|,|lat|,|nome|)'
+      x: ['=', 'mapa']
+      code: |-
+        lat, lon, nome = 41.55, -8.42, "Braga"
+        print(___)
+      e: 'O eixo horizontal vem primeiro.'
+    - bug: |-
+        l = {"nome": "Braga", "latitude": "41.55"}
+        print(l["nome"])
+        print(l["latitude"] + 1)
+      line: 3
+      fix: 'print(float(l["latitude"]) + 1)'
+      e: 'A latitude veio do CSV como texto: é preciso convertê-la.'
+    - tf: 'Um ponto no mapa conta tudo sobre um lugar histórico.'
+      a: false
+      e: 'Esconde nomes antigos, fronteiras e a experiência de quem lá viveu.'
+
+  sig-historico:
+    - learn: 'Camadas que se sobrepõem'
+      md: 'Um **SIG** sobrepõe camadas de informação. A **junção** liga-as por algo em comum, como o nome do lugar.'
+    - match: { 'Camada': 'um tipo de informação', 'Junção': 'ligar por um campo comum', 'Recorte temporal': 'só o que existia nessa data', 'Taxa': 'casos por mil habitantes' }
+      p: 'Liga cada termo ao significado.'
+    - out: |-
+        casos, populacao = 50, 2000
+        print(casos / populacao * 1000)
+      a: '25.0'
+      x: ['40.0', '0.025', '50']
+      e: '50 em 2000 são 25 por mil.'
+    - q: 'Vila A: 100 casos em 10 000 pessoas. Vila B: 30 em 1000. Onde foi mais intensa?'
+      a: 'Na vila B'
+      x: ['Na vila A', 'Igual nas duas', 'Não se pode saber']
+      e: '30 por mil contra 10 por mil.'
+    - build: 'Fica com os lugares fundados até ao século XVI.'
+      a: '[|l|for l in lugares|if|l["seculo"]|<=|16|]'
+      x: ['>=', '=']
+      code: |-
+        lugares = [{"seculo": 12}, {"seculo": 18}]
+        print(___)
+      e: 'O recorte temporal é um filtro.'
+    - fill: |-
+        lugares = {"Porto": "sé"}
+        epidemia = [{"lugar": "Porto", "casos": 80}]
+        for e in epidemia:
+            print(e["casos"], lugares[e["___"]])
+      p: 'Junta as duas camadas pelo nome do lugar.'
+      a: 'lugar'
+      x: ['casos', 'Porto', 'nome']
+      r: '80 sé'
+    - tf: 'Um SIG histórico deve registar a incerteza das datas e das localizações.'
+      a: true
+      e: 'Um ponto exato pode esconder uma suposição.'
+
+  analise-espacial:
+    - learn: 'Medir na esfera'
+      md: 'A Terra é redonda: a fórmula de **haversine** calcula a distância entre duas coordenadas em quilómetros.'
+    - q: 'Porque não basta subtrair as longitudes?'
+      a: 'Um grau não vale os mesmos quilómetros em todo o lado'
+      x: ['As longitudes são sempre negativas', 'Os mapas são planos', 'O Python não deixa']
+      e: 'Os meridianos aproximam-se junto aos polos.'
+    - out: |-
+        d = {"Braga": 47, "Aveiro": 62, "Lisboa": 274}
+        print([k for k, v in d.items() if v < 100])
+      a: "['Braga', 'Aveiro']"
+      x: ["['Lisboa']", '[47, 62]', '2']
+      e: 'São os lugares a menos de 100 km.'
+    - fill: |-
+        d = {"Braga": 47, "Lisboa": 274}
+        print(___(d, key=d.get))
+      p: 'Encontra o lugar mais próximo.'
+      a: 'min'
+      x: ['max', 'len', 'sum']
+      r: 'Braga'
+    - q: 'Quanto mais longe do porto, menos casos. A correlação é…'
+      a: 'Negativa'
+      x: ['Positiva', 'Nula', 'Infinita']
+      e: 'Uma sobe, a outra desce.'
+    - match: { 'Rio navegável': 'aproxima lugares', 'Serra': 'afasta lugares', 'Haversine': 'distância na esfera', 'Difusão': 'propagação a partir de um foco' }
+      p: 'Liga cada termo ao efeito ou significado.'
+    - tf: 'Em 1599, a distância em linha reta media bem o tempo de viagem.'
+      a: false
+      e: 'Contavam os rios, as estradas e as serras.'
+
+  georreferenciacao:
+    - learn: 'Do píxel à coordenada'
+      md: 'Escolhem-se **pontos de controlo**: lugares que se reconhecem no mapa antigo e no atual. Com eles calcula-se a transformação.'
+    - order: ['Digitalizar o mapa', 'Escolher pontos de controlo', 'Calcular a transformação', 'Medir o erro', 'Localizar os outros lugares']
+      text: true
+      p: 'Ordena o processo.'
+      e: 'Medir o erro vem antes de usar o resultado.'
+    - q: 'Quantos pontos exige, no mínimo, uma transformação afim?'
+      a: '3'
+      x: ['1', '2', '10']
+      e: 'Com mais pontos podes medir o erro.'
+    - out: |-
+        a, b, c = 0.01, 0, -9
+        px, py = 50, 80
+        print(a * px + b * py + c)
+      a: '-8.5'
+      x: ['-9', '0.5', '-8.2']
+      e: '0,01 × 50 dá 0,5; menos 9 dá −8,5.'
+    - match: { 'Escala': 'aumentar ou reduzir', 'Rotação': 'rodar o mapa', 'Translação': 'deslocar', 'Resíduo': 'erro num ponto' }
+      p: 'Liga cada termo ao que faz.'
+    - q: 'Que conjunto de pontos é melhor?'
+      a: 'Espalhados por todo o mapa'
+      x: ['Todos junto à capital', 'Todos na costa', 'Todos no mesmo rio']
+      e: 'Assim o erro fica controlado em todo o mapa.'
+    - tf: 'Um mapa antigo com deformações é apenas um mapa mal feito.'
+      a: false
+      e: 'Pode mostrar prioridades, poder ou outra ideia de espaço.'
+
+  cartografia-digital:
+    - learn: 'Pontos em JavaScript'
+      md: 'Cada ponto é uma lista: longitude, latitude, nome e grupo. `Number()` converte o texto do CSV em número.'
+      code: |-
+        const p = [[-8.42, 41.55, "Braga", "sé"]];
+        grafico.mapa(p, "Lugares");
+    - out: 'console.log(Number("41.5") + 1);'
+      a: '42.5'
+      x: ['41.51', '41.5', 'NaN']
+      e: 'Depois de convertido, soma-se como número.'
+    - build: 'Fica só com os mosteiros.'
+      a: 'lugares|.filter|(|(l) => l.tipo === "mosteiro"|)'
+      x: ['.map', '.join']
+      code: |-
+        const lugares = [{ tipo: "mosteiro" }, { tipo: "castelo" }];
+        console.log(___);
+      e: 'filter devolve só os que cumprem a condição.'
+    - match: { 'Seleção': 'o que mostrar', 'Simbologia': 'como o mostrar', 'Legenda': 'como ler os símbolos', 'Escala': 'quanto terreno cabe' }
+      p: 'Liga cada escolha à pergunta.'
+    - q: 'Como distinguir categorias sem depender só da cor?'
+      a: 'Usar também formas diferentes e etiquetas'
+      x: ['Usar mais tons de verde', 'Aumentar o mapa', 'Retirar a legenda']
+      e: 'Nem toda a gente distingue as mesmas cores.'
+    - fill: |-
+        const l = { nome: "Arouca" };
+        console.log(`<h3>${l.___}</h3>`);
+      p: 'Mostra o nome do lugar na ficha.'
+      a: 'nome'
+      x: ['tipo', 'l', 'length']
+      r: '<h3>Arouca</h3>'
+    - tf: 'Uma tabela com os mesmos dados torna o mapa mais acessível.'
+      a: true
+      e: 'Ajuda quem usa leitor de ecrã e quem quer valores exatos.'

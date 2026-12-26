@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const KEY_RE = /^[\w\-:./]{1,200}$/;
-const KINDS = new Set(["exercise", "lesson", "reflection", "project_step", "project", "challenge", "playground"]);
+const KINDS = new Set(["exercise", "lesson", "reflection", "project_step", "project", "challenge", "playground", "game", "day", "srs", "unit"]);
 
 export function createApp() {
   const app = express();

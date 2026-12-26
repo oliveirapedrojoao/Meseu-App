@@ -1,1 +1,1 @@
-Aprende a programar com perguntas das Ciências Sociais e Humanidades.
+Lições de 5 minutos de Python, SQL e TEI com dados das humanidades.

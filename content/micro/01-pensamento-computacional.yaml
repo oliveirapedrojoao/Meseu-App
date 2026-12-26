@@ -1,0 +1,339 @@
+# Exercícios curtos das sessões (um passo por ecrã). Formato descrito em CONTRIBUTING.md.
+course: pensamento-computacional
+lessons:
+  o-que-e-programar:
+    - learn: 'Um leitor literal'
+      md: 'O computador faz **exatamente** o que lhe dizes, sem adivinhar intenções. Programar é escrever instruções precisas.'
+    - tf: 'Se uma instrução for vaga, o computador pergunta-te o que querias dizer.'
+      a: false
+      e: 'Não pergunta nem adivinha: ou executa à letra ou dá erro.'
+    - learn: 'Mostrar uma mensagem'
+      md: 'Em Python, `print()` mostra algo no ecrã. O texto vai **entre aspas**.'
+      code: 'print("Olá, arquivo!")'
+    - out: 'print("História")'
+      a: 'História'
+      x: ['"História"', 'print História', '(História)']
+      e: 'As aspas delimitam o texto no código; não aparecem no resultado.'
+    - build: 'Mostra a palavra Sociologia.'
+      a: 'print|(|"Sociologia"|)'
+      x: ['Sociologia', 'mostra']
+      e: 'O texto precisa de aspas e a função precisa de parênteses.'
+    - bug: |-
+        print("Entrevista 1")
+        print("Entrevista 2)
+        print("Entrevista 3")
+      line: 2
+      fix: 'print("Entrevista 2")'
+      e: 'Faltam as aspas a fechar o texto.'
+    - out: |-
+        print("2 + 3")
+        print(2 + 3)
+      a: "2 + 3\n5"
+      x: ["5\n5", "2 + 3\n2 + 3", "5\n2 + 3"]
+      e: 'Entre aspas é texto literal; sem aspas é uma conta.'
+    - type: '___("Antropologia")'
+      p: 'Escreve o nome da função que mostra o texto.'
+      a: ['print']
+      e: 'print, em minúsculas: o Python distingue maiúsculas de minúsculas.'
+
+  pensar-como-programador:
+    - learn: 'Quatro operações'
+      md: "**Decompor** o problema, **reconhecer padrões**, **abstrair** o essencial e escrever um **algoritmo**. Já fazes isto quando investigas."
+    - match: { 'Decomposição': 'Dividir em partes menores', 'Padrões': 'Notar o que se repete', 'Abstração': 'Ignorar o acessório', 'Algoritmo': 'Definir os passos' }
+      p: 'Liga cada operação ao que significa.'
+    - q: 'Dividir "qualidade de vida" em habitação, saúde e lazer é…'
+      a: 'Decomposição'
+      x: ['Abstração', 'Algoritmo', 'Validação']
+      e: 'Operacionalizar um conceito em dimensões é decompor um problema.'
+    - learn: 'Do problema ao código'
+      md: 'Para contar respostas sobre renda: percorre as respostas, verifica cada uma e soma as que contam.'
+      code: |-
+        total = 0
+        for r in ["renda alta", "bom bairro"]:
+            if "renda" in r:
+                total = total + 1
+        print(total)
+    - out: |-
+        texto = "O preço da renda"
+        print("renda" in texto)
+      a: 'True'
+      x: ['False', 'renda', '1']
+      e: '`in` responde se um texto está dentro do outro: verdadeiro ou falso.'
+    - q: 'Codificar uma entrevista como "menciona renda: sim/não" faz-nos perder…'
+      a: 'Tom, contexto e nuance'
+      x: ['O número de entrevistas', 'A possibilidade de contar', 'A pergunta de investigação']
+      e: 'Toda a abstração simplifica. O importante é saber o que ficou de fora.'
+    - tf: 'Escolher que palavras indicam "custo da habitação" é uma decisão teórica.'
+      a: true
+      e: 'O programa aplica a lista; quem a define e justifica és tu.'
+
+  algoritmos:
+    - learn: 'O que é um algoritmo'
+      md: 'Uma sequência de passos **precisos**, por **ordem**, que **termina**. Uma receita ou um protocolo de transcrição são quase algoritmos.'
+    - match: { 'Precisão': 'Uma só interpretação', 'Ordem': 'Sequência definida', 'Finitude': 'Acaba sempre' }
+      p: 'Liga cada propriedade ao seu sentido.'
+    - learn: 'De cima para baixo'
+      md: 'O Python executa linha a linha. Só podes usar um nome **depois** de o criares.'
+      code: |-
+        cidade = "Évora"
+        print(cidade)
+    - order: ['entrevistas = 12', 'novas = 3', 'total = entrevistas + novas', 'print(total)']
+      r: '15'
+      alt: [[1, 0, 2, 3]]
+      p: 'Ordena as linhas para mostrar o total.'
+      e: 'Primeiro os valores, depois a conta, por fim o resultado.'
+    - bug: |-
+        print(titulo)
+        titulo = "Cartas do Brasil"
+      line: 1
+      fix: 'titulo = ""; print(titulo)'
+      p: 'Que linha provoca o erro?'
+      e: '`titulo` ainda não existe quando o programa o tenta mostrar.'
+    - out: |-
+        x = 1
+        x = 5
+        print(x)
+      a: '5'
+      x: ['1', '6', '15']
+      e: 'O segundo valor substitui o primeiro.'
+    - q: 'Para que servem as linhas começadas por #?'
+      a: 'São comentários: o Python ignora-as'
+      x: ['São títulos que aparecem no ecrã', 'São as linhas mais importantes', 'Marcam erros']
+      e: 'Escreve primeiro os passos em comentários: é um bom rascunho do método.'
+
+  variaveis:
+    - learn: 'Uma etiqueta numa caixa'
+      md: 'O sinal `=` **guarda** um valor com um nome. Não é uma igualdade matemática.'
+      code: |-
+        regiao = "Porto"
+        idade = 34
+    - build: 'Guarda o ano 1974 com o nome ano.'
+      a: 'ano|=|1974'
+      x: ['==', '"ano"']
+      e: 'Nome à esquerda, valor à direita.'
+    - out: |-
+        contagem = 4
+        contagem = contagem + 1
+        print(contagem)
+      a: '5'
+      x: ['4', '41', 'contagem + 1']
+      e: 'Pega no valor atual, soma 1 e guarda de novo.'
+    - match: { '"Lisboa"': 'texto (str)', '34': 'inteiro (int)', '1250.5': 'decimal (float)', 'True': 'lógico (bool)' }
+      p: 'Liga cada valor ao seu tipo.'
+    - learn: 'Texto com valores dentro'
+      md: 'Numa **f-string**, o que está entre chavetas é substituído pelo valor.'
+      code: |-
+        nome = "P07"
+        print(f"Inquirido {nome}")
+    - fill: |-
+        idade = 34
+        print(___"Tem {idade} anos.")
+      p: 'Que letra falta para mostrar "Tem 34 anos."?'
+      a: 'f'
+      x: ['t', 's', 'i']
+      e: 'O f antes das aspas liga as chavetas.'
+    - out: 'print("12" + "30")'
+      a: '1230'
+      x: ['42', '12 + 30', 'erro']
+      e: 'São textos: o + junta-os. Para somar, converte com int().'
+    - type: |-
+        texto = "34"
+        print(___(texto) + 1)
+      p: 'Converte o texto em número inteiro, para mostrar 35.'
+      a: ['int']
+      r: '35'
+      e: 'int("34") devolve o número 34.'
+
+  condicoes-ciclos:
+    - learn: 'Critérios explícitos'
+      md: '`if` executa um bloco **só se** a condição for verdadeira. Repara nos **dois pontos** e no **recuo**.'
+      code: |-
+        idade = 24
+        if idade < 30:
+            print("Jovem")
+        else:
+            print("Não jovem")
+    - out: |-
+        idade = 30
+        if idade < 30:
+            print("Jovem")
+        else:
+            print("Não jovem")
+      a: 'Não jovem'
+      x: ['Jovem', "Jovem\nNão jovem", '30']
+      e: '30 não é menor do que 30. O corte exato importa!'
+    - bug: |-
+        idade = 40
+        if idade > 30
+            print("Mais de 30")
+      line: 2
+      fix: 'if idade > 30:'
+      e: 'Faltam os dois pontos no fim da condição.'
+    - match: { '==': 'igual a', '!=': 'diferente de', '>=': 'maior ou igual', '<': 'menor do que' }
+      p: 'Liga cada operador ao seu significado.'
+    - learn: 'Repetir para cada caso'
+      md: '`for` lê-se "para cada… em…". O bloco recuado repete-se uma vez por elemento.'
+      code: |-
+        for ano in [1974, 1975]:
+            print(ano)
+    - build: 'Percorre a lista cartas.'
+      a: 'for|carta|in|cartas|:'
+      x: ['if', '=']
+      code: |-
+        cartas = ["A", "B"]
+        ___
+            print(carta)
+      e: 'Para cada carta em cartas, dois pontos.'
+    - order: ['total = 0', 'for n in [2, 3]:', '    total = total + n', 'print(total)']
+      r: '5'
+      p: 'Ordena as linhas para somar os valores.'
+      e: 'O acumulador começa em zero, antes do ciclo.'
+    - out: |-
+        conta = 0
+        for idade in [25, 41, 19]:
+            if idade < 30:
+                conta = conta + 1
+        print(conta)
+      a: '2'
+      x: ['3', '1', '44']
+      e: 'Só 25 e 19 cumprem o critério.'
+
+  funcoes:
+    - learn: 'Uma regra com nome'
+      md: 'Uma função guarda um procedimento para o reutilizares. `def` define-a e `return` devolve o resultado.'
+      code: |-
+        def dobro(n):
+            return n * 2
+        print(dobro(4))
+    - out: |-
+        def seculo(ano):
+            return ano // 100 + 1
+        print(seculo(1755))
+      a: '18'
+      x: ['17', '1755', '17.55']
+      e: '// divide sem casas decimais: 17, mais 1 dá 18.'
+    - fill: |-
+        ___ limpar(texto):
+            return texto.lower()
+        print(limpar("LISBOA"))
+      p: 'Que palavra define uma função?'
+      a: 'def'
+      x: ['return', 'for', 'function']
+      e: 'def vem de "definir".'
+    - match: { 'def': 'define a função', 'return': 'devolve o resultado', 'parâmetro': 'dado de entrada', 'chamada': 'usar a função' }
+      p: 'Liga cada termo ao que faz.'
+    - order: ['def faixa(idade):', '    if idade < 30:', '        return "Jovem"', '    return "Adulto"', 'print(faixa(50))']
+      r: 'Adulto'
+      p: 'Monta a função e usa-a.'
+      e: 'Se a condição falhar, a função chega ao segundo return.'
+    - bug: |-
+        def soma(a, b):
+            a + b
+        print(soma(2, 3))
+      line: 2
+      fix: '    return a + b'
+      p: 'O programa mostra None em vez de 5. Que linha está errada?'
+      e: 'Sem return, a função não devolve nada.'
+    - type: |-
+        def metade(n):
+            ___ n / 2
+        print(metade(10))
+      p: 'Escreve a palavra que devolve o resultado.'
+      a: ['return']
+      r: '5.0'
+    - q: 'Porque é que uma função ajuda a reproduzir uma análise?'
+      a: 'A regra fica escrita num só sítio e aplica-se igual a todos os casos'
+      x: ['Torna o programa mais rápido', 'Esconde as decisões do leitor', 'Dispensa a validação']
+      e: 'Mudas o corte uma vez e todos os casos são reclassificados.'
+
+  estruturas-dados:
+    - learn: 'Listas'
+      md: 'Uma lista guarda vários valores por ordem. A contagem começa em **0**.'
+      code: |-
+        anos = [1885, 1891, 1902]
+        print(anos[0])
+    - out: |-
+        locais = ["Porto", "Braga", "Faro"]
+        print(locais[1])
+      a: 'Braga'
+      x: ['Porto', 'Faro', '1']
+      e: 'O índice 0 é Porto, o 1 é Braga.'
+    - fill: |-
+        cartas = ["A", "B", "C"]
+        print(___(cartas))
+      p: 'Mostra quantas cartas há.'
+      a: 'len'
+      x: ['sum', 'max', 'list']
+      r: '3'
+      e: 'len vem de "length", comprimento.'
+    - build: 'Acrescenta 1910 ao fim da lista.'
+      a: 'anos|.append|(|1910|)'
+      x: ['+', '.add']
+      code: |-
+        anos = [1885, 1891]
+        ___
+        print(anos)
+      e: 'append acrescenta um elemento no fim.'
+    - learn: 'Dicionários'
+      md: 'Um dicionário associa **chaves** a **valores**, como um livro de códigos.'
+      code: |-
+        temas = {"renda": "Custo", "bairro": "Comunidade"}
+        print(temas["renda"])
+    - out: |-
+        carta = {"autor": "Maria", "ano": 1889}
+        print(carta["ano"])
+      a: '1889'
+      x: ['ano', 'Maria', '0']
+      e: 'Entre parênteses retos vai a chave; o resultado é o valor.'
+    - bug: |-
+        carta = {"autor": "Maria", "ano": 1889}
+        print(carta["autor"])
+        print(carta["local"])
+      line: 3
+      fix: 'print(carta["ano"])'
+      e: 'A chave "local" não existe neste dicionário.'
+    - out: |-
+        c = {}
+        for x in ["Porto", "Braga", "Porto"]:
+            c[x] = c.get(x, 0) + 1
+        print(c["Porto"])
+      a: '2'
+      x: ['1', '3', '0']
+      e: 'get devolve 0 na primeira vez; depois vai somando.'
+
+  resolucao-problemas:
+    - learn: 'Começa pequeno'
+      md: 'Compreende, decompõe, testa com **2 ou 3 casos**, constrói aos poucos e **valida**.'
+    - order: ['Compreender o problema', 'Dividir em passos', 'Testar com poucos casos', 'Aplicar a todos os dados', 'Validar uma amostra à mão']
+      text: true
+      p: 'Ordena o método de trabalho.'
+      e: 'Testar pequeno antes de aplicar a tudo poupa muitas horas.'
+    - learn: 'Ler um erro'
+      md: 'A **última linha** diz o tipo de erro e a causa. `line N` diz onde está.'
+      code: |-
+        # NameError: name 'rendas' is not defined
+        renda = 500
+    - match: { 'SyntaxError': 'gramática do código', 'NameError': 'nome que não existe', 'KeyError': 'chave que não existe', 'IndentationError': 'recuo errado' }
+      p: 'Liga o erro à causa.'
+    - bug: |-
+        temas = ["renda", "bairro"]
+        for t in temas:
+        print(t)
+      line: 3
+      fix: '    print(t)'
+      e: 'O bloco do ciclo tem de estar recuado.'
+    - out: |-
+        texto = "A renda é cara"
+        for p in ["renda", "comboio"]:
+            if p in texto:
+                print(p)
+      a: 'renda'
+      x: ["renda\ncomboio", 'comboio', 'True']
+      e: 'Só "renda" existe no texto.'
+    - q: '"Não pago renda" foi codificado como Custo. Isto é…'
+      a: 'Um falso positivo'
+      x: ['Um falso negativo', 'Um erro de sintaxe', 'Uma validação']
+      e: 'A palavra está lá, mas o sentido é outro. Por isso lemos amostras.'
+    - tf: 'Se o programa não der erro, o resultado está certo.'
+      a: false
+      e: 'Um programa pode correr sem erros e responder à pergunta errada.'

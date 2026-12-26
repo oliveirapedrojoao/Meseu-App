@@ -67,6 +67,8 @@ export interface Lesson extends RunSpec {
   intro?: string;
   learn: LearnBlock[];
   experiment?: { md: string; code: string; suggestions?: string[] } & RunSpec;
+  /** Exercícios curtos em formato compacto (content/micro); ver shared/micro.ts. */
+  micro?: Record<string, unknown>[];
   apply: Exercise[];
   reflection?: { question: string; prompts?: string[] };
 }

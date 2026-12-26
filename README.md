@@ -6,13 +6,29 @@
 [![Licença: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-1530e8.svg)](LICENSE)
 [![Conteúdos: CC BY-SA 4.0](https://img.shields.io/badge/conte%C3%BAdos-CC%20BY--SA%204.0-2ee6e0.svg)](LICENSE-CONTEUDOS.md)
 
-**Site:** <https://oliveirapedrojoao.github.io/Meseu-App/> (depois de ativar o GitHub Pages — ver
-[Versão estática](#versão-estática-demonstração-sem-servidor-e-github-pages))
+**Site:** <https://oliveirapedrojoao.github.io/Meseu-App/>
 
 HumanCode é uma plataforma de **literacia computacional para as Ciências Sociais e Humanidades**.
 Não ensina programação "genérica": parte das perguntas de investigação de quem estuda sociologia,
 história, antropologia, ciência política, comunicação ou linguística, usa dados das CSH e junta a
 cada passo técnico uma reflexão metodológica e ética.
+
+Aprende-se em **lições curtas**, um exercício por ecrã, ao longo de um percurso de 13 unidades. Cada
+lição tem também um guia completo, com teoria, código executável e exercícios de programação.
+
+## Como funciona
+
+| Separador | O que tem |
+| --- | --- |
+| **Percurso** | 79 lições em sequência; teste para saltar em frente; prova e troféu no fim de cada unidade |
+| **Praticar** | erros por acertar, revisão espaçada (0, 1, 3, 7, 16 e 35 dias), treino misto, desafio do dia |
+| **Missões** | três missões por dia, série, objetivo diário, proteção da série |
+| **Explorar** | guias completos, projeto, laboratório, biblioteca e 48 metodologias, sem nada bloqueado |
+| **Perfil** | competências, conquistas, certificados, modo calmo, sons, lembrete diário |
+
+Uma lição vale 15 XP. Cada erro custa uma de cinco vidas, que voltam com o tempo ou a praticar; o
+**modo calmo** desliga-as. Os cristais só se ganham a aprender: não há compras, anúncios nem tabelas
+de classificação entre pessoas. As regras estão em `shared/game.ts`.
 
 ## O que está incluído (MVP)
 
@@ -20,7 +36,8 @@ cada passo técnico uma reflexão metodológica e ética.
 | --- | --- |
 | Landing page | Apresentação, demo de código executável, princípios, conta de demonstração |
 | Conta e perfil | Registo, login, perfil (área, papel, experiência, interesses, objetivo) |
-| Diagnóstico inicial | 4 passos com mini-diagnóstico que recomenda por onde começar |
+| Início | sem criar conta: cinco perguntas curtas e a primeira lição |
+| Exercícios curtos | 536, de nove tipos (`content/micro/` e perguntas dos guias) |
 | Curso 1 | **Pensamento Computacional** — 8 módulos, do "O que é programar?" à resolução de problemas |
 | Curso 2 | **Python para Ciências Sociais e Humanidades** — texto, limpeza, CSV, inquéritos, estatística, análise de conteúdo, visualização |
 | Curso 3 | **SQL para Arquivos e Património Digital** — 5 lições: do fichário à tabela, filtros, agregação, JOIN, rede de correspondência |
@@ -30,11 +47,10 @@ cada passo técnico uma reflexão metodológica e ética.
 | Editor interativo | Cinco linguagens executadas no navegador (Python, SQL, XML/TEI, XPath, JavaScript), em Web Workers isolados, com verificação automática dos exercícios |
 | Tutor de IA | Modos **Explica-me**, **Ajuda-me** e **Corrige comigo**; guia o raciocínio e distingue o correto do metodologicamente adequado |
 | Projeto prático | **Analisar respostas abertas a um inquérito** (6 passos + reflexão crítica) |
-| Painel | Progresso, nível, competências, próxima lição, desafio do dia/semana, recomendações |
 | "O que gostarias de investigar?" | Transforma uma pergunta de investigação em linguagens, ferramentas, passos e cuidados metodológicos |
 | Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 17 percursos e índice pesquisável de 48 metodologias |
 
-Cada lição tem três separadores: **Aprender** (explicação, animações, código executável),
+O guia de cada lição tem três separadores: **Aprender** (explicação, animações, código executável),
 **Experimentar** (editor com sugestões) e **Aplicar** (exercícios verificados + reflexão escrita).
 Os dados de exemplo estão em `public/dados/` e são **fictícios**.
 
@@ -138,6 +154,7 @@ tutor funciona em modo offline.
 ```bash
 npm test             # conteúdo (todas as soluções passam, todos os pontos de partida falham), executor Python, API
 npm run typecheck
+npm run build:app && npm run test:e2e   # percorre a app no Chromium e resolve as 79 lições (requer playwright)
 ```
 
 ## Tutor de IA
@@ -167,6 +184,7 @@ fastlane/           textos, capturas e configuração para enviar às lojas
 store/fonte/        fontes do ícone e do ecrã inicial
 content/
   courses/          13 cursos em YAML (01 Pensamento computacional … 13 Humanidades públicas)
+  micro/            exercícios curtos de cada curso (um ficheiro por curso)
   projects/         projetos práticos
   challenges.yaml   desafios diários e semanais
   catalog.yaml      biblioteca de 17 percursos
@@ -178,13 +196,15 @@ scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py, gerar
 server/             API Express + SQLite (auth, progresso, tutor, recomendações)
 shared/             código partilhado cliente/servidor/testes:
                       pyRunner.ts (Python), langRunner.ts (SQL, XML, XPath, JavaScript),
+                      game.ts (XP, vidas, série, missões, revisão), micro.ts (exercícios curtos),
                       pyErrors.ts (erros explicados em PT-PT), tutorOffline.ts, contentCore.ts
 src/
-  pages/            páginas (Landing, Painel, Lição, Laboratório, Biblioteca, …)
+  pages/            páginas (Landing, Percurso, Praticar, Missões, Explorar, Lição, Laboratório, Biblioteca, …)
+  game/             sessão de exercícios, estado do jogo, sons e a personagem Glifo
   components/       editor (CodeMirror), painel de resultados, gráficos, tutor, …
   py/               Web Workers: worker.ts (Python) e langWorker.ts (restantes linguagens)
   static/           backend no navegador usado na versão estática e na app móvel
-  native/           integração com Android/iOS (botão voltar, ecrã inicial)
+  native/           integração com Android/iOS (botão voltar, ecrã inicial, lembrete diário)
 tests/              testes node:test (conteúdos em todas as linguagens, executor, API)
 ```
 
@@ -210,6 +230,8 @@ ficheiro e recarregar a página:
 - **Linguagem:** `runtime: python | sql | xml | xpath | javascript`, definido no curso e
   herdado pelas lições, blocos e exercícios (que o podem substituir). Em SQL, `database:`
   indica o ficheiro `.sql` que cria a base de dados; em XPath, `document:` indica o XML a consultar.
+- **Exercícios curtos:** `content/micro/NN-nome.yaml`, um bloco por lição
+  (formato em [CONTRIBUTING.md](CONTRIBUTING.md#exercícios-curtos)).
 - **Novo projeto:** `content/projects/NN-nome.yaml` com `problem`, `data`, `skills`,
   `expected_result`, `steps[]`, `reflection[]`.
 - **Desafios:** `content/challenges.yaml` (listas `daily` e `weekly`).

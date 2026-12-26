@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../state/AppState";
-import { courseProgress } from "../lib/progress";
+import { certificateStatus } from "../lib/progress";
 import { Logo } from "../components/Logo";
 
 export default function Certificate() {
@@ -8,12 +8,12 @@ export default function Certificate() {
   const { user, courses, progress } = useApp();
   const course = courses.find((c) => c.id === courseId);
   if (!user || !course) return <div className="page"><p>Certificado indisponível.</p></div>;
-  const cp = courseProgress(progress, course);
-  if (cp.done < cp.total)
+  const cp = certificateStatus(progress, course);
+  if (!cp.earned)
     return (
       <div className="page">
         <h1>Certificado ainda não disponível</h1>
-        <p>Concluíste {cp.done} de {cp.total} lições de {course.title}.</p>
+        <p>O certificado pede todas as lições de {course.title} com os respetivos exercícios de código: já tens {cp.crowned} de {cp.total}.</p>
         <Link to={`/cursos/${course.id}`} className="btn btn-primary">Continuar o curso</Link>
       </div>
     );

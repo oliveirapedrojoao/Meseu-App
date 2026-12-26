@@ -29,8 +29,14 @@ export default function NativeBridge() {
       // Fecha primeiro o painel do tutor, se estiver aberto.
       const closeTutor = document.querySelector<HTMLButtonElement>(".tutor.open button[aria-label=\"Fechar o tutor\"]");
       if (closeTutor) return closeTutor.click();
+      // Janela aberta: fecha-a. Numa sessão: pergunta antes de sair.
+      const sheet = document.querySelector<HTMLDialogElement>("dialog[open]");
+      if (sheet) return sheet.close();
+      const quit = document.querySelector<HTMLButtonElement>(".play-close");
+      if (quit) return quit.click();
+      if (location.pathname === "/aprender") return void App.minimizeApp().catch(() => App.exitApp());
       if (depth.current > 0) navigate(-1);
-      else if (location.pathname !== "/" && location.pathname !== "/painel") navigate("/", { replace: true });
+      else if (location.pathname !== "/" && location.pathname !== "/aprender") navigate("/", { replace: true });
       else App.minimizeApp().catch(() => App.exitApp());
     });
     return () => {

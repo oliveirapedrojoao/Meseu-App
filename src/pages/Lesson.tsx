@@ -16,6 +16,7 @@ import { CodeExerciseView } from "../components/CodeExerciseView";
 import { Reflection } from "../components/Reflection";
 import { usePythonStatus } from "../components/usePythonStatus";
 import { mergeSpec } from "../lib/runtime";
+import { useGame } from "../game/useGame";
 
 const TABS = [
   { id: "aprender", label: "Aprender", letter: "A" },
@@ -28,6 +29,7 @@ export default function Lesson() {
   const { courseId = "", lessonId = "" } = useParams();
   const [params, setParams] = useSearchParams();
   const { progress, saveProgress } = useApp();
+  const game = useGame();
   const [course, setCourse] = useState<Course | null>(null);
   const [error, setError] = useState("");
   const tab = (params.get("aba") as Tab) || "aprender";
@@ -88,7 +90,7 @@ export default function Lesson() {
   return (
     <div className="page lesson">
       <nav className="crumbs" aria-label="Localização">
-        <Link to="/cursos">Cursos</Link> / <Link to={`/cursos/${course.id}`}>{course.title}</Link> / <span>Lição {idx + 1}</span>
+        <Link to="/aprender">Percurso</Link> / <Link to={`/cursos/${course.id}`}>{course.title}</Link> / <span>Lição {idx + 1}</span>
       </nav>
       <header className="lesson-head">
         <p className="eyebrow">Lição {idx + 1} de {course.lessons.length} · {lesson.duration} min · {lesson.skills.map((s) => SKILLS[s]?.label).join(" · ")}</p>
@@ -100,6 +102,7 @@ export default function Lesson() {
         </blockquote>
         {lesson.intro && <InlineMarkdown as="p" className="lead" text={lesson.intro} />}
         {status === "completed" && <p className="ok-text">✓ Lição concluída</p>}
+        <p><Link className="btn btn-blue btn-small" to={`/jogar/${course.id}/${lesson.id}`}>{status === "completed" ? "Rever em exercícios curtos" : "Fazer em exercícios curtos"} →</Link></p>
       </header>
 
       <div className="tabs" role="tablist" id="lesson-tabs" aria-label="Áreas da lição">
@@ -183,8 +186,10 @@ export default function Lesson() {
                   savedCode={saved?.code as string | undefined}
                   passed={p}
                   onResult={(ok, code) => {
-                    if (ok) markPassed(ex, { code });
-                    else saveProgress("exercise", exerciseKey(courseId, lessonId, ex.id), { code, attempts: ((saved?.attempts as number) ?? 0) + 1 });
+                    if (ok) {
+                      markPassed(ex, { code });
+                      if (!p) game.codeSolved();
+                    } else saveProgress("exercise", exerciseKey(courseId, lessonId, ex.id), { code, attempts: ((saved?.attempts as number) ?? 0) + 1 });
                   }}
                 />
               );

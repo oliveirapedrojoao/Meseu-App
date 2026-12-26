@@ -1,0 +1,147 @@
+course: sql-arquivos
+lessons:
+  do-arquivo-a-tabela:
+    - learn: 'Fichas numeradas'
+      md: 'Uma base de dados guarda **tabelas**. Cada linha é uma ficha e cada ficha tem um **id** que a identifica.'
+    - match: { 'Tabela': 'conjunto de fichas do mesmo tipo', 'Linha': 'uma ficha', 'Coluna': 'um campo da ficha', 'id': 'número que identifica a ficha' }
+      p: 'Liga cada termo ao fichário.'
+    - learn: 'A primeira consulta'
+      md: '`SELECT` escolhe as colunas e `FROM` indica a tabela.'
+      code: 'SELECT nome, profissao FROM pessoas;'
+    - build: 'Mostra o nome de todas as pessoas.'
+      a: 'SELECT|nome|FROM|pessoas'
+      x: ['WHERE', 'cartas']
+      e: 'Primeiro o que queres ver, depois de onde vem.'
+    - fill: 'SELECT ___ FROM cartas LIMIT 3;'
+      p: 'Mostra todas as colunas.'
+      a: '*'
+      x: ['id', 'ALL', '#']
+      e: 'O asterisco significa "todas as colunas".'
+    - type: 'SELECT nome FROM pessoas ___ 2;'
+      p: 'Mostra só as duas primeiras linhas.'
+      a: ['LIMIT', 'limit']
+      e: 'LIMIT serve para espreitar uma tabela grande.'
+    - q: 'A carta guarda remetente_id = 3. O que é este 3?'
+      a: 'O id de uma ficha na tabela pessoas'
+      x: ['O número de cartas enviadas', 'A idade do remetente', 'A página do livro de registo']
+      e: 'Assim o nome fica escrito uma única vez.'
+
+  filtrar-ordenar:
+    - learn: 'Só o que interessa'
+      md: '`WHERE` filtra as linhas. O texto vai entre **plicas**.'
+      code: "SELECT data, assunto FROM cartas WHERE lingua = 'fr';"
+    - build: 'Mostra os títulos dos objetos frágeis.'
+      a: "SELECT|titulo|FROM|objetos|WHERE|estado = 'frágil'"
+      x: ['ORDER BY', 'IF']
+      e: 'O filtro vem depois da tabela.'
+    - match: { '=': 'igual', '<>': 'diferente', 'AND': 'as duas condições', 'OR': 'pelo menos uma condição' }
+      p: 'Liga cada operador ao significado.'
+    - fill: "SELECT COUNT(*) FROM cartas WHERE lingua ___ 'pt';"
+      p: 'Conta as cartas que não estão em português.'
+      a: '<>'
+      x: ['=', '>', 'NOT']
+      r: '8'
+      e: '<> significa "diferente de".'
+    - learn: 'Pôr por ordem'
+      md: '`ORDER BY` ordena do menor para o maior. Com `DESC`, do maior para o menor.'
+      code: 'SELECT titulo, ano FROM objetos ORDER BY ano DESC;'
+    - build: 'Mostra as datas da mais recente para a mais antiga.'
+      a: 'SELECT data|FROM cartas|ORDER BY data|DESC'
+      x: ['ASC', 'WHERE']
+      e: 'DESC vem de "descending".'
+    - order: ['SELECT titulo', 'FROM objetos', 'WHERE seculo = 18', 'ORDER BY ano', 'LIMIT 3']
+      p: 'Ordena as cláusulas da consulta.'
+      e: 'A ordem é sempre esta. Trocá-la dá erro.'
+
+  contar-agrupar:
+    - learn: 'Funções que resumem'
+      md: '`COUNT(*)` conta linhas, `AVG()` faz a média, `MIN()` e `MAX()` dão os extremos.'
+      code: 'SELECT COUNT(*) FROM cartas;'
+    - match: { 'COUNT(*)': 'número de linhas', 'AVG(x)': 'média', 'SUM(x)': 'soma', 'MAX(x)': 'maior valor' }
+      p: 'Liga cada função ao que devolve.'
+    - fill: 'SELECT ___(ano) FROM objetos;'
+      p: 'Encontra o ano do objeto mais antigo.'
+      a: 'MIN'
+      x: ['MAX', 'COUNT', 'SUM']
+      e: 'O mais antigo tem o menor ano.'
+    - learn: 'Um resumo por grupo'
+      md: '`GROUP BY` faz um resumo para cada valor da coluna.'
+      code: 'SELECT lingua, COUNT(*) FROM cartas GROUP BY lingua;'
+    - build: 'Conta os objetos de cada tipo.'
+      a: 'SELECT tipo, COUNT(*)|FROM objetos|GROUP BY|tipo'
+      x: ['ORDER BY', 'WHERE']
+      e: 'Agrupa pela mesma coluna que mostras.'
+    - out: "SELECT lingua, COUNT(*) FROM cartas WHERE lingua = 'fr' GROUP BY lingua;"
+      a: 'fr | 7'
+      x: ['7 | fr', 'fr | 48', 'fr']
+      e: 'Primeiro a língua, depois a contagem.'
+    - type: 'SELECT assunto, COUNT(*) ___ n FROM cartas GROUP BY assunto;'
+      p: 'Dá o nome n à coluna calculada.'
+      a: ['AS', 'as']
+      e: 'AS dá um nome (alias) à coluna.'
+    - tf: 'Contar cartas num arquivo diz-nos quantas cartas foram escritas.'
+      a: false
+      e: 'Diz-nos quantas sobreviveram e foram catalogadas.'
+
+  cruzar-tabelas:
+    - learn: 'Juntar fichas'
+      md: '`JOIN … ON` junta duas tabelas onde os identificadores combinam.'
+      code: |-
+        SELECT c.data, p.nome
+        FROM cartas AS c
+        JOIN pessoas AS p ON p.id = c.remetente_id;
+    - q: 'No exemplo, para que serve ON?'
+      a: 'Diz que registos combinam entre si'
+      x: ['Liga a base de dados', 'Ordena o resultado', 'Conta os registos']
+      e: 'Sem ON, cada carta seria combinada com todas as pessoas.'
+    - build: 'Junta cada carta ao nome de quem a enviou.'
+      a: 'SELECT p.nome|FROM cartas AS c|JOIN pessoas AS p|ON|p.id = c.remetente_id'
+      x: ['p.id = c.destinatario_id', 'GROUP BY']
+      e: 'O remetente está em remetente_id.'
+    - fill: |-
+        SELECT p.nome
+        FROM cartas c JOIN pessoas p
+        ON p.id = c.___
+        WHERE c.id = 1;
+      p: 'Mostra quem RECEBEU a carta 1.'
+      a: 'destinatario_id'
+      x: ['remetente_id', 'nome', 'data']
+      r: 'Rosa Teixeira'
+      e: 'destinatário é quem recebe.'
+    - order: ['SELECT l.nome, COUNT(*)', 'FROM cartas c', 'JOIN lugares l ON l.id = c.lugar_id', 'GROUP BY l.nome', 'ORDER BY COUNT(*) DESC']
+      p: 'Conta as cartas por lugar, do maior para o menor.'
+      e: 'Primeiro junta, depois agrupa e por fim ordena.'
+    - match: { 'JOIN': 'só os pares que combinam', 'LEFT JOIN': 'todos os da esquerda', 'ON': 'condição da junção', 'AS': 'nome curto' }
+      p: 'Liga cada palavra à sua função.'
+    - tf: 'Para mostrar remetente e destinatário, junta-se a tabela pessoas duas vezes.'
+      a: true
+      e: 'Uma vez para cada papel, com nomes curtos diferentes.'
+
+  rede-correspondencia:
+    - learn: 'Cartas são ligações'
+      md: 'Numa rede, as pessoas são **nós** e as cartas são **arestas**. O número de cartas é o **peso** da ligação.'
+    - match: { 'Nó': 'uma pessoa', 'Aresta': 'uma ligação', 'Peso': 'número de cartas', 'Grau': 'número de ligações' }
+      p: 'Liga cada termo ao arquivo.'
+    - build: 'Conta as cartas entre cada par.'
+      a: 'SELECT remetente_id, destinatario_id, COUNT(*)|FROM cartas|GROUP BY|remetente_id, destinatario_id'
+      x: ['ORDER BY', 'remetente_id']
+      e: 'Agrupa-se pelas duas colunas: o par.'
+    - learn: 'Pergunta dentro de pergunta'
+      md: 'Uma **subconsulta** vai entre parênteses e o resultado é usado pela consulta de fora.'
+      code: |-
+        SELECT nome FROM pessoas
+        WHERE id IN (SELECT remetente_id FROM cartas);
+    - fill: |-
+        SELECT COUNT(*) FROM pessoas
+        WHERE id ___ (SELECT remetente_id FROM cartas);
+      p: 'Conta quem nunca escreveu uma carta.'
+      a: 'NOT IN'
+      x: ['IN', '>', '<>']
+      e: 'NOT IN: o id não está na lista de remetentes.'
+    - q: 'Para filtrar grupos já contados usa-se…'
+      a: 'HAVING'
+      x: ['WHERE', 'LIMIT', 'JOIN']
+      e: 'WHERE filtra linhas; HAVING filtra grupos.'
+    - tf: 'Quem tem poucas ligações na rede era, com certeza, pouco importante.'
+      a: false
+      e: 'As cartas podem ter-se perdido. A rede é a do arquivo.'

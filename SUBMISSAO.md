@@ -13,13 +13,15 @@ fazer: criar as contas de programador, gerar as chaves de assinatura e preencher
 | Projeto Android (Gradle, AAB assinável) | `android/` |
 | Projeto iOS (Xcode, Swift Package Manager) | `ios/` |
 | Identificador da app | `io.github.oliveirapedrojoao.humancode` (`capacitor.config.json`) |
-| Versão | `1.0.0` (de `package.json`); número de compilação = n.º da execução do GitHub Actions |
+| Versão | `2.0.0` (de `package.json`; no iOS, `MARKETING_VERSION` do projeto Xcode); número de compilação = n.º da execução do GitHub Actions |
 | Ícones (adaptável no Android) e ecrã inicial | gerados a partir de `store/fonte/` |
 | Textos das lojas em português europeu | `fastlane/metadata/` |
 | Capturas: telemóvel e tablet Android, iPhone 6,9" e iPad 13" | `fastlane/metadata/android/pt-PT/images/`, `fastlane/screenshots/pt-PT/` |
 | Ícone 512 × 512 e gráfico de destaque 1024 × 500 (Google Play) | `fastlane/metadata/android/pt-PT/images/` |
 | Política de privacidade e página de suporte | `public/privacidade.html`, `public/suporte.html` (publicadas no GitHub Pages) |
-| Apagar conta dentro da app (exigido pela Apple) | Perfil → Apagar conta |
+| Apagar conta ou perfil de convidado dentro da app (exigido pela Apple) | Perfil → Apagar conta |
+| Entrar sem registo, para quem usa e para quem revê | botão «Começar agora» |
+| Lembrete diário opcional (notificação local, desligada por omissão) | Perfil → Lembrete diário |
 | Manifesto de privacidade iOS, declaração de encriptação | `ios/App/App/PrivacyInfo.xcprivacy`, `Info.plist` |
 | Compilação, assinatura e envio automáticos | `.github/workflows/apps-moveis.yml` |
 | Envio de textos e capturas | `fastlane/Fastfile` |
@@ -69,16 +71,16 @@ Em *Settings → Secrets and variables → Actions → New repository secret*:
 
 ### 2.3 Criar a app na Play Console
 
-1. *Criar app* → nome **HumanCode**, idioma predefinido **Português (Portugal)**, App, Gratuita.
+1. *Criar app* → nome **HumanCode: Aprende a programar**, idioma predefinido **Português (Portugal)**, App, Gratuita.
 2. **Ficha da loja**: copia `fastlane/metadata/android/pt-PT/` (título, descrição breve, descrição
    completa), carrega `images/icon.png`, `images/featureGraphic.png`, as capturas de
    `phoneScreenshots/` e de `tenInchScreenshots/`. Categoria: **Educação**. Email de contacto: o teu.
 3. **Política de privacidade**: `https://oliveirapedrojoao.github.io/Meseu-App/privacidade.html`
-4. **Acesso à app**: "Todas as funcionalidades estão disponíveis sem restrições" — ou indica a conta
-   de demonstração `demo@humancode.app` / `humancode`.
-5. **Anúncios**: não contém anúncios.
+4. **Acesso à app**: "Todas as funcionalidades estão disponíveis sem restrições" (a app usa-se sem
+   registo). A conta `demo@humancode.app` / `humancode` abre um perfil com progresso de exemplo.
+5. **Anúncios**: não contém anúncios. **Compras na app**: não tem (os cristais só se ganham a aprender).
 6. **Classificação de conteúdo** (questionário IARC): categoria *Referência, notícias ou educação*;
-   responde "não" a violência, sexo, linguagem imprópria, drogas, jogos de azar, interação entre
+   responde "não" a violência, sexo, linguagem imprópria, drogas, jogos de azar (não há prémios aleatórios), interação entre
    utilizadores e partilha de localização. Resultado esperado: *PEGI 3 / Everyone*.
 7. **Público-alvo**: 18 anos ou mais (a app destina-se ao ensino superior; não é dirigida a crianças).
 8. **Segurança dos dados**:
@@ -87,15 +89,17 @@ Em *Settings → Secrets and variables → Actions → New repository secret*:
    - Encriptação em trânsito: não se aplica (não há transmissão).
    - Os utilizadores podem pedir que os dados sejam eliminados → sim, na app (Perfil → Apagar conta).
 9. **App governamental / financeira / saúde**: não.
+10. **Permissões**: a app pede apenas `POST_NOTIFICATIONS` (quando a pessoa liga o lembrete). Não usa
+    alarmes exatos, por isso não há declaração a preencher.
 
 ### 2.4 Primeiro carregamento (manual)
 
 A Google só aceita envios automáticos depois do primeiro AAB carregado à mão:
 
-1. Cria uma tag e envia-a: `git tag v1.0.0 && git push origin v1.0.0` (ou corre o workflow
+1. Cria uma tag e envia-a: `git tag v2.0.0 && git push origin v2.0.0` (ou corre o workflow
    *Apps móveis* manualmente). O AAB assinado fica nos *Artifacts* da execução.
 2. Na Play Console: *Testes → Testes internos → Criar versão* → carrega o AAB → notas da versão de
-   `changelogs/1.txt`.
+   `changelogs/default.txt`.
 3. Depois, passa a **Teste fechado** (12 testadores, 14 dias, se a conta for pessoal) e pede o acesso
    à produção.
 
@@ -158,9 +162,10 @@ No App Store Connect, escolhe a compilação que chegou ao TestFlight, testa-a n
 
 ## 4. Atualizações
 
-1. Altera `version` em `package.json` (ex.: `1.0.1`) e acrescenta a novidade em
-   `fastlane/metadata/android/pt-PT/changelogs/<n.º>.txt` e `fastlane/metadata/pt-PT/release_notes.txt`.
-2. `git tag v1.0.1 && git push origin v1.0.1` → o workflow compila, assina e envia para os testes
+1. Altera `version` em `package.json` (ex.: `2.0.1`) e `MARKETING_VERSION` em
+   `ios/App/App.xcodeproj/project.pbxproj`, e escreve a novidade em
+   `fastlane/metadata/android/pt-PT/changelogs/default.txt` e `fastlane/metadata/pt-PT/release_notes.txt`.
+2. `git tag v2.0.1 && git push origin v2.0.1` → o workflow compila, assina e envia para os testes
    internos (Google Play) e para o TestFlight.
 3. Promove a versão para produção em cada consola.
 
@@ -173,6 +178,7 @@ um Mac com Xcode.
 npm ci
 npm run cap:android        # compila a app web, sincroniza e abre o Android Studio
 npm run cap:ios            # o mesmo para o Xcode (macOS)
+npm run test:e2e           # percorre a app e resolve as 79 lições (depois de npm run build:app)
 npm run store:screenshots  # volta a gerar as capturas das lojas (depois de npm run build:app)
 node scripts/store-render-assets.cjs && npm run store:assets   # volta a gerar ícones e ecrã inicial
 ```
@@ -191,7 +197,9 @@ e corre `cd android && ./gradlew bundleRelease`.
 ## 6. Pontos de atenção na revisão
 
 - **Apple 4.2 (funcionalidade mínima)**: a app não é um atalho para um site — funciona sem rede,
-  executa código no dispositivo, tem exercícios verificados, progresso e certificados.
+  executa código no dispositivo, tem um percurso de lições, revisão espaçada, lembretes e certificados.
+- **Marcas de terceiros**: os textos, a personagem (Glifo) e o aspeto são próprios da HumanCode. Não
+  refiras outras apps de aprendizagem nos textos ou palavras-chave das lojas: ambas o proíbem.
 - **Apple 2.5.2 (código executável)**: o código que a pessoa escreve corre localmente, para fins de
   ensino; nenhum código é descarregado (os interpretadores vão dentro da app). Está explicado nas
   notas para o revisor.

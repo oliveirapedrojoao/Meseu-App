@@ -38,6 +38,13 @@ npm test           # todos os testes (inclui a validação de todos os exercíci
 npm run build      # a build de produção funciona
 ```
 
+Se mexeste nas sessões, no percurso ou nos exercícios curtos, corre também o teste de ponta a ponta
+(precisa do [Playwright](https://playwright.dev) com o Chromium):
+
+```bash
+npm run build:app && npm run test:e2e
+```
+
 Se alteraste algo que aparece no site estático, regenera também a pasta `docs/`:
 
 ```bash
@@ -53,6 +60,37 @@ não é preciso recompilar. Usa um curso existente como modelo (por exemplo
 Cada exercício de código precisa de `starter` (ponto de partida), `tests`, `hints` e `solution`. O
 teste automático verifica que **a solução passa** e que **o ponto de partida ainda não passa** —
 corre `npm test` para confirmar.
+
+### Exercícios curtos
+
+As sessões do percurso usam os ficheiros de [`content/micro/`](content/micro/), com o mesmo nome do
+curso. Cada lição é uma lista de passos, um por ecrã, e a primeira chave diz o tipo:
+
+| Chave | Exercício | Outros campos |
+| --- | --- | --- |
+| `learn` | explicação curta (título) | `md` texto, `code` exemplo |
+| `q` | pergunta de escolha | `a` resposta certa, `x` erradas, `code` |
+| `tf` | verdadeiro ou falso | `a: true` ou `false` |
+| `out` | prever o resultado do código | `a`, `x`, `p` enunciado |
+| `fill` | completar o código em `___` | `p`, `a`, `x`, `r` resultado esperado |
+| `type` | escrever o que falta em `___` | `p`, `a` lista de respostas aceites, `r` |
+| `build` | montar com blocos (enunciado) | `a: 'bloco\|bloco'`, `alt` outras respostas, `x` blocos a mais, `code` |
+| `order` | ordenar linhas | `p`, `r`, `text: true` se não for código, `alt` outras ordens (índices) |
+| `match` | ligar pares `{ esquerda: direita }` | `p` |
+| `bug` | encontrar a linha errada | `line` (a contar de 1), `fix` linha corrigida, `p` |
+
+Todos menos `learn` levam `e`, a explicação mostrada depois da resposta. `rt` muda a linguagem de um
+passo e `check: false` diz ao teste que o fragmento não se pode executar sozinho.
+
+```yaml
+- out: 'print(len("arquivo"))'
+  a: '7'
+  x: ['6', 'arquivo', '8']
+  e: 'len conta os caracteres.'
+```
+
+Enunciados com menos de 90 caracteres, uma ideia por passo e erros plausíveis nas opções. `npm test`
+executa cada exercício e confirma que só a resposta certa dá o resultado certo.
 
 ### Linguagens disponíveis
 
@@ -75,7 +113,7 @@ Define `runtime` no curso (herdado pelas lições e exercícios): `python`, `sql
 
 ## Contribuir com código
 
-- Stack: React 18 + TypeScript + Vite (cliente), Express + `node:sqlite` (servidor).
+- Stack: React 19 + TypeScript + Vite (cliente), Express + `node:sqlite` (servidor).
 - Código partilhado entre cliente, servidor e testes vive em `shared/`.
 - Todo o código do aluno corre **no navegador, dentro de Web Workers** — não introduzas execução de
   código no servidor nem `eval`/`new Function` no motor de JavaScript.

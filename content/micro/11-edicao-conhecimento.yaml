@@ -1,0 +1,216 @@
+course: edicao-conhecimento
+lessons:
+  edicao-critica-digital:
+    - learn: 'Comparar testemunhos'
+      md: 'O mesmo texto pode existir em várias versões: os **testemunhos**. A **colação** compara-os palavra a palavra.'
+    - match: { 'Testemunho': 'uma versão do texto', 'Colação': 'comparação', 'Variante': 'lugar onde diferem', 'Aparato': 'registo das diferenças' }
+      p: 'Liga cada termo ao significado.'
+    - out: |-
+        a = "a casa velha".split()
+        b = "a casa antiga".split()
+        print([(x, y) for x, y in zip(a, b) if x != y])
+      a: "[('velha', 'antiga')]"
+      x: ["[('casa', 'casa')]", '1', "['velha', 'antiga']"]
+      e: 'Só a terceira palavra é diferente.'
+    - q: '"villa" e "vila" são uma variante…'
+      a: 'Gráfica: muda só a grafia'
+      x: ['Substantiva: muda o sentido', 'Que não existe', 'De autor']
+      e: 'O sentido mantém-se.'
+    - q: '"amava" e "ama" são uma variante…'
+      a: 'Substantiva: muda o sentido'
+      x: ['Gráfica: muda só a grafia', 'Irrelevante', 'De pontuação']
+      e: 'O tempo verbal altera o que se conta.'
+    - build: 'Compara as duas versões com o difflib.'
+      a: 'SequenceMatcher|(|a=a|,|b=b|)'
+      x: ['compare', '==']
+      code: |-
+        from difflib import SequenceMatcher
+        a, b = ["a", "casa"], ["a", "casa"]
+        print(___.ratio())
+      e: 'ratio() dá 1.0 quando são iguais.'
+    - tf: 'Uma edição digital pode mostrar o texto crítico e todos os testemunhos.'
+      a: true
+      e: 'Assim o leitor pode verificar as escolhas do editor.'
+
+  codificacao-tei:
+    - learn: 'Personagens com identidade'
+      md: 'Declara-se cada pessoa uma vez, com `xml:id`. No texto, `ref="#id"` aponta para ela.'
+      code: '<persName ref="#mluz">Maria da Luz</persName>'
+    - fill: '<persName ref="___mluz">a senhora</persName>'
+      p: 'Aponta para a pessoa com o identificador mluz.'
+      a: '#'
+      x: ['@', '$', '&amp;']
+      check: false
+      e: 'O cardinal significa "neste documento, o elemento com este id".'
+    - match: { '<div>': 'capítulo ou secção', '<head>': 'título', '<said>': 'discurso direto', '<person>': 'ficha da personagem' }
+      p: 'Liga cada elemento ao que marca.'
+    - build: 'Marca uma fala do bombeiro.'
+      a: '<said who="#bombeiro">|Venha, senhora.|</said>'
+      x: ['</head>', '<p/>']
+      e: 'who indica quem fala.'
+    - bug: |-
+        <div type="conto">
+          <head>A Cheia</head>
+          <p>A água subiu.<p>
+        </div>
+      line: 3
+      fix: '  <p>A água subiu.</p>'
+      e: 'Falta a barra na etiqueta que fecha o parágrafo.'
+    - q: 'O texto diz "a senhora", "Maria" e "ela". Como contas as menções à mesma pessoa?'
+      a: 'Dou o mesmo ref às três'
+      x: ['Substituo tudo por Maria', 'Conto só "Maria"', 'Não é possível']
+      e: 'O texto mantém-se e a identidade fica registada.'
+    - tf: 'Duas pessoas podem marcar o mesmo texto de formas diferentes e ambas defensáveis.'
+      a: true
+      e: 'Marcar é interpretar: documenta as tuas normas.'
+
+  representacao-conhecimento:
+    - learn: 'Afirmações em três partes'
+      md: 'Um **triplo** diz uma coisa: **sujeito**, **predicado**, **objeto**. "Amélia · nasceu em · Braga".'
+    - build: 'Escreve o triplo: a Carta42 foi enviada por Amélia.'
+      a: '(|"Carta42"|,|"remetente"|,|"Amelia"|)'
+      x: ['=', '"destinatario"']
+      e: 'Sujeito, predicado, objeto.'
+    - match: { 'Sujeito': 'de quem se fala', 'Predicado': 'a relação', 'Objeto': 'o valor ou outra coisa', 'Proveniência': 'quem o afirma' }
+      p: 'Liga cada parte ao papel.'
+    - out: |-
+        t = [("Rosa", "nasceuEm", "Lisboa"), ("Rosa", "profissao", "Escritora")]
+        print([o for s, p, o in t if p == "nasceuEm"])
+      a: "['Lisboa']"
+      x: ["['Escritora']", "['Rosa']", "['Lisboa', 'Escritora']"]
+      e: 'Filtra-se pelo predicado e guarda-se o objeto.'
+    - q: 'Descobres que Rosa falava francês. Num conjunto de triplos…'
+      a: 'Acrescentas uma linha'
+      x: ['Crias uma coluna em todas as fichas', 'Recomeças o modelo', 'Não podes registar']
+      e: 'É a grande flexibilidade dos triplos.'
+    - fill: |-
+        t = [("C1", "data", "1891"), ("C2", "data", "1902")]
+        for s, p, ___ in t:
+            print(o)
+      p: 'Dá um nome à terceira parte do triplo.'
+      a: 'o'
+      x: ['s', 'p', 't']
+      r: "1891\n1902"
+      e: 'É o nome usado depois no print.'
+    - tf: 'Uma base de conhecimento só deve guardar factos certos, sem indicar dúvidas.'
+      a: false
+      e: 'Em humanidades, a incerteza e a fonte também se registam.'
+
+  engenharia-ontologias:
+    - learn: 'Classes dentro de classes'
+      md: 'Uma **ontologia** define tipos de coisas e as relações entre eles. Toda a Carta é um Documento: **subclasse**.'
+    - q: 'Carta ⊑ Documento e Documento ⊑ Objeto. Então…'
+      a: 'Toda a carta é um objeto'
+      x: ['Todo o objeto é uma carta', 'Nada se pode concluir', 'Carta e Objeto são iguais']
+      e: 'A relação de subclasse é transitiva.'
+    - out: |-
+        sub = {"Carta": "Documento", "Documento": "Objeto"}
+        c = "Carta"
+        while c in sub:
+            c = sub[c]
+        print(c)
+      a: 'Objeto'
+      x: ['Documento', 'Carta', 'None']
+      e: 'O ciclo sobe até já não haver superclasse.'
+    - order: ['Definir perguntas de competência', 'Listar os conceitos', 'Organizar em classes', 'Definir as relações', 'Testar com casos reais']
+      text: true
+      p: 'Ordena o desenho de uma ontologia.'
+      e: 'As perguntas vêm primeiro: dizem para que serve.'
+    - match: { 'Classe': 'Cidade', 'Instância': 'Braga', 'Propriedade': 'fica em', 'Subclasse': 'Cidade é um tipo de Lugar' }
+      p: 'Liga cada termo ao exemplo.'
+    - q: 'Já existe um vocabulário para museus: o CIDOC CRM. O que fazes?'
+      a: 'Reutilizo-o e acrescento só o que falta'
+      x: ['Invento tudo de novo', 'Traduzo os nomes e apago a origem', 'Evito-o']
+      e: 'Reutilizar permite ligar os teus dados aos de outros.'
+    - tf: 'Uma classe "Profissão" com uma lista fechada é uma decisão neutra.'
+      a: false
+      e: 'O que fica fora da lista torna-se invisível.'
+
+  grafos-conhecimento:
+    - learn: 'Triplos que se ligam'
+      md: 'Quando o objeto de um triplo é o sujeito de outro, forma-se um **grafo**. Podes caminhar de facto em facto.'
+    - order: ['Carta42', 'menciona', 'Rosa', 'nasceuEm', 'Lisboa']
+      text: true
+      p: 'Monta o caminho da carta até à cidade.'
+      e: 'Dois saltos: carta → pessoa → cidade.'
+    - out: |-
+        nasceu = {"Rosa": "Lisboa", "Amelia": "Braga"}
+        menciona = {"Carta42": "Rosa"}
+        print(nasceu[menciona["Carta42"]])
+      a: 'Lisboa'
+      x: ['Rosa', 'Braga', 'Carta42']
+      e: 'Primeiro a pessoa, depois a cidade onde nasceu.'
+    - match: { 'N-Triples': 'um triplo por linha', 'Nó': 'uma coisa', 'Aresta': 'uma relação', 'Salto': 'passar ao nó seguinte' }
+      p: 'Liga cada termo ao significado.'
+    - q: 'O que é fácil num grafo e difícil numa tabela simples?'
+      a: 'Perguntas com vários saltos entre coisas diferentes'
+      x: ['Somar uma coluna', 'Ordenar nomes', 'Contar linhas']
+      e: '"Onde nasceram as pessoas mencionadas nas cartas de Amélia?"'
+    - build: 'Encontra todos os triplos sobre a Rosa.'
+      a: '[|t|for t in triplos|if|t[0]|==|"Rosa"|]'
+      x: ['t[2]', '=']
+      code: |-
+        triplos = [("Rosa", "nasceuEm", "Lisboa"), ("C1", "menciona", "Rosa")]
+        print(___)
+      e: 'O sujeito é a posição 0 do triplo.'
+    - tf: 'Num triplo N-Triples, os textos vão entre aspas e os identificadores entre < e >.'
+      a: true
+      e: 'E cada linha termina com um ponto.'
+
+  web-semantica:
+    - learn: 'Perguntar por padrões'
+      md: 'Em **SPARQL** escreves triplos com lacunas. O que começa por `?` é uma **variável** a descobrir.'
+      code: 'SELECT ?p WHERE { ?p ex:nasceuEm ex:Braga . }'
+      rt: text
+    - build: 'Pergunta: que cartas foram enviadas por Rosa?'
+      a: '?carta|ex:remetente|ex:Rosa|.'
+      x: ['?remetente', 'FROM']
+      check: false
+      e: 'A carta é a incógnita, por isso leva ponto de interrogação.'
+    - match: { '?pessoa': 'variável', 'ex:': 'prefixo', 'WHERE': 'padrões a cumprir', 'URI': 'identificador único' }
+      p: 'Liga cada peça ao papel.'
+    - q: 'Dois padrões usam a mesma variável ?p. Isto significa que…'
+      a: 'Tem de ser a mesma coisa nos dois'
+      x: ['São coisas diferentes', 'O segundo é ignorado', 'Há um erro']
+      e: 'É assim que os padrões se encadeiam.'
+    - q: 'Porque é "Porto" um mau identificador?'
+      a: 'Pode ser a cidade, o vinho ou um cais'
+      x: ['Tem poucas letras', 'Está em português', 'Começa por maiúscula']
+      e: 'Um URI identifica uma única coisa em todo o mundo.'
+    - out: 'print("http://exemplo.org/hc/Rosa".split("/")[-1])'
+      a: 'Rosa'
+      x: ['http:', 'hc', 'exemplo.org']
+      e: 'O fim do URI serve de nome curto.'
+    - tf: 'A web semântica permite cruzar dados de arquivos diferentes.'
+      a: true
+      e: 'Desde que usem os mesmos identificadores ou os liguem entre si.'
+
+  dados-abertos-ligados:
+    - learn: 'Cinco estrelas'
+      md: 'Os dados abertos avaliam-se de 1 a 5 estrelas: **licença aberta**, **estruturado**, **formato aberto**, **URI** e **ligado** a outros dados.'
+    - order: ['Licença aberta', 'Dados estruturados', 'Formato aberto', 'URI para cada coisa', 'Ligações a outros dados']
+      text: true
+      p: 'Ordena da 1.ª à 5.ª estrela.'
+      e: 'Cada estrela inclui as anteriores.'
+    - q: 'Um inventário só em PDF, com licença aberta, tem…'
+      a: '1 estrela'
+      x: ['3 estrelas', '5 estrelas', 'Nenhuma']
+      e: 'Está aberto, mas não é estruturado.'
+    - match: { 'CSV': 'formato aberto', 'XLSX': 'formato de uma empresa', 'owl:sameAs': 'é a mesma coisa que', 'CC BY': 'licença com atribuição' }
+      p: 'Liga cada termo ao significado.'
+    - out: |-
+        import json
+        d = json.loads('{"@id": "hc:Rosa", "name": "Rosa"}')
+        print(d["name"])
+      a: 'Rosa'
+      x: ['hc:Rosa', '@id', 'name']
+      e: 'json.loads transforma o texto num dicionário.'
+    - fill: '{"@id": "hc:Rosa", "___": "http://www.wikidata.org/entity/Q1"}'
+      p: 'Declara que é a mesma pessoa que a do Wikidata.'
+      a: 'sameAs'
+      x: ['name', '@type', 'birthPlace']
+      check: false
+      e: 'sameAs liga duas descrições da mesma coisa.'
+    - tf: 'Se os dados são de interesse público, podem publicar-se sem pensar nas pessoas descritas.'
+      a: false
+      e: 'Verifica direitos, dados pessoais e sensibilidades.'

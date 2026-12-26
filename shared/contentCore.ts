@@ -2,6 +2,15 @@
 // (lê content/ do disco) e pela versão estática (YAML incluído no bundle).
 type Obj = Record<string, any>;
 
+/** Junta a cada lição os seus exercícios curtos (content/micro). */
+export function attachMicro(courses: Obj[], micros: Obj[]) {
+  const byCourse = new Map(micros.map((m) => [m.course, m.lessons as Obj]));
+  return courses.map((c) => ({
+    ...c,
+    lessons: (c.lessons ?? []).map((l: Obj) => ({ ...l, micro: byCourse.get(c.id)?.[l.id] ?? [] })),
+  }));
+}
+
 export function summarizeCourses(courses: Obj[]) {
   return [...courses]
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))

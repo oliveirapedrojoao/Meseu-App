@@ -1,0 +1,235 @@
+course: humanidades-publicas-criticas
+lessons:
+  humanidades-publicas-digitais:
+    - learn: 'Escrever para toda a gente'
+      md: 'Frases curtas, palavras comuns e exemplos concretos. Medir ajuda; ler em voz alta também.'
+    - q: 'Que frase funciona melhor numa exposição?'
+      a: 'Muitas famílias tiveram de sair do bairro.'
+      x: ['Verificou-se a desterritorialização residencial.', 'A gentrificação materializou-se.', 'Ver anexo II.']
+      e: 'Diz quem, o quê e onde, com palavras comuns.'
+    - out: |-
+        t = "O bairro mudou. As casas também."
+        frases = [f for f in t.split(".") if f.strip()]
+        print(len(frases))
+      a: '2'
+      x: ['3', '6', '1']
+      e: 'O último pedaço, vazio, fica de fora.'
+    - build: 'Calcula as palavras por frase.'
+      a: 'len(palavras)|/|len(frases)'
+      x: ['*', 'sum']
+      code: |-
+        palavras, frases = ["o", "bairro", "mudou", "muito"], [1, 2]
+        print(___)
+      e: 'Total de palavras a dividir pelo total de frases.'
+    - match: { 'Texto alternativo': 'descreve a imagem', 'Legendas': 'acompanham o vídeo', 'Contraste': 'texto legível', 'Títulos': 'organizam a página' }
+      p: 'Liga cada prática à função.'
+    - fill: |-
+        p = ["casa", "desterritorialização"]
+        print([x for x in p if ___(x) >= 10])
+      p: 'Encontra as palavras com 10 letras ou mais.'
+      a: 'len'
+      x: ['max', 'sum', 'str']
+      r: "['desterritorialização']"
+    - tf: 'Simplificar a linguagem obriga a simplificar as ideias.'
+      a: false
+      e: 'Ideias complexas podem explicar-se com clareza.'
+
+  humanidades-participativas:
+    - learn: 'Com, e não só sobre'
+      md: 'Num projeto **participativo**, a comunidade ajuda a decidir as perguntas, a interpretação e o uso dos resultados.'
+    - q: 'Qual destes projetos é participativo?'
+      a: 'Moradores escolhem que memórias expor'
+      x: ['Um site recolhe fotografias', 'Um inquérito é enviado por email', 'Turistas votam numa cor']
+      e: 'Há decisão partilhada, não só recolha.'
+    - out: |-
+        participantes = 45
+        referencia = 28
+        print(participantes - referencia, "p.p.")
+      a: '17 p.p.'
+      x: ['73 p.p.', '-17 p.p.', '1.6 p.p.']
+      e: 'O grupo está 17 pontos acima do peso na população.'
+    - match: { 'Diferença positiva': 'grupo a mais', 'Diferença negativa': 'grupo em falta', 'Referência': 'peso na população' }
+      p: 'Liga cada resultado à leitura.'
+    - build: 'Calcula a percentagem de um grupo.'
+      a: 'c["18-34"]|/|total|*|100'
+      x: ['-', '%']
+      code: |-
+        c, total = {"18-34": 5}, 50
+        print(___)
+      e: 'Parte a dividir pelo total, vezes 100.'
+    - q: 'Quase não participaram pessoas entre os 18 e os 34 anos. O que fazes?'
+      a: 'Procuro saber porquê e adapto a forma de participar'
+      x: ['Concluo que não se interessam', 'Retiro-os do gráfico', 'Invento respostas']
+      e: 'Horários, locais e canais podem excluir pessoas.'
+    - tf: 'Devolver os resultados à comunidade faz parte do projeto.'
+      a: true
+      e: 'E reconhecer o contributo de cada pessoa também.'
+
+  crowdsourcing:
+    - learn: 'Muitas mãos, um consenso'
+      md: 'Várias pessoas transcrevem o mesmo registo. O valor mais votado é o **consenso**; os casos divididos vão para revisão.'
+    - out: |-
+        from collections import Counter
+        v = ["Rosa", "Rosa", "Rasa", "Rosa"]
+        print(Counter(v).most_common(1)[0])
+      a: "('Rosa', 3)"
+      x: ["Rosa", "('Rasa', 1)", '4']
+      e: 'Devolve o valor e o número de votos.'
+    - q: 'Os votos foram 2 "Braga" e 2 "Bragança". O que fazes?'
+      a: 'Envio para revisão especializada'
+      x: ['Escolho o primeiro', 'Junto os dois', 'Apago o registo']
+      e: 'Sem maioria não há consenso.'
+    - build: 'Assinala para revisão se a concordância for inferior a 75%.'
+      a: 'votos|/|total|<|0.75'
+      x: ['>', '75']
+      code: |-
+        votos, total = 2, 4
+        print(___)
+      e: '2 em 4 são 50%: precisa de revisão.'
+    - match: { 'Consenso': 'valor mais votado', 'Concordância': 'proporção que votou igual', 'Revisão': 'decisão de especialista', 'Crédito': 'reconhecer quem ajudou' }
+      p: 'Liga cada termo ao significado.'
+    - tf: 'Nestes projetos, quase todos os voluntários contribuem na mesma medida.'
+      a: false
+      e: 'Uma pequena parte costuma fazer a maioria do trabalho.'
+    - fill: |-
+        c = [50, 30, 10, 10]
+        print(sum(c[:___]) / sum(c))
+      p: 'Que parte fizeram os 2 mais ativos? (0.8)'
+      a: '2'
+      x: ['1', '3', '4']
+      r: '0.8'
+
+  humanidades-digitais-criticas:
+    - learn: 'O que falta no arquivo?'
+      md: 'O arquivo digital não é uma amostra neutra. Compara sempre o **digitalizado** com o que existe no arquivo físico.'
+    - out: |-
+        d = [1, 1, 0, 1, 0]
+        print(sum(d) / len(d) * 100)
+      a: '60.0'
+      x: ['3', '40.0', '0.6']
+      e: '3 documentos digitalizados em 5.'
+    - q: 'Autoras: 30% no arquivo físico e 10% no digital. Isto sugere que…'
+      a: 'A digitalização favoreceu autores homens'
+      x: ['Havia poucas autoras', 'O cálculo está errado', 'As autoras escreviam menos']
+      e: 'A seleção para digitalizar também tem enviesamentos.'
+    - match: { 'Quem decidiu?': 'poder', 'O que falta?': 'silêncio', 'Que categorias?': 'classificação', 'Quem beneficia?': 'justiça' }
+      p: 'Liga a pergunta crítica ao tema.'
+    - build: 'Fica só com os documentos digitalizados.'
+      a: '[|d|for d in docs|if|d["dig"]|==|"1"|]'
+      x: ['1', '=']
+      code: |-
+        docs = [{"dig": "1"}, {"dig": "0"}]
+        print(___)
+      e: 'O valor vem do CSV como texto: "1".'
+    - q: 'Que nota acrescentas a um estudo sobre um corpus digitalizado?'
+      a: 'Como o corpus foi composto e o que ficou de fora'
+      x: ['A marca do computador', 'Que os dados são objetivos', 'Nenhuma']
+      e: 'Permite aos leitores avaliar as conclusões.'
+    - tf: 'Um algoritmo é neutro porque só faz contas.'
+      a: false
+      e: 'As categorias, os dados e os objetivos são escolhas humanas.'
+
+  etnografia-digital:
+    - learn: 'Estar lá, online'
+      md: 'A **etnografia digital** junta observação prolongada e interpretação. O código ajuda a mapear quem fala com quem.'
+    - out: |-
+        import re
+        print(re.findall(r"@(\w+)", "Concordo, @rita e @joao!"))
+      a: "['rita', 'joao']"
+      x: ["['@rita', '@joao']", '2', "['Concordo']"]
+      e: 'Só se guarda o que está entre parênteses no padrão.'
+    - build: 'Substitui o nome por um pseudónimo.'
+      a: 'texto|.replace|(|"rita"|,|"P1"|)'
+      x: ['.split', '=']
+      code: |-
+        texto = "rita respondeu"
+        print(___)
+      e: 'Primeiro o que sai, depois o que entra.'
+    - q: 'O fórum é público. Podes citar mensagens com o nome de utilizador?'
+      a: 'Não sem ponderar: a citação exata pode identificar a pessoa'
+      x: ['Sim, tudo o que é público é livre', 'Sim, se a letra for pequena', 'Só ao fim de semana']
+      e: 'Parafrasear, pseudonimizar e pedir consentimento são boas opções.'
+    - match: { 'Observação': 'acompanhar a comunidade', 'Diário de campo': 'registar impressões', 'Menções': 'quem responde a quem', 'Pseudónimo': 'proteger a pessoa' }
+      p: 'Liga cada prática à função.'
+    - out: |-
+        posts = ["ana", "rui", "ana", "eva"]
+        print(len(set(posts)))
+      a: '3'
+      x: ['4', '2', '1']
+      e: 'Três utilizadores diferentes.'
+    - tf: 'Recolher mil mensagens automaticamente já é fazer etnografia.'
+      a: false
+      e: 'Falta o envolvimento prolongado e a interpretação do contexto.'
+
+  jornalismo-dados:
+    - learn: 'Quanto mudou?'
+      md: 'A **variação percentual** é a diferença a dividir pelo valor **antigo**, vezes 100.'
+      code: |-
+        antes, depois = 400, 600
+        print((depois - antes) / antes * 100)
+    - out: |-
+        antes, depois = 500, 750
+        print((depois - antes) / antes * 100)
+      a: '50.0'
+      x: ['33.3', '250', '150.0']
+      e: '250 a mais, sobre 500.'
+    - bug: |-
+        antes, depois = 400, 600
+        dif = depois - antes
+        print(dif / depois * 100)
+      line: 3
+      fix: 'print(dif / antes * 100)'
+      p: 'A subida devia ser de 50%, mas dá 33%. Que linha está errada?'
+      e: 'Divide-se pelo valor antigo, não pelo novo.'
+    - build: 'Calcula a taxa de esforço da renda.'
+      a: 'renda|/|salario|*|100'
+      x: ['+', 'antes']
+      code: |-
+        renda, salario = 600, 1200
+        print(___)
+      e: 'Metade do salário vai para a renda.'
+    - q: 'A taxa passou de 10% para 15%. Subiu…'
+      a: '5 pontos percentuais'
+      x: ['5%', '15%', '0,5%']
+      e: 'Em termos relativos são 50%. Não confundas as duas formas.'
+    - order: ['Verificar a fonte', 'Fazer os cálculos', 'Pedir a alguém que os confirme', 'Ouvir quem é afetado', 'Publicar com nota de metodologia']
+      text: true
+      p: 'Ordena o trabalho antes da publicação.'
+      e: 'Dados sem contexto e sem pessoas contam meia história.'
+    - tf: '"As rendas duplicaram" quer dizer uma subida de 100%.'
+      a: true
+      e: 'De 400 para 800 a diferença é igual ao valor inicial.'
+
+  narrativa-interativa:
+    - learn: 'Abrir e fechar'
+      md: 'O elemento `<details>` esconde um texto que se abre com um toque. `<summary>` é o título sempre visível.'
+      code: 'html("<details><summary>1909</summary><p>A cheia.</p></details>");'
+      rt: javascript
+    - build: 'Cria uma secção que abre com um toque.'
+      a: '<details>|<summary>1909</summary>|<p>A cheia.</p>|</details>'
+      x: ['<title>', '</p>']
+      rt: xml
+      e: 'O título vem primeiro, dentro de details.'
+    - out: |-
+        const e = { ano: 1909, titulo: "A cheia" };
+        console.log(`${e.ano}: ${e.titulo}`);
+      a: '1909: A cheia'
+      x: ['e.ano: e.titulo', '1909 A cheia', 'ano: titulo']
+      rt: javascript
+    - q: 'O leitor escolhe a ordem das secções. Cada uma deve…'
+      a: 'Fazer sentido sozinha'
+      x: ['Depender da anterior', 'Ter o mesmo tamanho', 'Ter um vídeo']
+      e: 'E o conjunto deve manter um fio condutor.'
+    - match: { 'Estrutura': 'começo, meio e fim', 'Interação': 'o leitor escolhe', 'Dados': 'os acontecimentos', 'Acessibilidade': 'funciona com teclado' }
+      p: 'Liga cada ingrediente ao papel.'
+    - fill: |-
+        const ev = ["a", "b"];
+        console.log(ev.map((e) => `<li>${e}</li>`).___(""));
+      p: 'Junta tudo num só texto.'
+      a: 'join'
+      x: ['filter', 'push', 'split']
+      r: '<li>a</li><li>b</li>'
+      rt: javascript
+    - tf: 'Mais efeitos e animações tornam sempre a história melhor.'
+      a: false
+      e: 'A interação deve servir o que se quer contar.'

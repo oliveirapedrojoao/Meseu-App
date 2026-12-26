@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
-import { pickChallenges, summarizeCourses, summarizeProjects } from "../shared/contentCore.ts";
+import { attachMicro, pickChallenges, summarizeCourses, summarizeProjects } from "../shared/contentCore.ts";
 
 // Os conteúdos (cursos, projetos, desafios) vivem em ficheiros YAML na pasta content/.
 // São lidos em cada pedido (com cache invalidada por data de modificação em produção
@@ -30,7 +30,8 @@ export function listCourses() {
 }
 
 export function getCourse(id: string) {
-  return readDir<Obj>("courses").find((c) => c.id === id);
+  const course = readDir<Obj>("courses").find((c) => c.id === id);
+  return course && attachMicro([course], readDir<Obj>("micro"))[0];
 }
 
 export function listProjects() {

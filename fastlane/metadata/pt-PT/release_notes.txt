@@ -1,1 +1,7 @@
-Primeira versão: 13 cursos, 79 lições e 48 metodologias das Humanidades Digitais, com Python, SQL, XML/TEI e JavaScript executados no dispositivo, sem internet.
+A HumanCode mudou por completo:
+• Percurso com 79 lições curtas e mais de 500 exercícios de um minuto
+• Vidas, série de dias, missões, provas e troféus
+• Revisão espaçada e modo calmo
+• Começa sem criar conta
+• Lembrete diário opcional
+O teu progresso anterior mantém-se.

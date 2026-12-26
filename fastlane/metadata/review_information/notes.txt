@@ -1,11 +1,15 @@
-HumanCode is an educational app that teaches programming to students and researchers in the social sciences and humanities (UI in European Portuguese).
+HumanCode is an educational app that teaches programming to people in the social sciences and humanities through short, game-like lessons (UI in European Portuguese).
 
-How to review:
-- On the first screen, tap "Explorar a demonstração" to open a demo account with sample progress (or sign in with demo@humancode.app / humancode).
-- "Cursos" lists 13 courses; the Library ("Cursos") has a searchable index of 48 research methodologies. Open any lesson, tap "Executar" to run the example code, then the "Aplicar" tab to check an exercise.
-- Account deletion: Perfil → Apagar conta → Sim, apagar definitivamente.
+How to review (no account needed):
+- On the first screen tap "Começar agora" (start now), answer five short questions and play the first lesson. Or tap "Explorar a demonstração" for a profile with sample progress (demo@humancode.app / humancode also works under "Já tenho conta").
+- Bottom tabs: Percurso (learning path), Praticar (practice), Missões (quests), Explorar (full guides, project, code lab), Perfil (profile and settings).
+- In a lesson: pick an answer, tap "Verificar" (check), then "Continuar". Mistakes cost one heart. Hearts refill over time, by practising, or can be switched off in Perfil > Modo calmo.
+- To skip ahead, tap a locked lesson and choose "Fazer teste para saltar", or use Explorar, where nothing is locked.
+- Data deletion: Perfil > Apagar conta > Sim, apagar definitivamente.
 
 Technical notes:
-- The app works fully offline. Accounts, progress and code live only on the device (WebView local storage); there is no backend and no data is collected or transmitted.
+- "Cristais" (gems) are earned by learning only. There are no in-app purchases, ads, subscriptions or random rewards.
+- The optional daily reminder (Perfil > Lembrete diário) is a local notification, off by default. Permission is requested only when the user turns it on.
+- The app works fully offline. Profiles, progress and code live only on the device (WebView local storage); there is no backend and no data is collected or transmitted.
 - The code the learner writes (Python via Pyodide/WebAssembly, SQL via sql.js, JavaScript via a sandboxed interpreter) runs locally inside the app's sandbox, for teaching purposes only (guideline 2.5.2). All runtimes are bundled in the app binary; no executable code is downloaded.
 - The tutor is a rule-based offline helper; it does not use AI or the network.

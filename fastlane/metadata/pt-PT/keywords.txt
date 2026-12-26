@@ -1,1 +1,1 @@
-humanidades digitais,python,programação,ciências sociais,história,sociologia,TEI,SQL,text mining,SIG
+programar,python,sql,javascript,humanidades digitais,sociologia,história,TEI,dados,exercícios,curso

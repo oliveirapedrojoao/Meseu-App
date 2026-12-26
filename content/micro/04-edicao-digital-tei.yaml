@@ -1,0 +1,155 @@
+course: edicao-digital-tei
+lessons:
+  marcar-um-texto:
+    - learn: 'Etiquetas à volta do texto'
+      md: 'Em XML, um **elemento** abre com `<nome>` e fecha com `</nome>`.'
+      code: '<persName>Amélia</persName>'
+    - build: 'Marca Braga como nome de lugar.'
+      a: '<placeName>|Braga|</placeName>'
+      x: ['<placeName/>', '</persName>']
+      e: 'A etiqueta que fecha leva uma barra antes do nome.'
+    - bug: |-
+        <carta>
+          <p>Minha querida <persName>Rosa</p>
+          <p>Um abraço</p>
+        </carta>
+      line: 2
+      fix: '  <p>Minha querida <persName>Rosa</persName></p>'
+      e: 'O elemento persName nunca foi fechado.'
+    - learn: 'Atributos'
+      md: 'Um **atributo** acrescenta informação à etiqueta de abertura: nome, igual e valor entre aspas.'
+      code: '<date when="1891-04-28">28 do mez passado</date>'
+    - fill: '<date ___="1891-05-12">12 de Maio</date>'
+      p: 'Que atributo guarda a data normalizada?'
+      a: 'when'
+      x: ['data', 'type', 'ref']
+      check: false
+      e: 'when guarda a data em formato ISO: ano-mês-dia.'
+    - match: { '<p>': 'parágrafo', '<persName>': 'nome de pessoa', '<placeName>': 'nome de lugar', '<date>': 'data' }
+      p: 'Liga cada elemento ao que marca.'
+    - tf: 'Um documento XML pode ter vários elementos raiz.'
+      a: false
+      e: 'Há um único elemento que contém todos os outros.'
+    - order: ['<carta>', '  <p>', '    <persName>Rosa', '    </persName>', '  </p>', '</carta>']
+      p: 'Encaixa os elementos sem os cruzar.'
+      e: 'O último a abrir é o primeiro a fechar.'
+
+  estrutura-tei:
+    - learn: 'Cabeçalho e texto'
+      md: 'Um documento TEI tem um `<teiHeader>` (os **metadados**) e um `<text>` (a **transcrição**).'
+    - match: { 'teiHeader': 'metadados', 'text': 'transcrição', 'titleStmt': 'título e autor', 'sourceDesc': 'descrição da fonte' }
+      p: 'Liga cada elemento ao que contém.'
+    - order: ['<TEI>', '  <teiHeader></teiHeader>', '  <text>', '    <body></body>', '  </text>', '</TEI>']
+      p: 'Monta o esqueleto do documento.'
+      e: 'O cabeçalho vem sempre antes do texto.'
+      swap: true
+    - q: 'Onde registas a cota do manuscrito?'
+      a: 'Em sourceDesc, dentro do cabeçalho'
+      x: ['No body', 'No nome do ficheiro', 'Em publicationStmt']
+      e: 'A cota descreve a fonte de onde vem o texto.'
+    - learn: 'As partes de uma carta'
+      md: '`opener` é a abertura, `closer` a despedida e `postscript` o P.S.'
+      code: '<opener><salute>Minha querida Rosa,</salute></opener>'
+    - build: 'Marca a saudação dentro da abertura.'
+      a: '<opener>|<salute>|Caro amigo,|</salute>|</opener>'
+      x: ['</closer>', '<p>']
+      e: 'salute fica encaixado dentro de opener.'
+    - fill: '<correspAction type="___"><persName>Amélia</persName></correspAction>'
+      p: 'Indica que Amélia enviou a carta.'
+      a: 'sent'
+      x: ['received', 'from', 'letter']
+      check: false
+      e: 'sent é o envio; received é a receção.'
+
+  fenomenos-textuais:
+    - learn: 'Duas leituras, lado a lado'
+      md: '`<choice>` guarda duas formas da mesma palavra. O leitor pode ver uma ou outra.'
+      code: '<choice><abbr>prox.</abbr><expan>próxima</expan></choice>'
+    - match: { 'abbr / expan': 'abreviatura e desdobramento', 'sic / corr': 'erro e correção', 'orig / reg': 'grafia antiga e moderna', 'del / add': 'rasura e acrescento' }
+      p: 'Liga cada par de elementos ao fenómeno.'
+    - build: 'Regista a grafia antiga "mez" e a moderna.'
+      a: '<choice>|<orig>mez</orig>|<reg>mês</reg>|</choice>'
+      alt: ['<choice>|<reg>mês</reg>|<orig>mez</orig>|</choice>']
+      x: ['<sic>mez</sic>', '<add>mês</add>']
+      e: 'mez não é um erro: é a grafia da época.'
+    - q: 'A autora riscou "Não sei". Como o marcas?'
+      a: '<del>Não sei</del>'
+      x: ['<sic>Não sei</sic>', 'Apagas o texto', '<add>Não sei</add>']
+      e: 'del regista a rasura sem perder o que foi riscado.'
+    - fill: '<add place="___">Ainda não sei</add>'
+      p: 'O acrescento está por cima da linha.'
+      a: 'above'
+      x: ['below', 'margin', 'when']
+      check: false
+      e: 'above significa "por cima".'
+    - bug: |-
+        <p>
+          <choice><sic>Mandote</sic><corr>Mando-te</choice>
+          o retrato.
+        </p>
+      line: 2
+      fix: '  <choice><sic>Mandote</sic><corr>Mando-te</corr></choice>'
+      e: 'corr abriu e não fechou.'
+    - tf: 'Os critérios de edição devem ser declarados no documento.'
+      a: true
+      e: 'Quem lê precisa de saber que intervenções fizeste.'
+
+  interrogar-xpath:
+    - learn: 'Caminhos dentro do documento'
+      md: 'XPath procura elementos. `//tei:persName` encontra **todos** os nomes de pessoa, em qualquer nível.'
+      code: '//tei:persName'
+    - match: { '//': 'em qualquer nível', '/': 'filho direto', '@': 'atributo', '[ ]': 'filtro' }
+      p: 'Liga cada símbolo ao significado.'
+    - build: 'Seleciona todos os nomes de lugar do corpo do texto.'
+      a: '//|tei:body|//|tei:placeName'
+      x: ['@', 'tei:persName']
+      e: 'Primeiro o corpo, depois os lugares lá dentro.'
+    - fill: '//tei:date/___when'
+      p: 'Seleciona o atributo when de cada data.'
+      a: '@'
+      x: ['#', '/', '$']
+      e: 'Os atributos levam @.'
+    - out: 'count(//tei:body//tei:persName)'
+      a: '5'
+      x: ['1', '3', 'persName']
+      p: 'O corpo da carta menciona Rosa, Joaquim Ferraz, Madame Duval, Amélia e Luísa Meireles. O que devolve?'
+      e: 'count devolve o número de elementos encontrados.'
+    - learn: 'Filtrar com parênteses retos'
+      md: 'Um **predicado** fica só com os elementos que cumprem a condição.'
+      code: "//tei:persName[@ref='#AS']"
+    - type: '___(//tei:date)'
+      p: 'Conta as datas do documento.'
+      a: ['count']
+      e: 'count() conta os elementos selecionados.'
+    - q: "O que devolve //tei:placeName[1] face a //tei:placeName?"
+      a: 'Só os primeiros de cada elemento pai'
+      x: ['Os que contêm o número 1', 'O último lugar', 'Nada, dá erro']
+      e: 'O número entre parênteses retos é a posição dentro do pai.'
+
+  do-documento-ao-corpus:
+    - learn: 'Muitas cartas, um ficheiro'
+      md: '`<teiCorpus>` reúne vários documentos TEI. Cada um tem um `xml:id` próprio.'
+    - out: 'count(//tei:TEI)'
+      a: '4'
+      x: ['1', '0', 'teiCorpus']
+      p: 'O corpus tem quatro cartas. O que devolve?'
+      e: 'Cada carta é um elemento TEI.'
+    - build: 'Lista os identificadores das cartas.'
+      a: '//|tei:TEI|/|@xml:id'
+      x: ['#', 'tei:date']
+      e: 'O identificador é um atributo, por isso leva @.'
+    - learn: 'Filtros que olham para dentro'
+      md: 'O ponto em `.//` significa "a partir daqui". Assim filtras cartas pelo que contêm.'
+      code: "//tei:TEI[.//tei:language/@ident = 'fr']/@xml:id"
+    - fill: "//tei:correspAction[@type='___']/tei:persName"
+      p: 'Seleciona quem ENVIOU cada carta.'
+      a: 'sent'
+      x: ['received', 'to', 'author']
+      e: 'sent é o envio.'
+    - q: 'Porque é que "fr" e "FR" não podem conviver no mesmo corpus?'
+      a: 'A pesquisa por "fr" deixaria cartas de fora sem avisar'
+      x: ['O XML dá erro', 'FR é outra língua', 'O ficheiro fica maior']
+      e: 'A consistência é o que torna o corpus pesquisável.'
+    - tf: 'Quatro cartas chegam para descrever a correspondência de uma época.'
+      a: false
+      e: 'É preciso saber como foram escolhidas e o que ficou de fora.'

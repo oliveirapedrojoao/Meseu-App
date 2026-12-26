@@ -1,4 +1,5 @@
-import type { CourseMeta, ProgressMap, ProjectMeta, User } from "../types";
+import type { CourseMeta, LessonSummary, ProgressMap, ProjectMeta, User } from "../types";
+import { longestStreak, totalXp } from "../../shared/game";
 
 export const SKILLS: Record<string, { label: string; description: string }> = {
   logica: { label: "Lógica computacional", description: "Algoritmos, condições, ciclos, funções" },
@@ -76,16 +77,30 @@ export function computeSkills(p: ProgressMap, courses: CourseMeta[]) {
   return out;
 }
 
-/** Próxima lição a fazer: uma iniciada e não concluída, ou a primeira por fazer. */
-export function nextLesson(p: ProgressMap, courses: CourseMeta[], preferredCourse?: string) {
-  const ordered = [...courses].sort((a, b) =>
-    a.id === preferredCourse ? -1 : b.id === preferredCourse ? 1 : a.order - b.order
-  );
-  for (const c of ordered)
-    for (const l of c.lessons)
-      if (p.lesson?.[lessonKey(c.id, l.id)]?.status === "started") return { course: c, lesson: l };
-  for (const c of ordered)
-    for (const l of c.lessons) if (!isLessonDone(p, c.id, l.id)) return { course: c, lesson: l };
+/** Uma lição abre quando a anterior está feita; a primeira de cada unidade está sempre aberta. */
+export function lessonUnlocked(p: ProgressMap, course: CourseMeta, idx: number) {
+  return idx === 0 || isLessonDone(p, course.id, course.lessons[idx].id) || isLessonDone(p, course.id, course.lessons[idx - 1].id);
+}
+
+/** Coroa: todas as atividades da lição resolvidas, incluindo o código escrito de raiz. */
+export const lessonCrowned = (p: ProgressMap, courseId: string, lesson: LessonSummary) =>
+  isLessonDone(p, courseId, lesson.id) && lessonExercisesDone(p, courseId, lesson) === lesson.exerciseIds.length;
+
+/** O certificado exige todas as lições e todos os exercícios de código do curso. */
+export function certificateStatus(p: ProgressMap, course: CourseMeta) {
+  const crowned = course.lessons.filter((l) => lessonCrowned(p, course.id, l)).length;
+  return { crowned, total: course.lessons.length, earned: crowned === course.lessons.length };
+}
+
+/** Onde continuar o percurso: a primeira lição por fazer da unidade em curso, ou a prova da unidade. */
+export function currentNode(p: ProgressMap, courses: CourseMeta[], preferred?: string): { course: CourseMeta; lesson: LessonSummary | null } | null {
+  const start = (p.game?.state?.course as string) ?? preferred;
+  const ordered = [...courses].sort((a, b) => (a.id === start ? -1 : b.id === start ? 1 : a.order - b.order));
+  for (const course of ordered) {
+    const lesson = course.lessons.find((l) => !isLessonDone(p, course.id, l.id));
+    if (lesson) return { course, lesson };
+    if (!p.unit?.[course.id]?.trophy) return { course, lesson: null };
+  }
   return null;
 }
 
@@ -105,7 +120,18 @@ export function computeAchievements(p: ProgressMap, courses: CourseMeta[], proje
     const c = courses.find((x) => x.id === id);
     return c ? courseProgress(p, c).done === c.lessons.length : false;
   };
+  const best = longestStreak(p);
+  const xp = totalXp(p);
+  const trophies = Object.values(p.unit ?? {}).filter((u) => u.trophy).length;
+  const perfect = Object.values(p.day ?? {}).some((d) => ((d.perfect as number) ?? 0) > 0);
   const list: Achievement[] = [
+    { id: "serie-3", title: "Três dias seguidos", description: "Mantiveste a série durante três dias.", earned: best >= 3 },
+    { id: "serie-7", title: "Uma semana inteira", description: "Mantiveste a série durante sete dias.", earned: best >= 7 },
+    { id: "serie-30", title: "Um mês de código", description: "Mantiveste a série durante trinta dias.", earned: best >= 30 },
+    { id: "perfeita", title: "Sem falhas", description: "Terminaste uma sessão sem erros.", earned: perfect },
+    { id: "xp-500", title: "500 XP", description: "Somaste 500 pontos de experiência.", earned: xp >= 500 },
+    { id: "xp-2500", title: "2500 XP", description: "Somaste 2500 pontos de experiência.", earned: xp >= 2500 },
+    { id: "trofeu", title: "Primeiro troféu", description: "Passaste a prova de uma unidade.", earned: trophies >= 1 },
     { id: "diagnostico", title: "Ponto de partida", description: "Completaste o diagnóstico inicial.", earned: Boolean(user?.profile.onboarded) },
     { id: "primeira-linha", title: "Primeira linha", description: "Resolveste o teu primeiro exercício.", earned: anyPassed },
     { id: "reflexao", title: "Pensamento crítico", description: "Escreveste a tua primeira reflexão metodológica.", earned: reflections >= 1 },
@@ -124,9 +150,4 @@ export function computeAchievements(p: ProgressMap, courses: CourseMeta[], proje
     },
   ];
   return list;
-}
-
-export function greeting(date = new Date()) {
-  const h = date.getHours();
-  return h < 6 ? "Boa noite" : h < 13 ? "Bom dia" : h < 20 ? "Boa tarde" : "Boa noite";
 }

@@ -37,6 +37,7 @@ export const api = {
   login: (email: string, password: string) => post<{ user: User }>("/auth/login", { email, password }),
   register: (name: string, email: string, password: string) =>
     post<{ user: User }>("/auth/register", { name, email, password }),
+  guest: () => post<{ user: User }>("/auth/guest", {}),
   logout: () => post<{ ok: true }>("/auth/logout", {}),
   deleteAccount: () => request<{ ok: true }>("/auth/account", { method: "DELETE" }),
   updateProfile: (data: { name?: string; profile?: Partial<User["profile"]> }) =>

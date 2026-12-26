@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { api } from "../api";
 import type { Challenge } from "../types";
 import { useApp } from "../state/AppState";
+import { useGame } from "../game/useGame";
 import { useTutorPageContext } from "../state/Tutor";
 import { CodeExerciseView } from "../components/CodeExerciseView";
 import { usePythonStatus } from "../components/usePythonStatus";
@@ -17,6 +18,7 @@ export default function ChallengePage() {
     api.challenges().then(setData).catch(() => undefined);
   }, []);
   const ch = data ? data[kind] : null;
+  const game = useGame();
   const key = data && ch ? `${kind === "daily" ? data.date : data.week}:${ch.id}` : "";
   useTutorPageContext(ch ? { where: `Desafio: ${ch.title}` } : { where: "Desafios" }, [ch?.id]);
   const solved = Object.entries(progress.challenge ?? {}).filter(([, v]) => v.passed);
@@ -48,7 +50,10 @@ export default function ChallengePage() {
             spec={ch}
             savedCode={progress.challenge?.[key]?.code as string | undefined}
             passed={Boolean(progress.challenge?.[key]?.passed)}
-            onResult={(ok, code) => saveProgress("challenge", key, ok ? { passed: true, code, title: ch.title } : { code, title: ch.title })}
+            onResult={(ok, code) => {
+              if (ok && !progress.challenge?.[key]?.passed) game.codeSolved();
+              saveProgress("challenge", key, ok ? { passed: true, code, title: ch.title } : { code, title: ch.title });
+            }}
           />
         </>
       )}
