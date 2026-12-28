@@ -16,12 +16,14 @@ import { CodeExerciseView } from "../components/CodeExerciseView";
 import { Reflection } from "../components/Reflection";
 import { usePythonStatus } from "../components/usePythonStatus";
 import { mergeSpec } from "../lib/runtime";
+import { Deepen } from "../components/Deepen";
 import { useGame } from "../game/useGame";
 
 const TABS = [
   { id: "aprender", label: "Aprender", letter: "A" },
   { id: "experimentar", label: "Experimentar", letter: "B" },
   { id: "aplicar", label: "Aplicar", letter: "C" },
+  { id: "aprofundar", label: "Aprofundar", letter: "D" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -121,8 +123,11 @@ export default function Lesson() {
             className={`tab ${tab === t.id ? "active" : ""}`}
             onClick={() => setTab(t.id)}
             onKeyDown={(e) => {
-              if (e.key === "ArrowRight") { setTab(TABS[(i + 1) % 3].id); document.getElementById(`tab-${TABS[(i + 1) % 3].id}`)?.focus(); }
-              if (e.key === "ArrowLeft") { setTab(TABS[(i + 2) % 3].id); document.getElementById(`tab-${TABS[(i + 2) % 3].id}`)?.focus(); }
+              const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+              if (!step) return;
+              const to = TABS[(i + step + TABS.length) % TABS.length].id;
+              setTab(to);
+              document.getElementById(`tab-${to}`)?.focus();
             }}
           >
             <span className="tab-letter">{t.letter}</span> {t.label}
@@ -216,11 +221,16 @@ export default function Lesson() {
                 <p>Resolve as {lesson.apply.length} atividades para concluir a lição ({nPassed} feitas).</p>
               )}
             </div>
+            <div className="tab-next">
+              <button className="btn btn-secondary" onClick={() => setTab("aprofundar")}>Aprofundar: teoria, debates e bibliografia →</button>
+            </div>
           </div>
         )}
+
+        {tab === "aprofundar" && <Deepen courseId={courseId} lesson={lesson} baseSpec={baseSpec} />}
       </div>
 
-      {lesson.readings && (
+      {lesson.readings && tab !== "aprofundar" && (
         <section className="readings" aria-labelledby="leituras">
           <h2 id="leituras">Para continuar a ler</h2>
           <ul>{lesson.readings.map((r) => <InlineMarkdown key={r} as="li" text={r} />)}</ul>

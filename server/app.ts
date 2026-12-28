@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { db, publicUser, getProgress, upsertProgress, bumpCounter, type UserRow } from "./db.ts";
 import { createSession, destroySession, hashPassword, requireAuth, verifyPassword, userFromRequest } from "./auth.ts";
-import { listCourses, getCourse, listProjects, getProject, challengesFor, getCatalog } from "./content.ts";
+import { listCourses, getCourse, listProjects, getProject, challengesFor, getCatalog, getDeepening, getBibliography } from "./content.ts";
 import { recommend } from "./recommend.ts";
 import { aiEnabled, streamTutor, type TutorRequest } from "./tutor.ts";
 
@@ -94,6 +94,11 @@ export function createApp() {
     if (!c) return void res.status(404).json({ error: "Curso não encontrado." });
     res.json(c);
   });
+  api.get("/courses/:id/aprofundar", (req, res) => {
+    if (!listCourses().some((c) => (c as { id?: string }).id === req.params.id)) return void res.status(404).json({ error: "Curso não encontrado." });
+    res.json(getDeepening(req.params.id));
+  });
+  api.get("/bibliography", (_req, res) => res.json(getBibliography()));
   api.get("/projects", (_req, res) => res.json(listProjects()));
   api.get("/projects/:id", (req, res) => {
     const p = getProject(req.params.id);

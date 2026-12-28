@@ -12,6 +12,7 @@ export default function Explore() {
   const items = [
     ["/cursos", "Cursos e guias", `${courses.length} unidades e ${lessons} lições completas, com teoria, código e reflexão`],
     ["/cursos#metodologias", "Metodologias", `${methods} métodos de investigação, do text mining aos SIG históricos`],
+    ["/bibliografia", "Bibliografia", "As fontes de todas as lições: artigos, livros, teses e cursos universitários"],
     ["/projetos", "Projetos", `${guided} ${guided === 1 ? "investigação guiada" : "investigações guiadas"}, do problema ao resultado`],
     ["/laboratorio", "Laboratório", "Editor livre com Python, SQL, XML/TEI, XPath e JavaScript"],
     ["/desafio?tipo=semanal", "Desafio da semana", "Um problema maior, para resolver com código"],

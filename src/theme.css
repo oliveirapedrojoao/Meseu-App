@@ -661,3 +661,41 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .native-app body { padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 .plain-links { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
 .plain-links a { color: var(--blue); font-weight: 600; }
+
+/* ---------- Aprofundar (área D da lição) e bibliografia ---------- */
+.deepen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 76ch; }
+.deepen-meta, .deepen-kind { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); }
+.deepen-kind { color: var(--blue); }
+.deepen-toc { border: 1px solid var(--ink); background: var(--surface); padding: 14px 18px; }
+.deepen-toc ol { margin: 0; padding-left: 1.6rem; display: grid; gap: 4px; }
+.deepen-toc li::marker { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); }
+.deepen-toc a { color: var(--ink); }
+.deepen-sec { scroll-margin-top: calc(130px + env(safe-area-inset-top)); min-width: 0; }
+.deepen-sec > h2 { margin: 4px 0 14px; }
+.deepen-sec h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+.deepen .prose { max-width: none; }
+.method-card { border: 1px solid var(--ink); border-top-width: 6px; background: var(--surface); padding: 18px 20px; }
+.method-card dl, .deepen-terms dl { margin: 0; }
+.method-card dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.method-card dt { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; padding-top: 3px; }
+.method-card dd, .deepen-terms dd { margin: 0; overflow-wrap: break-word; }
+.method-card dd :is(ul, ol) { margin: 0; padding-left: 1.2rem; display: grid; gap: 5px; }
+.deepen-terms dl > div { padding: 10px 0; border-top: 1px solid var(--line); }
+.deepen-terms dt { font-weight: 700; }
+.deepen-refs ul, .bib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.deepen-refs li { padding-left: 1.8rem; text-indent: -1.8rem; overflow-wrap: anywhere; scroll-margin-top: calc(130px + env(safe-area-inset-top)); }
+.deepen-refs li:target { background: var(--blue-soft); }
+.bib-filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+.bib-filters label { display: grid; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.bib-filters span { font-family: var(--font-mono); font-size: 0.8rem; }
+.bib-filters :is(input, select) { width: 100%; min-height: 44px; }
+.bib-list li { border-top: 1px solid var(--line); padding-top: 10px; overflow-wrap: anywhere; }
+.bib-list p { margin: 0; max-width: 90ch; }
+.bib-used { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px !important; font-size: 0.85rem; }
+.bib-used span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .method-card { padding: 14px; }
+  .method-card dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ko-text { color: var(--danger); }

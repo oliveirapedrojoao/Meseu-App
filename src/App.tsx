@@ -12,6 +12,7 @@ import Practice from "./pages/Practice";
 import Quests from "./pages/Quests";
 import Explore from "./pages/Explore";
 import Library from "./pages/Library";
+import Bibliography from "./pages/Bibliography";
 import CourseOverview from "./pages/CourseOverview";
 import Lesson from "./pages/Lesson";
 import Projects from "./pages/Projects";
@@ -45,6 +46,7 @@ export default function App() {
         <Route path="/registar" element={<Register />} />
         <Route path="/investigar" element={<Investigate />} />
         <Route path="/cursos" element={<Library />} />
+        <Route path="/bibliografia" element={<Bibliography />} />
         <Route path="/aprender" element={<Private><Learn /></Private>} />
         <Route path="/praticar" element={<Private><Practice /></Private>} />
         <Route path="/missoes" element={<Private><Quests /></Private>} />
