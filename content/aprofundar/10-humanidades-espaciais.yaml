@@ -160,7 +160,7 @@ lessons:
     - tipo: caso
       titulo: Comboios e população em Portugal
       md: |
-        @silveira2013 construíram um SIG com os concelhos portugueses, a rede ferroviária e os recenseamentos para estudar a relação entre caminho de ferro e distribuição da população, entre 1801 e 1930. Compararam o crescimento dos territórios servidos e não servidos por linhas e estações.
+        @silveira2011 construíram um SIG com os concelhos portugueses, a rede ferroviária e os recenseamentos para estudar a relação entre caminho de ferro e distribuição da população, entre 1801 e 1930. Compararam o crescimento dos territórios servidos e não servidos por linhas e estações.
 
         O resultado contraria duas narrativas simples. O comboio não criou de raiz a concentração no litoral, que já vinha de trás, e a sua chegada não garantiu o crescimento do interior. Acompanhou e reforçou tendências existentes, com efeitos mais visíveis em torno de Lisboa e do Porto. Só a reconstituição das áreas dos concelhos ao longo do século tornou legítima a comparação.
     - tipo: tendencias

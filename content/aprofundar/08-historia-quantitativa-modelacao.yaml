@@ -535,7 +535,7 @@ lessons:
       md: |
         @bruchmare2006 estimaram preferências reais de vizinhança a partir de inquéritos e verificaram que, na sua simulação, a segregação forte dependia de reações em **limiar**. Com preferências que variam de forma contínua, a separação quase desaparecia. A conclusão parecia arrumar o modelo de Schelling como caso especial.
 
-        @vanderijt2009 reexaminaram o modelo e chegaram ao contrário: a conclusão dependia de opções de implementação, e preferências contínuas também podem levar a níveis altos de segregação. Seguiu-se uma resposta dos autores. O episódio é exemplar. Em simulação, a discussão teórica passa pelo código, e sem código acessível não teria acontecido.
+        @vanderijt2009 reexaminaram o modelo e chegaram ao contrário: a conclusão dependia de opções de implementação, e preferências contínuas também podem levar a níveis altos de segregação. Na resposta, os autores reconheceram o erro nesse resultado e defenderam que preferências contínuas só separam quando são suficientemente fortes. O episódio é exemplar. Em simulação, a discussão teórica passa pelo código, e sem código acessível não teria acontecido.
     - tipo: caso
       titulo: O vale que ficou vazio
       md: |

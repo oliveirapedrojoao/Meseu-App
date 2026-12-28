@@ -162,7 +162,7 @@ lessons:
     - tipo: tendencias
       titulo: Ciência cidadã em português
       md: |
-        Em Portugal, o programa *Memória para Todos* organiza recolhas com autarquias, escolas e associações, digitaliza documentos que as pessoas levam de casa e regista testemunhos sobre trabalho, migrações e vida quotidiana [@memoriatodos]. A digitalização faz-se no local e o original volta para casa, uma solução simples para o medo de perder o que é da família.
+        Em Portugal, o programa *Memória para Todos* organiza recolhas com autarquias, escolas e associações, digitaliza documentos que as pessoas levam de casa e regista testemunhos sobre trabalho, migrações e vida quotidiana [@rollo2020]. A digitalização faz-se no local e o original volta para casa, uma solução simples para o medo de perder o que é da família.
 
         As questões em aberto são de longo prazo: quem mantém as coleções quando acaba o financiamento, como se retira um testemunho a pedido, que usos futuros, incluindo o treino de modelos, cabem no consentimento que alguém deu numa tarde de sábado na junta de freguesia.
     codigo:
@@ -253,6 +253,7 @@ lessons:
     - Um participante pede que o testemunho seja apagado depois de publicado. O que diz o teu acordo?
     leituras:
     - costanza2020
+    - ridge2016
   crowdsourcing:
     seccoes:
     - tipo: historia

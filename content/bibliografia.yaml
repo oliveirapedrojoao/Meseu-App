@@ -5,7 +5,7 @@ aarseth1997:
   titulo: 'Cybertext: Perspectives on ergodic literature'
   livro: true
   em: Johns Hopkins University Press
-  isbn: '9780801855795'
+  doi: 10.56021/9780801855788
 abelson1996:
   tipo: classica
   autores: Abelson, H.; Sussman, G. J.; Sussman, J.
@@ -381,7 +381,7 @@ berelson1952:
   titulo: Content analysis in communication research
   livro: true
   em: Free Press
-  url: https://archive.org/details/contentanalysisi0000bere
+  url: https://www.econbiz.de/Record/content-analysis-in-communication-research-berelson-bernard/10000035951
 berkson1944:
   tipo: classica
   autores: Berkson, J.
@@ -431,8 +431,8 @@ bertin1967:
   ano: 1967
   titulo: 'Sémiologie graphique: Les diagrammes, les réseaux, les cartes'
   livro: true
-  em: Mouton; Gauthier-Villars
-  isbn: '9782713220708'
+  em: 'Mouton; Gauthier-Villars. Trad. inglesa: *Semiology of graphics*, Esri Press, 2011'
+  isbn: '9781589482616'
 biber1993:
   tipo: classica
   autores: Biber, D.
@@ -535,7 +535,7 @@ bodenhamer2010:
   titulo: 'The spatial humanities: GIS and the future of humanities scholarship'
   livro: true
   em: Indiana University Press
-  isbn: '9780253222176'
+  doi: 10.2979/5864.0
 bohm1966:
   tipo: classica
   autores: Böhm, C.; Jacopini, G.
@@ -572,7 +572,7 @@ boot2009:
   titulo: 'Mesotext: Digitised emblems, modelled annotations and humanities scholarship* [Tese de doutoramento, Universiteit Utrecht]'
   livro: true
   em: Pallas Publications
-  isbn: '9789085550525'
+  doi: 10.5117/9789085550525
 borgatti2000:
   tipo: classica
   autores: Borgatti, S. P.; Everett, M. G.
@@ -826,7 +826,7 @@ burt1992:
   titulo: 'Structural holes: The social structure of competition'
   livro: true
   em: Harvard University Press
-  isbn: '9780674843714'
+  doi: 10.4159/9780674029095
 burt2004:
   tipo: classica
   autores: Burt, R. S.
@@ -867,7 +867,7 @@ campbellkelly2003:
   autores: Campbell-Kelly, M.
   ano: 2003
   titulo: The rise and rise of the spreadsheet
-  em: 'Em M. Campbell-Kelly, M. Croarken, R. Flood & E. Robson (Eds.), *The history of mathematical tables: From Sumer to spreadsheets* (pp. 322–347). Oxford University Press'
+  em: 'Em M. Campbell-Kelly, M. Croarken, R. Flood & E. Robson (Eds.), *The history of mathematical tables: From Sumer to spreadsheets* (pp. 323–346). Oxford University Press'
   doi: 10.1093/acprof:oso/9780198508410.003.0013
 canny1986:
   tipo: classica
@@ -1147,7 +1147,7 @@ codd1972:
   ano: 1972
   titulo: Relational completeness of data base sublanguages
   em: Em R. Rustin (Ed.), *Data base systems* (pp. 65–98). Prentice-Hall
-  isbn: '9780131968448'
+  isbn: '9780131967410'
 codd1979:
   tipo: classica
   autores: Codd, E. F.
@@ -1206,13 +1206,6 @@ coleman1988:
   titulo: Social capital in the creation of human capital
   em: '*American Journal of Sociology*, *94*(Suppl.), S95–S120'
   doi: 10.1086/228943
-coles2016:
-  tipo: atual
-  autores: Coles, K.
-  ano: 2016
-  titulo: Close reading and slippery texts
-  em: 'Em C. Crompton, R. J. Lane & R. Siemens (Eds.), *Doing digital humanities: Practice, training, research* (pp. 317–328). Routledge'
-  doi: 10.4324/9781315707860
 collectivewisdom:
   tipo: ensino
   autores: Ridge, M.; Blickhan, S.; Ferriter, M.; et al.
@@ -1241,8 +1234,8 @@ converse1987:
   ano: 1987
   titulo: 'Survey research in the United States: Roots and emergence, 1890–1960'
   livro: true
-  em: University of California Press
-  doi: 10.1525/9780520312081
+  em: 'University of California Press. Reedição: Routledge, 2017'
+  doi: 10.4324/9781315130491
 cook2009:
   tipo: classica
   autores: Cook, W. R.
@@ -1389,7 +1382,7 @@ daston2022:
   titulo: 'Rules: A short history of what we live by'
   livro: true
   em: Princeton University Press
-  isbn: '9780691156989'
+  doi: 10.1515/9780691239187
 davani2022:
   tipo: atual
   autores: Davani, A. M.; Díaz, M.; Prabhakaran, V.
@@ -1527,7 +1520,7 @@ diakopoulos2019:
   titulo: 'Automating the news: How algorithms are rewriting the media'
   livro: true
   em: Harvard University Press
-  isbn: '9780674976986'
+  doi: 10.4159/9780674239302
 dignazio2020:
   tipo: atual
   autores: D'Ignazio, C.; Klein, L. F.
@@ -2074,7 +2067,7 @@ gaspar2010:
   titulo: 'From the portolan chart of the Mediterranean to the latitude chart of the Atlantic: Cartometric analysis and modeling* [Tese de doutoramento, Universidade Nova de Lisboa]'
   livro: true
   em: RUN – Repositório da Universidade Nova
-  url: http://hdl.handle.net/10362/4163
+  url: http://hdl.handle.net/10362/8631
 gebru2021:
   tipo: atual
   autores: Gebru, T.; Morgenstern, J.; Vecchione, B.; et al.
@@ -2118,8 +2111,8 @@ genette1972:
   ano: 1972
   titulo: Figures III
   livro: true
-  em: Seuil
-  isbn: '9782020020398'
+  em: 'Seuil. Reedição: Points, 2019'
+  isbn: '9782757876510'
 gigerenzer2007:
   tipo: classica
   autores: Gigerenzer, G.; Gaissmaier, W.; Kurz-Milcke, E.; Schwartz, L. M.; Woloshin, S.
@@ -2399,7 +2392,7 @@ hacking1999:
   titulo: The social construction of what?
   livro: true
   em: Harvard University Press
-  isbn: '9780674004122'
+  doi: 10.2307/j.ctv1bzfp1z
 haentjens2018:
   tipo: atual
   autores: Haentjens Dekker, R.; Bleeker, E.; Buitendijk, B.; Kulsdom, A.; Birnbaum, D. J.
@@ -2841,11 +2834,11 @@ jenkins2009:
 jenkinson1922:
   tipo: classica
   autores: Jenkinson, H.
-  ano: 1922
+  ano: 1937
   titulo: A manual of archive administration
   livro: true
-  em: Clarendon Press
-  url: https://archive.org/details/manualofarchivea00jenk
+  em: 2.ª ed. revista; 1.ª ed. de 1922. Percy Lund, Humphries
+  url: https://archive.org/details/manualofarchivea00iljenk
 jenny2011:
   tipo: atual
   autores: Jenny, B.; Hurni, L.
@@ -2860,7 +2853,7 @@ johnson2012:
   titulo: Memory, metaphor, and Aby Warburg's atlas of images
   livro: true
   em: Cornell University Press
-  isbn: '9780801477423'
+  doi: 10.7591/cornell/9780801477423.001.0001
 johnson2018:
   tipo: atual
   autores: Johnson, J. M.
@@ -2975,7 +2968,7 @@ kirschenbaum2008:
   titulo: 'Mechanisms: New media and the forensic imagination'
   livro: true
   em: MIT Press
-  isbn: '9780262113113'
+  doi: 10.7551/mitpress/7393.001.0001
 kitchin2007:
   tipo: classica
   autores: Kitchin, R.; Dodge, M.
@@ -3033,7 +3026,7 @@ knowles2014:
   titulo: Geographies of the Holocaust
   livro: true
   em: Indiana University Press
-  isbn: '9780253012111'
+  doi: 10.2979/6920.0
 knowles2015:
   tipo: atual
   autores: Knowles, A. K.; Westerveld, L.; Strom, L.
@@ -3186,8 +3179,8 @@ labrousse1933:
   ano: 1933
   titulo: Esquisse du mouvement des prix et des revenus en France au XVIIIe siècle
   livro: true
-  em: Dalloz
-  url: https://gallica.bnf.fr/
+  em: 2 vols. Dalloz
+  url: https://ci.nii.ac.jp/ncid/BA03402252
 lall2016:
   tipo: atual
   autores: Lall, R.
@@ -3497,6 +3490,13 @@ mccombs1972:
   titulo: The agenda-setting function of mass media
   em: '*Public Opinion Quarterly*, *36*(2), 176–187'
   doi: 10.1086/267990
+mccurdy2016:
+  tipo: atual
+  autores: McCurdy, N.; Lein, J.; Coles, K.; Meyer, M.
+  ano: 2016
+  titulo: 'Poemage: Visualizing the sonic topology of a poem'
+  em: '*IEEE Transactions on Visualization and Computer Graphics*, *22*(1), 439–448'
+  doi: 10.1109/TVCG.2015.2467811
 mcgann1983:
   tipo: classica
   autores: McGann, J. J.
@@ -3542,14 +3542,6 @@ mcpherson2001:
   titulo: 'Birds of a feather: Homophily in social networks'
   em: '*Annual Review of Sociology*, *27*, 415–444'
   doi: 10.1146/annurev.soc.27.1.415
-memoriatodos:
-  tipo: digital
-  autores: Instituto de História Contemporânea, NOVA FCSH
-  ano: s.d.
-  titulo: Memória para Todos
-  livro: true
-  em: Programa de investigação e ciência cidadã
-  url: https://memoriaparatodos.pt/
 menczer2020:
   tipo: ensino
   autores: Menczer, F.; Fortunato, S.; Davis, C. A.
@@ -3600,7 +3592,7 @@ meyer2002:
   titulo: 'Precision journalism: A reporter''s introduction to social science methods'
   livro: true
   em: 4.ª ed.; 1.ª ed. de 1973. Rowman & Littlefield
-  isbn: '9780742510883'
+  doi: 10.5040/9798216401599
 michael2019:
   tipo: atual
   autores: Michael, L. G.; Donohue, J.; Davis, J. C.; Lee, D.; Servant, F.
@@ -3690,7 +3682,7 @@ monmonier2018:
   titulo: How to lie with maps
   livro: true
   em: 3.ª ed.; 1.ª ed. de 1991. University of Chicago Press
-  isbn: '9780226435923'
+  doi: 10.7208/chicago/9780226436081.001.0001
 monroe2008:
   tipo: classica
   autores: Monroe, B. L.; Colaresi, M. P.; Quinn, K. M.
@@ -3888,7 +3880,7 @@ noble2018:
   titulo: 'Algorithms of oppression: How search engines reinforce racism'
   livro: true
   em: New York University Press
-  isbn: '9781479837243'
+  doi: 10.18574/nyu/9781479833641.001.0001
 nockels2022:
   tipo: atual
   autores: Nockels, J.; Gooding, P.; Ames, S.; Terras, M.
@@ -4036,7 +4028,7 @@ owens2018:
   titulo: The theory and craft of digital preservation
   livro: true
   em: Johns Hopkins University Press
-  isbn: '9781421426976'
+  doi: 10.1353/book.62324
 padgett1993:
   tipo: classica
   autores: Padgett, J. F.; Ansell, C. K.
@@ -4326,7 +4318,7 @@ polya1945:
   titulo: 'How to solve it: A new aspect of mathematical method'
   livro: true
   em: Princeton University Press
-  isbn: '9780691119663'
+  doi: 10.1515/9781400828678
 portela2013:
   tipo: atual
   autores: Portela, M.; Silva, A. R.
@@ -4444,7 +4436,7 @@ quamen2016:
   autores: Quamen, H.; Bath, J.
   ano: 2016
   titulo: Databases
-  em: 'Em C. Crompton, R. J. Lane & R. Siemens (Eds.), *Doing digital humanities: Practice, training, research* (pp. 181–198). Routledge'
+  em: 'Em C. Crompton, R. J. Lane & R. Siemens (Eds.), *Doing digital humanities: Practice, training, research* (cap. 9). Routledge'
   doi: 10.4324/9781315707860
 queiroz2013:
   tipo: atual
@@ -4573,7 +4565,7 @@ rfc6585:
   titulo: Additional HTTP status codes* (RFC 6585)
   livro: true
   em: Internet Engineering Task Force
-  url: https://www.rfc-editor.org/rfc/rfc6585
+  doi: 10.17487/RFC6585
 rfc8259:
   tipo: tecnica
   autores: Bray, T. (Ed.)
@@ -4589,7 +4581,7 @@ rfc9110:
   titulo: HTTP semantics* (RFC 9110)
   livro: true
   em: Internet Engineering Task Force
-  url: https://www.rfc-editor.org/rfc/rfc9110
+  doi: 10.17487/RFC9110
 rfc9309:
   tipo: tecnica
   autores: Koster, M.; Illyes, G.; Zeller, H.; Sassman, L.
@@ -4597,7 +4589,7 @@ rfc9309:
   titulo: Robots exclusion protocol* (RFC 9309)
   livro: true
   em: Internet Engineering Task Force
-  url: https://www.rfc-editor.org/rfc/rfc9309
+  doi: 10.17487/RFC9309
 ric:
   tipo: tecnica
   autores: Conselho Internacional de Arquivos, Expert Group on Archival Description
@@ -4613,7 +4605,7 @@ richards1929:
   titulo: 'Practical criticism: A study of literary judgment'
   livro: true
   em: Kegan Paul, Trench, Trubner
-  url: https://archive.org/details/practicalcritici030142mbp
+  url: https://archive.org/details/in.ernet.dli.2015.179256
 ricoeur1986:
   tipo: classica
   autores: Ricœur, P.
@@ -4637,7 +4629,7 @@ ridge2016:
   titulo: 'Making digital history: The impact of digitality on public participation and scholarly practices in historical research* [Tese de doutoramento, The Open University]'
   livro: true
   em: Open Research Online
-  url: https://core.ac.uk/download/214014695.pdf
+  doi: 10.21954/ou.ro.0000b1cf
 risam2018:
   tipo: atual
   autores: Risam, R.
@@ -4709,7 +4701,7 @@ rockwell2016:
   titulo: 'Hermeneutica: Computer-assisted interpretation in the humanities'
   livro: true
   em: MIT Press
-  isbn: '9780262034357'
+  doi: 10.7551/mitpress/9780262034357.001.0001
 roelli2020:
   tipo: atual
   autores: Roelli, P. (Ed.)
@@ -4726,6 +4718,13 @@ rogers2013:
   livro: true
   em: MIT Press
   doi: 10.7551/mitpress/8718.001.0001
+rollo2020:
+  tipo: atual
+  autores: Rollo, M. F.
+  ano: 2020
+  titulo: 'Desafios e responsabilidades das humanidades digitais: Preservar a memória, valorizar o patrimônio, promover e disseminar o conhecimento. O programa Memória para Todos'
+  em: '*Estudos Históricos (Rio de Janeiro)*, *33*(69), 19–44'
+  doi: 10.1590/s2178-149420200001000003
 romanowska2021:
   tipo: ensino
   autores: Romanowska, I.; Wren, C. D.; Crabtree, S. A.
@@ -4849,7 +4848,7 @@ ryan2015:
   titulo: 'Narrative as virtual reality 2: Revisiting immersion and interactivity in literature and electronic media'
   livro: true
   em: Johns Hopkins University Press
-  isbn: '9781421417974'
+  doi: 10.1353/book.72246
 ryan2021:
   tipo: atual
   autores: Ryan, Y. C.; Ahnert, S. E.
@@ -4929,7 +4928,7 @@ sanderhoff2014:
   titulo: 'Sharing is caring: Openness and sharing in the cultural heritage sector'
   livro: true
   em: Statens Museum for Kunst
-  isbn: '9788792023605'
+  isbn: '9788792023629'
 sap2019:
   tipo: atual
   autores: Sap, M.; Card, D.; Gabriel, S.; Choi, Y.; Smith, N. A.
@@ -5216,10 +5215,10 @@ silberzahn2018:
   titulo: 'Many analysts, one data set: Making transparent how variations in analytic choices affect results'
   em: '*Advances in Methods and Practices in Psychological Science*, *1*(3), 337–356'
   doi: 10.1177/2515245917747646
-silveira2013:
+silveira2011:
   tipo: atual
   autores: Silveira, L. E. da; Alves, D.; Lima, N. M.; Alcântara, A.; Puig, J.
-  ano: 2013
+  ano: 2011
   titulo: Population and railways in Portugal, 1801–1930
   em: '*The Journal of Interdisciplinary History*, *42*(1), 29–52'
   doi: 10.1162/JINH_a_00204
@@ -5456,7 +5455,7 @@ terras2022:
   ano: 2022
   titulo: 'Inviting AI into the archives: The reception of handwritten recognition technology into historical manuscript transcription'
   em: Em L. Jaillant (Ed.), *Archives, access and artificial intelligence* (pp. 179–204). Bielefeld University Press
-  doi: 10.1515/9783839455845
+  doi: 10.1515/9783839455845-008
 thomas2003:
   tipo: classica
   autores: Thomas, W. G., III; Ayers, E. L.
@@ -5521,7 +5520,7 @@ trouillot1995:
   titulo: 'Silencing the past: Power and the production of history'
   livro: true
   em: Beacon Press
-  isbn: '9780807043110'
+  isbn: '9780807043103'
 tuan1977:
   tipo: classica
   autores: Tuan, Y.-F.
@@ -5684,7 +5683,7 @@ vanhooland2014:
   titulo: 'Linked data for libraries, archives and museums: How to clean, link and publish your metadata'
   livro: true
   em: Facet
-  isbn: '9781856049641'
+  doi: 10.29085/9781783300389
 vanstrien2020:
   tipo: atual
   autores: van Strien, D.; Beelen, K.; Coll Ardanuy, M.; Hosseini, K.; McGillivray, B.; Colavizza, G.

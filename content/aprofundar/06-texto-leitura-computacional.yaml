@@ -742,7 +742,7 @@ lessons:
       md: |
         Uma reserva frequente é que a máquina favorece o que é repetido, quando a força de um texto pode estar num desvio único. É verdade para listas de frequência, e menos para concordâncias, que também localizam ausências e exceções.
 
-        Outra reserva, mais séria, diz respeito ao objeto. @coles2016, poeta que trabalhou com equipas de visualização, descreve a dificuldade de transpor para o ecrã a experiência de um poema, em que som, sintaxe e sentido se alteram uns aos outros enquanto se lê. A ferramenta útil é a que mantém o texto escorregadio, e não a que o fixa. @ramsay2011 tira partido desta ideia e propõe a **deformação** deliberada (inverter a ordem, isolar os verbos) como maneira de ver de novo.
+        Outra reserva, mais séria, diz respeito ao objeto. @mccurdy2016 juntaram especialistas em visualização e poetas para desenhar uma ferramenta que mostra as relações sonoras de um poema. Num poema, som, sintaxe e sentido alteram-se uns aos outros enquanto se lê, e uma representação que fixa uma só leitura perde o que interessa a quem o lê de perto. A ferramenta útil é a que deixa ver várias relações ao mesmo tempo. @ramsay2011 tira partido desta ideia e propõe a **deformação** deliberada (inverter a ordem, isolar os verbos) como maneira de ver de novo.
     - tipo: caso
       titulo: O corpo das personagens de Dickens
       md: |

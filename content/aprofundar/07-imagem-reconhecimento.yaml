@@ -37,7 +37,7 @@ lessons:
     - tipo: caso
       titulo: Quanto erro aguenta uma análise?
       md: |
-        @hill2019 compararam um mesmo conjunto de obras inglesas do século XVIII em duas versões: OCR e transcrição manual. Vários métodos (frequência de palavras, estilometria, modelação de tópicos) deram resultados próximos quando a qualidade ultrapassava cerca de 80% das palavras corretas; abaixo disso, degradavam-se.
+        @hill2019 compararam um mesmo conjunto de obras inglesas do século XVIII em duas versões: OCR e transcrição manual. Repetiram nas duas versões a modelação de tópicos, a atribuição de autoria, a análise de colocações e os modelos vetoriais. Os erros não pesam o mesmo em todos os métodos: o que resiste numa análise pode falhar noutra, e a qualidade mínima aceitável depende da pergunta.
 
         @vanstrien2020 mediram outras tarefas em jornais e encontraram um quadro menos uniforme. A pesquisa resistia bem; a segmentação de frases, o reconhecimento de entidades e a análise sintática pioravam depressa com erros moderados. A pergunta certa não é "o OCR é bom?". É "é bom para quê?".
     - tipo: tendencias
@@ -116,7 +116,7 @@ lessons:
     seminario:
     - Como redigirias a nota de rodapé que cita uma pesquisa num jornal digitalizado, seguindo a proposta de Cordell?
     - Um nome não aparece na pesquisa. Que passos seguirias antes de escrever "não há registo"?
-    - O limiar de 80% de Hill e Hengchen vale para português do século XIX? Desenha o estudo que o verificaria.
+    - As conclusões de Hill e Hengchen sobre o inglês do século XVIII valem para português do século XIX? Desenha o estudo que o verificaria.
     leituras:
     - neudecker2019
   htr:
