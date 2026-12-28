@@ -102,6 +102,13 @@ aoir2020:
   livro: true
   em: Association of Internet Researchers
   url: https://aoir.org/ire30/
+aral2011:
+  tipo: atual
+  autores: Aral, S.; Van Alstyne, M.
+  ano: 2011
+  titulo: The diversity-bandwidth trade-off
+  em: '*American Journal of Sociology*, *117*(1), 90–171'
+  doi: 10.1086/661238
 aresoliveira2018:
   tipo: atual
   autores: Ares Oliveira, S.; Seguin, B.; Kaplan, F.
@@ -138,6 +145,14 @@ arquivopt:
   livro: true
   em: Infraestrutura de investigação
   url: https://arquivo.pt/
+artime2022:
+  tipo: atual
+  autores: Artime, O.; Benigni, B.; Bertagnolli, G.; et al.
+  ano: 2022
+  titulo: 'Multilayer network science: From cells to societies'
+  livro: true
+  em: Cambridge University Press
+  doi: 10.1017/9781009085809
 artstein2008:
   tipo: classica
   autores: Artstein, R.; Poesio, M.
@@ -159,6 +174,13 @@ axtell2002:
   titulo: Population growth and collapse in a multiagent model of the Kayenta Anasazi in Long House Valley
   em: '*Proceedings of the National Academy of Sciences*, *99*(Suppl. 3), 7275–7279'
   doi: 10.1073/pnas.092080799
+backstrom2012:
+  tipo: atual
+  autores: Backstrom, L.; Boldi, P.; Rosa, M.; Ugander, J.; Vigna, S.
+  ano: 2012
+  titulo: Four degrees of separation
+  em: Em *Proceedings of the 4th Annual ACM Web Science Conference* (pp. 33–42). ACM
+  doi: 10.1145/2380718.2380723
 backus1978:
   tipo: classica
   autores: Backus, J.
@@ -166,6 +188,13 @@ backus1978:
   titulo: Can programming be liberated from the von Neumann style? A functional style and its algebra of programs
   em: '*Communications of the ACM*, *21*(8), 613–641'
   doi: 10.1145/359576.359579
+bailey2020:
+  tipo: atual
+  autores: Bailey, M. J.; Cole, C.; Henderson, M.; Massey, C.
+  ano: 2020
+  titulo: How well do automated linking methods perform? Lessons from US historical data
+  em: '*Journal of Economic Literature*, *58*(4), 997–1044'
+  doi: 10.1257/jel.20191526
 baker2006:
   tipo: classica
   autores: Baker, M.; Shah, M.; Rosenthal, D. S. H.; et al.
@@ -173,6 +202,13 @@ baker2006:
   titulo: A fresh look at the reliability of long-term digital storage
   em: Em *Proceedings of the 1st ACM SIGOPS/EuroSys European Conference on Computer Systems 2006* (pp. 221–234). ACM
   doi: 10.1145/1217935.1217957
+bakshy2015:
+  tipo: atual
+  autores: Bakshy, E.; Messing, S.; Adamic, L. A.
+  ano: 2015
+  titulo: Exposure to ideologically diverse news and opinion on Facebook
+  em: '*Science*, *348*(6239), 1130–1132'
+  doi: 10.1126/science.aaa1160
 baltrusaitis2019:
   tipo: atual
   autores: Baltrušaitis, T.; Ahuja, C.; Morency, L.-P.
@@ -180,6 +216,34 @@ baltrusaitis2019:
   titulo: 'Multimodal machine learning: A survey and taxonomy'
   em: '*IEEE Transactions on Pattern Analysis and Machine Intelligence*, *41*(2), 423–443'
   doi: 10.1109/TPAMI.2018.2798607
+banerjee2013:
+  tipo: atual
+  autores: Banerjee, A.; Chandrasekhar, A. G.; Duflo, E.; Jackson, M. O.
+  ano: 2013
+  titulo: The diffusion of microfinance
+  em: '*Science*, *341*(6144), 1236498'
+  doi: 10.1126/science.1236498
+barabasi1999:
+  tipo: classica
+  autores: Barabási, A.-L.; Albert, R.
+  ano: 1999
+  titulo: Emergence of scaling in random networks
+  em: '*Science*, *286*(5439), 509–512'
+  doi: 10.1126/science.286.5439.509
+barbaresi2021:
+  tipo: atual
+  autores: Barbaresi, A.
+  ano: 2021
+  titulo: 'Trafilatura: A web scraping library and command-line tool for text discovery and extraction'
+  em: 'Em *Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics: System Demonstrations* (pp. 122–131). ACL'
+  doi: 10.18653/v1/2021.acl-demo.15
+barbera2015:
+  tipo: atual
+  autores: Barberá, P.; Wang, N.; Bonneau, R.; et al.
+  ano: 2015
+  titulo: The critical periphery in the growth of social protests
+  em: '*PLOS ONE*, *10*(11), e0143611'
+  doi: 10.1371/journal.pone.0143611
 barbieri2022:
   tipo: atual
   autores: Barbieri, F.; Espinosa Anke, L.; Camacho-Collados, J.
@@ -253,6 +317,13 @@ bauman2011:
   titulo: Interchange vs. interoperability
   em: 'Em *Proceedings of Balisage: The Markup Conference 2011*'
   doi: 10.4242/BalisageVol7.Bauman01
+bavelas1950:
+  tipo: classica
+  autores: Bavelas, A.
+  ano: 1950
+  titulo: Communication patterns in task-oriented groups
+  em: '*The Journal of the Acoustical Society of America*, *22*(6), 725–730'
+  doi: 10.1121/1.1906679
 bender2020:
   tipo: atual
   autores: Bender, E. M.; Koller, A.
@@ -267,6 +338,13 @@ bender2021:
   titulo: 'On the dangers of stochastic parrots: Can language models be too big?'
   em: Em *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency* (pp. 610–623). ACM
   doi: 10.1145/3442188.3445922
+benderfriedman2018:
+  tipo: atual
+  autores: Bender, E. M.; Friedman, B.
+  ano: 2018
+  titulo: 'Data statements for natural language processing: Toward mitigating system bias and enabling better science'
+  em: '*Transactions of the Association for Computational Linguistics*, *6*, 587–604'
+  doi: 10.1162/tacl_a_00041
 benoit2016:
   tipo: atual
   autores: Benoit, K.; Conway, D.; Lauderdale, B. E.; Laver, M.; Mikhaylov, S.
@@ -347,6 +425,13 @@ binette2022:
   titulo: (Almost) all of entity resolution
   em: '*Science Advances*, *8*(12), eabi8021'
   doi: 10.1126/sciadv.abi8021
+birhane2021:
+  tipo: atual
+  autores: Birhane, A.; Prabhu, V. U.
+  ano: 2021
+  titulo: 'Large image datasets: A pyrrhic win for computer vision?'
+  em: Em *2021 IEEE Winter Conference on Applications of Computer Vision* (pp. 1536–1546). IEEE
+  doi: 10.1109/WACV48630.2021.00158
 bisbee2024:
   tipo: atual
   autores: Bisbee, J.; Clinton, J. D.; Dorff, C.; Kenkel, B.; Larson, J. M.
@@ -391,6 +476,13 @@ bleier2018:
   livro: true
   em: Books on Demand
   isbn: '9783748109259'
+blondel2008:
+  tipo: classica
+  autores: Blondel, V. D.; Guillaume, J.-L.; Lambiotte, R.; Lefebvre, E.
+  ano: 2008
+  titulo: Fast unfolding of communities in large networks
+  em: '*Journal of Statistical Mechanics: Theory and Experiment*, *2008*(10), P10008'
+  doi: 10.1088/1742-5468/2008/10/P10008
 bnpdados:
   tipo: digital
   autores: Biblioteca Nacional de Portugal
@@ -430,6 +522,13 @@ bolter1999:
   livro: true
   em: MIT Press
   isbn: '9780262522793'
+bonacich1987:
+  tipo: classica
+  autores: Bonacich, P.
+  ano: 1987
+  titulo: 'Power and centrality: A family of measures'
+  em: '*American Journal of Sociology*, *92*(5), 1170–1182'
+  doi: 10.1086/228631
 bonilla2015:
   tipo: atual
   autores: Bonilla, Y.; Rosa, J.
@@ -445,6 +544,13 @@ boot2009:
   livro: true
   em: Pallas Publications
   isbn: '9789085550525'
+borgatti2000:
+  tipo: classica
+  autores: Borgatti, S. P.; Everett, M. G.
+  ano: 2000
+  titulo: Models of core/periphery structures
+  em: '*Social Networks*, *21*(4), 375–395'
+  doi: 10.1016/S0378-8733(99)00019-2
 borgatti2005:
   tipo: classica
   autores: Borgatti, S. P.
@@ -452,6 +558,13 @@ borgatti2005:
   titulo: Centrality and network flow
   em: '*Social Networks*, *27*(1), 55–71'
   doi: 10.1016/j.socnet.2004.11.008
+borgatti2006:
+  tipo: classica
+  autores: Borgatti, S. P.; Everett, M. G.
+  ano: 2006
+  titulo: A graph-theoretic perspective on centrality
+  em: '*Social Networks*, *28*(4), 466–484'
+  doi: 10.1016/j.socnet.2005.11.005
 borgman2015:
   tipo: atual
   autores: Borgman, C. L.
@@ -467,6 +580,13 @@ bostock2011:
   titulo: 'D³: Data-driven documents'
   em: '*IEEE Transactions on Visualization and Computer Graphics*, *17*(12), 2301–2309'
   doi: 10.1109/TVCG.2011.185
+boumans2018:
+  tipo: atual
+  autores: Boumans, J.; Trilling, D.; Vliegenthart, R.; Boomgaarden, H.
+  ano: 2018
+  titulo: 'The agency makes the (online) news world go round: The impact of news agency content on print and online news'
+  em: '*International Journal of Communication*, *12*, 1768–1789'
+  url: https://ijoc.org/index.php/ijoc/article/view/7109
 bourdieu1973:
   tipo: classica
   autores: Bourdieu, P.
@@ -504,6 +624,13 @@ boxtiao1975:
   titulo: Intervention analysis with applications to economic and environmental problems
   em: '*Journal of the American Statistical Association*, *70*(349), 70–79'
   doi: 10.1080/01621459.1975.10480264
+boyd2012:
+  tipo: classica
+  autores: boyd, d.; Crawford, K.
+  ano: 2012
+  titulo: 'Critical questions for big data: Provocations for a cultural, technological, and scholarly phenomenon'
+  em: '*Information, Communication & Society*, *15*(5), 662–679'
+  doi: 10.1080/1369118X.2012.678878
 bradley2005:
   tipo: classica
   autores: Bradley, J.; Short, H.
@@ -553,6 +680,27 @@ breznau2022:
   titulo: Observing many researchers using the same data and hypothesis reveals a hidden universe of uncertainty
   em: '*Proceedings of the National Academy of Sciences*, *119*(44), e2203150119'
   doi: 10.1073/pnas.2203150119
+brin1998:
+  tipo: classica
+  autores: Brin, S.; Page, L.
+  ano: 1998
+  titulo: The anatomy of a large-scale hypertextual web search engine
+  em: '*Computer Networks and ISDN Systems*, *30*(1–7), 107–117'
+  doi: 10.1016/S0169-7552(98)00110-X
+broder1997:
+  tipo: classica
+  autores: Broder, A. Z.
+  ano: 1997
+  titulo: On the resemblance and containment of documents
+  em: Em *Proceedings. Compression and Complexity of SEQUENCES 1997* (pp. 21–29). IEEE
+  doi: 10.1109/SEQUEN.1997.666900
+broido2019:
+  tipo: atual
+  autores: Broido, A. D.; Clauset, A.
+  ano: 2019
+  titulo: Scale-free networks are rare
+  em: '*Nature Communications*, *10*, artigo 1017'
+  doi: 10.1038/s41467-019-08746-5
 broman2018:
   tipo: atual
   autores: Broman, K. W.; Woo, K. H.
@@ -582,6 +730,21 @@ bruchmare2006:
   titulo: Neighborhood choice and neighborhood change
   em: '*American Journal of Sociology*, *112*(3), 667–709'
   doi: 10.1086/507856
+brugger2018:
+  tipo: atual
+  autores: Brügger, N.
+  ano: 2018
+  titulo: 'The archived web: Doing history in the digital age'
+  livro: true
+  em: MIT Press
+  doi: 10.7551/mitpress/10726.001.0001
+bruns2019:
+  tipo: atual
+  autores: Bruns, A.
+  ano: 2019
+  titulo: 'After the ''APIcalypse'': Social media platforms and their fight against critical scholarly research'
+  em: '*Information, Communication & Society*, *22*(11), 1544–1566'
+  doi: 10.1080/1369118X.2019.1637447
 bucholtz2000:
   tipo: classica
   autores: Bucholtz, M.
@@ -634,6 +797,13 @@ burt1992:
   livro: true
   em: Harvard University Press
   isbn: '9780674843714'
+burt2004:
+  tipo: classica
+  autores: Burt, R. S.
+  ano: 2004
+  titulo: Structural holes and good ideas
+  em: '*American Journal of Sociology*, *110*(2), 349–399'
+  doi: 10.1086/421787
 busa1980:
   tipo: classica
   autores: Busa, R.
@@ -655,6 +825,13 @@ buzzetti2002:
   titulo: Digital representation and the text model
   em: '*New Literary History*, *33*(1), 61–88'
   doi: 10.1353/nlh.2002.0003
+callon1983:
+  tipo: classica
+  autores: Callon, M.; Courtial, J.-P.; Turner, W. A.; Bauin, S.
+  ano: 1983
+  titulo: 'From translations to problematic networks: An introduction to co-word analysis'
+  em: '*Social Science Information*, *22*(2), 191–235'
+  doi: 10.1177/053901883022002003
 campbellkelly2003:
   tipo: classica
   autores: Campbell-Kelly, M.
@@ -698,6 +875,13 @@ cardon2018:
   titulo: 'La revanche des neurones: L''invention des machines inductives et la controverse de l''intelligence artificielle'
   em: '*Réseaux*, *211*(5), 173–220'
   doi: 10.3917/res.211.0173
+carley1993:
+  tipo: classica
+  autores: Carley, K.
+  ano: 1993
+  titulo: 'Coding choices for textual analysis: A comparison of content analysis and map analysis'
+  em: '*Sociological Methodology*, *23*, 75–126'
+  doi: 10.2307/271007
 carriero2019:
   tipo: atual
   autores: Carriero, V. A.; Gangemi, A.; Mancinelli, M. L.; et al.
@@ -741,6 +925,13 @@ cauvin2016:
   livro: true
   em: Routledge
   doi: 10.4324/9781315718255
+cavallo2016:
+  tipo: atual
+  autores: Cavallo, A.; Rigobon, R.
+  ano: 2016
+  titulo: 'The Billion Prices Project: Using online prices for measurement and research'
+  em: '*Journal of Economic Perspectives*, *30*(2), 151–178'
+  doi: 10.1257/jep.30.2.151
 chabert1999:
   tipo: classica
   autores: Chabert, J.-L. (Ed.)
@@ -777,6 +968,13 @@ chen1976:
   titulo: 'The entity-relationship model: Toward a unified view of data'
   em: '*ACM Transactions on Database Systems*, *1*(1), 9–36'
   doi: 10.1145/320434.320440
+chetty2022:
+  tipo: atual
+  autores: Chetty, R.; Jackson, M. O.; Kuchler, T.; et al.
+  ano: 2022
+  titulo: 'Social capital I: Measurement and associations with economic mobility'
+  em: '*Nature*, *608*(7921), 108–121'
+  doi: 10.1038/s41586-022-04996-4
 chiang2014:
   tipo: atual
   autores: Chiang, Y.-Y.; Leyk, S.; Knoblock, C. A.
@@ -784,6 +982,20 @@ chiang2014:
   titulo: A survey of digital map processing techniques
   em: '*ACM Computing Surveys*, *47*(1), artigo 1'
   doi: 10.1145/2557423
+chiticariu2013:
+  tipo: atual
+  autores: Chiticariu, L.; Li, Y.; Reiss, F. R.
+  ano: 2013
+  titulo: Rule-based information extraction is dead! Long live rule-based information extraction systems!
+  em: Em *Proceedings of the 2013 Conference on Empirical Methods in Natural Language Processing* (pp. 827–832). ACL
+  url: https://aclanthology.org/D13-1079/
+cho2003:
+  tipo: classica
+  autores: Cho, J.; Garcia-Molina, H.
+  ano: 2003
+  titulo: Effective page refresh policies for web crawlers
+  em: '*ACM Transactions on Database Systems*, *28*(4), 390–426'
+  doi: 10.1145/958942.958945
 chouldechova2017:
   tipo: atual
   autores: Chouldechova, A.
@@ -929,6 +1141,13 @@ colavizza2021:
   titulo: 'Archives and AI: An overview of current debates and future perspectives'
   em: '*Journal on Computing and Cultural Heritage*, *15*(1), artigo 4'
   doi: 10.1145/3479010
+coleman1988:
+  tipo: classica
+  autores: Coleman, J. S.
+  ano: 1988
+  titulo: Social capital in the creation of human capital
+  em: '*American Journal of Sociology*, *94*(Suppl.), S95–S120'
+  doi: 10.1086/228943
 coles2016:
   tipo: atual
   autores: Coles, K.
@@ -951,6 +1170,13 @@ conley2025:
   titulo: The standard errors of persistence
   em: '*Journal of International Economics*, *153*, 104027'
   doi: 10.1016/j.jinteco.2024.104027
+conover2011:
+  tipo: classica
+  autores: Conover, M.; Ratkiewicz, J.; Francisco, M.; et al.
+  ano: 2011
+  titulo: Political polarization on Twitter
+  em: '*Proceedings of the International AAAI Conference on Web and Social Media*, *5*(1), 89–96'
+  doi: 10.1609/icwsm.v5i1.14126
 converse1987:
   tipo: classica
   autores: Converse, J. M.
@@ -1017,6 +1243,13 @@ costanza2020:
   livro: true
   em: MIT Press
   doi: 10.7551/mitpress/12255.001.0001
+costenbader2003:
+  tipo: classica
+  autores: Costenbader, E.; Valente, T. W.
+  ano: 2003
+  titulo: The stability of centrality measures when networks are sampled
+  em: '*Social Networks*, *25*(4), 283–307'
+  doi: 10.1016/S0378-8733(03)00012-1
 crawford2021:
   tipo: atual
   autores: Crawford, K.; Paglen, T.
@@ -1085,6 +1318,13 @@ daston2022:
   livro: true
   em: Princeton University Press
   isbn: '9780691156989'
+davidson2023:
+  tipo: atual
+  autores: Davidson, B. I.; Wischerath, D.; Racek, D.; et al.
+  ano: 2023
+  titulo: Platform-controlled social media APIs threaten open science
+  em: '*Nature Human Behaviour*, *7*(12), 2054–2057'
+  doi: 10.1038/s41562-023-01750-2
 davis1993:
   tipo: classica
   autores: Davis, R.; Shrobe, H.; Szolovits, P.
@@ -1092,6 +1332,13 @@ davis1993:
   titulo: What is a knowledge representation?
   em: '*AI Magazine*, *14*(1), 17–33'
   doi: 10.1609/aimag.v14i1.1029
+davisjc2018:
+  tipo: atual
+  autores: Davis, J. C.; Coghlan, C. A.; Servant, F.; Lee, D.
+  ano: 2018
+  titulo: 'The impact of regular expression denial of service (ReDoS) in practice: An empirical study at the ecosystem scale'
+  em: Em *Proceedings of the 26th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering* (pp. 246–256). ACM
+  doi: 10.1145/3236024.3236027
 dawid1979:
   tipo: classica
   autores: Dawid, A. P.; Skene, A. M.
@@ -1099,6 +1346,14 @@ dawid1979:
   titulo: Maximum likelihood estimation of observer error-rates using the EM algorithm
   em: '*Journal of the Royal Statistical Society: Series C (Applied Statistics)*, *28*(1), 20–28'
   doi: 10.2307/2346806
+ddi:
+  tipo: tecnica
+  autores: DDI Alliance
+  ano: s.d.
+  titulo: 'Data Documentation Initiative: Document, discover and interoperate'
+  livro: true
+  em: Norma internacional para descrever dados sociais
+  url: https://ddialliance.org/
 ddjhandbook:
   tipo: ensino
   autores: Bounegru, L.; Gray, J. (Eds.)
@@ -1128,6 +1383,13 @@ dekker2015:
   titulo: 'Computer-supported collation of modern manuscripts: CollateX and the Beckett Digital Manuscript Project'
   em: '*Digital Scholarship in the Humanities*, *30*(3), 452–470'
   doi: 10.1093/llc/fqu007
+demarneffe2021:
+  tipo: atual
+  autores: de Marneffe, M.-C.; Manning, C. D.; Nivre, J.; Zeman, D.
+  ano: 2021
+  titulo: Universal dependencies
+  em: '*Computational Linguistics*, *47*(2), 255–308'
+  doi: 10.1162/coli_a_00402
 deng2009:
   tipo: classica
   autores: Deng, J.; Dong, W.; Socher, R.; Li, L.-J.; Li, K.; Fei-Fei, L.
@@ -1209,6 +1471,21 @@ dimaggio2013:
   titulo: 'Exploiting affinities between topic modeling and the sociological perspective on culture: Application to newspaper coverage of U.S. government arts funding'
   em: '*Poetics*, *41*(6), 570–606'
   doi: 10.1016/j.poetic.2013.08.004
+diprete2006:
+  tipo: classica
+  autores: DiPrete, T. A.; Eirich, G. M.
+  ano: 2006
+  titulo: 'Cumulative advantage as a mechanism for inequality: A review of theoretical and empirical developments'
+  em: '*Annual Review of Sociology*, *32*, 271–297'
+  doi: 10.1146/annurev.soc.32.061604.123127
+doan2012:
+  tipo: ensino
+  autores: Doan, A.; Halevy, A.; Ives, Z.
+  ano: 2012
+  titulo: Principles of data integration
+  livro: true
+  em: Morgan Kaufmann
+  isbn: '9780124160446'
 doerr2003:
   tipo: classica
   autores: Doerr, M.
@@ -1216,6 +1493,13 @@ doerr2003:
   titulo: 'The CIDOC conceptual reference module: An ontological approach to semantic interoperability of metadata'
   em: '*AI Magazine*, *24*(3), 75–92'
   doi: 10.1609/aimag.v24i3.1720
+donoho2017:
+  tipo: atual
+  autores: Donoho, D.
+  ano: 2017
+  titulo: 50 years of data science
+  em: '*Journal of Computational and Graphical Statistics*, *26*(4), 745–766'
+  doi: 10.1080/10618600.2017.1384734
 dork2011:
   tipo: atual
   autores: Dörk, M.; Carpendale, S.; Williamson, C.
@@ -1402,6 +1686,13 @@ epstein2008:
   titulo: Why model?
   em: '*Journal of Artificial Societies and Social Simulation*, *11*(4), 12'
   url: https://www.jasss.org/11/4/12.html
+erdos1959:
+  tipo: classica
+  autores: Erdős, P.; Rényi, A.
+  ano: 1959
+  titulo: On random graphs I
+  em: '*Publicationes Mathematicae Debrecen*, *6*, 290–297'
+  doi: 10.5486/PMD.1959.6.3-4.12
 erikson2013:
   tipo: atual
   autores: Erikson, E.
@@ -1461,6 +1752,13 @@ fellegi1969:
   titulo: A theory for record linkage
   em: '*Journal of the American Statistical Association*, *64*(328), 1183–1210'
   doi: 10.1080/01621459.1969.10501049
+ferrara2014:
+  tipo: atual
+  autores: Ferrara, E.; De Meo, P.; Fiumara, G.; Baumgartner, R.
+  ano: 2014
+  titulo: 'Web data extraction, applications and techniques: A survey'
+  em: '*Knowledge-Based Systems*, *70*, 301–323'
+  doi: 10.1016/j.knosys.2014.07.007
 fetzer2021:
   tipo: atual
   autores: Fetzer, T.; Graeber, T.
@@ -1549,6 +1847,13 @@ fogel1974:
   livro: true
   em: Little, Brown
   isbn: '9780316287005'
+fortunato2007:
+  tipo: classica
+  autores: Fortunato, S.; Barthélemy, M.
+  ano: 2007
+  titulo: Resolution limit in community detection
+  em: '*Proceedings of the National Academy of Sciences*, *104*(1), 36–41'
+  doi: 10.1073/pnas.0605965104
 fpp3:
   tipo: ensino
   autores: Hyndman, R. J.; Athanasopoulos, G.
@@ -1571,6 +1876,13 @@ freedman1991:
   titulo: Statistical models and shoe leather
   em: '*Sociological Methodology*, *21*, 291–313'
   doi: 10.2307/270939
+freelon2018:
+  tipo: atual
+  autores: Freelon, D.
+  ano: 2018
+  titulo: Computational research in the post-API age
+  em: '*Political Communication*, *35*(4), 665–668'
+  doi: 10.1080/10584609.2018.1477506
 freeman1978:
   tipo: classica
   autores: Freeman, L. C.
@@ -1609,6 +1921,14 @@ frisch1990:
   livro: true
   em: State University of New York Press
   isbn: '9780791401330'
+fuhse2021:
+  tipo: atual
+  autores: Fuhse, J.
+  ano: 2021
+  titulo: Social networks of meaning and communication
+  livro: true
+  em: Oxford University Press
+  doi: 10.1093/oso/9780190275433.001.0001
 gabler1984:
   tipo: classica
   autores: Joyce, J.
@@ -1647,6 +1967,13 @@ galton1886:
   titulo: Regression towards mediocrity in hereditary stature
   em: '*The Journal of the Anthropological Institute of Great Britain and Ireland*, *15*, 246–263'
   doi: 10.2307/2841583
+galtung1965:
+  tipo: classica
+  autores: Galtung, J.; Ruge, M. H.
+  ano: 1965
+  titulo: 'The structure of foreign news: The presentation of the Congo, Cuba and Cyprus crises in four Norwegian newspapers'
+  em: '*Journal of Peace Research*, *2*(1), 64–90'
+  doi: 10.1177/002234336500200104
 gaspar2010:
   tipo: atual
   autores: Gaspar, J. A.
@@ -1655,6 +1982,13 @@ gaspar2010:
   livro: true
   em: RUN – Repositório da Universidade Nova
   url: http://hdl.handle.net/10362/4163
+gebru2021:
+  tipo: atual
+  autores: Gebru, T.; Morgenstern, J.; Vecchione, B.; et al.
+  ano: 2021
+  titulo: Datasheets for datasets
+  em: '*Communications of the ACM*, *64*(12), 86–92'
+  doi: 10.1145/3458723
 geertz1973:
   tipo: classica
   autores: Geertz, C.
@@ -1699,6 +2033,13 @@ gilardi2023:
   titulo: ChatGPT outperforms crowd workers for text-annotation tasks
   em: '*Proceedings of the National Academy of Sciences*, *120*(30), e2305016120'
   doi: 10.1073/pnas.2305016120
+girvan2002:
+  tipo: classica
+  autores: Girvan, M.; Newman, M. E. J.
+  ano: 2002
+  titulo: Community structure in social and biological networks
+  em: '*Proceedings of the National Academy of Sciences*, *99*(12), 7821–7826'
+  doi: 10.1073/pnas.122653799
 gitelman2013:
   tipo: atual
   autores: Gitelman, L. (Ed.)
@@ -1766,6 +2107,13 @@ gonzalez2018:
   livro: true
   em: 4.ª ed. Pearson
   isbn: '9780133356724'
+gonzalezbailon2023:
+  tipo: atual
+  autores: González-Bailón, S.; Lazer, D.; Barberá, P.; et al.
+  ano: 2023
+  titulo: Asymmetric ideological segregation in exposure to political news on Facebook
+  em: '*Science*, *381*(6656), 392–398'
+  doi: 10.1126/science.ade7138
 goodfellow2016:
   tipo: ensino
   autores: Goodfellow, I.; Bengio, Y.; Courville, A.
@@ -1774,6 +2122,13 @@ goodfellow2016:
   livro: true
   em: MIT Press
   url: https://www.deeplearningbook.org/
+goodreau2009:
+  tipo: classica
+  autores: Goodreau, S. M.; Kitts, J. A.; Morris, M.
+  ano: 2009
+  titulo: Birds of a feather, or friend of a friend? Using exponential random graph models to investigate adolescent social networks
+  em: '*Demography*, *46*(1), 103–125'
+  doi: 10.1353/dem.0.0045
 gottlob2005:
   tipo: classica
   autores: Gottlob, G.; Koch, C.; Pichler, R.
@@ -1781,6 +2136,13 @@ gottlob2005:
   titulo: Efficient algorithms for processing XPath queries
   em: '*ACM Transactions on Database Systems*, *30*(2), 444–491'
   doi: 10.1145/1071610.1071614
+gould1989:
+  tipo: classica
+  autores: Gould, R. V.; Fernandez, R. M.
+  ano: 1989
+  titulo: 'Structures of mediation: A formal approach to brokerage in transaction networks'
+  em: '*Sociological Methodology*, *19*, 89–126'
+  doi: 10.2307/270949
 gould1991:
   tipo: classica
   autores: Gould, R. V.
@@ -1972,6 +2334,13 @@ hamilton2016:
   titulo: Diachronic word embeddings reveal statistical laws of semantic change
   em: Em *Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics* (Vol. 1, pp. 1489–1501). ACL
   doi: 10.18653/v1/P16-1141
+hannak2013:
+  tipo: classica
+  autores: Hannak, A.; Sapiezynski, P.; Molavi Kakhki, A.; et al.
+  ano: 2013
+  titulo: Measuring personalization of web search
+  em: Em *Proceedings of the 22nd International Conference on World Wide Web* (pp. 527–538). ACM
+  doi: 10.1145/2488388.2488435
 haraway1988:
   tipo: classica
   autores: Haraway, D.
@@ -1986,6 +2355,13 @@ harley1989:
   titulo: Deconstructing the map
   em: '*Cartographica*, *26*(2), 1–20'
   doi: 10.3138/E635-7827-1757-9T53
+haroon2023:
+  tipo: atual
+  autores: Haroon, M.; Wojcieszak, M.; Chhabra, A.; et al.
+  ano: 2023
+  titulo: Auditing YouTube's recommendation system for ideologically congenial, extreme, and problematic recommendations
+  em: '*Proceedings of the National Academy of Sciences*, *120*(50), e2213020120'
+  doi: 10.1073/pnas.2213020120
 harris2020:
   tipo: atual
   autores: Harris, C. R.; Millman, K. J.; van der Walt, S. J.; et al.
@@ -2111,6 +2487,13 @@ hitzler2021:
   titulo: A review of the semantic web field
   em: '*Communications of the ACM*, *64*(2), 76–83'
   doi: 10.1145/3397512
+hoberg2016:
+  tipo: atual
+  autores: Hoberg, G.; Phillips, G.
+  ano: 2016
+  titulo: Text-based network industries and endogenous product differentiation
+  em: '*Journal of Political Economy*, *124*(5), 1423–1465'
+  doi: 10.1086/688176
 hodel2021:
   tipo: atual
   autores: Hodel, T.; Schoch, D.; Schneider, C.; Purcell, J.
@@ -2125,6 +2508,13 @@ hogan2021:
   titulo: Knowledge graphs
   em: '*ACM Computing Surveys*, *54*(4), artigo 71'
   doi: 10.1145/3447772
+holland1983:
+  tipo: classica
+  autores: Holland, P. W.; Laskey, K. B.; Leinhardt, S.
+  ano: 1983
+  titulo: 'Stochastic blockmodels: First steps'
+  em: '*Social Networks*, *5*(2), 109–137'
+  doi: 10.1016/0378-8733(83)90021-7
 holley2009:
   tipo: classica
   autores: Holley, R.
@@ -2139,6 +2529,13 @@ holley2010:
   titulo: 'Crowdsourcing: How and why should libraries do it?'
   em: '*D-Lib Magazine*, *16*(3/4)'
   doi: 10.1045/march2010-holley
+holme2012:
+  tipo: atual
+  autores: Holme, P.; Saramäki, J.
+  ano: 2012
+  titulo: Temporal networks
+  em: '*Physics Reports*, *519*(3), 97–125'
+  doi: 10.1016/j.physrep.2012.03.001
 hosseini2022:
   tipo: atual
   autores: Hosseini, K.; Wilson, D. C. S.; Beelen, K.; McDonough, K.
@@ -2176,6 +2573,14 @@ hoyle2021:
   titulo: Is automated topic model evaluation broken? The incoherence of coherence
   em: Em *Advances in Neural Information Processing Systems 34* (pp. 2018–2033). Curran Associates
   doi: 10.48550/arXiv.2107.02173
+htmlstandard:
+  tipo: tecnica
+  autores: WHATWG
+  ano: s.d.
+  titulo: 'HTML: Living standard'
+  livro: true
+  em: Norma técnica em atualização contínua
+  url: https://html.spec.whatwg.org/
 hughes1989:
   tipo: classica
   autores: Hughes, J.
@@ -2190,6 +2595,13 @@ hullman2015:
   titulo: Hypothetical outcome plots outperform error bars and violin plots for inferences about reliability of variable ordering
   em: '*PLOS ONE*, *10*(11), e0142444'
   doi: 10.1371/journal.pone.0142444
+huntington2021:
+  tipo: atual
+  autores: Huntington-Klein, N.; Arenas, A.; Beam, E.; et al.
+  ano: 2021
+  titulo: The influence of hidden researcher decisions in applied microeconomics
+  em: '*Economic Inquiry*, *59*(3), 944–960'
+  doi: 10.1111/ecin.12992
 hutchins2004:
   tipo: classica
   autores: Hutchins, W. J.
@@ -2328,6 +2740,13 @@ jurafsky2025:
   livro: true
   em: 3.ª ed., versão preliminar. Stanford University
   url: https://web.stanford.edu/~jurafsky/slp3/
+kandel2011:
+  tipo: classica
+  autores: Kandel, S.; Heer, J.; Plaisant, C.; et al.
+  ano: 2011
+  titulo: 'Research directions in data wrangling: Visualizations and transformations for usable and credible data'
+  em: '*Information Visualization*, *10*(4), 271–288'
+  doi: 10.1177/1473871611415994
 kapoor2023:
   tipo: atual
   autores: Kapoor, S.; Narayanan, A.
@@ -2335,6 +2754,13 @@ kapoor2023:
   titulo: Leakage and the reproducibility crisis in machine-learning-based science
   em: '*Patterns*, *4*(9), 100804'
   doi: 10.1016/j.patter.2023.100804
+karimi2018:
+  tipo: atual
+  autores: Karimi, F.; Génois, M.; Wagner, C.; Singer, P.; Strohmaier, M.
+  ano: 2018
+  titulo: Homophily influences ranking of minorities in social networks
+  em: '*Scientific Reports*, *8*, artigo 11077'
+  doi: 10.1038/s41598-018-29405-7
 karlinsky2021:
   tipo: atual
   autores: Karlinsky, A.; Kobak, D.
@@ -2363,6 +2789,28 @@ kim2014:
   titulo: Large-scale quantitative analysis of painting arts
   em: '*Scientific Reports*, *4*, artigo 7370'
   doi: 10.1038/srep07370
+kimball2013:
+  tipo: classica
+  autores: Kimball, R.; Ross, M.
+  ano: 2013
+  titulo: 'The data warehouse toolkit: The definitive guide to dimensional modeling'
+  livro: true
+  em: 3.ª ed.; 1.ª ed. de 1996. Wiley
+  isbn: '9781118530801'
+king2001:
+  tipo: classica
+  autores: King, G.; Honaker, J.; Joseph, A.; Scheve, K.
+  ano: 2001
+  titulo: 'Analyzing incomplete political science data: An alternative algorithm for multiple imputation'
+  em: '*American Political Science Review*, *95*(1), 49–69'
+  doi: 10.1017/S0003055401000235
+king2017:
+  tipo: atual
+  autores: King, G.; Lam, P.; Roberts, M. E.
+  ano: 2017
+  titulo: Computer-assisted keyword and document set discovery from unstructured text
+  em: '*American Journal of Political Science*, *61*(4), 971–988'
+  doi: 10.1111/ajps.12291
 kiritchenko2018:
   tipo: atual
   autores: Kiritchenko, S.; Mohammad, S. M.
@@ -2392,6 +2840,20 @@ kitchin2017:
   titulo: Thinking critically about and researching algorithms
   em: '*Information, Communication & Society*, *20*(1), 14–29'
   doi: 10.1080/1369118X.2016.1154087
+kivela2014:
+  tipo: atual
+  autores: Kivelä, M.; Arenas, A.; Barthelemy, M.; et al.
+  ano: 2014
+  titulo: Multilayer networks
+  em: '*Journal of Complex Networks*, *2*(3), 203–271'
+  doi: 10.1093/comnet/cnu016
+kleene1956:
+  tipo: classica
+  autores: Kleene, S. C.
+  ano: 1956
+  titulo: Representation of events in nerve nets and finite automata
+  em: Em C. E. Shannon & J. McCarthy (Eds.), *Automata studies* (pp. 3–42). Princeton University Press
+  doi: 10.1515/9781400882618-002
 klein2016:
   tipo: atual
   autores: Klein, M.; Gupta, H.; Rai, V.; Konieczny, P.; Zhu, H.
@@ -2466,6 +2928,13 @@ koenitz2023:
   livro: true
   em: Routledge
   doi: 10.4324/9781003106425
+kohlschutter2010:
+  tipo: classica
+  autores: Kohlschütter, C.; Fankhauser, P.; Nejdl, W.
+  ano: 2010
+  titulo: Boilerplate detection using shallow text features
+  em: Em *Proceedings of the Third ACM International Conference on Web Search and Data Mining* (pp. 441–450). ACM
+  doi: 10.1145/1718487.1718542
 koho2022:
   tipo: atual
   autores: Koho, M.; Burrows, T.; Hyvönen, E.; et al.
@@ -2480,6 +2949,20 @@ kossinets2006:
   titulo: Effects of missing data in social networks
   em: '*Social Networks*, *28*(3), 247–268'
   doi: 10.1016/j.socnet.2005.07.002
+kossinets2009:
+  tipo: classica
+  autores: Kossinets, G.; Watts, D. J.
+  ano: 2009
+  titulo: Origins of homophily in an evolving social network
+  em: '*American Journal of Sociology*, *115*(2), 405–450'
+  doi: 10.1086/599247
+krackhardt1988:
+  tipo: classica
+  autores: Krackhardt, D.; Stern, R. N.
+  ano: 1988
+  titulo: 'Informal networks and organizational crises: An experimental simulation'
+  em: '*Social Psychology Quarterly*, *51*(2), 123–140'
+  doi: 10.2307/2786835
 kraeutli2016:
   tipo: atual
   autores: Kräutli, F.
@@ -2504,6 +2987,13 @@ kress2021:
   livro: true
   em: 3.ª ed. Routledge
   doi: 10.4324/9781003099857
+krings2012:
+  tipo: atual
+  autores: Krings, G.; Karsai, M.; Bernhardsson, S.; Blondel, V. D.; Saramäki, J.
+  ano: 2012
+  titulo: Effects of time window size and placement on the structure of an aggregated communication network
+  em: '*EPJ Data Science*, *1*, artigo 4'
+  doi: 10.1140/epjds4
 krippendorff2018:
   tipo: classica
   autores: Krippendorff, K.
@@ -2519,6 +3009,20 @@ krizhevsky2017:
   titulo: ImageNet classification with deep convolutional neural networks
   em: '*Communications of the ACM*, *60*(6), 84–90'
   doi: 10.1145/3065386
+krotov2020:
+  tipo: atual
+  autores: Krotov, V.; Johnson, L.; Silva, L.
+  ano: 2020
+  titulo: 'Tutorial: Legality and ethics of web scraping'
+  em: '*Communications of the Association for Information Systems*, *47*, 539–563'
+  doi: 10.17705/1CAIS.04724
+kushmerick2000:
+  tipo: classica
+  autores: Kushmerick, N.
+  ano: 2000
+  titulo: 'Wrapper induction: Efficiency and expressiveness'
+  em: '*Artificial Intelligence*, *118*(1–2), 15–68'
+  doi: 10.1016/S0004-3702(99)00100-9
 labrousse1933:
   tipo: classica
   autores: Labrousse, C.-E.
@@ -2527,6 +3031,13 @@ labrousse1933:
   livro: true
   em: Dalloz
   url: https://gallica.bnf.fr/
+lall2016:
+  tipo: atual
+  autores: Lall, R.
+  ano: 2016
+  titulo: How multiple imputation makes a difference
+  em: '*Political Analysis*, *24*(4), 414–433'
+  doi: 10.1093/pan/mpw020
 lamqaddam2021:
   tipo: atual
   autores: Lamqaddam, H.; Vande Moere, A.; Vanden Abeele, V.; Brosens, K.; Verbert, K.
@@ -2534,6 +3045,13 @@ lamqaddam2021:
   titulo: 'Introducing layers of meaning (LoM): A framework to reduce semantic distance of visualization in humanistic research'
   em: '*IEEE Transactions on Visualization and Computer Graphics*, *27*(2), 1084–1094'
   doi: 10.1109/TVCG.2020.3030426
+lancichinetti2012:
+  tipo: atual
+  autores: Lancichinetti, A.; Fortunato, S.
+  ano: 2012
+  titulo: Consensus clustering in complex networks
+  em: '*Scientific Reports*, *2*, artigo 336'
+  doi: 10.1038/srep00336
 lasswell1938:
   tipo: classica
   autores: Lasswell, H. D.
@@ -2618,6 +3136,13 @@ leonelli2016:
   livro: true
   em: University of Chicago Press
   doi: 10.7208/chicago/9780226416502.001.0001
+light2018:
+  tipo: atual
+  autores: Light, B.; Burgess, J.; Duguay, S.
+  ano: 2018
+  titulo: 'The walkthrough method: An approach to the study of apps'
+  em: '*New Media & Society*, *20*(3), 881–900'
+  doi: 10.1177/1461444816675438
 lipton2018:
   tipo: atual
   autores: Lipton, Z. C.
@@ -2632,6 +3157,14 @@ liu2012:
   titulo: Where is cultural criticism in the digital humanities?
   em: Em M. K. Gold (Ed.), *Debates in the digital humanities* (pp. 490–509). University of Minnesota Press
   url: https://dhdebates.gc.cuny.edu/projects/debates-in-the-digital-humanities
+longpre2024:
+  tipo: atual
+  autores: Longpre, S.; Mahari, R.; Lee, A.; et al.
+  ano: 2024
+  titulo: 'Consent in crisis: The rapid decline of the AI data commons'
+  livro: true
+  em: arXiv
+  doi: 10.48550/arXiv.2407.14933
 loukissas2019:
   tipo: atual
   autores: Loukissas, Y. A.
@@ -2654,6 +3187,13 @@ lundberg2021:
   titulo: What is your estimand? Defining the target quantity connects statistical evidence to theory
   em: '*American Sociological Review*, *86*(3), 532–565'
   doi: 10.1177/00031224211004187
+luscombe2022:
+  tipo: atual
+  autores: Luscombe, A.; Dick, K.; Walby, K.
+  ano: 2022
+  titulo: 'Algorithmic thinking in the public interest: Navigating technical, legal, and ethical hurdles to web scraping in the social sciences'
+  em: '*Quality & Quantity*, *56*(3), 1023–1044'
+  doi: 10.1007/s11135-021-01164-0
 maas1958:
   tipo: classica
   autores: Maas, P.
@@ -2765,6 +3305,13 @@ mccarty2005:
   livro: true
   em: Palgrave Macmillan
   doi: 10.1057/9780230504219
+mccombs1972:
+  tipo: classica
+  autores: McCombs, M. E.; Shaw, D. L.
+  ano: 1972
+  titulo: The agenda-setting function of mass media
+  em: '*Public Opinion Quarterly*, *36*(2), 176–187'
+  doi: 10.1086/267990
 mcgann1983:
   tipo: classica
   autores: McGann, J. J.
@@ -2781,6 +3328,21 @@ mckenzie1999:
   livro: true
   em: Cambridge University Press
   doi: 10.1017/CBO9780511483226
+mckinney2010:
+  tipo: classica
+  autores: McKinney, W.
+  ano: 2010
+  titulo: Data structures for statistical computing in Python
+  em: Em *Proceedings of the 9th Python in Science Conference* (pp. 56–61)
+  doi: 10.25080/Majora-92bf1922-00a
+mckinney2022:
+  tipo: ensino
+  autores: McKinney, W.
+  ano: 2022
+  titulo: 'Python for data analysis: Data wrangling with pandas, NumPy, and Jupyter'
+  livro: true
+  em: 3.ª ed. O'Reilly. Edição aberta em linha
+  url: https://wesmckinney.com/book/
 mcleod2000:
   tipo: classica
   autores: McLeod, K. S.
@@ -2788,6 +3350,13 @@ mcleod2000:
   titulo: 'Our sense of Snow: The myth of John Snow in medical geography'
   em: '*Social Science & Medicine*, *50*(7–8), 923–935'
   doi: 10.1016/S0277-9536(99)00345-7
+mcpherson2001:
+  tipo: classica
+  autores: McPherson, M.; Smith-Lovin, L.; Cook, J. M.
+  ano: 2001
+  titulo: 'Birds of a feather: Homophily in social networks'
+  em: '*Annual Review of Sociology*, *27*, 415–444'
+  doi: 10.1146/annurev.soc.27.1.415
 memoriatodos:
   tipo: digital
   autores: Instituto de História Contemporânea, NOVA FCSH
@@ -2796,6 +3365,14 @@ memoriatodos:
   livro: true
   em: Programa de investigação e ciência cidadã
   url: https://memoriaparatodos.pt/
+menczer2020:
+  tipo: ensino
+  autores: Menczer, F.; Fortunato, S.; Davis, C. A.
+  ano: 2020
+  titulo: A first course in network science
+  livro: true
+  em: Cambridge University Press
+  doi: 10.1017/9781108653947
 merali2010:
   tipo: atual
   autores: Merali, Z.
@@ -2803,6 +3380,34 @@ merali2010:
   titulo: 'Computational science: …Error'
   em: '*Nature*, *467*(7317), 775–777'
   doi: 10.1038/467775a
+merton1968:
+  tipo: classica
+  autores: Merton, R. K.
+  ano: 1968
+  titulo: The Matthew effect in science
+  em: '*Science*, *159*(3810), 56–63'
+  doi: 10.1126/science.159.3810.56
+mesbah2012:
+  tipo: classica
+  autores: Mesbah, A.; van Deursen, A.; Lenselink, S.
+  ano: 2012
+  titulo: Crawling Ajax-based web applications through dynamic analysis of user interface state changes
+  em: '*ACM Transactions on the Web*, *6*(1), artigo 3'
+  doi: 10.1145/2109205.2109208
+metaxa2021:
+  tipo: atual
+  autores: Metaxa, D.; Park, J. S.; Robertson, R. E.; et al.
+  ano: 2021
+  titulo: 'Auditing algorithms: Understanding algorithmic systems from the outside in'
+  em: '*Foundations and Trends in Human–Computer Interaction*, *14*(4), 272–344'
+  doi: 10.1561/1100000083
+metcalfe1976:
+  tipo: classica
+  autores: Metcalfe, R. M.; Boggs, D. R.
+  ano: 1976
+  titulo: 'Ethernet: Distributed packet switching for local computer networks'
+  em: '*Communications of the ACM*, *19*(7), 395–404'
+  doi: 10.1145/360248.360253
 meyer2002:
   tipo: classica
   autores: Meyer, P.
@@ -2811,6 +3416,13 @@ meyer2002:
   livro: true
   em: 4.ª ed.; 1.ª ed. de 1973. Rowman & Littlefield
   isbn: '9780742510883'
+michael2019:
+  tipo: atual
+  autores: Michael, L. G.; Donohue, J.; Davis, J. C.; Lee, D.; Servant, F.
+  ano: 2019
+  titulo: 'Regexes are hard: Decision-making, difficulties, and risks in programming regular expressions'
+  em: Em *34th IEEE/ACM International Conference on Automated Software Engineering* (pp. 415–426). IEEE
+  doi: 10.1109/ASE.2019.00047
 michel2011:
   tipo: atual
   autores: Michel, J.-B.; Shen, Y. K.; Aiden, A. P.; et al.
@@ -2887,6 +3499,13 @@ monroe2008:
   titulo: 'Fightin'' words: Lexical feature selection and evaluation for identifying the content of political conflict'
   em: '*Political Analysis*, *16*(4), 372–403'
   doi: 10.1093/pan/mpn018
+moody2002:
+  tipo: classica
+  autores: Moody, J.
+  ano: 2002
+  titulo: The importance of relationship timing for diffusion
+  em: '*Social Forces*, *81*(1), 25–56'
+  doi: 10.1353/sof.2002.0056
 moran1950:
   tipo: classica
   autores: Moran, P. A. P.
@@ -2940,6 +3559,13 @@ mori1992:
   titulo: Historical review of OCR research and development
   em: '*Proceedings of the IEEE*, *80*(7), 1029–1058'
   doi: 10.1109/5.156468
+morstatter2013:
+  tipo: classica
+  autores: Morstatter, F.; Pfeffer, J.; Liu, H.; Carley, K. M.
+  ano: 2013
+  titulo: Is the sample good enough? Comparing data from Twitter's Streaming API with Twitter's Firehose
+  em: '*Proceedings of the International AAAI Conference on Web and Social Media*, *7*(1), 400–408'
+  doi: 10.1609/icwsm.v7i1.14401
 mosteller1963:
   tipo: classica
   autores: Mosteller, F.; Wallace, D. L.
@@ -2969,6 +3595,13 @@ murray2017:
   livro: true
   em: Ed. atualizada; 1.ª ed. de 1997. MIT Press
   isbn: '9780262533485'
+narayanan2008:
+  tipo: classica
+  autores: Narayanan, A.; Shmatikov, V.
+  ano: 2008
+  titulo: Robust de-anonymization of large sparse datasets
+  em: Em *2008 IEEE Symposium on Security and Privacy* (pp. 111–125). IEEE
+  doi: 10.1109/SP.2008.33
 nasem2019:
   tipo: atual
   autores: National Academies of Sciences, Engineering, and Medicine
@@ -3065,6 +3698,13 @@ noiret2022:
   livro: true
   em: De Gruyter Oldenbourg
   doi: 10.1515/9783110430295
+nothman2018:
+  tipo: atual
+  autores: Nothman, J.; Qin, H.; Yurchak, R.
+  ano: 2018
+  titulo: Stop word lists in free open-source software packages
+  em: Em *Proceedings of Workshop for NLP Open Source Software* (pp. 7–12). ACL
+  doi: 10.18653/v1/W18-2502
 noy2001:
   tipo: ensino
   autores: Noy, N. F.; McGuinness, D. L.
@@ -3095,6 +3735,13 @@ oconnor2020:
   titulo: 'Intercoder reliability in qualitative research: Debates and practical guidelines'
   em: '*International Journal of Qualitative Methods*, *19*'
   doi: 10.1177/1609406919899220
+ohme2024:
+  tipo: atual
+  autores: Ohme, J.; Araujo, T.; Boeschoten, L.; et al.
+  ano: 2024
+  titulo: 'Digital trace data collection for social media effects research: APIs, data donation, and (screen) tracking'
+  em: '*Communication Methods and Measures*, *18*(2), 124–141'
+  doi: 10.1080/19312458.2023.2181319
 olazaran1996:
   tipo: classica
   autores: Olazaran, M.
@@ -3124,6 +3771,13 @@ openshaw1984:
   livro: true
   em: Geo Books
   isbn: '9780860941347'
+orengo2001:
+  tipo: classica
+  autores: Orengo, V. M.; Huyck, C.
+  ano: 2001
+  titulo: A stemming algorithm for the Portuguese language
+  em: Em *Proceedings of the Eighth Symposium on String Processing and Information Retrieval* (pp. 186–193). IEEE
+  doi: 10.1109/SPIRE.2001.989755
 osc2015:
   tipo: classica
   autores: Open Science Collaboration
@@ -3169,6 +3823,13 @@ padgett1993:
   titulo: Robust action and the rise of the Medici, 1400–1434
   em: '*American Journal of Sociology*, *98*(6), 1259–1319'
   doi: 10.1086/230190
+page2015:
+  tipo: atual
+  autores: Page, S. E.
+  ano: 2015
+  titulo: What sociologists should know about complexity
+  em: '*Annual Review of Sociology*, *41*, 21–41'
+  doi: 10.1146/annurev-soc-073014-112230
 palmareis2019:
   tipo: atual
   autores: Palma, N.; Reis, J.
@@ -3255,6 +3916,13 @@ paulheim2017:
   titulo: 'Knowledge graph refinement: A survey of approaches and evaluation methods'
   em: '*Semantic Web*, *8*(3), 489–508'
   doi: 10.3233/SW-160218
+paullada2021:
+  tipo: atual
+  autores: Paullada, A.; Raji, I. D.; Bender, E. M.; Denton, E.; Hanna, A.
+  ano: 2021
+  titulo: 'Data and its (dis)contents: A survey of dataset development and use in machine learning research'
+  em: '*Patterns*, *2*(11), 100336'
+  doi: 10.1016/j.patter.2021.100336
 pechenick2015:
   tipo: atual
   autores: Pechenick, E. A.; Danforth, C. M.; Dodds, P. S.
@@ -3262,6 +3930,13 @@ pechenick2015:
   titulo: 'Characterizing the Google Books corpus: Strong limits to inferences of socio-cultural and linguistic evolution'
   em: '*PLOS ONE*, *10*(10), e0137041'
   doi: 10.1371/journal.pone.0137041
+peel2017:
+  tipo: atual
+  autores: Peel, L.; Larremore, D. B.; Clauset, A.
+  ano: 2017
+  titulo: The ground truth about metadata and community detection in networks
+  em: '*Science Advances*, *3*(5), e1602548'
+  doi: 10.1126/sciadv.1602548
 peels2018:
   tipo: atual
   autores: Peels, R.; Bouter, L.
@@ -3269,6 +3944,14 @@ peels2018:
   titulo: The possibility and desirability of replication in the humanities
   em: '*Palgrave Communications*, *4*, artigo 95'
   doi: 10.1057/s41599-018-0149-x
+peixoto2023:
+  tipo: atual
+  autores: Peixoto, T. P.
+  ano: 2023
+  titulo: 'Descriptive vs. inferential community detection in networks: Pitfalls, myths and half-truths'
+  livro: true
+  em: Cambridge University Press
+  doi: 10.1017/9781009118897
 pendergrass2019:
   tipo: atual
   autores: Pendergrass, K. L.; Sampson, W.; Walsh, T.; Alagna, L.
@@ -3290,6 +3973,14 @@ peng2011:
   titulo: Reproducible research in computational science
   em: '*Science*, *334*(6060), 1226–1227'
   doi: 10.1126/science.1213847
+pennebaker2011:
+  tipo: classica
+  autores: Pennebaker, J. W.
+  ano: 2011
+  titulo: 'The secret life of pronouns: What our words say about us'
+  livro: true
+  em: Bloomsbury Press
+  isbn: '9781608194803'
 pep20:
   tipo: tecnica
   autores: Peters, T.
@@ -3312,6 +4003,20 @@ perez2009:
   titulo: Semantics and complexity of SPARQL
   em: '*ACM Transactions on Database Systems*, *34*(3), artigo 16'
   doi: 10.1145/1567274.1567278
+petersohn2020:
+  tipo: atual
+  autores: Petersohn, D.; Macke, S.; Xin, D.; et al.
+  ano: 2020
+  titulo: Towards scalable dataframe systems
+  em: '*Proceedings of the VLDB Endowment*, *13*(12), 2033–2046'
+  doi: 10.14778/3407790.3407807
+pfeffer2023:
+  tipo: atual
+  autores: Pfeffer, J.; Matter, D.; Jaidka, K.; et al.
+  ano: 2023
+  titulo: 'Just another day on Twitter: A complete 24 hours of Twitter data'
+  em: '*Proceedings of the International AAAI Conference on Web and Social Media*, *17*, 1073–1081'
+  doi: 10.1609/icwsm.v17i1.22215
 phopenrefine:
   tipo: digital
   autores: van Hooland, S.; Verborgh, R.; De Wilde, M.
@@ -3393,6 +4098,13 @@ portela2013:
   titulo: A model for a virtual LdoD
   em: '*Digital Scholarship in the Humanities*, *30*(3), 354–370'
   doi: 10.1093/llc/fqu004
+porter1980:
+  tipo: classica
+  autores: Porter, M. F.
+  ano: 1980
+  titulo: An algorithm for suffix stripping
+  em: '*Program*, *14*(3), 130–137'
+  doi: 10.1108/eb046814
 porter1986:
   tipo: classica
   autores: Porter, T. M.
@@ -3401,6 +4113,13 @@ porter1986:
   livro: true
   em: Princeton University Press
   isbn: '9780691024097'
+portes1998:
+  tipo: classica
+  autores: Portes, A.
+  ano: 1998
+  titulo: 'Social capital: Its origins and applications in modern sociology'
+  em: '*Annual Review of Sociology*, *24*, 1–24'
+  doi: 10.1146/annurev.soc.24.1.1
 posner2015:
   tipo: atual
   autores: Posner, M.
@@ -3438,6 +4157,13 @@ prechelt2000:
   titulo: An empirical comparison of seven programming languages
   em: '*Computer*, *33*(10), 23–29'
   doi: 10.1109/2.876288
+price1976:
+  tipo: classica
+  autores: Price, D. J. de S.
+  ano: 1976
+  titulo: A general theory of bibliometric and other cumulative advantage processes
+  em: '*Journal of the American Society for Information Science*, *27*(5), 292–306'
+  doi: 10.1002/asi.4630270505
 propp1968:
   tipo: classica
   autores: Propp, V.
@@ -3498,6 +4224,14 @@ quillian1967:
   titulo: 'Word concepts: A theory and simulation of some basic semantic capabilities'
   em: '*Behavioral Science*, *12*(5), 410–430'
   doi: 10.1002/bs.3830120511
+r4ds:
+  tipo: ensino
+  autores: Wickham, H.; Çetinkaya-Rundel, M.; Grolemund, G.
+  ano: 2023
+  titulo: 'R for data science: Import, tidy, transform, visualize, and model data'
+  livro: true
+  em: 2.ª ed. O'Reilly. Edição aberta em linha
+  url: https://r4ds.hadley.nz/
 radford2021:
   tipo: atual
   autores: Radford, A.; Kim, J. W.; Hallacy, C.; et al.
@@ -3514,6 +4248,13 @@ radford2023:
   livro: true
   em: arXiv
   doi: 10.48550/arXiv.2212.04356
+rajkumar2022:
+  tipo: atual
+  autores: Rajkumar, K.; Saint-Jacques, G.; Bojinov, I.; Brynjolfsson, E.; Aral, S.
+  ano: 2022
+  titulo: A causal test of the strength of weak ties
+  em: '*Science*, *377*(6612), 1304–1310'
+  doi: 10.1126/science.abl4476
 ramsay2004:
   tipo: classica
   autores: Ramsay, S.
@@ -3551,6 +4292,13 @@ rawson2019:
   titulo: Against cleaning
   em: Em M. K. Gold & L. F. Klein (Eds.), *Debates in the digital humanities 2019* (pp. 279–292). University of Minnesota Press
   doi: 10.5749/j.ctvg251hk.26
+reimers2019:
+  tipo: atual
+  autores: Reimers, N.; Gurevych, I.
+  ano: 2019
+  titulo: 'Sentence-BERT: Sentence embeddings using Siamese BERT-networks'
+  em: Em *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing* (pp. 3982–3992). ACL
+  doi: 10.18653/v1/D19-1410
 reiss2023:
   tipo: atual
   autores: Reiss, M. V.
@@ -3582,6 +4330,14 @@ rfc4180:
   livro: true
   em: Internet Engineering Task Force
   doi: 10.17487/RFC4180
+rfc6585:
+  tipo: tecnica
+  autores: Nottingham, M.; Fielding, R.
+  ano: 2012
+  titulo: Additional HTTP status codes* (RFC 6585)
+  livro: true
+  em: Internet Engineering Task Force
+  url: https://www.rfc-editor.org/rfc/rfc6585
 rfc8259:
   tipo: tecnica
   autores: Bray, T. (Ed.)
@@ -3590,6 +4346,22 @@ rfc8259:
   livro: true
   em: Internet Engineering Task Force
   doi: 10.17487/RFC8259
+rfc9110:
+  tipo: tecnica
+  autores: Fielding, R.; Nottingham, M.; Reschke, J. (Eds.)
+  ano: 2022
+  titulo: HTTP semantics* (RFC 9110)
+  livro: true
+  em: Internet Engineering Task Force
+  url: https://www.rfc-editor.org/rfc/rfc9110
+rfc9309:
+  tipo: tecnica
+  autores: Koster, M.; Illyes, G.; Zeller, H.; Sassman, L.
+  ano: 2022
+  titulo: Robots exclusion protocol* (RFC 9309)
+  livro: true
+  em: Internet Engineering Task Force
+  url: https://www.rfc-editor.org/rfc/rfc9309
 ric:
   tipo: tecnica
   autores: Conselho Internacional de Arquivos, Expert Group on Archival Description
@@ -3645,6 +4417,27 @@ roberts2014:
   titulo: Structural topic models for open-ended survey responses
   em: '*American Journal of Political Science*, *58*(4), 1064–1082'
   doi: 10.1111/ajps.12103
+roberts2021:
+  tipo: atual
+  autores: Roberts, H.; Bhargava, R.; Valiukas, L.; et al.
+  ano: 2021
+  titulo: 'Media Cloud: Massive open source collection of global news on the open web'
+  em: '*Proceedings of the International AAAI Conference on Web and Social Media*, *15*, 1034–1045'
+  doi: 10.1609/icwsm.v15i1.18127
+robertson2004:
+  tipo: classica
+  autores: Robertson, S.
+  ano: 2004
+  titulo: 'Understanding inverse document frequency: On theoretical arguments for IDF'
+  em: '*Journal of Documentation*, *60*(5), 503–520'
+  doi: 10.1108/00220410410560582
+robins2007:
+  tipo: classica
+  autores: Robins, G.; Pattison, P.; Kalish, Y.; Lusher, D.
+  ano: 2007
+  titulo: An introduction to exponential random graph (p*) models for social networks
+  em: '*Social Networks*, *29*(2), 173–191'
+  doi: 10.1016/j.socnet.2006.08.002
 robinson1950:
   tipo: classica
   autores: Robinson, W. S.
@@ -3682,6 +4475,14 @@ roelli2020:
   livro: true
   em: De Gruyter
   doi: 10.1515/9783110684384
+rogers2013:
+  tipo: classica
+  autores: Rogers, R.
+  ano: 2013
+  titulo: Digital methods
+  livro: true
+  em: MIT Press
+  doi: 10.7551/mitpress/8718.001.0001
 romanowska2021:
   tipo: ensino
   autores: Romanowska, I.; Wren, C. D.; Crabtree, S. A.
@@ -3734,6 +4535,21 @@ rothenberg1995:
   titulo: Ensuring the longevity of digital documents
   em: '*Scientific American*, *272*(1), 42–47'
   doi: 10.1038/scientificamerican0195-42
+rss2:
+  tipo: tecnica
+  autores: RSS Advisory Board
+  ano: 2009
+  titulo: RSS 2.0 specification
+  livro: true
+  em: Versão 2.0.11
+  url: https://www.rssboard.org/rss-specification
+rubin1976:
+  tipo: classica
+  autores: Rubin, D. B.
+  ano: 1976
+  titulo: Inference and missing data
+  em: '*Biometrika*, *63*(3), 581–592'
+  doi: 10.1093/biomet/63.3.581
 rudin2019:
   tipo: atual
   autores: Rudin, C.
@@ -3755,6 +4571,13 @@ ruggles2021:
   titulo: Census technology, politics, and institutional change, 1790–2020
   em: '*Journal of American History*, *107*(1), 19–51'
   doi: 10.1093/jahist/jaaa007
+rule2015:
+  tipo: atual
+  autores: Rule, A.; Cointet, J.-P.; Bearman, P. S.
+  ano: 2015
+  titulo: Lexical shifts, substantive changes, and continuity in State of the Union discourse, 1790–2014
+  em: '*Proceedings of the National Academy of Sciences*, *112*(35), 10837–10844'
+  doi: 10.1073/pnas.1512221112
 rumelhart1986:
   tipo: classica
   autores: Rumelhart, D. E.; Hinton, G. E.; Williams, R. J.
@@ -3799,6 +4622,13 @@ sahlecat:
   livro: true
   em: Versão 4. Bergische Universität Wuppertal
   url: https://www.digitale-edition.de/
+salganik2006:
+  tipo: classica
+  autores: Salganik, M. J.; Dodds, P. S.; Watts, D. J.
+  ano: 2006
+  titulo: Experimental study of inequality and unpredictability in an artificial cultural market
+  em: '*Science*, *311*(5762), 854–856'
+  doi: 10.1126/science.1121066
 salganik2018:
   tipo: ensino
   autores: Salganik, M. J.
@@ -3814,6 +4644,13 @@ saltelli2020:
   titulo: 'Five ways to ensure that models serve society: A manifesto'
   em: '*Nature*, *582*(7813), 482–484'
   doi: 10.1038/d41586-020-01812-9
+salton1975:
+  tipo: classica
+  autores: Salton, G.; Wong, A.; Yang, C. S.
+  ano: 1975
+  titulo: A vector space model for automatic indexing
+  em: '*Communications of the ACM*, *18*(11), 613–620'
+  doi: 10.1145/361219.361220
 salton1988:
   tipo: classica
   autores: Salton, G.; Buckley, C.
@@ -3836,6 +4673,13 @@ sanderhoff2014:
   livro: true
   em: Statens Museum for Kunst
   isbn: '9788792023605'
+sapiezynski2019:
+  tipo: atual
+  autores: Sapiezynski, P.; Stopczynski, A.; Lassen, D. D.; Lehmann, S.
+  ano: 2019
+  titulo: Interaction data from the Copenhagen Networks Study
+  em: '*Scientific Data*, *6*, artigo 315'
+  doi: 10.1038/s41597-019-0325-x
 sartori1970:
   tipo: classica
   autores: Sartori, G.
@@ -3892,6 +4736,34 @@ schoch2023rr:
   titulo: 'Repetitive research: A conceptual space and terminology of replication, reproduction, revision, reanalysis, reinvestigation and reuse in digital humanities'
   em: '*International Journal of Digital Humanities*, *5*(2–3), 373–403'
   doi: 10.1007/s42803-023-00073-y
+schoch2024:
+  tipo: atual
+  autores: Schoch, D.; Chan, C.; Wagner, C.; Bleier, A.
+  ano: 2024
+  titulo: Computational reproducibility in computational social science
+  em: '*EPJ Data Science*, *13*, artigo 75'
+  doi: 10.1140/epjds/s13688-024-00514-w
+schochd2018:
+  tipo: atual
+  autores: Schoch, D.
+  ano: 2018
+  titulo: 'Centrality without indices: Partial rankings and rank probabilities in networks'
+  em: '*Social Networks*, *54*, 50–60'
+  doi: 10.1016/j.socnet.2017.12.003
+schofield2016:
+  tipo: atual
+  autores: Schofield, A.; Mimno, D.
+  ano: 2016
+  titulo: 'Comparing apples to apple: The effects of stemmers on topic models'
+  em: '*Transactions of the Association for Computational Linguistics*, *4*, 287–300'
+  doi: 10.1162/tacl_a_00099
+schofield2017:
+  tipo: atual
+  autores: Schofield, A.; Magnusson, M.; Mimno, D.
+  ano: 2017
+  titulo: 'Pulling out the stops: Rethinking stopword removal for topic models'
+  em: Em *Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics* (Vol. 2, pp. 432–436). ACL
+  doi: 10.18653/v1/E17-2069
 schuman1981:
   tipo: classica
   autores: Schuman, H.; Presser, S.
@@ -3950,6 +4822,13 @@ seguin2018:
   livro: true
   em: EPFL
   doi: 10.5075/epfl-thesis-8857
+seidman1983:
+  tipo: classica
+  autores: Seidman, S. B.
+  ano: 1983
+  titulo: Network structure and minimum degree
+  em: '*Social Networks*, *5*(3), 269–287'
+  doi: 10.1016/0378-8733(83)90028-X
 selbst2019:
   tipo: atual
   autores: Selbst, A. D.; Boyd, D.; Friedler, S. A.; Venkatasubramanian, S.; Vertesi, J.
@@ -3972,6 +4851,13 @@ semino2004:
   livro: true
   em: Routledge
   doi: 10.4324/9780203494073
+sen2021:
+  tipo: atual
+  autores: Sen, I.; Flöck, F.; Weller, K.; Weiß, B.; Wagner, C.
+  ano: 2021
+  titulo: A total error framework for digital traces of human behavior on online platforms
+  em: '*Public Opinion Quarterly*, *85*(S1), 399–422'
+  doi: 10.1093/poq/nfab018
 sentilex:
   tipo: tecnica
   autores: Silva, M. J.; Carvalho, P.; Sarmento, L.
@@ -3979,6 +4865,13 @@ sentilex:
   titulo: Building a sentiment lexicon for social judgement mining
   em: Em H. Caseli et al. (Eds.), *Computational processing of the Portuguese language. PROPOR 2012* (pp. 218–228). Springer
   doi: 10.1007/978-3-642-28885-2_25
+serrano2009:
+  tipo: classica
+  autores: Serrano, M. Á.; Boguñá, M.; Vespignani, A.
+  ano: 2009
+  titulo: Extracting the multiscale backbone of complex weighted networks
+  em: '*Proceedings of the National Academy of Sciences*, *106*(16), 6483–6488'
+  doi: 10.1073/pnas.0808904106
 shacl:
   tipo: tecnica
   autores: Knublauch, H.; Kontokostas, D. (Eds.)
@@ -3995,6 +4888,13 @@ shalizi:
   livro: true
   em: Manual do curso 36-402, Carnegie Mellon University
   url: https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/
+shalizi2011:
+  tipo: atual
+  autores: Shalizi, C. R.; Thomas, A. C.
+  ano: 2011
+  titulo: Homophily and contagion are generically confounded in observational social network studies
+  em: '*Sociological Methods & Research*, *40*(2), 211–239'
+  doi: 10.1177/0049124111404820
 shannon1948:
   tipo: classica
   autores: Shannon, C. E.
@@ -4103,6 +5003,13 @@ smits2023:
   titulo: 'A multimodal turn in digital humanities: Using contrastive machine learning models to explore, enrich, and analyze digital visual historical collections'
   em: '*Digital Scholarship in the Humanities*, *38*(3), 1267–1280'
   doi: 10.1093/llc/fqad008
+snijders2010:
+  tipo: classica
+  autores: Snijders, T. A. B.; van de Bunt, G. G.; Steglich, C. E. G.
+  ano: 2010
+  titulo: Introduction to stochastic actor-based models for network dynamics
+  em: '*Social Networks*, *32*(1), 44–60'
+  doi: 10.1016/j.socnet.2009.02.004
 snow1855:
   tipo: classica
   autores: Snow, J.
@@ -4149,6 +5056,13 @@ sqlite:
   livro: true
   em: Documentação do SQLite
   url: https://www.sqlite.org/lang.html
+steck2024:
+  tipo: atual
+  autores: Steck, H.; Ekanadham, C.; Kallus, N.
+  ano: 2024
+  titulo: Is cosine-similarity of embeddings really about similarity?
+  em: Em *Companion Proceedings of the ACM Web Conference 2024* (pp. 887–890). ACM
+  doi: 10.1145/3589335.3651526
 steegen2016:
   tipo: atual
   autores: Steegen, S.; Tuerlinckx, F.; Gelman, A.; Vanpaemel, W.
@@ -4178,6 +5092,20 @@ stone1979:
   titulo: 'The revival of narrative: Reflections on a new old history'
   em: '*Past & Present*, *85*, 3–24'
   doi: 10.1093/past/85.1.3
+stovel2012:
+  tipo: atual
+  autores: Stovel, K.; Shaw, L.
+  ano: 2012
+  titulo: Brokerage
+  em: '*Annual Review of Sociology*, *38*, 139–158'
+  doi: 10.1146/annurev-soc-081309-150054
+strotgen2013:
+  tipo: atual
+  autores: Strötgen, J.; Gertz, M.
+  ano: 2013
+  titulo: Multilingual and cross-domain temporal tagging
+  em: '*Language Resources and Evaluation*, *47*(2), 269–298'
+  doi: 10.1007/s10579-012-9179-y
 strubell2019:
   tipo: atual
   autores: Strubell, E.; Ganesh, A.; McCallum, A.
@@ -4244,6 +5172,13 @@ thomas2003:
   titulo: 'An overview: The differences slavery made. A close analysis of two American communities'
   em: '*The American Historical Review*, *108*(5), 1299–1307'
   doi: 10.1086/529967
+thompson1968:
+  tipo: classica
+  autores: Thompson, K.
+  ano: 1968
+  titulo: 'Programming techniques: Regular expression search algorithm'
+  em: '*Communications of the ACM*, *11*(6), 419–422'
+  doi: 10.1145/363347.363387
 tobler1970:
   tipo: classica
   autores: Tobler, W. R.
@@ -4258,6 +5193,13 @@ tobler1994:
   titulo: Bidimensional regression
   em: '*Geographical Analysis*, *26*(3), 187–212'
   doi: 10.1111/j.1538-4632.1994.tb00320.x
+traag2019:
+  tipo: atual
+  autores: Traag, V. A.; Waltman, L.; van Eck, N. J.
+  ano: 2019
+  titulo: 'From Louvain to Leiden: Guaranteeing well-connected communities'
+  em: '*Scientific Reports*, *9*, artigo 5233'
+  doi: 10.1038/s41598-019-41695-z
 transkribus:
   tipo: digital
   autores: READ-COOP SCE
@@ -4266,6 +5208,13 @@ transkribus:
   livro: true
   em: Plataforma de reconhecimento de texto manuscrito e impresso
   url: https://www.transkribus.org/
+travers1969:
+  tipo: classica
+  autores: Travers, J.; Milgram, S.
+  ano: 1969
+  titulo: An experimental study of the small world problem
+  em: '*Sociometry*, *32*(4), 425–443'
+  doi: 10.2307/2786545
 trisovic2022:
   tipo: atual
   autores: Trisovic, A.; Lau, M. K.; Pasquier, T.; Crosas, M.
@@ -4289,6 +5238,13 @@ tuan1977:
   livro: true
   em: University of Minnesota Press
   isbn: '9780816638772'
+tufekci2014:
+  tipo: classica
+  autores: Tufekci, Z.
+  ano: 2014
+  titulo: 'Big questions for social media big data: Representativeness, validity and other methodological pitfalls'
+  em: '*Proceedings of the International AAAI Conference on Web and Social Media*, *8*(1), 505–514'
+  doi: 10.1609/icwsm.v8i1.14517
 tufte2001:
   tipo: classica
   autores: Tufte, E. R.
@@ -4335,6 +5291,13 @@ turner2020:
   livro: true
   em: UBC Press
   doi: 10.59962/9780774863940
+turney2010:
+  tipo: classica
+  autores: Turney, P. D.; Pantel, P.
+  ano: 2010
+  titulo: 'From frequency to meaning: Vector space models of semantics'
+  em: '*Journal of Artificial Intelligence Research*, *37*, 141–188'
+  doi: 10.1613/jair.2934
 uesbeck2016:
   tipo: atual
   autores: Uesbeck, P. M.; Stefik, A.; Hanenberg, S.; Pedersen, J.; Daleiden, P.
@@ -4365,6 +5328,14 @@ unicode15:
   livro: true
   em: The Unicode Consortium
   url: https://www.unicode.org/reports/tr15/
+unicode18:
+  tipo: tecnica
+  autores: Unicode Consortium
+  ano: s.d.
+  titulo: 'Unicode Technical Standard #18: Unicode regular expressions'
+  livro: true
+  em: Norma técnica
+  url: https://www.unicode.org/reports/tr18/
 uschold1996:
   tipo: classica
   autores: Uschold, M.; Gruninger, M.
@@ -4510,6 +5481,13 @@ wasserstein2016:
   titulo: 'The ASA statement on p-values: Context, process, and purpose'
   em: '*The American Statistician*, *70*(2), 129–133'
   doi: 10.1080/00031305.2016.1154108
+watts1998:
+  tipo: classica
+  autores: Watts, D. J.; Strogatz, S. H.
+  ano: 1998
+  titulo: Collective dynamics of 'small-world' networks
+  em: '*Nature*, *393*(6684), 440–442'
+  doi: 10.1038/30918
 wcag22:
   tipo: tecnica
   autores: Campbell, A.; Adams, C.; Montgomery, R. B.; Cooper, M.; Kirkpatrick, A. (Eds.)
@@ -4526,6 +5504,22 @@ webaim:
   livro: true
   em: Utah State University
   url: https://webaim.org/projects/million/
+webdriver:
+  tipo: tecnica
+  autores: Stewart, S.; Burns, D. (Eds.)
+  ano: 2018
+  titulo: WebDriver
+  livro: true
+  em: Recomendação W3C
+  url: https://www.w3.org/TR/webdriver1/
+weidmann2023:
+  tipo: ensino
+  autores: Weidmann, N. B.
+  ano: 2023
+  titulo: 'Data management for social scientists: From files to databases'
+  livro: true
+  em: Cambridge University Press
+  doi: 10.1017/9781108990424
 weintrop2016:
   tipo: atual
   autores: Weintrop, D.; Beheshti, E.; Horn, M.; et al.
@@ -4585,6 +5579,13 @@ whg:
   livro: true
   em: University of Pittsburgh
   url: https://whgazetteer.org/
+white1950:
+  tipo: classica
+  autores: White, D. M.
+  ano: 1950
+  titulo: 'The "gate keeper": A case study in the selection of news'
+  em: '*Journalism Quarterly*, *27*(4), 383–390'
+  doi: 10.1177/107769905002700403
 whitelaw2015:
   tipo: atual
   autores: Whitelaw, M.
@@ -4606,6 +5607,13 @@ wickham2010:
   titulo: Graphical inference for infovis
   em: '*IEEE Transactions on Visualization and Computer Graphics*, *16*(6), 973–979'
   doi: 10.1109/TVCG.2010.161
+wickham2011:
+  tipo: classica
+  autores: Wickham, H.
+  ano: 2011
+  titulo: The split-apply-combine strategy for data analysis
+  em: '*Journal of Statistical Software*, *40*(1), 1–29'
+  doi: 10.18637/jss.v040.i01
 wickham2014:
   tipo: atual
   autores: Wickham, H.
@@ -4613,6 +5621,13 @@ wickham2014:
   titulo: Tidy data
   em: '*Journal of Statistical Software*, *59*(10), 1–23'
   doi: 10.18637/jss.v059.i10
+wickham2019:
+  tipo: atual
+  autores: Wickham, H.; Averick, M.; Bryan, J.; et al.
+  ano: 2019
+  titulo: Welcome to the tidyverse
+  em: '*Journal of Open Source Software*, *4*(43), 1686'
+  doi: 10.21105/joss.01686
 wilke2019:
   tipo: ensino
   autores: Wilke, C. O.
@@ -4740,6 +5755,13 @@ zaagsma2023:
   titulo: Digital history and the politics of digitization
   em: '*Digital Scholarship in the Humanities*, *38*(2), 830–851'
   doi: 10.1093/llc/fqac050
+zachary1977:
+  tipo: classica
+  autores: Zachary, W. W.
+  ano: 1977
+  titulo: An information flow model for conflict and fission in small groups
+  em: '*Journal of Anthropological Research*, *33*(4), 452–473'
+  doi: 10.1086/jar.33.4.3629752
 ziemann2016:
   tipo: atual
   autores: Ziemann, M.; Eren, Y.; El-Osta, A.
@@ -4769,3 +5791,10 @@ zipf1949:
   livro: true
   em: Addison-Wesley
   url: https://archive.org/details/in.ernet.dli.2015.90211
+zubiaga2018:
+  tipo: atual
+  autores: Zubiaga, A.
+  ano: 2018
+  titulo: A longitudinal assessment of the persistence of Twitter datasets
+  em: '*Journal of the Association for Information Science and Technology*, *69*(8), 974–984'
+  doi: 10.1002/asi.24026
