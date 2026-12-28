@@ -42,6 +42,7 @@ self.onmessage = async (ev: MessageEvent) => {
   const msg = ev.data;
   if (msg.type !== "run") return;
   await ready;
+  self.postMessage({ type: "started", id: msg.id });
   try {
     const result = runLang(msg.runtime, msg.code, msg.tests ?? null, { files, SQL, database: msg.database, document: msg.document });
     self.postMessage({ type: "result", id: msg.id, result });

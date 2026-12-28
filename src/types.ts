@@ -64,6 +64,10 @@ export interface Lesson extends RunSpec {
   duration: number;
   skills: string[];
   question: string;
+  /** O que a pessoa consegue fazer no fim (2 ou 3 frases curtas, com verbo no infinitivo). */
+  objectives: string[];
+  /** Leituras para continuar, em Markdown, com referência verificada (DOI sempre que exista). */
+  readings?: string[];
   intro?: string;
   learn: LearnBlock[];
   experiment?: { md: string; code: string; suggestions?: string[] } & RunSpec;
@@ -86,6 +90,8 @@ export interface LessonSummary {
 export interface CourseMeta extends RunSpec {
   id: string;
   order: number;
+  /** Etapa do percurso: agrupa unidades seguidas (ex. "Ciências sociais computacionais"). */
+  stage: string;
   title: string;
   subtitle: string;
   description: string;

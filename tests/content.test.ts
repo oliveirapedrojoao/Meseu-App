@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { loadPyodide } from "pyodide";
 import initSqlJs from "sql.js";
-import { setupPyodide, writeDataFiles, runPython, type RunResult } from "../shared/pyRunner.ts";
+import { loadLibs, setupPyodide, writeDataFiles, runPython, type RunResult } from "../shared/pyRunner.ts";
 import { runLang, type Runtime } from "../shared/langRunner.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,8 +40,37 @@ for (const f of readdirSync(join(root, "content", "projects"))) {
 const ch = load("challenges.yaml");
 for (const e of [...ch.daily, ...ch.weekly]) cases.push({ name: `desafio ${e.id}`, ex: { ...e, type: "code" } });
 
+const courses = readdirSync(join(root, "content", "courses")).map((f) => load(`courses/${f}`));
+
+test("cada unidade tem etapa e cada lição diz o que se consegue fazer no fim", () => {
+  const ordered = [...courses].sort((a, b) => a.order - b.order);
+  assert.deepEqual(ordered.map((c) => c.order), ordered.map((_, i) => i + 1));
+  // As unidades de uma etapa são seguidas: cada etapa abre uma só vez no percurso.
+  const stages = ordered.map((c) => c.stage).filter((s, i, all) => s !== all[i - 1]);
+  assert.ok(stages.every(Boolean) && new Set(stages).size === stages.length, stages.join(" | "));
+  const ids = new Set(courses.map((c) => c.id));
+  for (const c of courses) {
+    assert.ok(!c.prerequisite || ids.has(c.prerequisite), `${c.id}: pré-requisito desconhecido`);
+    for (const l of c.lessons) {
+      const o = l.objectives ?? [];
+      assert.ok(o.length >= 2 && o.length <= 3 && o.every((x: unknown) => typeof x === "string"), `${c.id}/${l.id}: 2 ou 3 objetivos`);
+      for (const r of l.readings ?? []) assert.match(r, /\(\d{4}\)/, `${c.id}/${l.id}: leitura sem ano`);
+    }
+  }
+});
+
+test("o catálogo e as recomendações só apontam para cursos que existem", () => {
+  const paths = load("catalog.yaml").paths as { id: string; number: number; course?: string }[];
+  const ids = new Set(courses.map((c) => c.id));
+  for (const p of paths) assert.ok(!p.course || ids.has(p.course), `percurso ${p.id}: curso ${p.course} não existe`);
+  for (const id of ids) assert.ok(paths.some((p) => p.course === id), `o curso ${id} não está no catálogo`);
+  assert.deepEqual(paths.map((p) => p.number), paths.map((_, i) => i + 1));
+});
+
 const py = await loadPyodide({ indexURL: join(root, "node_modules", "pyodide") + "/" });
 setupPyodide(py);
+// Bibliotecas externas das lições (descarregadas e verificadas por scripts/copy-pyodide.mjs).
+await loadLibs(py, "import pandas, networkx, bs4, numpy", (f) => join(root, "node_modules", ".cache", "humancode-pylibs", f));
 const SQL = await initSqlJs();
 
 function run(ex: Ex, code: string, tests: string | null = null): RunResult {

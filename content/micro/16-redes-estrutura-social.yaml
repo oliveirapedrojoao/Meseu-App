@@ -1,0 +1,252 @@
+course: redes-estrutura-social
+lessons:
+  centralidades:
+    - learn: 'Importante, como?'
+      md: 'Cada **centralidade** é uma definição de importância: quem tem mais ligações, quem chega depressa, quem faz a ponte.'
+    - match: { 'grau': 'muitas ligações', 'proximidade': 'poucos passos até todos', 'intermediação': 'está no caminho dos outros' }
+      p: 'Liga cada medida à ideia.'
+    - out: |-
+        import networkx as nx
+        G = nx.Graph([("ana", "rui"), ("rui", "eva"), ("rui", "gil")])
+        print(G.degree("rui"))
+      a: '3'
+      x: ['1', '4', '2']
+      e: 'rui liga-se a ana, eva e gil.'
+    - fill: |-
+        import networkx as nx
+        G = nx.path_graph(["ana", "rui", "eva"])
+        b = nx.___(G)
+        print(max(b, key=b.get))
+      p: 'Encontra quem está no meio dos caminhos.'
+      a: 'betweenness_centrality'
+      x: ['betweenness', 'to_undirected']
+      r: 'rui'
+      e: 'O caminho entre ana e eva passa por rui.'
+    - q: 'Quem espalha uma notícia mais depressa por toda a rede?'
+      a: 'Quem tem maior proximidade'
+      x: ['Quem publica mais', 'Quem entrou primeiro', 'Quem tem menor grau']
+      e: 'Está a poucos passos de todos.'
+    - out: |-
+        import networkx as nx
+        G = nx.path_graph(["a", "b", "c", "d"])
+        print(nx.shortest_path_length(G, "a", "d"))
+      a: '3'
+      x: ['4', '2', '1']
+      e: 'De a até d são três passos.'
+    - tf: 'Deves experimentar todas as medidas e escolher a que confirma a tua hipótese.'
+      a: false
+      e: 'A teoria escolhe a medida, antes de veres o resultado.'
+
+  fecho-intermediacao:
+    - learn: 'Apoio ou novidade'
+      md: 'Contactos que se conhecem dão **apoio**. Contactos de mundos separados trazem **novidade**.'
+    - out: |-
+        from itertools import combinations
+        amigos = ["rui", "eva", "gil", "lia"]
+        print(len(list(combinations(amigos, 2))))
+      a: '6'
+      x: ['4', '12', '8']
+      e: 'Com 4 contactos há 6 pares que se podem conhecer.'
+    - q: 'Dos 6 pares, 3 conhecem-se. Qual é o coeficiente de agrupamento?'
+      a: '0,5'
+      x: ['3', '0,33', '2']
+      e: 'Pares que se conhecem a dividir pelos pares possíveis.'
+    - match: { 'Fecho': 'os meus contactos conhecem-se', 'Ponte': 'ligo quem não se conhece', 'Laço fraco': 'um conhecido', 'Buraco estrutural': 'vazio entre grupos' }
+      p: 'Liga cada conceito ao exemplo.'
+    - fill: |-
+        import networkx as nx
+        G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d")])
+        print(sum(nx.___(G).values()) // 3)
+      p: 'Conta os triângulos da rede.'
+      a: 'triangles'
+      x: ['degree', 'nodes']
+      r: '1'
+      e: 'a, b e c formam o único triângulo. Cada um conta-o uma vez.'
+    - tf: 'Segundo Granovetter, um conhecido pode ser mais útil do que um amigo para arranjar emprego.'
+      a: true
+      e: 'Os conhecidos trazem informação de outros círculos.'
+    - q: 'Uma conta tem 8 contactos: 4 de cada lado do debate. Ocupa…'
+      a: 'Um buraco estrutural'
+      x: ['A periferia', 'Um triângulo', 'O núcleo de um grupo']
+      e: 'Liga dois grupos que quase não falam entre si.'
+
+  comunidades:
+    - learn: 'Mais dentro do que fora'
+      md: 'Uma **comunidade** tem mais ligações por dentro do que para fora. O algoritmo encontra-a. O nome dás tu.'
+    - match: { 'Louvain': 'junta nós que somam', 'Girvan-Newman': 'corta as pontes', 'Modularidade': 'compara com o acaso', 'Semente': 'repete o mesmo resultado' }
+      p: 'Liga cada termo ao que faz.'
+    - out: |-
+        import networkx as nx
+        G = nx.Graph([("a", "b"), ("b", "c"), ("x", "y")])
+        print(nx.number_connected_components(G))
+      a: '2'
+      x: ['1', '3', '5']
+      e: 'Não há caminho entre a, b, c e x, y.'
+    - fill: |-
+        import networkx as nx
+        G = nx.barbell_graph(5, 0)
+        g = nx.community.louvain_communities(G, ___=1)
+        print(len(g))
+      p: 'Fixa o acaso para poder repetir.'
+      a: 'seed'
+      x: ['sorte', 'n']
+      r: '2'
+      e: 'Dois grupos completos ligados por uma ponte.'
+    - q: 'A modularidade é 0,02. O que escreves?'
+      a: 'Não há uma divisão clara'
+      x: ['Há grupos fortes', 'O programa falhou', 'Falta aumentar a resolução']
+      e: 'É quase o que se obtém com ligações ao acaso.'
+    - tf: 'Numa rede ao acaso, o Louvain não devolve nenhum grupo.'
+      a: false
+      e: 'Devolve sempre grupos. Por isso se compara a modularidade com a do acaso.'
+    - order:
+        - 'Correr o algoritmo com várias sementes'
+        - 'Comparar a modularidade com redes ao acaso'
+        - 'Ver quem está em cada grupo'
+        - 'Dar um nome aos grupos'
+      text: true
+      p: 'Ordena uma análise de comunidades.'
+      e: 'O nome vem no fim, depois de saberes que os grupos são estáveis.'
+
+  homofilia-segregacao:
+    - learn: 'Cada um com os seus'
+      md: '**Homofilia**: ligar-se mais a semelhantes. Para a medir, compara as ligações reais com as que haveria **ao acaso**.'
+    - out: |-
+        externas, internas = 10, 30
+        print((externas - internas) / (externas + internas))
+      a: '-0.5'
+      x: ['0.5', '0.33', '-20']
+      e: 'O índice E-I é negativo quando dominam as ligações internas.'
+    - match: { '-1': 'só dentro do grupo', '0': 'tantas dentro como fora', '+1': 'só com o outro grupo' }
+      p: 'Lê o índice E-I.'
+    - fill: |-
+        import pandas as pd
+        d = pd.DataFrame({"de": ["A", "A", "B"], "para": ["A", "B", "B"]})
+        print(int(pd.___(d["de"], d["para"]).loc["A", "B"]))
+      p: 'Constrói a matriz de mistura.'
+      a: 'crosstab'
+      x: ['concat', 'merge']
+      r: '1'
+      e: 'Uma ligação vai de A para B.'
+    - q: 'Um grupo tem 90% das pessoas. Quase todas as ligações são internas. É homofilia?'
+      a: 'Pode ser só o tamanho do grupo'
+      x: ['Sim, sem dúvida', 'Não, nunca', 'Só se for uma rede dirigida']
+      e: 'Ao acaso também seria quase tudo interno. Compara com o esperado.'
+    - bug: |-
+        g = {"ana": "A", "rui": "A", "eva": "B"}
+        pares = [("ana", "rui"), ("ana", "eva"), ("rui", "ana")]
+        externas = sum(g[a] == g[b] for a, b in pares)
+        print(externas)
+      line: 3
+      fix: 'externas = sum(g[a] != g[b] for a, b in pares)'
+      e: 'Externas são as que ligam grupos diferentes.'
+    - tf: 'A homofilia prova que as pessoas escolhem semelhantes.'
+      a: false
+      e: 'Pode ser oportunidade, influência ou o algoritmo da plataforma.'
+
+  nucleo-desigualdade:
+    - learn: 'Poucos com muito'
+      md: 'O **Gini** vai de 0 (todos iguais) a perto de 1 (um tem tudo). Serve para rendimentos e para atenção.'
+    - q: 'Quatro contas têm 5 gostos cada. Qual é o Gini?'
+      a: '0'
+      x: ['1', '5', '0,25']
+      e: 'Igualdade perfeita.'
+    - out: |-
+        s = [9200, 300, 250, 150, 100]
+        print(round(max(s) / sum(s), 2))
+      a: '0.92'
+      x: ['0.2', '9200', '0.08']
+      e: 'Uma só conta fica com 92% da atenção.'
+    - match: { 'Núcleo': 'muito ligado entre si', 'Periferia': 'poucas ligações', 'k-core': 'todos com k ou mais', 'Cauda longa': 'poucos com muitíssimo' }
+      p: 'Liga cada termo ao significado.'
+    - fill: |-
+        import networkx as nx
+        G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d")])
+        print(sorted(nx.___(G, 2)))
+      p: 'Fica com quem tem pelo menos 2 ligações no grupo.'
+      a: 'k_core'
+      x: ['ego_graph', 'power']
+      check: false
+      e: 'd só tem uma ligação e sai. Sobram a, b e c.'
+    - out: |-
+        import networkx as nx
+        G = nx.star_graph(4)
+        print(sorted(d for _, d in G.degree()))
+      a: '[1, 1, 1, 1, 4]'
+      x: ['[4, 4, 4, 4, 1]', '[0, 1, 2, 3, 4]', '[2, 2, 2, 2]']
+      e: 'Numa estrela, o centro tem todas as ligações.'
+    - tf: 'Quem está na periferia da rede não importa para o estudo.'
+      a: false
+      e: 'Pode ser quem não tem tempo, acesso ou segurança para falar.'
+
+  redes-tempo-camadas:
+    - learn: 'Fotografias e camadas'
+      md: '**Fotografias**: a mesma rede em momentos diferentes. **Camadas**: as mesmas pessoas em relações diferentes.'
+    - out: |-
+        dias = ["2024-03-08", "2024-03-10", "2024-04-02"]
+        print(sum(d >= "2024-03-10" for d in dias))
+      a: '2'
+      x: ['1', '3', '0']
+      e: 'As datas AAAA-MM-DD comparam-se como texto.'
+    - q: 'Antes do anúncio houve 13 menções entre os lados. O que mostras?'
+      a: 'O número, ao lado da percentagem'
+      x: ['Só a percentagem', 'Nada', 'Uma estimativa maior']
+      e: 'Com 13 casos, um a mais muda tudo.'
+    - fill: |-
+        seguir = {("ana", "rui"), ("eva", "gil")}
+        falar = {("ana", "rui"), ("ana", "eva")}
+        print(len(seguir ___ falar))
+      p: 'Conta as ligações presentes nas duas camadas.'
+      a: '&'
+      x: ['|', '^']
+      r: '1'
+      e: 'A interseção guarda o que existe nas duas.'
+    - match: { 'seguir': 'custa um clique', 'mencionar': 'dirigir-se a alguém', 'coletividade': 'encontrar-se todas as semanas' }
+      p: 'Liga cada camada ao que exige.'
+    - build: 'Que pessoas pertencem às duas coletividades?'
+      a: 'banda|&|coro'
+      x: ['|', '+', 'and']
+      rt: 'text'
+      code: |-
+        banda = {"ana", "rui"}
+        coro = {"rui", "eva"}
+        print(___)
+      e: 'rui liga a banda ao coro. É a dualidade entre pessoas e grupos.'
+    - tf: 'Quanto mais curta a janela de tempo, melhor.'
+      a: false
+      e: 'Com poucas ligações por janela, vês sobretudo acaso.'
+
+  modelos-de-rede:
+    - learn: 'Receitas para redes'
+      md: 'Um **modelo** é uma regra que gera redes. Se a regra simples produz o padrão, é uma explicação possível.'
+    - match: { 'Aleatório': 'ligações ao acaso', 'Mundo pequeno': 'vizinhos e atalhos', 'Preferencial': 'quem tem, mais terá' }
+      p: 'Liga cada modelo à regra.'
+    - out: |-
+        import networkx as nx
+        G = nx.gnm_random_graph(10, 15, seed=1)
+        print(G.number_of_nodes(), G.number_of_edges())
+      a: '10 15'
+      x: ['15 10', '10 45', '25 15']
+      e: 'O modelo recebe o número de nós e o de ligações.'
+    - q: 'O que fazem uns poucos atalhos numa rede de vizinhos?'
+      a: 'Encurtam muito as distâncias'
+      x: ['Destroem os triângulos todos', 'Nada', 'Aumentam o número de pessoas']
+      e: 'É o efeito mundo pequeno.'
+    - fill: |-
+        import networkx as nx
+        G = nx.barabasi_albert_graph(200, 2, seed=1)
+        print(___(d for _, d in G.degree()) > 30)
+      p: 'Há alguém com mais de 30 ligações?'
+      a: 'max'
+      x: ['min', 'len']
+      check: false
+      e: 'Com ligação preferencial aparecem nós muito ligados.'
+    - out: |-
+        pontas = [0, 1, 0, 2, 0, 3]
+        print(pontas.count(0) / len(pontas))
+      a: '0.5'
+      x: ['0.25', '3', '1.0']
+      e: 'O nó 0 está em metade das pontas: é o alvo mais provável do próximo nó.'
+    - tf: 'Se um modelo reproduz a rede, foi assim que ela nasceu.'
+      a: false
+      e: 'Regras diferentes podem dar a mesma forma. É preciso observar o processo.'

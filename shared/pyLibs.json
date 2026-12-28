@@ -1,0 +1,6 @@
+{
+  "numpy": ["numpy"],
+  "pandas": ["numpy", "python-dateutil", "pytz", "six", "pandas"],
+  "networkx": ["networkx"],
+  "bs4": ["soupsieve", "typing-extensions", "beautifulsoup4"]
+}

@@ -63,6 +63,10 @@
 .goal-bar span, .play-bar span { display: block; height: 100%; background: var(--blue); transition: width 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .unit-jump select, .toggle select { font: inherit; font-family: var(--font-mono); font-size: 0.8rem; padding: 10px; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); color: var(--ink); max-width: 118px; min-height: 44px; }
 
+.stage-head { padding: 26px 16px 22px; border-top: 3px solid var(--ink); }
+.stage-head p { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); }
+.stage-head h2 { margin: 6px 0; font-size: clamp(1.5rem, 7vw, 2.3rem); font-stretch: 78%; font-weight: 800; line-height: 1.02; }
+
 .unit { --u: var(--blue); --u-ink: #fff; --u-deep: #0a1c9e; scroll-margin-top: calc(60px + env(safe-area-inset-top)); }
 .unit.u1 { --u: var(--night); --u-deep: #3a4152; }
 .unit.u2 { --u: var(--cyan); --u-ink: var(--night); --u-deep: #109a95; }
@@ -74,7 +78,7 @@
 @media (max-width: 960px) { .unit-head { top: calc(54px + env(safe-area-inset-top)); } }
 .unit-head > div { padding: 14px 16px; min-width: 0; }
 .unit-head p { margin: 0; font-family: var(--font-mono); font-size: 0.72rem; }
-.unit-head h2 { margin: 5px 0 6px; font-size: clamp(1.15rem, 5vw, 1.6rem); font-stretch: 84%; font-weight: 800; color: inherit; }
+.unit-head h3 { margin: 5px 0 6px; font-size: clamp(1.15rem, 5vw, 1.6rem); font-stretch: 84%; font-weight: 800; color: inherit; }
 .unit-head .unit-n { opacity: 0.85; }
 .unit-guide { display: grid; place-items: center; padding: 0 20px; color: inherit; text-decoration: none; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .unit-guide:hover { background: color-mix(in srgb, currentColor 16%, transparent); }

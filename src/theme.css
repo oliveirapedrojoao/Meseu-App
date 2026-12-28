@@ -635,6 +635,16 @@ label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing
 .method-list a:hover .muted, .method-list a:focus-visible .muted { color: #dfe3ff; }
 .method-list strong { font-family: var(--font-display); font-stretch: 100%; font-weight: 600; line-height: 1.2; }
 
+/* ---------- Objetivos e leituras da lição ---------- */
+.objectives, .readings { border-top: 1px solid var(--ink); padding-top: 12px; }
+.objectives { margin: 18px 0; }
+.readings { margin-top: 36px; }
+.objectives h2, .readings h2 { margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+.objectives ul, .readings ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.objectives li { position: relative; padding-left: 24px; }
+.objectives li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 12px; height: 12px; background: var(--cyan); clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%); }
+.readings li { max-width: 68ch; }
+
 /* ---------- Apagar conta ---------- */
 .danger-zone { border-left: 3px solid #c8102e; padding-left: 16px; }
 .btn-danger { color: #c8102e !important; border-color: #c8102e !important; }

@@ -39,6 +39,8 @@ jobs:
           - { parte: fluxo, fatia: 0/1 }
           - { parte: licoes, fatia: 0/2 }
           - { parte: licoes, fatia: 1/2 }
+          - { parte: guias, fatia: 0/2 }
+          - { parte: guias, fatia: 1/2 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

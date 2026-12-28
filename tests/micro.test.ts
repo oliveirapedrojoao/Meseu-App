@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { loadPyodide } from "pyodide";
 import initSqlJs from "sql.js";
-import { runPython, setupPyodide, writeDataFiles, type RunResult } from "../shared/pyRunner.ts";
+import { loadLibs, runPython, setupPyodide, writeDataFiles, type RunResult } from "../shared/pyRunner.ts";
 import { runLang, type Runtime } from "../shared/langRunner.ts";
 import { GAP, lessonSteps, parseStep, type Step } from "../shared/micro.ts";
 
@@ -22,6 +22,8 @@ const micros = load("micro");
 
 const py = await loadPyodide({ indexURL: join(root, "node_modules", "pyodide") + "/" });
 setupPyodide(py);
+// Bibliotecas externas das lições (descarregadas e verificadas por scripts/copy-pyodide.mjs).
+await loadLibs(py, "import pandas, networkx, bs4, numpy", (f) => join(root, "node_modules", ".cache", "humancode-pylibs", f));
 writeDataFiles(py, files);
 const SQL = await initSqlJs();
 

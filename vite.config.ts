@@ -2,6 +2,8 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+// @ts-expect-error módulo JavaScript sem tipos
+import { ensurePyLibs, PYLIBS_DIR } from "./scripts/pylibs.mjs";
 
 const pyodideVersion = JSON.parse(readFileSync("node_modules/pyodide/package.json", "utf-8")).version as string;
 const appVersion = JSON.parse(readFileSync("package.json", "utf-8")).version as string;
@@ -52,12 +54,14 @@ function mobileApp(): Plugin {
         )
         .replace('<meta name="theme-color" content="#1d3557" />', '<meta name="theme-color" content="#1530e8" />');
     },
-    closeBundle() {
+    async closeBundle() {
       cpSync("public/dados", `${outDir}/dados`, { recursive: true });
       cpSync("public/favicon.svg", `${outDir}/favicon.svg`);
       for (const page of ["privacidade.html", "suporte.html"]) cpSync(`public/${page}`, `${outDir}/${page}`);
       mkdirSync(`${outDir}/pyodide`, { recursive: true });
       for (const f of PYODIDE_FILES) cpSync(`node_modules/pyodide/${f}`, `${outDir}/pyodide/${f}`);
+      // Bibliotecas das lições (pandas, NetworkX…), para a app funcionar toda sem rede.
+      for (const f of (await ensurePyLibs()) as string[]) cpSync(`${PYLIBS_DIR}/${f}`, `${outDir}/pyodide/${f}`);
     },
   };
 }

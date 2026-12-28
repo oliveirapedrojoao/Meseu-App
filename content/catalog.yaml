@@ -30,8 +30,8 @@ paths:
       - Introdução à estatística
       - Análise de conteúdo
       - Visualização de dados
-      - Processamento de linguagem natural (em preparação)
-      - Web scraping responsável (em preparação)
+      - Processamento de linguagem natural (ver percurso 10)
+      - Web scraping responsável (ver percurso 18)
 
   - id: r-investigacao-social
     number: 3
@@ -88,7 +88,7 @@ paths:
       - Automatização de tarefas de investigação
       - Classificação e análise de textos
       - Modelos de linguagem
-      - Limitações, enviesamentos e ética algorítmica
+      - Limitações, enviesamentos e ética algorítmica (ver percurso 21)
       - Reprodutibilidade e transparência científica
 
   - id: edicao-digital
@@ -235,6 +235,63 @@ paths:
       - "Data Journalism (Jornalismo de Dados)"
       - "Interactive Storytelling (Narrativa Digital Interativa)"
 
+  # --- Ciências sociais computacionais: da recolha ao modelo (inspirado no curso aberto do GESIS) ---
+  - id: recolha-dados-digitais
+    number: 18
+    title: "Recolher Dados Digitais"
+    course: recolha-dados-digitais
+    summary: "APIs, páginas web e feeds, com limites de pedidos, robots.txt e ética — numa web simulada onde podes errar."
+    modules:
+      - "Web APIs (Interfaces de Acesso a Dados)"
+      - "Data Harvesting (Recolha Sistemática)"
+      - "HTML Parsing (Leitura de Páginas Web)"
+      - "Web Scraping (Raspagem Web Responsável)"
+      - "Web Feeds (Fluxos de Notícias)"
+      - "Dynamic Scraping (Raspagem de Páginas Dinâmicas)"
+      - "Dataset Documentation (Fichas de Dados)"
+
+  - id: preparar-dados
+    number: 19
+    title: "Preparar Dados: Tabelas, Texto e Redes"
+    course: preparar-dados
+    summary: "pandas, expressões regulares e TF-IDF: de ficheiros desarrumados a tabelas, textos e redes prontos a analisar."
+    modules:
+      - "Data Wrangling (Tratamento de Dados em Tabela)"
+      - "Tidy Data (Dados Arrumados)"
+      - "Relational Data (Dados Relacionais)"
+      - "Regular Expressions (Extração por Padrões)"
+      - "Text Preprocessing (Pré-processamento de Texto)"
+      - "Vector Space Models (Textos como Vetores)"
+      - "Network Construction (Construção de Redes)"
+
+  - id: redes-estrutura-social
+    number: 20
+    title: "Redes e Estrutura Social"
+    course: redes-estrutura-social
+    summary: "Posições, pontes, comunidades e segregação com o NetworkX, e a comparação com redes ao acaso."
+    modules:
+      - "Network Centrality (Centralidade em Redes)"
+      - "Brokerage and Closure (Fecho e Intermediação)"
+      - "Community Detection (Deteção de Comunidades)"
+      - "Homophily and Segregation (Homofilia e Segregação)"
+      - "Core–Periphery and Inequality (Núcleo-Periferia e Desigualdade)"
+      - "Temporal and Multilayer Networks (Redes Temporais e Multicamada)"
+      - "Network Models (Modelos Generativos de Redes)"
+
+  - id: explicar-prever
+    number: 21
+    title: "Explicar e Prever: Modelos para as Ciências Sociais"
+    course: explicar-prever
+    summary: "Regressão, validação cruzada, dimensões, tipologias e temas, com as contas à vista e a justiça no fim."
+    modules:
+      - "Multiple Regression (Regressão Linear Múltipla)"
+      - "Logistic Regression (Regressão Logística)"
+      - "Cross-Validation (Validação Cruzada)"
+      - "Principal Component Analysis (Análise em Componentes Principais)"
+      - "Cluster Analysis (Análise de Agrupamentos)"
+      - "Latent Semantic Analysis (Análise Semântica Latente)"
+      - "Fairness Evaluation (Avaliação e Justiça Algorítmica)"
+
 research_questions:
   - Como analisar 500 respostas abertas a um inquérito?
   - Como identificar os temas mais frequentes em entrevistas?
@@ -248,3 +305,7 @@ research_questions:
   - Como transformar um mapa antigo em coordenadas?
   - Como avaliar a qualidade de uma transcrição automática de manuscritos?
   - Como publicar os dados de um arquivo como dados abertos ligados?
+  - Como recolher milhares de publicações sem sobrecarregar um site nem expor pessoas?
+  - Dois lados de um debate falam um com o outro ou só entre si?
+  - O que explica a participação eleitoral quando se controlam os outros fatores?
+  - A quem é que um classificador automático falha mais?

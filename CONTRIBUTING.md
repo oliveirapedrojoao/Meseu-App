@@ -61,6 +61,22 @@ Cada exercício de código precisa de `starter` (ponto de partida), `tests`, `hi
 teste automático verifica que **a solução passa** e que **o ponto de partida ainda não passa** —
 corre `npm test` para confirmar.
 
+Cada curso indica a `stage` (etapa do percurso) e cada lição tem:
+
+- `objectives`: duas ou três frases curtas com o que se consegue fazer no fim, a começar por um verbo;
+- `readings` (opcional): referências verificadas, em Markdown, com ano e DOI sempre que exista. Não
+  acrescentes leituras que não tenhas confirmado.
+
+### Bibliotecas de Python e web simulada
+
+O código pode importar `numpy`, `pandas`, `networkx` e `bs4`; são carregados quando aparecem num
+`import`. Para acrescentar outra, junta-a a `shared/pyLibs.json` (tem de existir na
+[distribuição do Pyodide](https://pyodide.org/en/stable/usage/packages-in-pyodide.html)) e corre
+`npm install`. Conta com o peso: vai toda dentro da app móvel.
+
+`import requests` usa a web simulada de `shared/webSimulada.ts`, com sites em `.example`. As lições não
+fazem pedidos à internet. `time.sleep` avança um relógio simulado e não demora.
+
 ### Exercícios curtos
 
 As sessões do percurso usam os ficheiros de [`content/micro/`](content/micro/), com o mesmo nome do

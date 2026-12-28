@@ -1,5 +1,5 @@
 // Teste de ponta a ponta na compilação da app: npm run build:app && npm run test:e2e
-// Para correr por partes, ao mesmo tempo: E2E_PART=fluxo, E2E_PART=licoes E2E_SLICE=0/3 …
+// Para correr por partes, ao mesmo tempo: E2E_PART=fluxo, E2E_PART=licoes E2E_SLICE=0/3, E2E_PART=guias E2E_SLICE=0/2 …
 // Entra como convidado, responde às perguntas iniciais e faz a primeira lição até ao fim,
 // errando uma vez de propósito, a partir das respostas de content/micro.
 import assert from "node:assert/strict";
@@ -13,6 +13,7 @@ import { lessonSteps, type Step } from "../shared/micro.ts";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = join(import.meta.dirname, "..", process.env.E2E_DIST ?? "dist-app");
 const shots = process.env.E2E_SHOTS;
+const part = (name: string) => !process.env.E2E_PART || process.env.E2E_PART === name;
 const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".wasm": "application/wasm" };
 const server = http.createServer((req, res) => {
   let f = join(root, decodeURIComponent(req.url!.split("?")[0]));
@@ -100,7 +101,7 @@ process.on("uncaughtException", async (e) => {
   if (shots) await page.screenshot({ path: join(shots, "falha.png") }).catch(() => undefined);
   process.exit(1);
 });
-if (process.env.E2E_PART !== "licoes") {
+if (part("fluxo")) {
 await page.goto(base);
 await page.waitForSelector(".welcome");
 await snap("entrada");
@@ -187,13 +188,18 @@ const courses = readdirSync(join(import.meta.dirname, "..", "content", "courses"
   c.lessons.forEach((l: any) => (l.micro = m.lessons[l.id]));
   return c;
 });
+/** As lições desta fatia (E2E_SLICE=0/2 é a primeira metade). */
+function lessonJobs() {
+  const [slice, slices] = (process.env.E2E_SLICE ?? "0/1").split("/").map(Number);
+  return courses.flatMap((c) => c.lessons.map((l: any) => ({ c, l }))).filter((_, i) => i % slices === slice);
+}
 async function open(route: string, undone: string, game: object) {
   const c = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   const lesson = Object.fromEntries(courses.flatMap((x) => x.lessons.map((l: any) => `${x.id}/${l.id}`)).filter((k) => k !== undone).map((k) => [k, { data: { status: "completed" }, updatedAt: "" }]));
   const store = { users: [{ id: 1, email: "a@b.pt", name: "Teste", passHash: "", profile: { onboarded: true }, createdAt: "" }], progress: { 1: { lesson, game: { state: { data: { sound: false, ...game }, updatedAt: "" } } } }, session: 1, nextId: 2 };
   await c.addInitScript(([s, r]: string[]) => {
     localStorage.setItem("humancode-demo-v1", s);
-    sessionStorage.setItem("humancode-route", r);
+    if (!sessionStorage.getItem("humancode-route")) sessionStorage.setItem("humancode-route", r);
   }, [JSON.stringify(store), route]);
   const p = await c.newPage();
   p.setDefaultTimeout(8000);
@@ -202,7 +208,7 @@ async function open(route: string, undone: string, game: object) {
   return { p, close: () => c.close() };
 }
 
-if (process.env.E2E_PART !== "licoes") {
+if (part("fluxo")) {
   const { p, close } = await open(`/jogar/${course.id}/algoritmos`, `${course.id}/algoritmos`, { hearts: 0, heartsAt: Date.now() });
   await p.waitForSelector("dialog[open]");
   assert.match(await p.locator("dialog[open]").innerText(), /sem vidas/i);
@@ -211,7 +217,7 @@ if (process.env.E2E_PART !== "licoes") {
   assert.equal(await p.locator("dialog[open]").count(), 0);
   await close();
 }
-if (process.env.E2E_PART !== "licoes") {
+if (part("fluxo")) {
   const { p, close } = await open(`/jogar/${course.id}/prova`, "", {});
   await p.waitForSelector(".step");
   await solve(p, pool);
@@ -220,9 +226,8 @@ if (process.env.E2E_PART !== "licoes") {
 }
 
 // Todas as lições, resolvidas até ao fim no próprio ecrã.
-if (process.env.E2E_PART !== "fluxo") {
-const [slice, slices] = (process.env.E2E_SLICE ?? "0/1").split("/").map(Number);
-const jobs = courses.flatMap((c) => c.lessons.map((l: any) => ({ c, l }))).filter((_, i) => i % slices === slice);
+if (part("licoes")) {
+const jobs = lessonJobs();
 const total = jobs.length;
 await Promise.all(
   Array.from({ length: 4 }, async () => {
@@ -241,6 +246,44 @@ await Promise.all(
   })
 );
 console.log(`✓ ${total} lições resolvidas`);
+}
+
+// Os guias: cabem no ecrã nos três separadores e, onde há bibliotecas, o código corre na app.
+if (part("guias")) {
+  const jobs = lessonJobs();
+  const total = jobs.length;
+  let ran = 0;
+  await Promise.all(
+    Array.from({ length: 3 }, async () => {
+      const { p, close } = await open("/explorar", "", {});
+      p.setDefaultTimeout(40000);
+      for (let j = jobs.shift(); j; j = jobs.shift()) {
+        const key = `${j.c.id}/${j.l.id}`;
+        try {
+          await p.evaluate((r: string) => sessionStorage.setItem("humancode-route", r), `/cursos/${key}`);
+          await p.goto(base);
+          for (const tab of ["aprender", "experimentar", "aplicar"]) {
+            if (tab === "experimentar" && !j.l.experiment) continue;
+            await p.click(`#tab-${tab}`);
+            await p.waitForSelector(`#panel-${tab} > *`);
+            await overflow(`${key} ${tab}`, p);
+            if (tab === "aplicar" || !/import (pandas|networkx|numpy|requests)|from bs4/.test(JSON.stringify([j.l.learn, j.l.experiment]))) continue;
+            for (const box of await p.locator(".runnable").all()) {
+              await box.locator("button:has-text('Executar')").click();
+              await box.locator("button:has-text('Executar'):not([disabled])").waitFor();
+              if (await box.locator(".error-box").count()) problems.push(`${key} ${tab}: ${(await box.innerText()).slice(-200)}`);
+              ran++;
+            }
+            await overflow(`${key} ${tab}, com resultados`, p);
+          }
+        } catch (e) {
+          problems.push(`${key}: ${(e as Error).message.split("\n")[0]}`);
+        }
+      }
+      await close();
+    })
+  );
+  console.log(`✓ ${total} guias abertos e ${ran} exemplos com bibliotecas executados`);
 }
 
 await browser.close();

@@ -3,6 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ensurePyLibs, PYLIBS_DIR } from "./pylibs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "node_modules", "pyodide");
@@ -22,3 +23,13 @@ for (const f of readdirSync(src)) {
   }
 }
 console.log(`[copy-pyodide] ${n} ficheiros copiados para public/pyodide`);
+
+// Bibliotecas carregadas a pedido. Sem rede, a instalação continua: em desenvolvimento o
+// worker vai buscá-las ao CDN; os testes e a app móvel precisam delas em disco.
+try {
+  const libs = await ensurePyLibs();
+  for (const f of libs) cpSync(join(PYLIBS_DIR, f), join(dest, f));
+  console.log(`[copy-pyodide] ${libs.length} bibliotecas de Python prontas`);
+} catch (e) {
+  console.warn(`[copy-pyodide] bibliotecas de Python por descarregar (${e.message}). Repete: node scripts/copy-pyodide.mjs`);
+}

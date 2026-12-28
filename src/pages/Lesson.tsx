@@ -101,6 +101,10 @@ export default function Lesson() {
           {lesson.question}
         </blockquote>
         {lesson.intro && <InlineMarkdown as="p" className="lead" text={lesson.intro} />}
+        <section className="objectives" aria-labelledby="objetivos">
+          <h2 id="objetivos">No fim, consegues</h2>
+          <ul>{lesson.objectives.map((o) => <InlineMarkdown key={o} as="li" text={o} />)}</ul>
+        </section>
         {status === "completed" && <p className="ok-text">✓ Lição concluída</p>}
         <p><Link className="btn btn-blue btn-small" to={`/jogar/${course.id}/${lesson.id}`}>{status === "completed" ? "Rever em exercícios curtos" : "Fazer em exercícios curtos"} →</Link></p>
       </header>
@@ -215,6 +219,13 @@ export default function Lesson() {
           </div>
         )}
       </div>
+
+      {lesson.readings && (
+        <section className="readings" aria-labelledby="leituras">
+          <h2 id="leituras">Para continuar a ler</h2>
+          <ul>{lesson.readings.map((r) => <InlineMarkdown key={r} as="li" text={r} />)}</ul>
+        </section>
+      )}
 
       <nav className="lesson-nav" aria-label="Navegação entre lições">
         {prev ? <Link to={`/cursos/${course.id}/${prev.id}`} className="btn btn-ghost">← {prev.title}</Link> : <span />}

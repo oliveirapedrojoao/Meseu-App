@@ -1,5 +1,6 @@
 id: arquivos-preservacao-curadoria
 order: 12
+stage: Métodos das humanidades digitais
 title: Arquivística Digital, Preservação e Curadoria
 subtitle: Descrever, preservar, limpar e reproduzir — para que os dados durem e possam ser verificados
 description: >
@@ -24,6 +25,10 @@ lessons:
     question: >
       Como descrever um fundo de arquivo de forma normalizada — e verificar
       automaticamente se a descrição é coerente com os documentos?
+    objectives:
+      - Descrever documentos em vários níveis.
+      - Calcular datas extremas de uma série.
+      - Explicar o respeito pela proveniência.
     intro: >
       A arquivística digital aplica os princípios arquivísticos (proveniência,
       ordem original, descrição multinível) a fundos digitalizados e nado-digitais.
@@ -146,6 +151,10 @@ lessons:
     question: >
       Num repositório digital, um ficheiro mudou sem ninguém dar por isso. Como
       detetar a corrupção silenciosa antes que seja tarde?
+    objectives:
+      - Verificar se um ficheiro foi alterado.
+      - Escolher formatos que durem.
+      - Planear cópias com a regra 3-2-1.
     intro: >
       A preservação digital garante que os objetos digitais continuam
       **acessíveis, autênticos e utilizáveis** ao longo do tempo. O modelo OAIS
@@ -241,6 +250,10 @@ lessons:
     question: >
       Uma lista de metadados de uma coleção tem duplicados, campos vazios e tipos
       escritos de maneiras diferentes. Como detetar e documentar estes problemas?
+    objectives:
+      - Produzir um relatório de qualidade.
+      - Corrigir sem tocar no original.
+      - Normalizar nomes e datas.
     intro: >
       A curadoria de dados cuida dos dados durante todo o ciclo de vida: recolha,
       limpeza, descrição, publicação e reutilização. Uma parte essencial é o
@@ -366,6 +379,12 @@ lessons:
     question: >
       Se outra pessoa correr a tua análise daqui a dois anos, obtém os mesmos
       resultados? O que tens de registar para isso acontecer?
+    objectives:
+      - Fixar a semente e registar versões.
+      - Documentar a proveniência de um resultado.
+      - Distinguir reproduzir de replicar.
+    readings:
+      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [Ver a publicação](https://doi.org/10.48550/arXiv.2307.01918)'
     intro: >
       Uma investigação é reprodutível quando outra pessoa, com os mesmos dados e
       o mesmo código, chega aos mesmos resultados. Isso exige: dados com

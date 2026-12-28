@@ -44,6 +44,7 @@ export default function Onboarding() {
   const starts: [string, string, string][] = [
     [basics, "Do princípio", "Unidade 1: pensar por passos, sem pressa."],
     ["python-csh", "Já conheço as bases", "Unidade 2: Python com dados de investigação."],
+    ["recolha-dados-digitais", "Já trabalho com Python", `Unidade ${courses.findIndex((c) => c.id === "recolha-dados-digitais") + 1}: recolher dados de APIs e páginas web.`],
   ];
   const chosen = start || (experience === "some" ? "python-csh" : basics);
   const screens = [

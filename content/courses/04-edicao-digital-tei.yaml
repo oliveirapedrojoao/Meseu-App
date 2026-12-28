@@ -1,5 +1,6 @@
 id: edicao-digital-tei
 order: 4
+stage: Fundamentos
 title: Edição Digital de Texto com XML/TEI
 subtitle: Codificar, descrever e interrogar fontes textuais com XML, TEI e XPath
 description: >
@@ -24,6 +25,10 @@ lessons:
     question: >
       Como tornar explícito, para uma máquina, que "Rosa" é uma pessoa, "Braga" um
       lugar e "12 de Maio de 1891" uma data — sem alterar o texto da fonte?
+    objectives:
+      - Marcar um texto com elementos e atributos.
+      - Corrigir um documento mal formado.
+      - Explicar porque marcar é interpretar.
     intro: >
       XML é uma linguagem de marcação: acrescenta ao texto etiquetas que dizem o
       que cada parte é. Não executa nada — descreve. É a base da edição digital
@@ -167,6 +172,10 @@ lessons:
     question: >
       Como descrever, no próprio ficheiro, de onde vem uma carta, quem a
       transcreveu e onde está o original?
+    objectives:
+      - Montar o esqueleto de um documento TEI.
+      - Descrever o envio e a receção de uma carta.
+      - Preencher os metadados mínimos de uma edição.
     intro: >
       A TEI (Text Encoding Initiative) é o padrão internacional para codificar
       textos nas Humanidades. Define um vocabulário comum de elementos e obriga a
@@ -427,6 +436,10 @@ lessons:
       Como registar, numa edição digital, que a autora escreveu "prox." e
       queria dizer "próxima", que riscou uma palavra, ou que se enganou ao
       escrever?
+    objectives:
+      - Codificar abreviaturas, rasuras e acrescentos.
+      - Guardar a forma original e a corrigida lado a lado.
+      - Escrever critérios de edição claros.
     intro: >
       Uma edição crítica não é uma simples cópia: regista as particularidades da
       fonte e as intervenções do editor. A TEI tem elementos para isso, e
@@ -598,6 +611,10 @@ lessons:
     question: >
       Que pessoas são mencionadas na carta de Amélia Sarmento? Em que data foi
       enviada e que abreviaturas o editor desdobrou?
+    objectives:
+      - Percorrer um documento com caminhos XPath.
+      - Filtrar elementos com predicados.
+      - Contar intervenções editoriais.
     intro: >
       Depois de codificado, um documento TEI pode ser interrogado com XPath: uma
       linguagem para apontar para partes de um documento XML, como um endereço.
@@ -720,6 +737,10 @@ lessons:
     question: >
       Num pequeno corpus de cartas codificadas, que cartas foram escritas em
       francês, quem as enviou e sobre que assuntos?
+    objectives:
+      - Consultar várias cartas de uma só vez.
+      - Filtrar um corpus por língua e por correspondente.
+      - Detetar inconsistências na codificação.
     intro: >
       Quando muitos documentos seguem a mesma codificação, as perguntas passam a
       ser feitas ao corpus inteiro. Nesta lição consultas `correspondencia_tei.xml`:

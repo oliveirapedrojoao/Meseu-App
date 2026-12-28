@@ -1,5 +1,6 @@
 id: sql-arquivos
 order: 3
+stage: Fundamentos
 title: SQL para Arquivos e Património Digital
 subtitle: Organizar, interrogar e cruzar registos de arquivos, coleções e correspondência
 description: >
@@ -25,6 +26,10 @@ lessons:
     question: >
       Como transformar as fichas de um arquivo epistolar — quem escreveu a quem,
       quando, de onde e sobre quê — numa estrutura que se possa interrogar?
+    objectives:
+      - Ler a estrutura de uma base de dados.
+      - Fazer a primeira consulta com SELECT.
+      - Explicar para que servem os identificadores.
     intro: >
       Uma base de dados relacional organiza a informação em tabelas ligadas entre
       si. Cada tabela descreve um tipo de entidade (pessoas, cartas, lugares,
@@ -158,6 +163,10 @@ lessons:
     question: >
       Que cartas foram escritas em francês antes de 1900? E que objetos do século
       XVIII precisam de intervenção de conservação?
+    objectives:
+      - Filtrar registos com WHERE.
+      - Ordenar resultados com ORDER BY.
+      - Guardar datas num formato que se possa ordenar.
     intro: >
       Raramente queremos ver uma tabela inteira. `WHERE` filtra os registos que
       cumprem uma condição e `ORDER BY` ordena o resultado — o equivalente a
@@ -296,6 +305,10 @@ lessons:
     question: >
       Sobre que assuntos se escrevia mais nesta correspondência? As cartas em
       francês são mais longas do que as em português?
+    objectives:
+      - Contar e resumir com funções de agregação.
+      - Agrupar registos com GROUP BY.
+      - Desconfiar de médias com poucos casos.
     intro: >
       As funções de agregação resumem muitos registos num só valor; `GROUP BY`
       calcula esse resumo para cada grupo. É a passagem da ficha individual para
@@ -429,6 +442,10 @@ lessons:
     question: >
       Quem escreveu cada carta, de que cidade, e quais são as cidades de onde
       partiu mais correspondência?
+    objectives:
+      - Juntar tabelas com JOIN.
+      - Usar a mesma tabela duas vezes na mesma consulta.
+      - Escolher entre JOIN e LEFT JOIN.
     intro: >
       A força das bases de dados relacionais está em cruzar tabelas. `JOIN`
       emparelha os registos de duas tabelas através de uma coluna comum — como
@@ -566,6 +583,10 @@ lessons:
     question: >
       Quem está no centro desta rede epistolar — e quem quase não aparece? O que
       a estrutura da base de dados nos deixa (ou não) ver?
+    objectives:
+      - Transformar cartas numa lista de ligações.
+      - Escrever uma consulta dentro de outra.
+      - Ler os silêncios de um arquivo.
     intro: >
       Uma tabela de cartas é também uma lista de ligações entre pessoas. Com SQL
       podemos extrair essa rede — pares remetente → destinatário com o número de

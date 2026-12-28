@@ -1,0 +1,276 @@
+course: preparar-dados
+lessons:
+  tabelas-pandas:
+    - learn: 'A folha de cálculo escrita'
+      md: 'No **pandas**, uma tabela é um **DataFrame**. Cada passo fica escrito e pode repetir-se.'
+      code: |-
+        import pandas as pd
+        t = pd.DataFrame({"conta": ["ana", "rui"], "gostos": [5, 9]})
+        print(t["gostos"].sum())
+    - match: { 'head()': 'ver as primeiras linhas', 'shape': 'linhas e colunas', 'groupby()': 'resumir por grupo', 'isna()': 'ver o que falta' }
+      p: 'Liga cada comando ao que faz.'
+    - out: |-
+        import pandas as pd
+        t = pd.DataFrame({"bairro": ["Alta", "Centro", "Alta"]})
+        print(len(t[t["bairro"] == "Alta"]))
+      a: '2'
+      x: ['3', '1', 'Alta']
+      e: 'O filtro fica com as linhas em que a condição é verdadeira.'
+    - fill: |-
+        import pandas as pd
+        t = pd.DataFrame({"tipo": ["media", "pessoa", "pessoa"], "n": [900, 10, 30]})
+        print(t.___("tipo")["n"].max()["pessoa"])
+      p: 'Resume por tipo de conta.'
+      a: 'groupby'
+      x: ['filter', 'sort_values']
+      r: '30'
+      e: 'groupby junta as linhas com o mesmo tipo.'
+    - out: |-
+        import statistics as s
+        n = [10, 12, 14, 16, 948]
+        print(s.median(n), s.mean(n))
+      a: '14 200'
+      x: ['200 14', '14 14', '16 200']
+      e: 'Uma conta gigante puxa a média para 200. A mediana fica em 14.'
+    - build: 'Cria a coluna com gostos mais partilhas.'
+      a: 't["total"]|=|t["gostos"]|+|t["partilhas"]'
+      x: ['==', 'total']
+      code: |-
+        import pandas as pd
+        t = pd.DataFrame({"gostos": [3], "partilhas": [2]})
+        ___
+        print(t["total"][0])
+      e: 'A conta faz-se coluna a coluna, sem ciclo.'
+    - tf: 'O pandas trata uma célula vazia como zero.'
+      a: false
+      e: 'Fica NaN, um valor em falta, e as médias ignoram-no.'
+
+  largo-longo:
+    - learn: 'Dois arranjos'
+      md: '**Largo**: uma coluna por ano. **Longo**: uma coluna `ano` e uma linha por observação.'
+    - q: 'Colunas: municipio, 2019, 2020, 2021. Que formato é?'
+      a: 'Largo'
+      x: ['Longo', 'Relacional', 'JSON']
+      e: 'O ano está nos nomes das colunas.'
+    - out: |-
+        municipios, anos = 14, 5
+        print(municipios * anos)
+      a: '70'
+      x: ['19', '14', '5']
+      e: 'No formato longo há uma linha por município e ano.'
+    - fill: |-
+        import pandas as pd
+        t = pd.DataFrame({"m": ["Lotelo"], "2019": [40], "2020": [29]})
+        print(t.___(id_vars="m").shape)
+      p: 'Passa de largo a longo.'
+      a: 'melt'
+      x: ['pivot', 'merge']
+      r: '(2, 3)'
+      e: 'melt derrete as colunas dos anos em linhas.'
+    - match: { 'melt': 'largo → longo', 'pivot_table': 'longo → largo', 'dropna': 'tirar o que falta', 'astype': 'mudar o tipo' }
+      p: 'Liga cada comando ao efeito.'
+    - bug: |-
+        gastos = {"2019": None, "2020": 38, "2021": 40}
+        n = [v or 0 for v in gastos.values()]
+        print(sum(n) / len(n))
+      line: 2
+      fix: 'n = [v for v in gastos.values() if v is not None]'
+      e: 'Trocar o que falta por zero baixa a média de 39 para 26.'
+    - tf: 'O formato longo é melhor para agrupar e desenhar.'
+      a: true
+      e: 'Cada variável tem a sua coluna: filtra-se, agrupa-se e desenha-se.'
+
+  cruzar-tabelas:
+    - learn: 'A chave que liga'
+      md: 'Publicações numa tabela, contas noutra. A coluna `conta` é a **chave**: única nas contas, repetida nas publicações.'
+    - out: |-
+        import pandas as pd
+        p = pd.DataFrame({"conta": ["ana", "ana", "rui"]})
+        c = pd.DataFrame({"conta": ["ana", "rui"], "bairro": ["Alta", "Centro"]})
+        print(len(p.merge(c, on="conta")))
+      a: '3'
+      x: ['2', '5', '6']
+      e: 'Cada publicação encontra uma só conta: ficam 3 linhas.'
+    - fill: |-
+        import pandas as pd
+        p = pd.DataFrame({"conta": ["ana", "eva"]})
+        c = pd.DataFrame({"conta": ["ana"], "bairro": ["Alta"]})
+        print(len(p.merge(c, on="conta", how=___)))
+      p: 'Mantém todas as publicações, mesmo sem par.'
+      a: '"left"'
+      x: ['"inner"', '"right"']
+      r: '2'
+      e: 'left guarda todas as linhas da esquerda.'
+    - build: 'Cruza publicações e contas em SQL.'
+      a: 'JOIN contas c|ON|c.conta = p.conta'
+      x: ['WHERE', 'GROUP BY']
+      rt: 'text'
+      code: |-
+        SELECT p.conta, c.bairro
+        FROM publicacoes p
+        ___
+      e: 'JOIN diz a tabela e ON diz a chave.'
+    - q: 'Depois do merge tens mais linhas do que antes. O que se passou?'
+      a: 'A chave repete-se na segunda tabela'
+      x: ['Faltavam publicações', 'Usaste left', 'A chave está mal escrita']
+      e: 'Cada linha com dois pares aparece duas vezes.'
+    - match: { 'inner': 'só com par nas duas', 'left': 'todas as da esquerda', 'outer': 'todas as das duas' }
+      p: 'Que linhas ficam em cada cruzamento?'
+    - tf: 'Deves contar as linhas antes e depois de cruzar.'
+      a: true
+      e: 'É a verificação mais barata e a que apanha mais erros.'
+
+  expressoes-regulares:
+    - learn: 'Procurar por forma'
+      md: 'Uma **expressão regular** descreve a forma do que procuras: `#\w+` é um cardinal seguido de letras.'
+      code: |-
+        import re
+        print(re.findall(r"#\w+", "Vamos! #RuaParaTodos"))
+    - match: { '\d': 'um algarismo', '\w': 'letra, algarismo ou _', '+': 'um ou mais', '?': 'zero ou um' }
+      p: 'Liga cada símbolo ao que apanha.'
+    - out: |-
+        import re
+        print(re.findall(r"@(\w+)", "@ana e @rui"))
+      a: "['ana', 'rui']"
+      x: ["['@ana', '@rui']", '2', "['ana']"]
+      e: 'O grupo entre parênteses guarda só o nome, sem @.'
+    - fill: |-
+        import re
+        t = "Carta de 7 de abril de 1931"
+        print(re.findall(r"___", t))
+      p: 'Encontra só o ano.'
+      a: '\d{4}'
+      x: ['\d+', '\d']
+      r: "['1931']"
+      e: '{4} exige exatamente quatro algarismos.'
+    - q: 'Que texto NÃO é apanhado por #\w+?'
+      a: '# sozinho'
+      x: ['#centro', '#história', '#7deabril']
+      e: 'Falta pelo menos uma letra logo a seguir ao cardinal.'
+    - type: |-
+        import re
+        t = "ver https://jornal.example/rio hoje"
+        print(re.sub(r"https?://___", "", t))
+      p: 'Apaga o endereço: tudo o que não é espaço.'
+      a: ['\S+']
+      r: 'ver  hoje'
+      e: '\S é o contrário de \s: qualquer carácter que não seja espaço.'
+    - tf: 'Um padrão que funciona em três exemplos está pronto para o corpus todo.'
+      a: false
+      e: 'Testa casos difíceis e revê uma amostra do que apanhou e do que falhou.'
+
+  normalizar-texto:
+    - learn: 'O que conta como igual?'
+      md: 'Minúsculas, palavras vazias, radicais: cada passo junta coisas diferentes. Escolhe os que servem a tua **pergunta**.'
+    - match: { 'token': 'casas', 'radical': 'cas', 'lema': 'casa' }
+      p: 'A palavra é "casas". Liga cada forma.'
+    - out: |-
+        t = ["Rio", "rio", "RIO", "cheia"]
+        print(len({x.lower() for x in t}))
+      a: '2'
+      x: ['4', '3', '1']
+      e: 'Em minúsculas, as três formas de rio são uma só.'
+    - out: |-
+        t = ["zona", "sem", "carros"]
+        print(list(zip(t, t[1:])))
+      a: "[('zona', 'sem'), ('sem', 'carros')]"
+      x: ["[('zona', 'sem', 'carros')]", "[('zona', 'sem')]", '3']
+      e: 'Três palavras dão dois bigramas.'
+    - fill: |-
+        vazias = {"o", "de", "e"}
+        t = "o preço e a falta de casas".split()
+        print([x for x in t if x ___ vazias])
+      p: 'Tira as palavras vazias.'
+      a: 'not in'
+      x: ['in', '!=']
+      r: "['preço', 'a', 'falta', 'casas']"
+      e: 'O "a" ficou, porque não está na lista. A lista é uma decisão tua.'
+    - q: 'Estudas a oposição a uma medida. Que palavra não deves retirar?'
+      a: 'não'
+      x: ['de', 'para', 'o']
+      e: 'Sem a negação, "não quero" e "quero" ficam iguais.'
+    - bug: |-
+        def radical(p):
+            for f in ["s", "as", "os"]:
+                if p.endswith(f):
+                    return p[:-len(f)]
+            return p
+        print(radical("casas"))
+      line: 2
+      fix: '    for f in ["as", "os", "s"]:'
+      e: 'A terminação mais longa tem de vir primeiro, senão corta-se só o s.'
+    - tf: 'O radical é sempre uma palavra que existe.'
+      a: false
+      e: '"cas" não existe. O lema, esse sim, é uma palavra do dicionário.'
+
+  tfidf-semelhanca:
+    - learn: 'O que distingue um texto'
+      md: 'O **TF-IDF** dá peso às palavras frequentes num texto e raras nos outros. As que estão em todos valem zero.'
+    - out: |-
+        import math
+        print(math.log(24 / 24))
+      a: '0.0'
+      x: ['1.0', '24.0', '0.5']
+      e: 'Uma palavra que está nos 24 textos não distingue nenhum.'
+    - q: 'Que palavra terá o TF-IDF mais alto numa notícia sobre cheias?'
+      a: 'caves'
+      x: ['centro', 'cidade', 'de']
+      e: 'Aparece nessa notícia e quase em mais nenhuma.'
+    - out: |-
+        a, b = {"rio", "obras"}, {"rio", "água"}
+        print(round(len(a & b) / len(a | b), 2))
+      a: '0.33'
+      x: ['0.5', '1.0', '0.25']
+      e: 'Uma palavra em comum, três diferentes no total.'
+    - fill: |-
+        import numpy as np
+        u, v = np.array([1, 0]), np.array([0, 5])
+        print(int(u ___ v))
+      p: 'Calcula o produto interno dos vetores.'
+      a: '@'
+      x: ['+', '/']
+      r: '0'
+      e: 'Sem palavras em comum, o produto é zero, e o cosseno também.'
+    - match: { 'TF': 'peso dentro do texto', 'IDF': 'raridade no conjunto', 'Jaccard': 'palavras em comum', 'Cosseno': 'ângulo entre vetores' }
+      p: 'Liga cada medida à ideia.'
+    - tf: 'Dois textos com cosseno alto defendem a mesma opinião.'
+      a: false
+      e: 'Falam do mesmo com as mesmas palavras. Podem estar em lados opostos.'
+
+  texto-para-rede:
+    - learn: 'Uma rede constrói-se'
+      md: 'Decide o que é um **nó** e o que é uma **ligação**. Aqui, a conta A liga-se à B quando a menciona.'
+    - out: |-
+        import networkx as nx
+        G = nx.DiGraph()
+        G.add_edge("ana", "rui")
+        G.add_edge("ana", "eva")
+        print(G.number_of_nodes(), G.number_of_edges())
+      a: '3 2'
+      x: ['2 3', '2 2', '4 2']
+      e: 'Os nós são criados quando se acrescenta a ligação.'
+    - fill: |-
+        import re
+        texto = "@rui vamos? @eva"
+        print([("ana", m) for m in re.findall(r"@(\w+)", ___)])
+      p: 'Cria as ligações de ana a quem ela menciona.'
+      a: 'texto'
+      x: ['"ana"', 'm']
+      r: "[('ana', 'rui'), ('ana', 'eva')]"
+      e: 'Cada menção é uma ligação dirigida.'
+    - out: |-
+        from collections import Counter
+        m = [("ana", "rui"), ("ana", "rui"), ("rui", "ana")]
+        print(Counter(m)[("ana", "rui")])
+      a: '2'
+      x: ['3', '1', '0']
+      e: 'O peso conta as menções de ana a rui. A volta é outra ligação.'
+    - match: { 'nó': 'uma conta', 'aresta': 'uma menção', 'peso': 'quantas menções', 'atributo': 'a posição no debate' }
+      p: 'Liga cada peça ao que representa.'
+    - tf: 'Mencionar alguém é concordar com essa pessoa.'
+      a: false
+      e: 'Pode ser uma crítica. A rede de menções mostra atenção.'
+    - q: 'Na matriz de coocorrência de hashtags, o que está na diagonal?'
+      a: 'Quantas publicações usam essa hashtag'
+      x: ['Sempre zero', 'O número de contas', 'A hashtag mais usada']
+      e: 'Cada hashtag "coocorre" consigo mesma em todas as suas publicações.'

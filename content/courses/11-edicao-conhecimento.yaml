@@ -1,5 +1,6 @@
 id: edicao-conhecimento
 order: 11
+stage: Métodos das humanidades digitais
 title: Edição Crítica, TEI e Representação do Conhecimento
 subtitle: Do texto com variantes ao grafo de conhecimento e aos dados abertos ligados
 description: >
@@ -25,6 +26,10 @@ lessons:
     question: >
       O início de "A Cheia" sobrevive em três testemunhos — manuscrito, primeira
       edição e cópia tardia. Onde divergem, e como registar as variantes?
+    objectives:
+      - Comparar testemunhos de um texto.
+      - Gerar um aparato de variantes.
+      - Distinguir variantes gráficas de substantivas.
     intro: >
       A edição crítica estabelece um texto a partir de vários testemunhos e
       documenta as suas diferenças num **aparato crítico**. A edição digital
@@ -133,6 +138,10 @@ lessons:
     question: >
       Como codificar a estrutura de um conto — título, parágrafos, falas,
       personagens — para que possa ser pesquisado, comparado e publicado?
+    objectives:
+      - Codificar um texto narrativo em TEI.
+      - Ligar menções a pessoas identificadas.
+      - Justificar as decisões de marcação.
     intro: >
       O curso de Edição Digital tratou cartas e manuscritos. Aqui codificamos a
       **estrutura literária** de um texto narrativo com a TEI: divisões, títulos,
@@ -288,6 +297,10 @@ lessons:
     question: >
       "Amélia Sarmento, professora nascida em Braga, escreveu em 1891 a Rosa
       Teixeira." Como dizer isto de forma que um computador possa raciocinar?
+    objectives:
+      - Escrever afirmações como triplos.
+      - Consultar triplos por padrão.
+      - Associar cada afirmação à sua fonte.
     intro: >
       Representar conhecimento é escolher **entidades**, **propriedades** e
       **relações** e escrevê-las numa forma explícita. A forma mais simples e
@@ -421,6 +434,10 @@ lessons:
       Se toda a carta é um documento epistolar, e todo o documento epistolar é um
       documento, como pode o computador concluir que a Carta42 é um documento
       sem que ninguém o tenha escrito?
+    objectives:
+      - Organizar classes e subclasses.
+      - Inferir a que classes pertence um caso.
+      - Começar pelas perguntas a que a ontologia responde.
     intro: >
       Uma ontologia define formalmente as **classes** de um domínio, as suas
       **hierarquias** (subclasses) e as **propriedades** que as ligam. Com ela,
@@ -546,6 +563,10 @@ lessons:
     question: >
       Num grafo com pessoas, cartas e cidades, quem é mencionado nas cartas
       recebidas por Rosa Teixeira — e onde nasceram essas pessoas?
+    objectives:
+      - Ler um grafo em N-Triples.
+      - Seguir caminhos entre entidades.
+      - Reconhecer perguntas fáceis num grafo.
     intro: >
       Um grafo de conhecimento junta muitos triplos num grafo navegável: os nós
       são entidades, as arestas são predicados. O Wikidata é o maior grafo de
@@ -660,6 +681,10 @@ lessons:
     question: >
       Como escrever uma consulta que encontre "todas as cartas enviadas por
       alguém nascido em Portugal, com a respetiva data" — à maneira do SPARQL?
+    objectives:
+      - Escrever padrões com variáveis.
+      - Combinar condições numa consulta.
+      - Explicar porque se usam URI.
     intro: >
       A web semântica, proposta por Tim Berners-Lee, é um conjunto de normas do
       W3C para publicar dados que as máquinas entendem: **URI** para identificar
@@ -839,6 +864,10 @@ lessons:
     question: >
       Como publicar a ficha de uma pessoa do arquivo de forma que outros projetos
       a possam ligar aos seus dados — e ela se ligue a autoridades como o Wikidata?
+    objectives:
+      - Avaliar dados pelas cinco estrelas.
+      - Descrever um objeto em JSON-LD.
+      - Ponderar o que não deve ser aberto.
     intro: >
       Dados abertos ligados (*Linked Open Data*, LOD) são dados publicados com
       licença aberta, em formatos normalizados (RDF), com URI e com **ligações** a

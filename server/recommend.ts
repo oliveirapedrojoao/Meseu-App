@@ -21,7 +21,7 @@ const METHODS: Method[] = [
     reframing: "O teu material é sobretudo linguagem. Computacionalmente, isto torna-se um corpus: um conjunto de documentos que pode ser limpo, segmentado, contado e codificado — sem substituir a leitura interpretativa.",
     languages: ["Python"],
     tools: ["Python (str, collections, re)", "pandas", "spaCy / NLTK para português", "Voyant Tools para exploração rápida"],
-    paths: ["python-csh", "texto-leitura-computacional", "humanidades-digitais"],
+    paths: ["python-csh", "texto-leitura-computacional", "preparar-dados", "humanidades-digitais"],
     steps: [
       "Reunir os documentos num formato legível por máquina (txt ou csv), com metadados (data, autor, contexto).",
       "Anonimizar dados pessoais antes de qualquer análise.",
@@ -39,11 +39,11 @@ const METHODS: Method[] = [
   {
     id: "inquerito",
     label: "Análise de inquéritos e dados quantitativos",
-    keywords: ["inquérito", "inquéritos", "questionário", "questionários", "estatística", "percentagem", "percentagens", "amostra", "desigualdade", "desigualdades", "rendimento", "salário", "censos", "censo", "indicador", "indicadores", "taxa", "variável", "variáveis", "correlação", "regressão", "média", "dados sociais", "ine", "pordata", "eurostat", "satisfação", "escala"],
+    keywords: ["inquérito", "inquéritos", "questionário", "questionários", "estatística", "percentagem", "percentagens", "amostra", "desigualdade", "desigualdades", "rendimento", "salário", "censos", "censo", "indicador", "indicadores", "taxa", "variável", "variáveis", "correlação", "regressão", "eleitores", "eleitoral", "eleições", "abstenção", "fatores", "tipologia", "média", "dados sociais", "ine", "pordata", "eurostat", "satisfação", "escala"],
     reframing: "A tua pergunta envolve medir e comparar. Computacionalmente, trabalharás com uma tabela (casos × variáveis), produzindo distribuições, cruzamentos e visualizações — e interrogando sempre como as categorias foram construídas.",
     languages: ["Python", "R"],
     tools: ["pandas (Python) ou tidyverse (R)", "statistics / scipy", "ggplot2 ou matplotlib", "Quarto para relatórios reproduzíveis"],
-    paths: ["python-csh", "historia-quantitativa-modelacao", "r-investigacao-social"],
+    paths: ["python-csh", "preparar-dados", "explicar-prever", "r-investigacao-social"],
     steps: [
       "Obter o ficheiro de dados e o respetivo dicionário de variáveis.",
       "Limpar e recodificar categorias (valores em falta, 'NS/NR', escalas).",
@@ -100,11 +100,11 @@ const METHODS: Method[] = [
   {
     id: "redes",
     label: "Análise de redes",
-    keywords: ["rede", "redes", "relação", "relações", "ligação", "ligações", "organizações", "atores", "actores", "colaboração", "parcerias", "influência", "elite", "elites", "comunidade", "comunidades", "correspondência", "interlocking", "conexões"],
+    keywords: ["rede", "redes", "relação", "relações", "ligação", "ligações", "organizações", "atores", "actores", "colaboração", "parcerias", "influência", "elite", "elites", "comunidade", "comunidades", "correspondência", "interlocking", "conexões", "polarização", "homofilia", "seguidores"],
     reframing: "O teu foco está nas relações. Representarás atores como nós e relações como arestas, o que permite medir centralidade, detetar comunidades e visualizar estruturas.",
     languages: ["Python", "R"],
     tools: ["networkx (Python)", "igraph (R/Python)", "Gephi para visualização"],
-    paths: ["python-csh", "redes-visualizacao", "sql-bases-dados"],
+    paths: ["python-csh", "redes-visualizacao", "redes-estrutura-social", "sql-bases-dados"],
     steps: [
       "Definir o que é um nó e o que conta como ligação (e com que peso).",
       "Construir uma lista de arestas (quem — liga a — quem).",
@@ -119,11 +119,11 @@ const METHODS: Method[] = [
   {
     id: "web",
     label: "Recolha de dados digitais (web e plataformas)",
-    keywords: ["redes sociais", "twitter", "instagram", "facebook", "tiktok", "youtube", "website", "websites", "sites", "online", "scraping", "plataforma", "plataformas", "fórum", "fóruns", "digital", "internet", "hashtag", "influencers", "reddit"],
+    keywords: ["redes sociais", "twitter", "instagram", "facebook", "tiktok", "youtube", "website", "websites", "sites", "online", "scraping", "raspagem", "api", "apis", "rss", "publicações", "plataforma", "plataformas", "fórum", "fóruns", "digital", "internet", "hashtag", "influencers", "reddit"],
     reframing: "Os teus dados estão na web. Aprenderás a recolhê-los de forma automatizada (APIs, web scraping), respeitando a lei, os termos de utilização e a ética de investigação.",
     languages: ["Python"],
     tools: ["requests + BeautifulSoup", "APIs oficiais das plataformas", "pandas para organizar os dados recolhidos"],
-    paths: ["python-csh", "humanidades-publicas-criticas"],
+    paths: ["python-csh", "recolha-dados-digitais", "preparar-dados", "humanidades-publicas-criticas"],
     steps: [
       "Verificar os termos de utilização, o robots.txt e a existência de uma API oficial.",
       "Avaliar implicações éticas e de proteção de dados (RGPD).",
@@ -180,7 +180,7 @@ const METHODS: Method[] = [
     reframing: "A tua pergunta envolve automatizar julgamentos (classificar, prever, resumir). Aprenderás a usar modelos de IA como instrumentos — avaliando a sua validade, enviesamentos e transparência.",
     languages: ["Python"],
     tools: ["Python", "scikit-learn", "APIs de modelos de linguagem", "Anotação manual para validação"],
-    paths: ["python-csh", "historia-quantitativa-modelacao", "imagem-reconhecimento", "ia-metodos-computacionais"],
+    paths: ["python-csh", "historia-quantitativa-modelacao", "explicar-prever", "imagem-reconhecimento", "ia-metodos-computacionais"],
     steps: [
       "Definir categorias com clareza teórica e anotar manualmente uma amostra.",
       "Testar a classificação automática contra essa anotação (validação).",
@@ -289,11 +289,16 @@ const PATH_TITLES: Record<string, string> = {
   "edicao-conhecimento": "Edição Crítica, TEI e Representação do Conhecimento",
   "arquivos-preservacao-curadoria": "Arquivística Digital, Preservação e Curadoria",
   "humanidades-publicas-criticas": "Humanidades Públicas, Participativas e Críticas",
+  "recolha-dados-digitais": "Recolher Dados Digitais",
+  "preparar-dados": "Preparar Dados: Tabelas, Texto e Redes",
+  "redes-estrutura-social": "Redes e Estrutura Social",
+  "explicar-prever": "Explicar e Prever: Modelos para as Ciências Sociais",
 };
 const AVAILABLE = new Set([
   "pensamento-computacional", "python-csh", "sql-bases-dados", "edicao-digital", "interfaces-web",
   "texto-leitura-computacional", "imagem-reconhecimento", "historia-quantitativa-modelacao", "redes-visualizacao",
   "humanidades-espaciais", "edicao-conhecimento", "arquivos-preservacao-curadoria", "humanidades-publicas-criticas",
+  "recolha-dados-digitais", "preparar-dados", "redes-estrutura-social", "explicar-prever",
 ]);
 
 function normalize(s: string) {

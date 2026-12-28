@@ -1,13 +1,14 @@
 Aprende a programar em lições de cinco minutos, com entrevistas, arquivos, mapas e textos em vez de exemplos abstratos. A HumanCode foi feita para quem estuda e trabalha nas Ciências Sociais e Humanidades: não precisas de saber nada de código para começar, nem de criar conta.
 
 UMA LIÇÃO CURTA DE CADA VEZ
-• Segue um percurso de 13 unidades e 79 lições, da primeira linha de Python à análise de redes.
+• Segue um percurso de 17 unidades e 107 lições, da primeira linha de Python à regressão e à análise de redes.
 • Exercícios de um minuto: prever o resultado, completar, montar, ordenar, ligar pares, encontrar o erro.
 • Uma explicação simples em cada resposta. O que erras volta no fim da lição.
 • Já sabes? Faz um teste e salta em frente. No fim de cada unidade, há uma prova e um troféu.
 
 CÓDIGO QUE CORRE MESMO
 • Python, SQL, XML/TEI, XPath e JavaScript executados no telemóvel, sem instalar nada e sem internet.
+• Bibliotecas usadas na investigação: pandas, NumPy, NetworkX e Beautiful Soup.
 • Depois da lição, escreve o teu próprio código nos desafios, com verificação automática e pistas.
 • Gráficos, tabelas, mapas e redes criados pelos teus programas.
 
@@ -17,11 +18,12 @@ VONTADE DE VOLTAR AMANHÃ
 • Modo calmo, sem vidas, para aprenderes sem pressão.
 • Só te comparas contigo. Sem anúncios e sem compras: os cristais ganham-se a aprender.
 
-48 METODOLOGIAS DE INVESTIGAÇÃO
+76 METODOLOGIAS DE INVESTIGAÇÃO
 • Texto: text mining, tópicos, sentimentos, análise de conteúdo, leitura distante.
 • Imagem: OCR, HTR, visão computacional, análise multimodal.
-• Números e modelos: história quantitativa, séries temporais, agentes, aprendizagem automática.
-• Relações e espaço: redes sociais, visualização, SIG histórico, georreferenciação.
+• Dados da web: APIs, raspagem responsável, RSS, numa web simulada onde podes errar.
+• Números e modelos: história quantitativa, séries temporais, regressão, tipologias, agentes, aprendizagem automática.
+• Relações e espaço: centralidade, comunidades, segregação, visualização, SIG histórico, georreferenciação.
 • Edição e conhecimento: edição crítica, TEI-XML, ontologias, grafos, dados abertos ligados.
 • Arquivos e públicos: preservação digital, curadoria, crowdsourcing, etnografia digital, jornalismo de dados.
 

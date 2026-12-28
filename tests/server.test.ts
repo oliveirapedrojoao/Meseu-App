@@ -46,16 +46,16 @@ test("registo, sessão, perfil e progresso", async () => {
 
 test("conteúdos são servidos", async () => {
   const cs = await call("/courses");
-  assert.equal(cs.body.length, 13);
+  assert.equal(cs.body.length, 17);
   assert.equal(cs.body[0].lessons.length, 8);
   assert.deepEqual(
     cs.body.map((c: { runtime?: string }) => c.runtime ?? "python"),
-    ["python", "python", "sql", "xml", "javascript", "python", "python", "python", "python", "python", "python", "python", "python"]
+    ["python", "python", "sql", "xml", "javascript", ...Array(12).fill("python")]
   );
-  // 48 metodologias, cada uma com a sua lição
+  // 76 metodologias, cada uma com a sua lição
   const metodos = cs.body.flatMap((c: { lessons: { method?: string }[] }) => c.lessons.map((l) => l.method).filter(Boolean));
-  assert.equal(metodos.length, 48);
-  assert.equal(new Set(metodos).size, 48);
+  assert.equal(metodos.length, 76);
+  assert.equal(new Set(metodos).size, 76);
   const tei = await call("/courses/edicao-digital-tei");
   assert.equal(tei.body.lessons.find((l: { id: string }) => l.id === "interrogar-xpath").runtime, "xpath");
   const c = await call("/courses/python-csh");
