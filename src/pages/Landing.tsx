@@ -371,9 +371,11 @@ export default function Landing() {
           <p className="lang-source">
             Cursos de SQL, XML/TEI e JavaScript desenhados a partir do plano de estudos do Mestrado em Humanidades
             Digitais da Universidade do Minho (edição digital, arquivo digital, interfaces web, visualização de dados).
-            Os cursos C.06 a C.13 cobrem {courses.reduce((n, c) => n + c.lessons.filter((l) => l.method).length, 0)} metodologias de
-            investigação — do text mining e do OCR à análise de redes, aos SIG históricos e aos dados abertos ligados —, uma lição
-            por metodologia.
+            Os cursos C.06 a C.{pad(courses.length)} cobrem {courses.reduce((n, c) => n + c.lessons.filter((l) => l.method).length, 0)} metodologias de
+            investigação — do text mining e do OCR aos SIG históricos, às APIs, às redes e à regressão —, uma lição por
+            metodologia. Os quatro últimos seguem as etapas do curso aberto{" "}
+            <a href="https://github.com/gesiscss/css_methods_python" target="_blank" rel="noreferrer">Introduction to Computational Social Science methods with Python</a>,
+            do GESIS.
           </p>
         </div>
         <div className="ticker" aria-label="Para quem">

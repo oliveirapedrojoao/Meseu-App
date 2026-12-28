@@ -1,5 +1,6 @@
 id: imagem-reconhecimento
 order: 7
+stage: Métodos das humanidades digitais
 title: Imagem, Reconhecimento e Análise Cultural
 subtitle: Do OCR à análise multimodal — como os computadores "leem" documentos e imagens
 description: >
@@ -25,6 +26,10 @@ lessons:
     question: >
       Uma linha de um jornal digitalizado é só uma grelha de píxeis. Como é que
       um programa descobre que ali está escrita a palavra "CARTAS"?
+    objectives:
+      - Explicar como uma imagem se torna texto.
+      - Reconhecer letras por comparação com modelos.
+      - Prever o efeito dos erros de OCR nas pesquisas.
     intro: >
       O OCR converte imagens de texto impresso em texto editável e pesquisável.
       Os motores atuais (Tesseract, ABBYY, Kraken) usam redes neuronais, mas a
@@ -154,6 +159,10 @@ lessons:
     question: >
       Um modelo de HTR transcreveu seis linhas de uma escritura notarial de 1755.
       Está bom o suficiente para pesquisar nomes de pessoas?
+    objectives:
+      - Medir a taxa de erro de uma transcrição.
+      - Explicar o que é uma transcrição de referência.
+      - Decidir como tratar grafias antigas.
     intro: >
       O HTR (Transkribus, eScriptorium/Kraken) aprende a ler uma "mão" a partir de
       páginas transcritas por pessoas (o *ground truth*). Os resultados são
@@ -297,6 +306,10 @@ lessons:
     question: >
       Num arquivo de 16 fotografias sem descrição, consegue um programa separar
       as paisagens dos retratos — e quantas vezes se engana?
+    objectives:
+      - Descrever uma imagem com medidas.
+      - Escrever um classificador por regra.
+      - Separar os dados de afinação dos de avaliação.
     intro: >
       A visão computacional ensina computadores a extrair informação de imagens:
       classificar, detetar objetos, segmentar. Os sistemas atuais usam redes
@@ -417,6 +430,10 @@ lessons:
     question: >
       Numa página digitalizada com manchas, onde estão as linhas de texto? Como
       separar a tinta do papel envelhecido?
+    objectives:
+      - Ler um histograma de tons.
+      - Separar tinta e papel com um limiar.
+      - Localizar linhas de texto numa página.
     intro: >
       A análise de imagem mede propriedades dos píxeis: histogramas de brilho,
       limiares, contornos, perfis de projeção. São os passos que preparam uma
@@ -526,6 +543,10 @@ lessons:
     question: >
       Em 120 pinturas de 1800 a 1939, as telas ficam mais claras e mais saturadas
       depois do impressionismo? Como ver tendências em milhares de imagens?
+    objectives:
+      - Medir brilho e contraste numa coleção.
+      - Comparar períodos com médias.
+      - Distinguir mudança cultural de mudança na recolha.
     intro: >
       Lev Manovich chamou *cultural analytics* ao estudo de grandes coleções de
       artefactos culturais através de medidas visuais e da sua visualização em
@@ -630,6 +651,10 @@ lessons:
     question: >
       Nos cartazes políticos de 1974 a 1990, como mudam juntos as palavras, as
       cores e a presença de rostos?
+    objectives:
+      - Juntar texto e imagem na mesma tabela.
+      - Comparar modalidades ao longo do tempo.
+      - Reconhecer que codificar imagens é interpretar.
     intro: >
       A análise multimodal estuda como diferentes modos — texto, imagem, cor, som,
       gesto — constroem significado em conjunto. Computacionalmente, significa

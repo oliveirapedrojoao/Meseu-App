@@ -1,5 +1,6 @@
 id: humanidades-espaciais
 order: 10
+stage: Métodos das humanidades digitais
 title: Humanidades Espaciais e Cartografia Digital
 subtitle: Lugares, mapas antigos e distâncias — pensar o espaço com dados
 description: >
@@ -25,6 +26,10 @@ lessons:
     question: >
       O que muda numa investigação histórica quando cada sé, castelo, mosteiro ou
       porto deixa de ser só um nome e passa a ser um ponto num mapa?
+    objectives:
+      - Usar um dicionário de lugares com coordenadas.
+      - Ler latitude e longitude.
+      - Distinguir espaço vivido de posição no mapa.
     intro: >
       As humanidades espaciais (*spatial turn*) tratam o espaço como categoria de
       análise: onde as coisas acontecem ajuda a explicar porque acontecem. O
@@ -122,6 +127,10 @@ lessons:
     question: >
       Que lugares já existiam no século XII? E como cruzar a localização com os
       casos de uma epidemia de 1599?
+    objectives:
+      - Juntar dados históricos a lugares.
+      - Comparar taxas e não totais.
+      - Registar a incerteza no espaço e no tempo.
     intro: >
       Um SIG junta **geometria** (onde) e **atributos** (o quê) em camadas que se
       podem cruzar. O SIG histórico acrescenta o **tempo**: os lugares, as
@@ -235,6 +244,10 @@ lessons:
     question: >
       A epidemia de 1599 foi mais intensa perto do Porto? Como medir distâncias
       sobre a superfície da Terra e relacioná-las com a intensidade?
+    objectives:
+      - Calcular distâncias entre lugares.
+      - Relacionar distância e difusão.
+      - Considerar caminhos, custos e fronteiras.
     intro: >
       A análise espacial usa a localização como variável: distâncias, vizinhos
       mais próximos, concentrações, padrões de difusão. A primeira lei da
@@ -367,6 +380,10 @@ lessons:
     question: >
       Num mapa antigo sem coordenadas, como transformar a posição de cada vila
       (em píxeis da digitalização) em longitude e latitude?
+    objectives:
+      - Explicar para que servem os pontos de controlo.
+      - Converter posições do mapa antigo em coordenadas.
+      - Medir o erro do resultado.
     intro: >
       Georreferenciar é alinhar uma imagem (mapa antigo, planta, fotografia
       aérea) com um sistema de coordenadas, usando **pontos de controlo**:
@@ -516,6 +533,10 @@ lessons:
     question: >
       Como construir, para um público, um mapa interativo de lugares históricos,
       com legenda e fichas — e que escolhas cartográficas comunicam melhor?
+    objectives:
+      - Desenhar um mapa a partir de dados.
+      - Escolher símbolos proporcionais.
+      - Oferecer uma alternativa ao mapa.
     intro: >
       A cartografia digital produz mapas para ecrã: interativos, ligados a dados
       e a narrativas. Bibliotecas como Leaflet ou MapLibre fazem mapas com fundo

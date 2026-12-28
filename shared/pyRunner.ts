@@ -1,5 +1,7 @@
 // Motor de execução de Python partilhado: usado pelo Web Worker no navegador e
 // pelos testes automáticos em Node. Recebe uma instância do Pyodide já carregada.
+import libs from "./pyLibs.json" with { type: "json" };
+import { WEB_MODULE } from "./webSimulada.ts";
 
 export interface ChartSpec {
   kind: "bar" | "line" | "table" | "html" | "scatter" | "network" | "image";
@@ -138,7 +140,17 @@ def tabela(linhas, colunas=None, titulo=""):
 `;
 
 const HARNESS = String.raw`
-import sys, io, json, traceback, builtins
+import sys, io, json, traceback, builtins, time
+
+# As pausas (time.sleep) são instantâneas: em vez de esperar, avançam um relógio virtual.
+_hc_relogio = [0.0]
+def _hc_sleep(segundos):
+    if segundos < 0:
+        raise ValueError("a duração da pausa não pode ser negativa")
+    _hc_relogio[0] += segundos
+time.sleep = _hc_sleep
+for _hc_nome in ("time", "monotonic", "perf_counter"):
+    setattr(time, _hc_nome, (lambda real: lambda: real() + _hc_relogio[0])(getattr(time, _hc_nome)))
 
 def _hc_input(*a, **k):
     raise RuntimeError("A função input() não está disponível neste ambiente. Define os valores diretamente no código.")
@@ -161,6 +173,9 @@ def _hc_format_error(e):
 def _hc_run(code, tests):
     import humancode
     humancode._historico.clear()
+    _hc_relogio[0] = 0.0
+    if "requests" in sys.modules:
+        sys.modules["requests"]._reiniciar()
     buf = io.StringIO()
     ns = {"__name__": "__main__"}
     old_out, old_err = sys.stdout, sys.stderr
@@ -205,8 +220,39 @@ export const HOME = "/home/pyodide";
 export function setupPyodide(py: Pyodide) {
   py.FS.mkdirTree(`${HOME}/dados`);
   py.FS.writeFile(`${HOME}/humancode.py`, HUMANCODE_MODULE);
+  py.FS.writeFile(`${HOME}/requests.py`, WEB_MODULE);
   py.runPython(`import os, sys\nos.chdir("${HOME}")\nif "${HOME}" not in sys.path: sys.path.insert(0, "${HOME}")`);
   py.runPython(HARNESS);
+}
+
+const LIBS = libs as Record<string, string[]>;
+
+/** Bibliotecas externas (pandas, networkx…) importadas por um programa. */
+export function importedLibs(code: string): string[] {
+  const names = new Set<string>();
+  for (const m of code.matchAll(/^[ \t]*(?:from[ \t]+(\w+)|import[ \t]+([^\n#]+))/gm)) {
+    if (m[1]) names.add(m[1]);
+    else for (const part of m[2].split(",")) names.add(part.trim().split(/[.\s]/)[0]);
+  }
+  return [...names].filter((n) => Object.hasOwn(LIBS, n));
+}
+
+/** Carrega (uma vez) as bibliotecas que o programa importa. `urlFor` diz onde está cada ficheiro. */
+export async function loadLibs(py: Pyodide, code: string, urlFor: (file: string) => string, onLoad?: (libs: string[]) => void) {
+  const loaded: Set<string> = (py.__humancodeLibs ??= new Set<string>());
+  const missing = importedLibs(code).filter((n) => !loaded.has(n));
+  if (!missing.length) return;
+  onLoad?.(missing);
+  const packages = py.lockfile.packages as Record<string, { file_name: string }>;
+  const names = [...new Set(missing.flatMap((n) => LIBS[n]))].filter((n) => !loaded.has(`pkg:${n}`));
+  // Por URL, para não trazer dependências pesadas que não usamos (o NetworkX pede o Matplotlib).
+  await py.loadPackage(names.map((n) => urlFor(packages[n].file_name)), { messageCallback: () => {}, errorCallback: () => {} });
+  // Importar já aqui: a primeira importação demora e não deve contar para o tempo limite.
+  for (const n of missing) {
+    py.runPython(`import ${n}`);
+    loaded.add(n);
+  }
+  names.forEach((n) => loaded.add(`pkg:${n}`));
 }
 
 /** (Re)escreve os ficheiros de dados no sistema de ficheiros virtual. */

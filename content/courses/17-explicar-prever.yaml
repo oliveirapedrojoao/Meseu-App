@@ -1,0 +1,1271 @@
+id: explicar-prever
+order: 17
+stage: Ciências sociais computacionais
+title: "Explicar e Prever: Modelos para as Ciências Sociais"
+subtitle: Regressão, validação, dimensões, tipologias e temas — com as contas à vista
+description: >
+  A última etapa: transformar dados preparados em respostas. Regressão para explicar,
+  validação para prever sem te enganares, dimensões e tipologias para resumir, temas
+  latentes em notícias e, no fim, a pergunta que decide se um modelo se pode usar: a quem
+  é que ele falha mais? As contas fazem-se com o NumPy, passo a passo, e cada lição mostra
+  a versão curta com as bibliotecas habituais.
+level: Avançado
+language: Python
+runtime: python
+hours: 6
+prerequisite: historia-quantitativa-modelacao
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: regressao-multipla
+    title: Regressão com vários fatores
+    method: Multiple Regression (Regressão Linear Múltipla)
+    duration: 45
+    skills: [dados, metodo]
+    question: >
+      Vota-se mais nos municípios envelhecidos. É da idade, ou de outra coisa que anda
+      sempre com ela?
+    objectives:
+      - Ajustar uma regressão com várias variáveis em NumPy.
+      - Interpretar um coeficiente "com o resto constante".
+      - Reconhecer uma relação que desaparece quando se controla um fator.
+    intro: >
+      Uma correlação junta tudo o que varia ao mesmo tempo. A **regressão múltipla** compara
+      municípios parecidos no resto, e pergunta o que muda quando só um fator muda.
+    learn:
+      - type: text
+        md: |
+          ## Um efeito que se evapora
+
+          `dados/municipios.csv` tem 80 municípios inventados. A `participacao` é a
+          percentagem de eleitores que votaram; `associacoes` é o número de associações por
+          mil habitantes. Compara os dois modelos: o coeficiente da idade quase desaparece.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          m = pd.read_csv("dados/municipios.csv")
+
+          def regressao(dados, y, xs):
+              """Mínimos quadrados: devolve os coeficientes e o R²."""
+              A = np.column_stack([np.ones(len(dados)), dados[xs]])
+              b, *_ = np.linalg.lstsq(A, dados[y], rcond=None)
+              residuos = dados[y] - A @ b
+              r2 = 1 - (residuos ** 2).sum() / ((dados[y] - dados[y].mean()) ** 2).sum()
+              return {k: round(float(v), 2) for k, v in zip(["constante", *xs], b)}, f"R² = {r2:.2f}"
+
+          print("Só a idade:   ", regressao(m, "participacao", ["idade_media"]))
+          print("+ associações:", regressao(m, "participacao", ["idade_media", "associacoes"]))
+          print("Completo:     ", regressao(m, "participacao", ["idade_media", "associacoes", "desemprego", "jornais"]))
+      - type: text
+        md: |
+          ## Ler um coeficiente
+
+          No modelo completo, `associacoes` ≈ 3: **entre municípios com a mesma idade média,
+          desemprego e jornais**, mais uma associação por mil habitantes acompanha mais 3
+          pontos de participação. O **R²** é a parte da variação que o modelo descreve.
+
+          No teu computador, o *statsmodels* faz o mesmo e junta erros-padrão e intervalos:
+
+          ```python
+          import statsmodels.formula.api as smf
+          smf.ols("participacao ~ idade_media + associacoes + desemprego + jornais", data=m).fit().summary()
+          ```
+      - type: callout
+        variant: method
+        title: Controlar é uma decisão teórica
+        md: |
+          Se o envelhecimento *leva* a mais associações e estas a mais voto, a idade tem um
+          efeito, só que indireto, e controlar as associações esconde-o. Desenha as setas entre
+          as variáveis antes de as pôr no modelo.
+    experiment:
+      md: |
+        Vê a relação em cada tipo de município. A linha geral conta a mesma história que os
+        grupos?
+      code: |
+        import pandas as pd
+        from humancode import grafico_pontos
+
+        x = "idade_media"
+
+        m = pd.read_csv("dados/municipios.csv")
+        print("Correlação geral:", round(m[x].corr(m["participacao"]), 2))
+        for tipo, g in m.groupby("tipo"):
+            print(f"  {tipo:<11}", round(g[x].corr(g["participacao"]), 2))
+        grafico_pontos([(l[x], l["participacao"], l["municipio"], l["tipo"]) for _, l in m.iterrows()],
+                       titulo="Participação por município", eixo_x=x, eixo_y="participação (%)")
+      suggestions:
+        - 'Troca `x` por `associacoes`, `desemprego` ou `rendimento`.'
+    apply:
+      - id: sem-e-com
+        type: code
+        title: Com e sem controlo
+        prompt: |
+          Usa a função `coeficientes(y, xs)`. Guarda em `sozinho` o coeficiente de
+          `ensino_superior` quando é o único fator de `participacao`, e em `controlado` o
+          mesmo coeficiente quando também entram `associacoes` e `desemprego`.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+
+          def coeficientes(y, xs):
+              A = np.column_stack([np.ones(len(m)), m[xs]])
+              b, *_ = np.linalg.lstsq(A, m[y], rcond=None)
+              return dict(zip(["constante", *xs], b))
+
+        tests: |
+          assert abs(sozinho - coeficientes("participacao", ["ensino_superior"])["ensino_superior"]) < 1e-9, "sozinho: só ensino_superior na lista xs."
+          assert abs(controlado - coeficientes("participacao", ["ensino_superior", "associacoes", "desemprego"])["ensino_superior"]) < 1e-9, "controlado: ensino_superior, associacoes e desemprego na lista xs."
+        hints:
+          - 'coeficientes("participacao", ["ensino_superior"])["ensino_superior"]'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+
+          def coeficientes(y, xs):
+              A = np.column_stack([np.ones(len(m)), m[xs]])
+              b, *_ = np.linalg.lstsq(A, m[y], rcond=None)
+              return dict(zip(["constante", *xs], b))
+
+          sozinho = coeficientes("participacao", ["ensino_superior"])["ensino_superior"]
+          controlado = coeficientes("participacao", ["ensino_superior", "associacoes", "desemprego"])["ensino_superior"]
+          print(round(sozinho, 3), round(controlado, 3))
+      - id: residuos
+        type: code
+        title: Os casos que o modelo não explica
+        prompt: |
+          O modelo já dá a `prevista`. Acrescenta a `m` a coluna `residuo` (participação menos
+          prevista) e guarda em `surpresas` os nomes dos 3 municípios com maior resíduo **em
+          valor absoluto**.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          A = np.column_stack([np.ones(len(m)), m[["associacoes", "desemprego", "jornais"]]])
+          b, *_ = np.linalg.lstsq(A, m["participacao"], rcond=None)
+          m["prevista"] = A @ b
+
+        tests: |
+          assert "residuo" in m.columns and abs(m["residuo"].mean()) < 1e-6, "residuo = participacao - prevista."
+          _t = m.loc[(m["participacao"] - m["prevista"]).abs().nlargest(3).index, "municipio"]
+          assert set(surpresas) == set(_t), f"Esperava {', '.join(_t)}: usa o valor absoluto."
+        hints:
+          - 'm["residuo"].abs().nlargest(3).index dá as linhas.'
+          - 'm.loc[indices, "municipio"] dá os nomes.'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          A = np.column_stack([np.ones(len(m)), m[["associacoes", "desemprego", "jornais"]]])
+          b, *_ = np.linalg.lstsq(A, m["participacao"], rcond=None)
+          m["prevista"] = A @ b
+          m["residuo"] = m["participacao"] - m["prevista"]
+          surpresas = list(m.loc[m["residuo"].abs().nlargest(3).index, "municipio"])
+          print(surpresas)
+      - id: quiz-ecologica
+        type: quiz
+        question: Nos municípios com mais idosos vota-se mais. Podes concluir que os idosos votam mais?
+        options:
+          - text: Não. Os dados são de municípios, não de pessoas.
+            correct: true
+            feedback: Certo. É a falácia ecológica. Para falar de pessoas, usa o inquérito da próxima lição.
+          - text: Sim, é a mesma coisa.
+            feedback: Nesses municípios podem ser os jovens a votar mais. Os totais não o mostram.
+          - text: Sim, se o R² for alto.
+            feedback: Um bom ajuste entre municípios continua a não dizer nada sobre indivíduos.
+    reflection:
+      question: >
+        Desenha as setas: que fatores causam o que estudas, e que fatores causam ao mesmo tempo
+        a causa e o efeito?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: regressao-logistica
+    title: Regressão logística
+    method: Logistic Regression (Regressão Logística)
+    duration: 45
+    skills: [dados, modelacao]
+    question: >
+      Votar ou não votar: o que distingue as pessoas que foram às urnas no referendo?
+    objectives:
+      - Explicar porque é que uma resposta sim/não precisa de outro modelo.
+      - Passar de probabilidade a possibilidades (odds) e voltar.
+      - Interpretar uma razão de possibilidades sem a confundir com risco.
+    intro: >
+      A resposta é 0 ou 1, mas queremos uma **probabilidade**. A regressão logística soma os
+      fatores como a linear e, no fim, dobra a soma para caber entre 0 e 1.
+    learn:
+      - type: text
+        md: |
+          ## Da soma à probabilidade
+
+          A função logística transforma qualquer número numa probabilidade:
+          `p = 1 ÷ (1 + e^(−z))`. Com `z = 0` dá 0,5; muito negativo aproxima-se de 0; muito
+          positivo, de 1.
+
+          As **possibilidades** (*odds*) são `p ÷ (1 − p)`: se votam 3 em cada 4, são 3 para 1.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          from humancode import grafico_linhas
+
+          def logistica(z):
+              return 1 / (1 + np.exp(-z))
+
+          for p in [0.2, 0.5, 0.75]:
+              print(f"probabilidade {p} → possibilidades {p / (1 - p):.2f}")
+          grafico_linhas({float(z): round(float(logistica(z)), 3) for z in np.linspace(-6, 6, 25)}, titulo="A curva logística")
+      - type: text
+        md: |
+          ## Ajustar ao inquérito
+
+          400 respostas fictícias: `idade`, `escolaridade` (anos), `associado` (pertence a uma
+          associação), `confianca` nas instituições (0 a 10) e `votou`. O ajuste parte de zero e
+          corrige os coeficientes até deixarem de mudar.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          d = pd.read_csv("dados/inquerito_referendo.csv")
+          fatores = ["idade", "escolaridade", "associado", "confianca"]
+
+          def ajustar_logistica(X, y, passos=25):
+              A = np.column_stack([np.ones(len(X)), X])
+              b = np.zeros(A.shape[1])
+              for _ in range(passos):
+                  p = 1 / (1 + np.exp(-A @ b))
+                  b += np.linalg.solve(A.T @ (A * (p * (1 - p))[:, None]), A.T @ (y - p))
+              return b
+
+          b = ajustar_logistica(d[fatores].to_numpy(float), d["votou"].to_numpy())
+          for nome, coef in zip(["constante", *fatores], b):
+              print(f"{nome:<14}{coef:>7.2f}   razão de possibilidades {np.exp(coef):.2f}")
+      - type: text
+        md: |
+          Pertencer a uma associação multiplica as **possibilidades** de votar por cerca de 3,
+          com o resto igual. Não quer dizer "vota três vezes mais": se a probabilidade já é
+          alta, a diferença em pontos é pequena.
+
+          Com o *scikit-learn*: `LogisticRegression(penalty=None).fit(X, y)`.
+      - type: callout
+        variant: method
+        title: Quem respondeu ao inquérito?
+        md: |
+          Quem não vota também responde menos a inquéritos, e há quem diga que votou sem ter
+          votado. O modelo descreve **as respostas**, com esses dois filtros pelo meio.
+    experiment:
+      md: |
+        Muda o perfil e vê a probabilidade prevista.
+      code: |
+        import numpy as np
+        from humancode import grafico_barras
+
+        # coeficientes do modelo ajustado acima
+        b = {"constante": -5.87, "idade": 0.044, "escolaridade": 0.177, "associado": 1.11, "confianca": 0.293}
+
+        def probabilidade(idade, escolaridade, associado, confianca):
+            z = (b["constante"] + b["idade"] * idade + b["escolaridade"] * escolaridade
+                 + b["associado"] * associado + b["confianca"] * confianca)
+            return 1 / (1 + np.exp(-z))
+
+        perfis = {"25 anos, 12 de escola": (25, 12, 0, 5), "o mesmo, numa associação": (25, 12, 1, 5), "70 anos, 4 de escola": (70, 4, 0, 5)}
+        grafico_barras({k: round(100 * probabilidade(*v)) for k, v in perfis.items()}, titulo="Probabilidade de votar", unidade="%", ordenar=False)
+      suggestions:
+        - 'Sobe a confiança de 5 para 9 em todos. Quem ganha mais pontos?'
+    apply:
+      - id: logistica
+        type: code
+        title: Ida e volta
+        prompt: |
+          Escreve `possibilidades(p)` e `probabilidade(o)`, que convertem entre probabilidade e
+          possibilidades nos dois sentidos.
+        starter: |
+          def possibilidades(p):
+              ...
+
+          def probabilidade(o):
+              ...
+
+          print(possibilidades(0.75), probabilidade(3))
+        tests: |
+          assert abs(possibilidades(0.75) - 3) < 1e-9, "possibilidades(0.75) deve dar 3."
+          assert abs(probabilidade(3) - 0.75) < 1e-9, "probabilidade(3) deve dar 0.75."
+          assert all(abs(probabilidade(possibilidades(p)) - p) < 1e-9 for p in (0.1, 0.5, 0.9)), "As duas funções devem desfazer-se uma à outra."
+        hints:
+          - 'possibilidades: p / (1 - p)'
+          - 'probabilidade: o / (1 + o)'
+        solution: |
+          def possibilidades(p):
+              return p / (1 - p)
+
+          def probabilidade(o):
+              return o / (1 + o)
+
+          print(possibilidades(0.75), probabilidade(3))
+      - id: razao-observada
+        type: code
+        title: A razão, sem modelo
+        prompt: |
+          Calcula, diretamente dos dados, as possibilidades de votar entre quem pertence a uma
+          associação e entre quem não pertence. Guarda em `razao` a primeira a dividir pela
+          segunda.
+        starter: |
+          import pandas as pd
+          d = pd.read_csv("dados/inquerito_referendo.csv")
+
+        tests: |
+          _p = d.groupby("associado")["votou"].mean()
+          _r = (_p[1] / (1 - _p[1])) / (_p[0] / (1 - _p[0]))
+          assert abs(razao - _r) < 1e-9, f"Esperava cerca de {_r:.2f}: possibilidades dos associados ÷ possibilidades dos não associados."
+        hints:
+          - 'p = d.groupby("associado")["votou"].mean() dá p[0] e p[1].'
+          - 'possibilidades = p / (1 - p); razao = possibilidades[1] / possibilidades[0]'
+        solution: |
+          import pandas as pd
+          d = pd.read_csv("dados/inquerito_referendo.csv")
+          p = d.groupby("associado")["votou"].mean()
+          possibilidades = p / (1 - p)
+          razao = possibilidades[1] / possibilidades[0]
+          print(round(razao, 2))
+      - id: quiz-razao
+        type: quiz
+        question: Razão de possibilidades 3. A probabilidade de base é 0,75. Com o fator, passa a…
+        options:
+          - text: 'Cerca de 0,90: as possibilidades vão de 3 para 9.'
+            correct: true
+            feedback: Certo. 9 ÷ (1 + 9) = 0,90. São 15 pontos, não o triplo.
+          - text: 2,25, o triplo.
+            feedback: Uma probabilidade nunca passa de 1. O que triplica são as possibilidades.
+          - text: 0,78, mais três pontos.
+            feedback: A razão multiplica possibilidades, não soma pontos.
+    reflection:
+      question: >
+        Que resposta sim/não te interessa estudar? O que perdes ao reduzi-la a dois valores?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: explicar-ou-prever
+    title: Explicar ou prever?
+    method: Cross-Validation (Validação Cruzada)
+    duration: 45
+    skills: [metodo, modelacao]
+    question: >
+      Um modelo que acerta em todos os municípios que conhece serve para os que ainda não viu?
+    objectives:
+      - Separar dados de treino e de teste.
+      - Reconhecer o sobreajuste numa curva de erro.
+      - Fazer validação cruzada e escolher o modelo mais simples que chega.
+    intro: >
+      Explicar pergunta *porquê*; prever pergunta *o que vem a seguir*. As duas precisam da
+      mesma prova: o modelo tem de funcionar em dados que **não** ajudaram a construí-lo.
+    learn:
+      - type: text
+        md: |
+          ## Decorar não é aprender
+
+          Um polinómio de grau alto segue os pontos do treino, ruído incluído, e falha nos
+          pontos novos. É o **sobreajuste**: o erro no treino desce sempre; no teste, a partir
+          de certo grau, sobe. Aqui sobe logo do grau 1 para o 2, porque a relação é quase uma
+          reta.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+          from humancode import grafico_linhas
+
+          m = pd.read_csv("dados/municipios.csv")
+          x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+
+          ordem = np.random.default_rng(1).permutation(len(m))
+          treino, teste = ordem[:20], ordem[20:]
+
+          def erro(coef, i):
+              """Erro médio, em pontos percentuais (RMSE)."""
+              return float(np.sqrt(((np.polyval(coef, x[i]) - y[i]) ** 2).mean()))
+
+          curva = {"treino": {}, "teste": {}}
+          for grau in range(1, 9):
+              coef = np.polyfit(x[treino], y[treino], grau)
+              curva["treino"][grau] = round(erro(coef, treino), 2)
+              curva["teste"][grau] = round(erro(coef, teste), 2)
+          print(curva)
+          grafico_linhas(curva, titulo="Erro por grau do polinómio", unidade="pontos")
+      - type: text
+        md: |
+          ## Validação cruzada
+
+          Com poucos casos, uma só divisão depende da sorte. Na **validação cruzada** os dados
+          dividem-se em *k* partes; cada parte serve uma vez de teste e as outras de treino. O
+          erro é a média das *k* provas.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          m = pd.read_csv("dados/municipios.csv")
+
+          def validacao_cruzada(xs, k=5, semente=1):
+              ordem = np.random.default_rng(semente).permutation(len(m))
+              A = np.column_stack([np.ones(len(m)), m[xs]])
+              y = m["participacao"].to_numpy()
+              erros = []
+              for parte in np.array_split(ordem, k):
+                  resto = np.setdiff1d(ordem, parte)
+                  b, *_ = np.linalg.lstsq(A[resto], y[resto], rcond=None)
+                  erros.append(np.sqrt(((A[parte] @ b - y[parte]) ** 2).mean()))
+              return round(float(np.mean(erros)), 2)
+
+          print("Idade:                          ", validacao_cruzada(["idade_media"]))
+          print("Associações, desemprego, jornais:", validacao_cruzada(["associacoes", "desemprego", "jornais"]))
+          print("Tudo o que há na tabela:        ", validacao_cruzada(["populacao", "idade_media", "ensino_superior", "desemprego",
+                                                                         "rendimento", "servicos", "associacoes", "jornais"]))
+      - type: callout
+        variant: method
+        title: O teste usa-se uma vez
+        md: |
+          Se escolheres o modelo por aquilo que dá no teste, o teste passou a treino. Escolhe com
+          validação cruzada e guarda uma parte dos dados para a avaliação final, que se faz uma
+          vez e se publica, corra como correr.
+    experiment:
+      md: |
+        Com mais dados de treino, o modelo complicado ainda se perde?
+      code: |
+        import numpy as np
+        import pandas as pd
+
+        m = pd.read_csv("dados/municipios.csv")
+        x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+        n_treino, grau = 20, 6
+
+        testes = []
+        for semente in range(30):
+            ordem = np.random.default_rng(semente).permutation(len(m))
+            tr, te = ordem[:n_treino], ordem[n_treino:]
+            coef = np.polyfit(x[tr], y[tr], grau)
+            testes.append(np.sqrt(((np.polyval(coef, x[te]) - y[te]) ** 2).mean()))
+        print(f"grau {grau}, {n_treino} casos de treino: erro mediano no teste {np.median(testes):.1f}, pior {max(testes):.1f}")
+      suggestions:
+        - 'Passa `n_treino` para 60 com o mesmo grau.'
+        - 'Volta a 20 e baixa o `grau` para 1.'
+    apply:
+      - id: dividir
+        type: code
+        title: Treino e teste
+        prompt: |
+          Escreve `dividir(casos, parte_teste, semente)`: baralha uma **cópia** dos casos com
+          `random.Random(semente)` e devolve `(treino, teste)`, com `round(len(casos) *
+          parte_teste)` casos no teste.
+        starter: |
+          import random
+
+          def dividir(casos, parte_teste=0.25, semente=1):
+              ...
+
+          print(dividir(list(range(8))))
+        tests: |
+          _o = list(range(20))
+          _tr, _te = dividir(_o, 0.25, 3)
+          assert len(_te) == 5 and len(_tr) == 15, "Com 20 casos e 0.25, o teste tem 5 e o treino 15."
+          assert sorted(_tr + _te) == list(range(20)), "Cada caso deve ficar de um só lado, sem repetir nem perder."
+          assert _o == list(range(20)), "Não baralhes a lista original: faz uma cópia com list(casos)."
+          assert dividir(_o, 0.25, 3) == (_tr, _te), "Com a mesma semente, a divisão deve ser igual."
+          assert _te != _o[-5:] or _tr != _o[:15], "Falta baralhar antes de dividir."
+        hints:
+          - 'casos = list(casos); random.Random(semente).shuffle(casos)'
+          - 'n = round(len(casos) * parte_teste); devolve casos[n:], casos[:n]'
+        solution: |
+          import random
+
+          def dividir(casos, parte_teste=0.25, semente=1):
+              casos = list(casos)
+              random.Random(semente).shuffle(casos)
+              n = round(len(casos) * parte_teste)
+              return casos[n:], casos[:n]
+
+          print(dividir(list(range(8))))
+      - id: escolher-grau
+        type: code
+        title: Escolher com validação cruzada
+        prompt: |
+          `erro_cv(grau)` já dá o erro de validação cruzada. Calcula-o para os graus de 1 a 6 em
+          `erros` (`{grau: erro}`) e guarda em `melhor` o grau com menor erro.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+          partes = np.array_split(np.random.default_rng(2).permutation(len(m)), 8)
+
+          def erro_cv(grau):
+              erros = []
+              for p in partes:
+                  resto = np.setdiff1d(np.arange(len(m)), p)
+                  coef = np.polyfit(x[resto], y[resto], grau)
+                  erros.append(((np.polyval(coef, x[p]) - y[p]) ** 2).mean())
+              return float(np.sqrt(np.mean(erros)))
+
+        tests: |
+          assert set(erros) == set(range(1, 7)), "erros deve ter as chaves de 1 a 6."
+          assert all(abs(erros[g] - erro_cv(g)) < 1e-9 for g in erros), "O valor de cada grau deve ser erro_cv(grau)."
+          assert melhor == min(erros, key=erros.get), "melhor é o grau com o menor erro."
+        hints:
+          - '{g: erro_cv(g) for g in range(1, 7)}'
+          - 'min(erros, key=erros.get)'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+          partes = np.array_split(np.random.default_rng(2).permutation(len(m)), 8)
+
+          def erro_cv(grau):
+              erros = []
+              for p in partes:
+                  resto = np.setdiff1d(np.arange(len(m)), p)
+                  coef = np.polyfit(x[resto], y[resto], grau)
+                  erros.append(((np.polyval(coef, x[p]) - y[p]) ** 2).mean())
+              return float(np.sqrt(np.mean(erros)))
+
+          erros = {g: erro_cv(g) for g in range(1, 7)}
+          melhor = min(erros, key=erros.get)
+          print({g: round(e, 2) for g, e in erros.items()}, melhor)
+      - id: quiz-sobreajuste
+        type: quiz
+        question: Erro no treino 0,2; erro no teste 6,1. O que se passa?
+        options:
+          - text: Sobreajuste. O modelo decorou o treino.
+            correct: true
+            feedback: Certo. Simplifica o modelo ou arranja mais dados.
+          - text: O modelo é ótimo, o erro é 0,2.
+            feedback: O erro que conta é o dos casos novos.
+          - text: O teste tem dados errados.
+            feedback: Pode acontecer, mas uma diferença destas é a assinatura do sobreajuste.
+    reflection:
+      question: >
+        O teu estudo quer explicar ou prever? O que mudaria no desenho se fosse o contrário?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: reduzir-dimensoes
+    title: Reduzir dimensões
+    method: Principal Component Analysis (Análise em Componentes Principais)
+    duration: 45
+    skills: [dados, visualizacao]
+    question: >
+      Sete indicadores por município são demais para ver de uma vez. Há um ou dois eixos
+      escondidos que os resumam?
+    objectives:
+      - Padronizar variáveis e explicar porque é preciso.
+      - Calcular componentes principais com a decomposição SVD.
+      - Interpretar pesos e variância explicada, e distinguir componente de conceito.
+    intro: >
+      Quando vários indicadores sobem e descem juntos, medem em parte a mesma coisa. A
+      **análise em componentes principais** (ACP) encontra as direções que guardam mais
+      variação, e deixa ver tudo num só gráfico.
+    learn:
+      - type: text
+        md: |
+          ## Primeiro, a mesma escala
+
+          O rendimento varia em centenas e o desemprego em unidades. Sem **padronizar**
+          (subtrair a média e dividir pelo desvio-padrão), o rendimento mandava em tudo só por
+          causa da unidade.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+          from humancode import grafico_pontos
+
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          U, s, Vt = np.linalg.svd(Z.to_numpy(), full_matrices=False)
+          explicada = s ** 2 / (s ** 2).sum()
+          print("Variância explicada:", [f"{v:.0%}" for v in explicada[:4]])
+
+          pesos = pd.DataFrame(Vt[:2].T, index=vars_, columns=["eixo 1", "eixo 2"]).round(2)
+          print(pesos)
+          P = Z.to_numpy() @ Vt[:2].T
+          grafico_pontos([(round(a, 2), round(b, 2), n, t) for (a, b), n, t in zip(P, m["municipio"], m["tipo"])],
+                         titulo="Municípios em dois eixos", eixo_x="eixo 1", eixo_y="eixo 2")
+      - type: text
+        md: |
+          ## Dar nome aos eixos
+
+          O eixo 1 opõe municípios envelhecidos e com muitas associações a municípios
+          populosos, com mais rendimento e mais ensino superior. O eixo 2 separa os que têm
+          desemprego e indústria dos que vivem de serviços. O sinal é arbitrário: `−` e `+` podem
+          trocar sem mudar nada.
+
+          Com o *scikit-learn*: `PCA(n_components=2).fit_transform(StandardScaler().fit_transform(X))`.
+      - type: callout
+        variant: method
+        title: Um eixo não é um conceito
+        md: |
+          A componente é uma média ponderada do que decidiste medir. Chamar-lhe
+          "desenvolvimento" ou "democracia" é um salto teórico. Quem constrói índices tem de
+          justificar que os indicadores medem o conceito e testar se o resultado resiste a
+          tirar um deles.
+    experiment:
+      md: |
+        Retira a padronização e vê que variável toma conta do primeiro eixo.
+      code: |
+        import numpy as np
+        import pandas as pd
+
+        padronizar = False
+
+        m = pd.read_csv("dados/municipios.csv")
+        vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+        X = m[vars_] - m[vars_].mean()
+        if padronizar:
+            X = X / m[vars_].std()
+        U, s, Vt = np.linalg.svd(X.to_numpy(), full_matrices=False)
+        print("Primeiro eixo explica", f"{s[0] ** 2 / (s ** 2).sum():.0%}")
+        print(pd.Series(Vt[0], index=vars_).round(2))
+      suggestions:
+        - 'Muda `padronizar` para `True` e compara os pesos.'
+    apply:
+      - id: padronizar
+        type: code
+        title: Pôr tudo na mesma escala
+        prompt: |
+          Escreve `padronizar(tabela)`: devolve uma tabela em que cada coluna tem média 0 e
+          desvio-padrão 1.
+        starter: |
+          import pandas as pd
+          t = pd.DataFrame({"rendimento": [900, 1100, 1300], "desemprego": [5, 9, 7]})
+
+          def padronizar(tabela):
+              ...
+
+          print(padronizar(t))
+        tests: |
+          _z = padronizar(t)
+          assert abs(_z.mean()).max() < 1e-9, "A média de cada coluna deve ser 0."
+          assert abs(_z.std() - 1).max() < 1e-9 or abs(_z.std(ddof=0) - 1).max() < 1e-9, "O desvio-padrão de cada coluna deve ser 1."
+          assert t["rendimento"].iloc[0] == 900, "Não alteres a tabela original."
+        hints:
+          - '(tabela - tabela.mean()) / tabela.std() funciona coluna a coluna.'
+        solution: |
+          import pandas as pd
+          t = pd.DataFrame({"rendimento": [900, 1100, 1300], "desemprego": [5, 9, 7]})
+
+          def padronizar(tabela):
+              return (tabela - tabela.mean()) / tabela.std()
+
+          print(padronizar(t))
+      - id: quantos-eixos
+        type: code
+        title: Quantos eixos chegam?
+        prompt: |
+          Com a lista `explicada` (a parte de variância de cada eixo), guarda em `eixos` o
+          menor número de eixos que, somados, explicam pelo menos 80%.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          s = np.linalg.svd(Z.to_numpy(), compute_uv=False)
+          explicada = s ** 2 / (s ** 2).sum()
+
+        tests: |
+          _a = np.cumsum(explicada)
+          assert eixos == int(np.argmax(_a >= 0.8)) + 1, f"As somas acumuladas são {[round(float(v), 2) for v in _a[:4]]}: vê a primeira que chega a 0.80."
+        hints:
+          - np.cumsum(explicada) dá as somas acumuladas.
+          - 'int(np.argmax(acumulada >= 0.8)) + 1 conta os eixos.'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          s = np.linalg.svd(Z.to_numpy(), compute_uv=False)
+          explicada = s ** 2 / (s ** 2).sum()
+          eixos = int(np.argmax(np.cumsum(explicada) >= 0.8)) + 1
+          print(eixos)
+      - id: quiz-indice
+        type: quiz
+        question: Alguém propõe um "índice de coesão social" que é o primeiro eixo de uma ACP. O que perguntas primeiro?
+        options:
+          - text: Que indicadores entraram e porque medem coesão.
+            correct: true
+            feedback: Certo. O eixo só pode falar do que lá foi posto.
+          - text: Se explica mais de 90% da variância.
+            feedback: Pode explicar muito e medir outra coisa, como a riqueza.
+          - text: Que programa foi usado.
+            feedback: Interessa para reproduzir, mas não diz se o índice mede coesão.
+    reflection:
+      question: >
+        Que índice usas ou citas no teu trabalho? Sabes que indicadores o compõem e com que
+        pesos?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: agrupar-casos
+    title: Agrupar casos numa tipologia
+    method: Cluster Analysis (Análise de Agrupamentos)
+    duration: 45
+    skills: [modelacao, dados]
+    question: >
+      Que tipos de município há neste país inventado? Podem os dados propor uma tipologia
+      sem lhes dizermos as categorias?
+    objectives:
+      - Programar o algoritmo k-means.
+      - Escolher o número de grupos com o gráfico do cotovelo e com a teoria.
+      - Descrever e validar uma tipologia.
+    intro: >
+      Construir tipos é um gesto antigo das ciências sociais. O **agrupamento** faz uma
+      proposta a partir das distâncias entre casos. A ti cabe dizer se os tipos fazem sentido.
+    learn:
+      - type: text
+        md: |
+          ## k-means em três passos
+
+          1. Escolhe *k* casos ao acaso como **centros**.
+          2. Junta cada caso ao centro mais próximo.
+          3. Muda cada centro para a média do seu grupo, e volta ao passo 2 até nada mudar.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = ((m[vars_] - m[vars_].mean()) / m[vars_].std()).to_numpy()
+
+          def k_medias(Z, k, semente=0, voltas=30):
+              rng = np.random.default_rng(semente)
+              centros = Z[rng.choice(len(Z), k, replace=False)]
+              for _ in range(voltas):
+                  distancias = ((Z[:, None] - centros) ** 2).sum(axis=2)
+                  grupo = distancias.argmin(axis=1)
+                  centros = np.array([Z[grupo == j].mean(axis=0) if (grupo == j).any() else centros[j] for j in range(k)])
+              return grupo, float(((Z - centros[grupo]) ** 2).sum())
+
+          m["grupo"], inercia = k_medias(Z, 3)
+          print(m.groupby("grupo")[vars_].mean().round(1).T)
+          print(pd.crosstab(m["grupo"], m["tipo"]))
+      - type: text
+        md: |
+          ## Quantos grupos?
+
+          Com mais grupos, a distância aos centros (**inércia**) desce sempre. Procura-se o
+          **cotovelo**: o ponto a partir do qual mais um grupo já ganha pouco. Quando o cotovelo
+          não é nítido, decide a teoria: que número de tipos consegues descrever e usar?
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+          from humancode import grafico_linhas
+
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = ((m[vars_] - m[vars_].mean()) / m[vars_].std()).to_numpy()
+
+          def inercia(Z, k, semente):
+              rng = np.random.default_rng(semente)
+              c = Z[rng.choice(len(Z), k, replace=False)]
+              for _ in range(30):
+                  g = ((Z[:, None] - c) ** 2).sum(axis=2).argmin(axis=1)
+                  c = np.array([Z[g == j].mean(axis=0) if (g == j).any() else c[j] for j in range(k)])
+              return float(((Z - c[g]) ** 2).sum())
+
+          # várias sementes: fica a melhor, porque o ponto de partida conta
+          curva = {k: round(min(inercia(Z, k, s) for s in range(8))) for k in range(1, 8)}
+          grafico_linhas(curva, titulo="O cotovelo: inércia por número de grupos")
+          print(curva)
+      - type: callout
+        variant: method
+        title: O k-means encontra sempre k grupos
+        md: |
+          Pede-lhe cinco e dá cinco, haja ou não tipos. Além disso, supõe grupos redondos e de
+          tamanho parecido. Para formas irregulares ou casos soltos há o **DBSCAN**; para ver
+          tipos dentro de tipos, o agrupamento **hierárquico**. Se dois métodos concordam, a
+          tipologia ganha força.
+    experiment:
+      md: |
+        Agrupa só com duas variáveis e vê o resultado no gráfico.
+      code: |
+        import numpy as np
+        import pandas as pd
+        from humancode import grafico_pontos
+
+        a, b, k = "desemprego", "servicos", 3
+
+        m = pd.read_csv("dados/municipios.csv")
+        Z = ((m[[a, b]] - m[[a, b]].mean()) / m[[a, b]].std()).to_numpy()
+        rng = np.random.default_rng(0)
+        c = Z[rng.choice(len(Z), k, replace=False)]
+        for _ in range(30):
+            g = ((Z[:, None] - c) ** 2).sum(axis=2).argmin(axis=1)
+            c = np.array([Z[g == j].mean(axis=0) if (g == j).any() else c[j] for j in range(k)])
+        print(pd.crosstab(g, m["tipo"], rownames=["grupo"]))
+        grafico_pontos([(x, y, n, f"grupo {i}") for x, y, n, i in zip(m[a], m[b], m["municipio"], g)], titulo="Grupos com duas variáveis", eixo_x=a, eixo_y=b)
+      suggestions:
+        - 'Troca `a` e `b` por `idade_media` e `rendimento`.'
+        - 'Muda `k` para 5. Consegues dar nome aos cinco grupos?'
+    apply:
+      - id: centro-proximo
+        type: code
+        title: O passo da atribuição
+        prompt: |
+          Escreve `atribuir(casos, centros)`: para cada caso (par de números), devolve o
+          **índice** do centro mais próximo, pela distância ao quadrado.
+        starter: |
+          casos = [(1, 1), (2, 1), (8, 9), (9, 8)]
+          centros = [(0, 0), (10, 10)]
+
+          def atribuir(casos, centros):
+              ...
+
+          print(atribuir(casos, centros))
+        tests: |
+          assert list(atribuir(casos, centros)) == [0, 0, 1, 1], "Os dois primeiros casos ficam com o centro 0 e os outros com o 1."
+          assert list(atribuir([(5, 0)], [(0, 0), (9, 0), (5, 1)])) == [2], "O centro mais próximo de (5, 0) é (5, 1), o índice 2."
+        hints:
+          - 'A distância ao quadrado é (x - cx) ** 2 + (y - cy) ** 2.'
+          - 'min(range(len(centros)), key=lambda j: ...) dá o índice do menor.'
+        solution: |
+          casos = [(1, 1), (2, 1), (8, 9), (9, 8)]
+          centros = [(0, 0), (10, 10)]
+
+          def atribuir(casos, centros):
+              def distancia(c, j):
+                  return (c[0] - centros[j][0]) ** 2 + (c[1] - centros[j][1]) ** 2
+              return [min(range(len(centros)), key=lambda j: distancia(c, j)) for c in casos]
+
+          print(atribuir(casos, centros))
+      - id: perfil
+        type: code
+        title: O retrato de cada tipo
+        prompt: |
+          `m` já tem a coluna `grupo`. Cria `retrato`: para cada grupo, a média padronizada de
+          cada variável de `Z` (0 é a média do país). Guarda em `marca` a variável que mais
+          distingue o grupo `0`, isto é, a de maior valor absoluto.
+        starter: |
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["idade_media", "ensino_superior", "desemprego", "rendimento", "servicos"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          m["grupo"] = m["tipo"].map({"industrial": 0, "interior": 1, "litoral": 2})
+
+        tests: |
+          _r = Z.groupby(m["grupo"]).mean()
+          assert retrato.shape == (3, 5) and abs(retrato.to_numpy() - _r.to_numpy()).max() < 1e-9, "retrato = Z agrupado por m['grupo'], com a média."
+          assert marca == _r.loc[0].abs().idxmax(), f"Olha para a linha do grupo 0: {_r.loc[0].round(1).to_dict()}."
+        hints:
+          - 'Z.groupby(m["grupo"]).mean()'
+          - 'retrato.loc[0].abs().idxmax()'
+        solution: |
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["idade_media", "ensino_superior", "desemprego", "rendimento", "servicos"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          m["grupo"] = m["tipo"].map({"industrial": 0, "interior": 1, "litoral": 2})
+          retrato = Z.groupby(m["grupo"]).mean()
+          marca = retrato.loc[0].abs().idxmax()
+          print(retrato.round(1), marca)
+      - id: quiz-tipos
+        type: quiz
+        question: Mudaste a semente do k-means e três municípios mudaram de grupo. O que fazes?
+        options:
+          - text: Digo que são casos de fronteira e corro várias sementes.
+            correct: true
+            feedback: Certo. A instabilidade é informação. Esses casos merecem ser lidos um a um.
+          - text: Escolho a semente que dá o resultado que esperava.
+            feedback: Isso é escolher a conclusão antes da análise.
+          - text: Nada, é só um pormenor técnico.
+            feedback: Pode ser o caso que contraria a tua tipologia.
+    reflection:
+      question: >
+        Que tipologias herdaste da tua disciplina? Que casos nunca couberam bem nelas?
+    readings:
+      - 'Bacher, J., Pöge, A. e Wenzig, K. (2022). Unsupervised methods: Clustering methods. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: temas-latentes
+    title: Temas latentes em notícias
+    method: Latent Semantic Analysis (Análise Semântica Latente)
+    duration: 45
+    skills: [texto, modelacao]
+    question: >
+      De que falou o Jornal da Ribeira? E quantos temas é razoável dizer que há?
+    objectives:
+      - Aplicar a redução de dimensões a uma matriz de texto.
+      - Interpretar um eixo pelas palavras dos dois extremos.
+      - Justificar o número de temas com critérios e com leitura.
+    intro: >
+      Palavras diferentes podem falar do mesmo: `rio`, `cheia`, `margens`. A **análise
+      semântica latente** (LSA) junta-as em eixos, com a mesma decomposição que usaste
+      nos municípios. Se já viste a modelação de tópicos com LDA, repara na diferença.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import re
+          import numpy as np
+          import pandas as pd
+
+          n = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+          termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})     # só palavras em 2 ou mais notícias
+          X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+          X *= np.log(len(docs) / (X > 0).sum(axis=0))
+          X /= np.linalg.norm(X, axis=1, keepdims=True)
+          print("Notícias × palavras:", X.shape)
+
+          U, s, Vt = np.linalg.svd(X, full_matrices=False)
+          for k in range(1, 4):
+              ordem = np.argsort(Vt[k])
+              print(f"\nEixo {k}")
+              print("  um extremo:  ", ", ".join(termos[i] for i in ordem[:6]))
+              print("  outro extremo:", ", ".join(termos[i] for i in ordem[::-1][:6]))
+      - type: text
+        md: |
+          ## Um eixo tem dois lados
+
+          Ao contrário de um tópico do LDA, um eixo da LSA opõe duas coisas: de um lado o
+          referendo e os carros, do outro o rio e as cheias. Uma notícia é um **ponto** nesses
+          eixos, e notícias próximas falam do mesmo, mesmo com palavras diferentes.
+
+          | | LSA | LDA |
+          |---|---|---|
+          | resultado | eixos com sinal | probabilidades por tópico |
+          | repetição | sempre igual | muda com a semente |
+          | leitura | pelos extremos | pelas palavras mais prováveis |
+      - type: text
+        md: |
+          ## Quantos temas?
+
+          Não há número certo, há critérios:
+
+          1. **Estabilidade**: os temas mantêm-se quando mudas um pouco os dados?
+          2. **Utilidade**: consegues dar nome a cada um e distingui-lo dos outros?
+          3. **Validação externa**: batem certo com algo que não entrou no modelo, como a secção?
+      - type: callout
+        variant: method
+        title: Lê as notícias, não só as palavras
+        md: |
+          Uma lista de seis palavras parece sempre um tema. Antes de lhe dar nome, abre as três
+          notícias mais próximas de cada extremo e confirma que falam mesmo disso.
+    experiment:
+      md: |
+        Com quantos eixos é que a notícia mais próxima de cada uma é mais vezes da mesma
+        secção? O modelo nunca viu as secções.
+      code: |
+        import re
+        import numpy as np
+        import pandas as pd
+        from humancode import grafico_linhas
+
+        n = pd.read_csv("dados/jornal_noticias.csv")
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        docs = [[t for t in re.findall(r"\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+        termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})
+        X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+        X *= np.log(len(docs) / (X > 0).sum(axis=0))
+        X /= np.linalg.norm(X, axis=1, keepdims=True)
+        U, s, Vt = np.linalg.svd(X, full_matrices=False)
+        seccao = n["seccao"].to_numpy()
+
+        def acerto(k):
+            L = U[:, :k] * s[:k]
+            L /= np.linalg.norm(L, axis=1, keepdims=True)
+            S = L @ L.T
+            np.fill_diagonal(S, -1)
+            return round(100 * float((seccao == seccao[S.argmax(axis=1)]).mean()))
+
+        grafico_linhas({k: acerto(k) for k in range(1, 13)}, titulo="Vizinha mais próxima da mesma secção", unidade="%")
+      suggestions:
+        - Ao acaso seria perto de 22%. O que ganhas com 4 eixos em vez de 12?
+    apply:
+      - id: palavras-extremo
+        type: code
+        title: Ler um eixo
+        prompt: |
+          Escreve `extremos(pesos, n)`: recebe `{palavra: peso}` e devolve duas listas, as `n`
+          palavras com peso mais baixo e as `n` com peso mais alto (da mais alta para a mais
+          baixa).
+        starter: |
+          pesos = {"rio": -0.6, "cheia": -0.4, "ano": 0.0, "carros": 0.5, "referendo": 0.7}
+
+          def extremos(pesos, n):
+              ...
+
+          print(extremos(pesos, 2))
+        tests: |
+          _b, _a = extremos(pesos, 2)
+          assert list(_b) == ["rio", "cheia"], "As mais baixas são rio e cheia, por esta ordem."
+          assert list(_a) == ["referendo", "carros"], "As mais altas são referendo e carros, da maior para a menor."
+        hints:
+          - 'ordem = sorted(pesos, key=pesos.get)'
+          - 'ordem[:n] são as mais baixas; ordem[::-1][:n] as mais altas.'
+        solution: |
+          pesos = {"rio": -0.6, "cheia": -0.4, "ano": 0.0, "carros": 0.5, "referendo": 0.7}
+
+          def extremos(pesos, n):
+              ordem = sorted(pesos, key=pesos.get)
+              return ordem[:n], ordem[::-1][:n]
+
+          print(extremos(pesos, 2))
+      - id: vizinhas
+        type: code
+        title: A notícia mais próxima
+        prompt: |
+          `L` tem as notícias em 4 eixos, já com comprimento 1. Escreve `vizinha(slug)`, que
+          devolve o `slug` da notícia mais próxima (maior cosseno), sem ser ela própria.
+        starter: |
+          import re
+          import numpy as np
+          import pandas as pd
+          n = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+          termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})
+          X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+          X = X * np.log(len(docs) / (X > 0).sum(axis=0))
+          X = X / np.linalg.norm(X, axis=1, keepdims=True)
+          U, s, _ = np.linalg.svd(X, full_matrices=False)
+          L = U[:, :4] * s[:4]
+          L = L / np.linalg.norm(L, axis=1, keepdims=True)
+          slugs = list(n["slug"])
+
+        tests: |
+          _S = L @ L.T
+          np.fill_diagonal(_S, -2)
+          for _i in (0, 3, 7, 20):
+              assert vizinha(slugs[_i]) == slugs[int(_S[_i].argmax())], f"A vizinha de {slugs[_i]} devia ser {slugs[int(_S[_i].argmax())]}."
+        hints:
+          - 'cossenos = L @ L[slugs.index(slug)] compara com todas de uma vez.'
+          - Põe um valor muito baixo na posição da própria notícia antes do argmax.
+        solution: |
+          import re
+          import numpy as np
+          import pandas as pd
+          n = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+          termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})
+          X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+          X = X * np.log(len(docs) / (X > 0).sum(axis=0))
+          X = X / np.linalg.norm(X, axis=1, keepdims=True)
+          U, s, _ = np.linalg.svd(X, full_matrices=False)
+          L = U[:, :4] * s[:4]
+          L = L / np.linalg.norm(L, axis=1, keepdims=True)
+          slugs = list(n["slug"])
+
+          def vizinha(slug):
+              i = slugs.index(slug)
+              cossenos = L @ L[i]
+              cossenos[i] = -2
+              return slugs[int(cossenos.argmax())]
+
+          print(vizinha("cheia-de-marco"))
+      - id: quiz-temas
+        type: quiz
+        question: Com 5 temas tudo é claro; com 30 há temas que ninguém consegue nomear. O que defendes?
+        options:
+          - text: Os 5, e digo que outros números deram resultados semelhantes ou piores.
+            correct: true
+            feedback: Certo. Interpretabilidade e estabilidade contam, e a comparação fica registada.
+          - text: Os 30, porque têm mais detalhe.
+            feedback: Detalhe que não se consegue interpretar não é conhecimento.
+          - text: O número que o programa traz por omissão.
+            feedback: Esse valor foi escolhido por quem escreveu o programa, para outros dados.
+    reflection:
+      question: >
+        Se duas pessoas derem nomes diferentes ao mesmo tema, quem tem razão? Como o
+        resolverias numa equipa?
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: avaliar-justica
+    title: Avaliar um classificador com justiça
+    method: Fairness Evaluation (Avaliação e Justiça Algorítmica)
+    duration: 45
+    skills: [metodo, dados]
+    question: >
+      Um classificador marca publicações ofensivas e acerta em 87% dos casos. Acerta o mesmo
+      para toda a gente?
+    objectives:
+      - Calcular precisão, cobertura e F1 a partir da matriz de confusão.
+      - Comparar taxas de erro entre grupos.
+      - Relacionar o tipo de erro com quem o paga.
+    intro: >
+      A exatidão esconde duas perguntas: **que erros** faz o modelo e **em quem**. Um sistema
+      treinado com a língua padrão tende a ver ofensa onde há gíria ou outra variedade.
+    learn:
+      - type: text
+        md: |
+          ## Dois erros, dois custos
+
+          | | O modelo diz "ofensivo" | O modelo diz "aceitável" |
+          |---|---|---|
+          | **É ofensivo** | verdadeiro positivo | falso negativo: o insulto fica |
+          | **Não é** | falso positivo: alguém é silenciado | verdadeiro negativo |
+
+          - **Precisão**: dos marcados, quantos eram mesmo?
+          - **Cobertura** (*recall*): dos ofensivos, quantos foram apanhados?
+          - **F1**: a média harmónica das duas, que só é alta se ambas o forem.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          d = pd.read_csv("dados/moderacao.csv")      # rótulo humano e decisão do modelo
+          vp = int(((d["humano"] == 1) & (d["modelo"] == 1)).sum())
+          fp = int(((d["humano"] == 0) & (d["modelo"] == 1)).sum())
+          fn = int(((d["humano"] == 1) & (d["modelo"] == 0)).sum())
+          precisao, cobertura = vp / (vp + fp), vp / (vp + fn)
+
+          print(f"Exatidão  {(d['humano'] == d['modelo']).mean():.0%}")
+          print(f"Precisão  {precisao:.0%}")
+          print(f"Cobertura {cobertura:.0%}")
+          print(f"F1        {2 * precisao * cobertura / (precisao + cobertura):.2f}")
+          print(f"Dizer sempre 'aceitável' acertava em {(d['humano'] == 0).mean():.0%}")
+      - type: code
+        runnable: true
+        caption: 'O "registo" é a variedade de língua da publicação. Dados fictícios.'
+        code: |
+          import pandas as pd
+          from humancode import grafico_barras
+
+          d = pd.read_csv("dados/moderacao.csv")
+          inocentes = d[d["humano"] == 0]
+          falsos = inocentes.groupby("registo")["modelo"].agg(["mean", "size"])
+          print(falsos.rename(columns={"mean": "taxa de falsos positivos", "size": "publicações aceitáveis"}).round(2))
+          grafico_barras((falsos["mean"] * 100).round(), titulo="Publicações aceitáveis marcadas como ofensivas", unidade="%")
+      - type: text
+        md: |
+          Quem escreve em registo juvenil é silenciado por engano três vezes mais do que quem
+          escreve em registo padrão. O valor global não o mostrava. **Publica sempre as medidas
+          por grupo**, com o número de casos de cada um.
+      - type: callout
+        variant: ethics
+        title: O rótulo humano também tem lado
+        md: |
+          Quem anotou os dados falava que variedade? Um modelo pode copiar com precisão um juízo
+          enviesado. Anotadores de vários grupos, a medida do acordo entre eles e um caminho para
+          contestar a decisão fazem parte do método.
+    experiment:
+      md: |
+        E se cada erro tivesse um preço? Muda os custos e vê que grupo paga mais.
+      code: |
+        import pandas as pd
+        from humancode import grafico_barras
+
+        custo_fp, custo_fn = 1, 1     # silenciar alguém · deixar passar um insulto
+
+        d = pd.read_csv("dados/moderacao.csv")
+        d["custo"] = 0
+        d.loc[(d["humano"] == 0) & (d["modelo"] == 1), "custo"] = custo_fp
+        d.loc[(d["humano"] == 1) & (d["modelo"] == 0), "custo"] = custo_fn
+        grafico_barras((d.groupby("registo")["custo"].mean() * 100).round(1), titulo="Custo por 100 publicações")
+      suggestions:
+        - 'Põe `custo_fn = 5`. Quem paga mais agora?'
+    apply:
+      - id: medidas
+        type: code
+        title: Precisão, cobertura e F1
+        prompt: |
+          Escreve `avaliar(humano, modelo)`, que recebe duas listas de 0 e 1 e devolve um
+          dicionário com `precisao`, `cobertura` e `f1`.
+        starter: |
+          humano = [1, 1, 1, 0, 0, 0, 0, 1]
+          modelo = [1, 0, 1, 1, 0, 0, 0, 1]
+
+          def avaliar(humano, modelo):
+              ...
+
+          print(avaliar(humano, modelo))
+        tests: |
+          _r = avaliar(humano, modelo)
+          assert abs(_r["precisao"] - 0.75) < 1e-9, "O modelo marcou 4 e 3 eram mesmo: precisão 0.75."
+          assert abs(_r["cobertura"] - 0.75) < 1e-9, "Havia 4 ofensivas e apanhou 3: cobertura 0.75."
+          _r2 = avaliar([1, 1, 0, 0], [1, 0, 0, 0])
+          assert abs(_r2["f1"] - 2 / 3) < 1e-9, "Com precisão 1 e cobertura 0.5, o F1 é 2 × 1 × 0.5 ÷ 1.5 ≈ 0.67."
+        hints:
+          - 'vp = sum(h == 1 and m == 1 for h, m in zip(humano, modelo))'
+          - f1 = 2 * precisao * cobertura / (precisao + cobertura)
+        solution: |
+          humano = [1, 1, 1, 0, 0, 0, 0, 1]
+          modelo = [1, 0, 1, 1, 0, 0, 0, 1]
+
+          def avaliar(humano, modelo):
+              pares = list(zip(humano, modelo))
+              vp = sum(h == 1 and m == 1 for h, m in pares)
+              fp = sum(h == 0 and m == 1 for h, m in pares)
+              fn = sum(h == 1 and m == 0 for h, m in pares)
+              precisao, cobertura = vp / (vp + fp), vp / (vp + fn)
+              return {"precisao": precisao, "cobertura": cobertura, "f1": 2 * precisao * cobertura / (precisao + cobertura)}
+
+          print(avaliar(humano, modelo))
+      - id: por-grupo
+        type: code
+        title: Quem fica com os falsos negativos?
+        prompt: |
+          Para cada `registo`, calcula a parte das publicações **ofensivas** (`humano` = 1) que o
+          modelo deixou passar. Guarda em `escapam` (`{registo: taxa}` ou uma Series) e em
+          `pior` o registo com a taxa mais alta.
+        starter: |
+          import pandas as pd
+          d = pd.read_csv("dados/moderacao.csv")
+
+        tests: |
+          _o = d[d["humano"] == 1]
+          _t = 1 - _o.groupby("registo")["modelo"].mean()
+          assert all(abs(escapam[r] - _t[r]) < 1e-9 for r in _t.index), "Olha só para humano == 1 e calcula a parte com modelo == 0."
+          assert pior == _t.idxmax(), f"A taxa mais alta é a do registo {_t.idxmax()}."
+        hints:
+          - 'ofensivas = d[d["humano"] == 1]'
+          - '1 - ofensivas.groupby("registo")["modelo"].mean() dá a taxa das que escaparam.'
+        solution: |
+          import pandas as pd
+          d = pd.read_csv("dados/moderacao.csv")
+          ofensivas = d[d["humano"] == 1]
+          escapam = 1 - ofensivas.groupby("registo")["modelo"].mean()
+          pior = escapam.idxmax()
+          print(escapam.round(2), pior)
+      - id: quiz-usar
+        type: quiz
+        question: O modelo tem F1 de 0,80 no total e o triplo dos falsos positivos num grupo. Usas para apagar publicações sozinho?
+        options:
+          - text: Não. Serve, no máximo, para pôr casos na fila de uma pessoa que decide.
+            correct: true
+            feedback: Certo. O erro recai sobre um grupo e a decisão deve poder ser contestada.
+          - text: Sim, 0,80 é um bom valor.
+            feedback: O total esconde quem é silenciado por engano.
+          - text: Sim, se avisar que pode haver erros.
+            feedback: Um aviso não repara a desigualdade nem devolve a publicação.
+    reflection:
+      question: >
+        Se usasses um classificador no teu estudo, em quem recairia cada tipo de erro? Quem
+        deveria decidir se é aceitável?
+    readings:
+      - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
+      - 'Lazer, D. M. J. et al. (2020). Computational social science: Obstacles and opportunities. *Science*, 369, 1060–1062. [doi](https://doi.org/10.1126/science.aaz8170)'

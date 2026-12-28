@@ -1,0 +1,1185 @@
+id: redes-estrutura-social
+order: 16
+stage: Ciências sociais computacionais
+title: Redes e Estrutura Social
+subtitle: Posições, pontes, grupos e desigualdades — do lugar de cada um à forma do todo
+description: >
+  Depois de recolher e preparar, analisa-se. Esta unidade vai do nível micro ao macro:
+  a posição de cada conta, os grupos, a segregação entre lados de um debate, a mudança no
+  tempo e a comparação com redes ao acaso. Trabalhas com o NetworkX e com a rede da
+  Praça, a rede social fictícia da Ribeira.
+level: Avançado
+language: Python
+runtime: python
+hours: 6
+prerequisite: redes-visualizacao
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: centralidades
+    title: Medidas de centralidade
+    method: Network Centrality (Centralidade em Redes)
+    duration: 40
+    skills: [dados, visualizacao]
+    question: >
+      Quem é importante no debate sobre o centro: quem tem mais ligações, quem está mais
+      perto de todos ou quem liga os que não se conhecem?
+    objectives:
+      - Calcular grau, proximidade e intermediação com o NetworkX.
+      - Escolher a medida pela teoria e não pelo resultado.
+      - Explicar porque é que as medidas discordam.
+    intro: >
+      "Importante" quer dizer coisas diferentes. Cada **centralidade** é uma definição de
+      importância escrita como conta: popularidade, alcance ou controlo.
+    learn:
+      - type: text
+        md: |
+          ## Três ideias de importância
+
+          | Medida | Pergunta | Serve para estudar |
+          |---|---|---|
+          | **grau** | com quantos se liga? | popularidade, atividade |
+          | **proximidade** (*closeness*) | a quantos passos está dos outros? | rapidez a saber ou a espalhar |
+          | **intermediação** (*betweenness*) | em quantos caminhos mais curtos está? | mediação, controlo |
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+          from humancode import tabela
+
+          ligacoes = pd.read_csv("dados/praca_seguidores.csv")
+          G = nx.from_pandas_edgelist(ligacoes, "seguidor", "seguida")
+          print(G)
+
+          medidas = pd.DataFrame({
+              "grau": nx.degree_centrality(G),
+              "proximidade": nx.closeness_centrality(G),
+              "intermediação": nx.betweenness_centrality(G),
+          }).round(3)
+          for m in medidas:
+              print(f"{m:<14}", ", ".join(medidas[m].nlargest(4).index))
+      - type: text
+        md: |
+          ## Onde discordam é que está o interesse
+
+          As instituições (jornal, câmara, junta) lideram tudo: quase todos as seguem. Se as
+          tirarmos e olharmos só para quem tomou partido, aparecem outras contas no topo da
+          intermediação. São as que têm amigos dos dois lados.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+          inter = pd.Series(nx.betweenness_centrality(H)).nlargest(6).round(3)
+          for conta, valor in inter.items():
+              print(f"{conta:<14}{posicao[conta]:<8}grau {H.degree(conta):<4}intermediação {valor}")
+      - type: callout
+        variant: method
+        title: Decide a medida antes de ver o resultado
+        md: |
+          Com quatro medidas há quatro vencedores. Escolher no fim a que confirma a tua ideia
+          é pescar. Escreve a hipótese primeiro: "quem medeia tem mais convites para debates"
+          pede intermediação, não grau.
+    experiment:
+      md: |
+        Desenha grau contra intermediação. Quem está fora da nuvem?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_pontos
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+        incluir = ("favor", "contra")
+        H = G.subgraph([n for n in G if posicao[n] in incluir])
+        inter = nx.betweenness_centrality(H)
+        grafico_pontos([(H.degree(n), round(inter[n], 3), n, posicao[n]) for n in H],
+                       titulo="Ligações e mediação", eixo_x="grau", eixo_y="intermediação")
+      suggestions:
+        - 'Junta `"neutra"` a `incluir`. O que acontece às contas de ponte?'
+    apply:
+      - id: tres-medidas
+        type: code
+        title: Uma tabela de centralidades
+        prompt: |
+          Para o grafo `G`, cria o DataFrame `medidas` com as colunas `grau` e
+          `intermediacao` (as versões normalizadas do NetworkX). Guarda em `mediadora` a
+          pessoa com maior intermediação.
+        starter: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("rui", "eva"), ("eva", "gil"),
+                        ("gil", "ivo"), ("gil", "lia"), ("ivo", "lia")])
+
+        tests: |
+          assert set(medidas.columns) == {"grau", "intermediacao"}, "As colunas devem ser grau e intermediacao."
+          assert abs(medidas.loc["eva", "grau"] - 0.6) < 1e-9, "Usa nx.degree_centrality(G): eva liga-se a 3 de 5 pessoas."
+          assert abs(medidas.loc["ana", "intermediacao"]) < 1e-9, "Usa nx.betweenness_centrality(G)."
+          assert mediadora in ("eva", "gil"), "A ponte é eva–gil: uma delas tem o valor máximo."
+        hints:
+          - 'pd.DataFrame({"grau": nx.degree_centrality(G), ...})'
+          - 'medidas["intermediacao"].idxmax() dá o nome.'
+        solution: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("rui", "eva"), ("eva", "gil"),
+                        ("gil", "ivo"), ("gil", "lia"), ("ivo", "lia")])
+          medidas = pd.DataFrame({"grau": nx.degree_centrality(G), "intermediacao": nx.betweenness_centrality(G)})
+          mediadora = medidas["intermediacao"].idxmax()
+          print(medidas.round(2), mediadora)
+      - id: proximidade
+        type: code
+        title: Proximidade à mão
+        prompt: |
+          Escreve `proximidade(G, no)`: (número de outros nós) ÷ (soma das distâncias a
+          todos). Usa `nx.shortest_path_length(G, no)`, que devolve `{nó: distância}`.
+        starter: |
+          import networkx as nx
+          G = nx.path_graph(["ana", "rui", "eva", "gil"])
+
+          def proximidade(G, no):
+              ...
+
+          print(proximidade(G, "rui"))
+        tests: |
+          import networkx as _nx
+          for _n in G:
+              assert abs(proximidade(G, _n) - _nx.closeness_centrality(G)[_n]) < 1e-9, f"Para {_n} esperava {_nx.closeness_centrality(G)[_n]:.3f}."
+        hints:
+          - 'distancias = nx.shortest_path_length(G, no) inclui o próprio nó, a distância 0.'
+          - '(len(G) - 1) / sum(distancias.values())'
+        solution: |
+          import networkx as nx
+          G = nx.path_graph(["ana", "rui", "eva", "gil"])
+
+          def proximidade(G, no):
+              distancias = nx.shortest_path_length(G, no)
+              return (len(G) - 1) / sum(distancias.values())
+
+          print(proximidade(G, "rui"))
+      - id: quiz-medida
+        type: quiz
+        question: Queres saber quem pode bloquear a informação entre dois grupos. Que medida usas?
+        options:
+          - text: Intermediação.
+            correct: true
+            feedback: Certo. Mede quantos caminhos passam por essa pessoa.
+          - text: Grau.
+            feedback: Alguém com muitas ligações dentro de um só grupo não controla a passagem para o outro.
+          - text: Número de seguidores.
+            feedback: É popularidade na plataforma e nem sequer usa a estrutura da rede.
+    reflection:
+      question: >
+        Que tipo de importância tem a figura central do teu estudo? Qual destas medidas a
+        reconheceria?
+    readings:
+      - 'Borgatti, S. P. e Everett, M. G. (2006). A graph-theoretic perspective on centrality. *Social Networks*. [doi](https://doi.org/10.1016/j.socnet.2005.11.005)'
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781108653947)'
+
+  # -------------------------------------------------------------------------
+  - id: fecho-intermediacao
+    title: Grupos fechados e pontes
+    method: Brokerage and Closure (Fecho e Intermediação)
+    duration: 40
+    skills: [metodo, dados]
+    question: >
+      É melhor ter amigos que se conhecem entre si ou amigos que não se conhecem?
+      Depende do que precisas: apoio ou novidade.
+    objectives:
+      - Medir o fecho com triângulos e coeficiente de agrupamento.
+      - Identificar pontes e buracos estruturais.
+      - Ligar as medidas às teorias de Granovetter e de Burt.
+    intro: >
+      Quando os teus contactos se conhecem entre si, há **fecho**: confiança, vigilância,
+      apoio. Quando não se conhecem, és uma **ponte**: chega-te informação de mundos
+      diferentes.
+    learn:
+      - type: text
+        md: |
+          ## Contar triângulos
+
+          O **coeficiente de agrupamento** de uma pessoa é a parte dos pares dos seus
+          contactos que também se ligam entre si. Com 4 contactos há 6 pares; se 3 se
+          conhecem, o coeficiente é 0,5.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          H = nx.Graph(G.subgraph([n for n in G if posicao[n] in ("favor", "contra")]))
+
+          quadro = pd.DataFrame({
+              "contactos": dict(H.degree()),
+              "agrupamento": nx.clustering(H),
+              "restrição": nx.constraint(H),
+          }).round(2)
+          print(quadro.sort_values("restrição").head(5))
+          print("Média do agrupamento:", round(nx.average_clustering(H), 2))
+      - type: text
+        md: |
+          ## A força dos laços fracos
+
+          Granovetter mostrou que muita gente soube do emprego por **conhecidos**, não por
+          amigos próximos. Os amigos sabem o que já sabes; os conhecidos trazem notícias de
+          outros círculos. Burt chamou **buraco estrutural** ao vazio entre grupos, e mediu
+          a vantagem de quem o ocupa com a **restrição**: quanto mais baixa, mais livre.
+      - type: callout
+        variant: method
+        title: A posição não é a pessoa
+        md: |
+          Estar numa ponte pode ser poder ou pode ser isolamento de ambos os lados. A medida
+          diz *onde* alguém está; só a entrevista diz *como o vive*.
+    experiment:
+      md: |
+        Retira uma conta de ponte. Quantas ligações entre os dois lados desaparecem?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_rede
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+        H = nx.Graph(G.subgraph([n for n in G if posicao[n] in ("favor", "contra")]))
+
+        def entre_lados(R):
+            return sum(posicao[a] != posicao[b] for a, b in R.edges())
+
+        retirar = "teresa_bus"
+        print("Antes:", entre_lados(H))
+        H.remove_node(retirar)
+        print(f"Sem {retirar}:", entre_lados(H))
+        grafico_rede(H.edges(), titulo=f"A rede sem {retirar}", grupos=posicao)
+      suggestions:
+        - 'Experimenta `joana_arq`, `vitor_carga` ou uma conta qualquer, como `sara_verde`.'
+    apply:
+      - id: agrupamento
+        type: code
+        title: Quantos contactos se conhecem?
+        prompt: |
+          Escreve `agrupamento(G, no)`: a parte dos pares de vizinhos que estão ligados entre
+          si. Com menos de 2 vizinhos, devolve `0`.
+        starter: |
+          import networkx as nx
+          from itertools import combinations
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("ana", "gil"), ("rui", "eva")])
+
+          def agrupamento(G, no):
+              ...
+
+          print(agrupamento(G, "ana"))
+        tests: |
+          assert abs(agrupamento(G, "ana") - 1 / 3) < 1e-9, "ana tem 3 pares de vizinhos e só rui–eva se conhecem: 1/3."
+          assert agrupamento(G, "rui") == 1, "Os dois vizinhos de rui conhecem-se: 1."
+          assert agrupamento(G, "gil") == 0, "gil só tem um vizinho: devolve 0."
+        hints:
+          - 'pares = list(combinations(G.neighbors(no), 2))'
+          - 'G.has_edge(a, b) diz se dois nós estão ligados.'
+        solution: |
+          import networkx as nx
+          from itertools import combinations
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("ana", "gil"), ("rui", "eva")])
+
+          def agrupamento(G, no):
+              pares = list(combinations(G.neighbors(no), 2))
+              if not pares:
+                  return 0
+              return sum(G.has_edge(a, b) for a, b in pares) / len(pares)
+
+          print(agrupamento(G, "ana"))
+      - id: pontes-contas
+        type: code
+        title: Quem tem um pé em cada lado?
+        prompt: |
+          Para cada conta de `H`, conta os vizinhos com posição **diferente** da sua. Guarda
+          em `pontes` a lista das contas com 3 ou mais, da que tem mais para a que tem menos.
+        starter: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+        tests: |
+          _c = {n: sum(posicao[v] != posicao[n] for v in H[n]) for n in H}
+          assert set(pontes) == {n for n in _c if _c[n] >= 3}, f"Esperava {len([1 for v in _c.values() if v >= 3])} contas com 3 ou mais vizinhos do outro lado."
+          assert [_c[n] for n in pontes] == sorted((_c[n] for n in pontes), reverse=True), "Falta ordenar da que tem mais para a que tem menos."
+        hints:
+          - 'sum(posicao[v] != posicao[n] for v in H[n]) conta os vizinhos do outro lado.'
+          - Guarda as contagens num dicionário e ordena com sorted(..., key=contagem.get, reverse=True).
+        solution: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+          contagem = {n: sum(posicao[v] != posicao[n] for v in H[n]) for n in H}
+          pontes = [n for n in sorted(contagem, key=contagem.get, reverse=True) if contagem[n] >= 3]
+          print([(n, contagem[n]) for n in pontes])
+      - id: quiz-fecho
+        type: quiz
+        question: Numa aldeia onde todos se conhecem, o agrupamento é muito alto. O que favorece isso?
+        options:
+          - text: Confiança e controlo social, mas menos novidade.
+            correct: true
+            feedback: Certo. O fecho facilita o apoio e a vigilância; a novidade vem de fora.
+          - text: Muita informação nova todos os dias.
+            feedback: Todos sabem o mesmo. A informação nova chega por pontes.
+          - text: Conflito permanente.
+            feedback: Pode haver conflito, mas o agrupamento não o mede.
+    reflection:
+      question: >
+        De que lado da tua rede profissional te chegam as ideias novas? E o apoio?
+    readings:
+      - 'Granovetter, M. S. (1973). The strength of weak ties. *American Journal of Sociology*, 78, 1360–1380. [doi](https://doi.org/10.1086/225469)'
+      - 'Burt, R. S. (2005). *Brokerage and Closure*. Oxford University Press.'
+      - 'Stovel, K. e Shaw, L. (2012). Brokerage. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev-soc-081309-150054)'
+
+  # -------------------------------------------------------------------------
+  - id: comunidades
+    title: Encontrar comunidades
+    method: Community Detection (Deteção de Comunidades)
+    duration: 45
+    skills: [dados, metodo]
+    question: >
+      Sem sabermos quem é a favor e quem é contra, a rede de seguidores revela os lados do
+      debate?
+    objectives:
+      - Aplicar os algoritmos de Louvain e de Girvan-Newman.
+      - Interpretar a modularidade.
+      - Validar grupos encontrados com informação externa.
+    intro: >
+      Uma **comunidade** é um conjunto de nós com mais ligações entre si do que com o resto.
+      O algoritmo propõe grupos; dizer o que são é trabalho teu.
+    learn:
+      - type: text
+        md: |
+          ## Dois caminhos
+
+          - **Girvan-Newman**: corta, uma a uma, as ligações por onde passam mais caminhos.
+            Quando as pontes caem, os grupos separam-se.
+          - **Louvain**: cada nó junta-se ao vizinho que mais aumenta a **modularidade**, e
+            repete com os grupos formados.
+
+          A modularidade compara as ligações dentro dos grupos com as que haveria ao acaso.
+          Perto de 0, não há estrutura; acima de 0,3, costuma haver.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+          grupos = nx.community.louvain_communities(H, seed=1)
+          print("Modularidade:", round(nx.community.modularity(H, grupos), 2))
+          for i, g in enumerate(grupos, 1):
+              print(f"Grupo {i}: {len(g)} contas →", posicao[list(g)].value_counts().to_dict())
+      - type: text
+        md: |
+          ## Uma coincidência perfeita pede desconfiança
+
+          Os grupos coincidem com as posições, que o algoritmo não conhecia. Aqui os dados
+          são inventados e a divisão é nítida. Em redes reais, corre o algoritmo várias
+          vezes com sementes diferentes: grupos que mudam de cada vez não são grupos.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          for semente in range(5):      # agora com todas as contas
+              grupos = nx.community.louvain_communities(G, seed=semente)
+              print(semente, sorted((len(g) for g in grupos), reverse=True), round(nx.community.modularity(G, grupos), 3))
+      - type: callout
+        variant: method
+        title: O algoritmo encontra sempre grupos
+        md: |
+          Até numa rede ao acaso o Louvain devolve comunidades. Compara a modularidade com a de
+          redes aleatórias do mesmo tamanho e procura confirmação fora da rede: bairro,
+          profissão, entrevistas.
+    experiment:
+      md: |
+        O parâmetro `resolution` controla o tamanho dos grupos. Com que valor aparecem
+        subgrupos dentro de cada lado?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_rede
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+        H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+        grupos = nx.community.louvain_communities(H, seed=1, resolution=1.0)
+        cor = {n: f"grupo {i}" for i, g in enumerate(grupos, 1) for n in g}
+        print(len(grupos), "grupos")
+        grafico_rede(H.edges(), titulo="Comunidades na Praça", grupos=cor)
+      suggestions:
+        - 'Muda `resolution` para 0.5, 1.5 e 2.'
+        - Que grupo continua junto quando aumentas a resolução?
+    apply:
+      - id: girvan-newman
+        type: code
+        title: Cortar as pontes
+        prompt: |
+          Em cada volta, retira de `H` a ligação com maior intermediação
+          (`nx.edge_betweenness_centrality`), até a rede se partir em dois componentes. Guarda
+          em `cortes` quantas ligações retiraste e em `grupos` a lista dos componentes.
+        starter: |
+          import networkx as nx
+          H = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "x"), ("x", "y"), ("y", "z"), ("x", "z"), ("b", "y")])
+          cortes = 0
+        tests: |
+          assert cortes == 2, f"São precisos 2 cortes (c–x e b–y); fizeste {cortes}."
+          assert sorted(map(sorted, grupos)) == [["a", "b", "c"], ["x", "y", "z"]], "Os grupos devem ser {a, b, c} e {x, y, z}."
+        hints:
+          - 'while nx.is_connected(H): repete enquanto a rede for uma só.'
+          - 'max(inter, key=inter.get) dá a ligação a retirar; H.remove_edge(*ligacao).'
+        solution: |
+          import networkx as nx
+          H = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "x"), ("x", "y"), ("y", "z"), ("x", "z"), ("b", "y")])
+          cortes = 0
+          while nx.is_connected(H):
+              inter = nx.edge_betweenness_centrality(H)
+              H.remove_edge(*max(inter, key=inter.get))
+              cortes += 1
+          grupos = list(nx.connected_components(H))
+          print(cortes, grupos)
+      - id: pureza
+        type: code
+        title: Os grupos coincidem com as posições?
+        prompt: |
+          Calcula a **pureza** dos `grupos`: em cada grupo conta as contas da posição mais
+          comum, soma tudo e divide pelo total. Guarda em `pureza`.
+        starter: |
+          from collections import Counter
+          grupos = [{"ana", "rui", "eva"}, {"gil", "ivo"}]
+          posicao = {"ana": "favor", "rui": "favor", "eva": "contra", "gil": "contra", "ivo": "contra"}
+
+        tests: |
+          assert abs(pureza - 0.8) < 1e-9, f"2 em 3 no primeiro grupo e 2 em 2 no segundo: (2 + 2) / 5 = 0.8; tens {pureza}."
+        hints:
+          - 'Counter(posicao[n] for n in g).most_common(1)[0][1] dá a contagem da posição mais comum.'
+          - Divide a soma pelo número total de contas.
+        solution: |
+          from collections import Counter
+          grupos = [{"ana", "rui", "eva"}, {"gil", "ivo"}]
+          posicao = {"ana": "favor", "rui": "favor", "eva": "contra", "gil": "contra", "ivo": "contra"}
+          certos = sum(Counter(posicao[n] for n in g).most_common(1)[0][1] for g in grupos)
+          pureza = certos / sum(len(g) for g in grupos)
+          print(pureza)
+      - id: quiz-modularidade
+        type: quiz
+        question: Modularidade de 0,04. O que dizes no artigo?
+        options:
+          - text: Que não há evidência de uma divisão clara em comunidades.
+            correct: true
+            feedback: Certo. É quase o que se espera ao acaso. Também é um resultado.
+          - text: Que encontraste 4 comunidades.
+            feedback: O algoritmo devolve sempre grupos. Com modularidade tão baixa, não os interpretes.
+          - text: Que é preciso outro algoritmo que dê mais.
+            feedback: Procurar até dar é escolher o resultado.
+    reflection:
+      question: >
+        Que nome darias aos grupos que o algoritmo encontrou? Em que te baseaste para o dar?
+    readings:
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781108653947)'
+      - 'Lancichinetti, A. e Fortunato, S. (2012). Consensus clustering in complex networks. *Scientific Reports*. [doi](https://doi.org/10.1038/srep00336)'
+
+  # -------------------------------------------------------------------------
+  - id: homofilia-segregacao
+    title: Homofilia e segregação
+    method: Homophily and Segregation (Homofilia e Segregação)
+    duration: 40
+    skills: [dados, metodo]
+    question: >
+      Na Praça, cada lado só ouve o seu? Quanta segregação há, e quanta haveria só por
+      acaso?
+    objectives:
+      - Construir uma matriz de mistura entre grupos.
+      - Calcular o índice E-I e a assortatividade.
+      - Comparar o observado com o esperado ao acaso.
+    intro: >
+      **Homofilia** é ligar-se mais a semelhantes. Pode vir de uma preferência ou da
+      oportunidade: se quase todos à tua volta são iguais a ti, não precisas de escolher.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          from humancode import tabela
+
+          contas = pd.read_csv("dados/praca_contas.csv")
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = contas.set_index("conta")["posicao"]
+          lig["de"], lig["para"] = lig["seguidor"].map(posicao), lig["seguida"].map(posicao)
+
+          lados = lig[lig["de"].isin(["favor", "contra"]) & lig["para"].isin(["favor", "contra"])]
+          mistura = pd.crosstab(lados["de"], lados["para"])
+          print(mistura)
+          print((mistura.div(mistura.sum(axis=1), axis=0) * 100).round(0))
+      - type: text
+        md: |
+          ## Um número entre −1 e +1
+
+          O **índice E‑I** compara ligações para fora (*external*) e para dentro
+          (*internal*):
+
+          > E‑I = (externas − internas) ÷ (externas + internas)
+
+          −1 é segregação total, +1 é só contacto com o outro lado. Mas zero **não** quer
+          dizer "sem homofilia": depende do tamanho dos grupos. Num grupo com 90% das pessoas,
+          quase todas as ligações são internas mesmo sem preferência.
+      - type: code
+        runnable: true
+        code: |
+          import random
+          import pandas as pd
+
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          lados = [n for n in posicao if posicao[n] in ("favor", "contra")]
+          pares = [(a, b) for a, b in zip(lig["seguidor"], lig["seguida"]) if a in lados and b in lados]
+
+          def indice_ei(pos):
+              fora = sum(pos[a] != pos[b] for a, b in pares)
+              return (fora - (len(pares) - fora)) / len(pares)
+
+          observado = indice_ei(posicao)
+          random.seed(1)
+          acaso = []
+          for _ in range(500):                       # baralha as posições, mantém a rede
+              nova = dict(zip(lados, random.sample([posicao[n] for n in lados], len(lados))))
+              acaso.append(indice_ei(nova))
+          print("Observado:", round(observado, 2))
+          print("Ao acaso: entre", round(min(acaso), 2), "e", round(max(acaso), 2))
+      - type: callout
+        variant: method
+        title: Baralhar para comparar
+        md: |
+          Trocar as posições ao acaso, mantendo a rede, mostra o que se obteria sem relação
+          entre posição e ligações. É um **teste de permutação**: não precisa de fórmulas e
+          explica-se numa frase.
+    experiment:
+      md: |
+        A segregação existe também entre bairros? Compara os dois atributos.
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_barras
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        contas = pd.read_csv("dados/praca_contas.csv").set_index("conta")
+        valores = {}
+        for atributo in ["posicao", "bairro", "tipo"]:
+            nx.set_node_attributes(G, contas[atributo].to_dict(), atributo)
+            valores[atributo] = round(nx.attribute_assortativity_coefficient(G, atributo), 2)
+        print(valores)
+        grafico_barras(valores, titulo="Assortatividade: 0 é acaso, 1 é segregação total")
+      suggestions:
+        - Retira as contas neutras e repete. Porque sobe o valor da posição?
+    apply:
+      - id: indice-ei
+        type: code
+        title: O índice E-I
+        prompt: |
+          Escreve `indice_ei(ligacoes, grupo)`, em que `ligacoes` é uma lista de pares e
+          `grupo` um dicionário `{pessoa: grupo}`.
+        starter: |
+          ligacoes = [("ana", "rui"), ("ana", "eva"), ("eva", "gil"), ("rui", "ana")]
+          grupo = {"ana": "A", "rui": "A", "eva": "B", "gil": "B"}
+
+          def indice_ei(ligacoes, grupo):
+              ...
+
+          print(indice_ei(ligacoes, grupo))
+        tests: |
+          assert abs(indice_ei(ligacoes, grupo) - (-0.5)) < 1e-9, "Há 1 ligação externa e 3 internas: (1 − 3) / 4 = −0.5."
+          assert indice_ei([("ana", "eva")], grupo) == 1, "Só ligações externas dá 1."
+          assert indice_ei([("ana", "rui")], grupo) == -1, "Só ligações internas dá −1."
+        hints:
+          - 'externas = sum(grupo[a] != grupo[b] for a, b in ligacoes)'
+          - As internas são o total menos as externas.
+        solution: |
+          ligacoes = [("ana", "rui"), ("ana", "eva"), ("eva", "gil"), ("rui", "ana")]
+          grupo = {"ana": "A", "rui": "A", "eva": "B", "gil": "B"}
+
+          def indice_ei(ligacoes, grupo):
+              externas = sum(grupo[a] != grupo[b] for a, b in ligacoes)
+              internas = len(ligacoes) - externas
+              return (externas - internas) / (externas + internas)
+
+          print(indice_ei(ligacoes, grupo))
+      - id: esperado-acaso
+        type: code
+        title: Quanto seria ao acaso?
+        prompt: |
+          Se as ligações fossem ao acaso, a parte de ligações entre os dois lados seria
+          `2 × p × (1 − p)`, com `p` a proporção de contas a favor. Calcula `esperada` e
+          `observada` (a parte real de `pares` entre lados) e a `razao` observada ÷ esperada.
+        starter: |
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          lados = [n for n in posicao if posicao[n] in ("favor", "contra")]
+          pares = [(a, b) for a, b in zip(lig["seguidor"], lig["seguida"]) if a in lados and b in lados]
+
+        tests: |
+          _p = sum(posicao[n] == "favor" for n in lados) / len(lados)
+          assert abs(esperada - 2 * _p * (1 - _p)) < 1e-9, "esperada = 2 * p * (1 - p), com p calculado sobre lados."
+          assert abs(observada - sum(posicao[a] != posicao[b] for a, b in pares) / len(pares)) < 1e-9, "observada é a parte dos pares com posições diferentes."
+          assert abs(razao - observada / esperada) < 1e-9 and razao < 0.5, "razao = observada / esperada."
+        hints:
+          - 'p = sum(posicao[n] == "favor" for n in lados) / len(lados)'
+          - Uma razão de 0,2 quer dizer um quinto das ligações que haveria ao acaso.
+        solution: |
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          lados = [n for n in posicao if posicao[n] in ("favor", "contra")]
+          pares = [(a, b) for a, b in zip(lig["seguidor"], lig["seguida"]) if a in lados and b in lados]
+          p = sum(posicao[n] == "favor" for n in lados) / len(lados)
+          esperada = 2 * p * (1 - p)
+          observada = sum(posicao[a] != posicao[b] for a, b in pares) / len(pares)
+          razao = observada / esperada
+          print(round(esperada, 2), round(observada, 2), round(razao, 2))
+      - id: quiz-causa
+        type: quiz
+        question: Encontraste forte homofilia por posição. O que a causou?
+        options:
+          - text: Não se sabe só com esta rede. Pode ser escolha, influência ou o algoritmo da plataforma.
+            correct: true
+            feedback: Certo. Para distinguir escolha de influência é preciso acompanhar a rede no tempo.
+          - text: As pessoas só seguem quem pensa como elas.
+            feedback: É uma hipótese. Também podem ter mudado de opinião por seguirem essas pessoas.
+          - text: O algoritmo de recomendação.
+            feedback: É possível, mas esta rede não o mostra.
+    reflection:
+      question: >
+        No teu tema, que atributos separam as pessoas: idade, classe, língua, bairro? Há
+        dados para o medir sem as expor?
+    readings:
+      - 'Karimi, F. et al. (2018). Homophily influences ranking of minorities in social networks. *Scientific Reports*. [doi](https://doi.org/10.1038/s41598-018-29405-7)'
+      - 'Friedkin, N. E. (2004). Social cohesion. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev.soc.30.012703.110625)'
+
+  # -------------------------------------------------------------------------
+  - id: nucleo-desigualdade
+    title: Núcleo, periferia e desigualdade
+    method: Core–Periphery and Inequality (Núcleo-Periferia e Desigualdade)
+    duration: 35
+    skills: [dados, visualizacao]
+    question: >
+      A atenção na Praça está bem distribuída, ou meia dúzia de contas fica com quase tudo?
+    objectives:
+      - Desenhar e ler uma distribuição de graus.
+      - Medir a concentração com o índice de Gini.
+      - Separar núcleo e periferia com os k-cores.
+    intro: >
+      Em quase todas as redes sociais, poucos têm muito e muitos têm pouco. Medir essa
+      desigualdade permite comparar plataformas, épocas e grupos.
+    learn:
+      - type: text
+        md: |
+          ## O índice de Gini
+
+          É o mesmo que se usa para os rendimentos: 0 quando todos têm o mesmo, perto de 1
+          quando um só tem tudo. Com os valores ordenados do menor para o maior:
+
+          `gini = Σ (2i − n − 1) · xᵢ ÷ (n · Σ xᵢ)`
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          def gini(valores):
+              x = np.sort(np.array(valores, dtype=float))
+              n = len(x)
+              i = np.arange(1, n + 1)
+              return float(((2 * i - n - 1) * x).sum() / (n * x.sum()))
+
+          contas = pd.read_csv("dados/praca_contas.csv")
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          print("Todos iguais:         ", gini([5, 5, 5, 5]))
+          print("Seguidores:           ", round(gini(contas["seguidores"]), 2))
+          print("Publicações por conta:", round(gini(pubs["conta"].value_counts()), 2))
+          print("Gostos por conta:     ", round(gini(pubs.groupby("conta")["gostos"].sum()), 2))
+          dez = contas["seguidores"].nlargest(5).sum() / contas["seguidores"].sum()
+          print(f"As 5 maiores contas têm {dez:.0%} dos seguidores")
+      - type: text
+        md: |
+          ## Núcleo e periferia
+
+          Um **k‑core** é o que sobra quando se retiram, em cadeia, todos os nós com menos de
+          *k* ligações. O núcleo mais denso é o grupo onde todos se ligam a muitos do próprio
+          grupo; quem cai cedo está na **periferia**.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          nucleo = pd.Series(nx.core_number(G))
+          print("Contas por camada:", nucleo.value_counts().sort_index().to_dict())
+          print("Na periferia:")
+          print(posicao[nucleo[nucleo < 7].index].value_counts().to_dict())
+      - type: callout
+        variant: method
+        title: Quem se cala não é quem não importa
+        md: |
+          A periferia da rede pode ser o centro da tua pergunta: quem não tem tempo, não tem
+          conta ou não se sente seguro para falar. A rede mede participação, não relevância.
+    experiment:
+      md: |
+        Desenha a distribuição. A maioria das contas está à esquerda, e a cauda à direita.
+      code: |
+        import pandas as pd
+        from collections import Counter
+        from humancode import grafico_barras
+
+        lig = pd.read_csv("dados/praca_seguidores.csv")
+        entrada = lig["seguida"].value_counts()
+        dist = Counter(entrada)
+        grafico_barras([(g, dist[g]) for g in sorted(dist)], titulo="Contas por número de seguidores na amostra", ordenar=False)
+      suggestions:
+        - 'Compara com o grau de saída: troca `seguida` por `seguidor`. É mais ou menos desigual? Porquê?'
+    apply:
+      - id: gini
+        type: code
+        title: Entrada e saída
+        prompt: |
+          Com a função `gini`, calcula `gini_entrada` (quantas vezes cada conta é `seguida`) e
+          `gini_saida` (quantas contas segue cada `seguidor`).
+        starter: |
+          import numpy as np
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+
+          def gini(valores):
+              x = np.sort(np.array(valores, dtype=float))
+              n = len(x)
+              return float(((2 * np.arange(1, n + 1) - n - 1) * x).sum() / (n * x.sum()))
+
+        tests: |
+          assert abs(gini_entrada - gini(lig["seguida"].value_counts())) < 1e-9, "gini_entrada usa as contagens da coluna seguida."
+          assert abs(gini_saida - gini(lig["seguidor"].value_counts())) < 1e-9, "gini_saida usa as contagens da coluna seguidor."
+        hints:
+          - 'lig["seguida"].value_counts() dá as contagens por conta.'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+
+          def gini(valores):
+              x = np.sort(np.array(valores, dtype=float))
+              n = len(x)
+              return float(((2 * np.arange(1, n + 1) - n - 1) * x).sum() / (n * x.sum()))
+
+          gini_entrada = gini(lig["seguida"].value_counts())
+          gini_saida = gini(lig["seguidor"].value_counts())
+          print(round(gini_entrada, 2), round(gini_saida, 2))
+      - id: descascar
+        type: code
+        title: Descascar a rede
+        prompt: |
+          Escreve `k_core(G, k)`: retira, em cadeia, todos os nós com menos de `k` ligações e
+          devolve o **conjunto** dos nós que ficam. Não alteres o grafo original.
+        starter: |
+          import networkx as nx
+          G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d"), ("d", "e")])
+
+          def k_core(G, k):
+              ...
+
+          print(k_core(G, 2))
+        tests: |
+          assert set(k_core(G, 2)) == {"a", "b", "c"}, "Sai e; depois d fica só com uma ligação e também sai."
+          assert set(k_core(G, 3)) == set(), "Com k = 3 não sobra ninguém."
+          assert len(G) == 5, "Não alteres G: trabalha numa cópia (G.copy())."
+        hints:
+          - Repete enquanto houver nós com grau menor do que k.
+          - 'fora = [n for n in H if H.degree(n) < k]; H.remove_nodes_from(fora)'
+        solution: |
+          import networkx as nx
+          G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d"), ("d", "e")])
+
+          def k_core(G, k):
+              H = G.copy()
+              while True:
+                  fora = [n for n in H if H.degree(n) < k]
+                  if not fora:
+                      return set(H)
+                  H.remove_nodes_from(fora)
+
+          print(k_core(G, 2))
+      - id: quiz-gini
+        type: quiz
+        question: O Gini dos gostos é 0,75 na plataforma A e 0,45 na B. O que concluis?
+        options:
+          - text: Em A a atenção está mais concentrada, se a recolha foi igual nas duas.
+            correct: true
+            feedback: Certo. Amostras de tamanho ou critério diferentes mudam o Gini.
+          - text: Em B as publicações são melhores.
+            feedback: O índice mede distribuição, não qualidade.
+          - text: Em A há mais gostos no total.
+            feedback: O Gini não depende do total, só de como se reparte.
+    reflection:
+      question: >
+        Que desigualdade de atenção afeta o teu objeto de estudo? Que fontes ouves mais só
+        porque falam mais alto?
+    readings:
+      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [doi](https://doi.org/10.1126/science.286.5439.509)'
+      - 'Moody, J. e White, D. R. (2003). Structural cohesion and embeddedness. *American Sociological Review*, 68, 103–127. [doi](https://doi.org/10.2307/3088904)'
+
+  # -------------------------------------------------------------------------
+  - id: redes-tempo-camadas
+    title: Redes no tempo e em camadas
+    method: Temporal and Multilayer Networks (Redes Temporais e Multicamada)
+    duration: 45
+    skills: [dados, visualizacao]
+    question: >
+      Com a aproximação do referendo, os dois lados falaram mais um com o outro? E quem se
+      segue é também quem conversa?
+    objectives:
+      - Dividir um fluxo de ligações em períodos.
+      - Comparar a mesma medida entre períodos.
+      - Comparar camadas de relações entre as mesmas pessoas.
+    intro: >
+      Uma rede desenhada de uma vez junta o que nunca aconteceu ao mesmo tempo. Separá-la em
+      **fotografias** mostra a mudança; separá-la em **camadas** mostra relações diferentes.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          pubs["alvo"] = pubs["texto"].str.findall(r"@(\w+)")
+          m = pubs.explode("alvo").dropna(subset=["alvo"])
+          m["fase"] = pd.cut(pd.to_datetime(m["data"]), pd.to_datetime(["2024-01-01", "2024-03-10", "2024-04-01", "2024-12-31"]),
+                             labels=["antes", "debate", "votação"], right=False)
+
+          m["de"], m["para"] = m["conta"].map(posicao), m["alvo"].map(posicao)
+          lados = m[m["de"].isin(["favor", "contra"]) & m["para"].isin(["favor", "contra"])]
+          quadro = lados.groupby("fase", observed=True).apply(
+              lambda g: pd.Series({"menções": len(g), "para o outro lado (%)": round(100 * (g["de"] != g["para"]).mean())}))
+          print(quadro)
+      - type: text
+        md: |
+          ## O tamanho da janela decide o que vês
+
+          Janelas curtas têm poucas ligações e saltam muito; janelas longas escondem a
+          mudança. Usa datas com sentido (o anúncio, a votação), mostra os totais ao lado das
+          percentagens e repete com outra divisão.
+      - type: text
+        md: |
+          ## Camadas: seguir, mencionar, pertencer
+
+          As mesmas pessoas ligam-se de várias formas. Seguir custa um clique; mencionar é
+          dirigir-se a alguém; pertencer à mesma coletividade é encontrar-se todas as semanas.
+          Compara-se a **sobreposição** das camadas com o índice de Jaccard entre ligações.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          from itertools import combinations
+
+          seg = pd.read_csv("dados/praca_seguidores.csv")
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          col = pd.read_csv("dados/praca_coletividades.csv")
+
+          pubs["alvo"] = pubs["texto"].str.findall(r"@(\w+)")
+          m = pubs.explode("alvo").dropna(subset=["alvo"])
+          camadas = {
+              "seguir": {frozenset(p) for p in zip(seg["seguidor"], seg["seguida"])},
+              "mencionar": {frozenset(p) for p in zip(m["conta"], m["alvo"])},
+              "coletividade": {frozenset(p) for _, g in col.groupby("coletividade") for p in combinations(g["conta"], 2)},
+          }
+          for a, b in combinations(camadas, 2):
+              A, B = camadas[a], camadas[b]
+              print(f"{a:<10} × {b:<13}{len(A & B):>4} em comum · Jaccard {len(A & B) / len(A | B):.2f}")
+      - type: callout
+        variant: method
+        title: Poucos casos, muita cautela
+        md: |
+          Antes do anúncio há 13 menções entre os lados. Uma só a mais muda a percentagem em
+          quase 8 pontos. Quando os números são pequenos, mostra-os e não apenas a percentagem.
+    experiment:
+      md: |
+        Uma medida por semana: que parte das menções atravessa o debate?
+      code: |
+        import pandas as pd
+        from humancode import grafico_linhas
+
+        pubs = pd.read_csv("dados/praca_publicacoes.csv")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+        pubs["alvo"] = pubs["texto"].str.findall(r"@(\w+)")
+        m = pubs.explode("alvo").dropna(subset=["alvo"])
+        m["de"], m["para"] = m["conta"].map(posicao), m["alvo"].map(posicao)
+        m = m[m["de"].isin(["favor", "contra"]) & m["para"].isin(["favor", "contra"])]
+        m["semana"] = pd.to_datetime(m["data"]).dt.isocalendar().week
+        cruzadas = (m["de"] != m["para"]).groupby(m["semana"]).mean() * 100
+        print("Menções por semana:", {int(k): int(v) for k, v in m["semana"].value_counts().sort_index().items()})
+        grafico_linhas({int(k): round(v) for k, v in cruzadas.items()}, titulo="Menções ao outro lado por semana", unidade="%")
+      suggestions:
+        - Agrupa de duas em duas semanas. A tendência mantém-se?
+    apply:
+      - id: fotografias
+        type: code
+        title: Uma rede por fase
+        prompt: |
+          Preenche `redes`: um dicionário com um `nx.DiGraph` para `"antes"` e outro para
+          `"depois"` do dia `2024-03-10` (inclusive em `"depois"`), com as ligações de `fluxo`.
+        starter: |
+          import networkx as nx
+          fluxo = [("2024-03-01", "ana", "rui"), ("2024-03-08", "rui", "eva"), ("2024-03-10", "eva", "ana"),
+                   ("2024-03-15", "ana", "gil"), ("2024-04-02", "ana", "gil")]
+          redes = {"antes": nx.DiGraph(), "depois": nx.DiGraph()}
+
+        tests: |
+          assert set(redes["antes"].edges()) == {("ana", "rui"), ("rui", "eva")}, "antes deve ter ana→rui e rui→eva."
+          assert set(redes["depois"].edges()) == {("eva", "ana"), ("ana", "gil")}, "depois deve ter eva→ana (dia 10) e ana→gil."
+        hints:
+          - 'Datas no formato AAAA-MM-DD comparam-se como texto: data < "2024-03-10".'
+          - 'redes[fase].add_edge(a, b)'
+        solution: |
+          import networkx as nx
+          fluxo = [("2024-03-01", "ana", "rui"), ("2024-03-08", "rui", "eva"), ("2024-03-10", "eva", "ana"),
+                   ("2024-03-15", "ana", "gil"), ("2024-04-02", "ana", "gil")]
+          redes = {"antes": nx.DiGraph(), "depois": nx.DiGraph()}
+          for data, a, b in fluxo:
+              redes["antes" if data < "2024-03-10" else "depois"].add_edge(a, b)
+          print({k: list(g.edges()) for k, g in redes.items()})
+      - id: dualidade
+        type: code
+        title: Coletividades ligadas por membros
+        prompt: |
+          Uma coletividade liga pessoas, e uma pessoa liga coletividades. Conta em `comuns`
+          (um `Counter`) quantos membros partilha cada par de coletividades, com o par por
+          ordem alfabética.
+        starter: |
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          col = pd.read_csv("dados/praca_coletividades.csv")
+
+        tests: |
+          _m = {c: set(g["conta"]) for c, g in col.groupby("coletividade")}
+          _e = {(a, b): len(_m[a] & _m[b]) for a in _m for b in _m if a < b and _m[a] & _m[b]}
+          assert {k: v for k, v in comuns.items() if v} == _e, "Percorre as pessoas: cada uma liga todas as coletividades a que pertence."
+        hints:
+          - 'for pessoa, g in col.groupby("conta"): percorre cada pessoa.'
+          - 'comuns.update(combinations(sorted(g["coletividade"]), 2))'
+        solution: |
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          col = pd.read_csv("dados/praca_coletividades.csv")
+          comuns = Counter()
+          for pessoa, g in col.groupby("conta"):
+              comuns.update(combinations(sorted(g["coletividade"]), 2))
+          print(comuns.most_common(5))
+      - id: quiz-janela
+        type: quiz
+        question: Com janelas de um dia a rede parece caótica; com janelas de um mês, estável. Qual está certa?
+        options:
+          - text: Nenhuma por si. A janela deve seguir o ritmo do fenómeno e ser justificada.
+            correct: true
+            feedback: Certo. Mostra que a conclusão não depende de uma única divisão.
+          - text: A de um mês, porque é mais limpa.
+            feedback: Limpa pode querer dizer que a mudança foi apagada.
+          - text: A de um dia, porque tem mais detalhe.
+            feedback: Com poucas ligações por dia, o que se vê é sobretudo acaso.
+    reflection:
+      question: >
+        Que relações diferentes ligam as mesmas pessoas no teu estudo? O que perdes se as
+        juntares todas numa só rede?
+    readings:
+      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [doi](https://doi.org/10.1093/sf/53.2.181)'
+      - 'Artime, O. et al. (2022). *Multilayer Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781009085809)'
+      - 'Sapiezynski, P. et al. (2019). Interaction data from the Copenhagen Networks Study. *Scientific Data*. [doi](https://doi.org/10.1038/s41597-019-0325-x)'
+
+  # -------------------------------------------------------------------------
+  - id: modelos-de-rede
+    title: Modelos de rede
+    method: Network Models (Modelos Generativos de Redes)
+    duration: 45
+    skills: [modelacao, dados]
+    question: >
+      Porque é que o mundo é pequeno e porque é que há sempre alguém com ligações a mais?
+      Que regras simples bastam para gerar essas redes?
+    objectives:
+      - Gerar redes aleatórias, de mundo pequeno e com ligação preferencial.
+      - Comparar uma rede observada com um modelo de referência.
+      - Usar modelos para testar mecanismos e não para copiar a realidade.
+    intro: >
+      Um **modelo de rede** é uma receita: "liga ao acaso", "liga aos vizinhos e às vezes a
+      longe", "liga a quem já tem muitas ligações". Se a receita gera o padrão, é uma
+      explicação possível.
+    learn:
+      - type: text
+        md: |
+          ## Três receitas
+
+          | Modelo | Regra | O que produz |
+          |---|---|---|
+          | **Aleatório** | cada ligação ao acaso | caminhos curtos, poucos triângulos |
+          | **Mundo pequeno** (Watts–Strogatz) | vizinhos ligados, alguns atalhos | caminhos curtos *e* muitos triângulos |
+          | **Ligação preferencial** (Barabási–Albert) | os novos ligam-se aos mais ligados | poucos com muitíssimas ligações |
+      - type: code
+        runnable: true
+        code: |
+          import networkx as nx
+
+          print("atalhos   triângulos   distância média")
+          for p in [0, 0.01, 0.05, 0.1, 0.5, 1]:
+              G = nx.connected_watts_strogatz_graph(100, 6, p, seed=3)
+              print(f"{p:<10}{nx.average_clustering(G):<13.2f}{nx.average_shortest_path_length(G):.2f}")
+      - type: text
+        md: |
+          Com 1% de atalhos, os triângulos mantêm-se e a distância cai de quase 9 para menos
+          de 6. É por isso que uma notícia sai de uma aldeia muito depressa: bastam poucos
+          laços para fora.
+      - type: code
+        runnable: true
+        caption: O mesmo número de ligações, repartidas de forma muito diferente.
+        code: |
+          import networkx as nx
+
+          preferencial = nx.barabasi_albert_graph(200, 2, seed=1)
+          aleatoria = nx.gnm_random_graph(200, preferencial.number_of_edges(), seed=1)
+          for nome, G in [("preferencial", preferencial), ("aleatória", aleatoria)]:
+              graus = sorted((d for _, d in G.degree()), reverse=True)
+              print(f"{nome:<14}máximo {graus[0]:<4} · os 10 maiores têm {sum(graus[:10]) / sum(graus):.0%} das ligações")
+      - type: callout
+        variant: method
+        title: Um modelo que acerta não é uma prova
+        md: |
+          Várias receitas dão a mesma forma. Que a ligação preferencial gere desigualdade
+          mostra que ela **basta**, não que foi ela. Para decidir, observa o processo: quem
+          entra depois segue mesmo os maiores?
+    experiment:
+      md: |
+        A rede da Praça tem mais triângulos do que uma rede ao acaso com o mesmo tamanho?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_barras
+
+        praca = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        n, m = praca.number_of_nodes(), praca.number_of_edges()
+        acaso = [nx.average_clustering(nx.gnm_random_graph(n, m, seed=s)) for s in range(50)]
+
+        print("Praça:", round(nx.average_clustering(praca), 3))
+        print("Ao acaso: média", round(sum(acaso) / 50, 3), "· máximo", round(max(acaso), 3))
+        grafico_barras({"Praça": round(nx.average_clustering(praca), 3), "acaso (média)": round(sum(acaso) / 50, 3)}, titulo="Agrupamento médio")
+      suggestions:
+        - 'Faz a mesma comparação com `nx.average_shortest_path_length`.'
+        - 'Usa `nx.double_edge_swap` para baralhar as ligações e manter o grau de cada conta.'
+    apply:
+      - id: ligacao-preferencial
+        type: code
+        title: Quem tem, mais terá
+        prompt: |
+          Completa `crescer(n)`: começa com dois nós ligados e acrescenta um de cada vez até
+          haver `n`. Cada nó novo liga-se a **um** nó da lista `pontas`, escolhido ao acaso. Como
+          cada nó aparece em `pontas` uma vez por ligação, os mais ligados saem mais vezes.
+        starter: |
+          import random
+          import networkx as nx
+
+          def crescer(n, semente=1):
+              random.seed(semente)
+              G = nx.Graph([(0, 1)])
+              pontas = [0, 1]
+              # acrescenta os nós 2, 3, …, n − 1
+              return G
+
+          G = crescer(200)
+          print(max(d for _, d in G.degree()))
+        tests: |
+          _G = crescer(300, semente=5)
+          assert _G.number_of_nodes() == 300 and _G.number_of_edges() == 299, "Com n nós deve haver n − 1 ligações: uma por cada nó novo."
+          _m = [max(d for _, d in crescer(300, semente=s).degree()) for s in range(12)]
+          assert sum(_m) / 12 > 14, "Os nós mais ligados cresceram pouco: junta às pontas o alvo E o nó novo depois de cada ligação."
+        hints:
+          - 'for novo in range(2, n): alvo = random.choice(pontas)'
+          - 'Depois de G.add_edge(novo, alvo), faz pontas += [novo, alvo].'
+        solution: |
+          import random
+          import networkx as nx
+
+          def crescer(n, semente=1):
+              random.seed(semente)
+              G = nx.Graph([(0, 1)])
+              pontas = [0, 1]
+              for novo in range(2, n):
+                  alvo = random.choice(pontas)
+                  G.add_edge(novo, alvo)
+                  pontas += [novo, alvo]
+              return G
+
+          G = crescer(200)
+          print(max(d for _, d in G.degree()))
+      - id: comparar-acaso
+        type: code
+        title: Mais do que o acaso?
+        prompt: |
+          Gera 100 redes com `nx.gnm_random_graph(n, m, seed=s)` (s de 0 a 99) do tamanho da
+          Praça. Guarda em `quantas` o número das que têm agrupamento médio **maior ou igual**
+          ao da rede `praca`.
+        starter: |
+          import pandas as pd
+          import networkx as nx
+          praca = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          n, m = praca.number_of_nodes(), praca.number_of_edges()
+
+        tests: |
+          _o = nx.average_clustering(praca)
+          _q = sum(nx.average_clustering(nx.gnm_random_graph(n, m, seed=s)) >= _o for s in range(100))
+          assert quantas == _q, f"Esperava {_q}. Compara cada rede ao acaso com nx.average_clustering(praca)."
+        hints:
+          - Calcula primeiro o valor observado, fora do ciclo.
+          - 'sum(nx.average_clustering(...) >= observado for s in range(100))'
+        solution: |
+          import pandas as pd
+          import networkx as nx
+          praca = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          n, m = praca.number_of_nodes(), praca.number_of_edges()
+          observado = nx.average_clustering(praca)
+          quantas = sum(nx.average_clustering(nx.gnm_random_graph(n, m, seed=s)) >= observado for s in range(100))
+          print(quantas)
+      - id: quiz-modelo
+        type: quiz
+        question: Uma rede tem caminhos curtos e muitos triângulos. Que modelo a imita melhor?
+        options:
+          - text: Mundo pequeno (Watts–Strogatz).
+            correct: true
+            feedback: Certo. Junta vizinhanças fechadas com alguns atalhos.
+          - text: Rede aleatória.
+            feedback: Tem caminhos curtos, mas quase não tem triângulos.
+          - text: Uma grelha sem atalhos.
+            feedback: Tem triângulos, mas as distâncias são longas.
+    reflection:
+      question: >
+        Que regra simples de comportamento poderia gerar o padrão que estudas? Como a
+        distinguirias de outra regra que dê o mesmo resultado?
+    readings:
+      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [doi](https://doi.org/10.1126/science.286.5439.509)'
+      - 'Page, S. E. (2015). What sociologists should know about complexity. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev-soc-073014-112230)'

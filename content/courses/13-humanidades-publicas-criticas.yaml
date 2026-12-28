@@ -1,5 +1,6 @@
 id: humanidades-publicas-criticas
 order: 13
+stage: Métodos das humanidades digitais
 title: Humanidades Públicas, Participativas e Críticas
 subtitle: Investigar com e para públicos — participação, crítica, etnografia, jornalismo e narrativa
 description: >
@@ -25,6 +26,10 @@ lessons:
     question: >
       O mesmo achado de investigação, escrito para uma revista científica e
       para uma exposição online: como medir se o texto é acessível ao público?
+    objectives:
+      - Medir a legibilidade de um texto.
+      - Escrever para um público que não é especialista.
+      - Melhorar a acessibilidade de uma exposição.
     intro: >
       As humanidades públicas digitais comunicam e constroem conhecimento com
       públicos não académicos: exposições virtuais, podcasts, arquivos
@@ -146,6 +151,10 @@ lessons:
     question: >
       Num projeto de memória com 40 participantes, quem participou — e quem
       ficou de fora? Os participantes representam a comunidade?
+    objectives:
+      - Comparar participantes com a população.
+      - Identificar quem ficou de fora.
+      - Distinguir participar de fornecer dados.
     intro: >
       Nas humanidades participativas, as comunidades não são só objeto de
       estudo: definem perguntas, recolhem fontes, interpretam e decidem como os
@@ -255,6 +264,10 @@ lessons:
     question: >
       Quatro voluntários transcreveram os mesmos registos de um recenseamento.
       Como chegar a uma transcrição final fiável — e onde é preciso rever?
+    objectives:
+      - Obter um consenso entre transcrições.
+      - Medir a desigualdade de participação.
+      - Reconhecer o trabalho voluntário.
     intro: >
       Em projetos de crowdsourcing (Zooniverse, Transcribathon, FromThePage),
       muitas pessoas transcrevem, identificam ou classificam fontes. A qualidade
@@ -387,6 +400,10 @@ lessons:
     question: >
       Num arquivo que digitalizou parte do seu acervo, que regiões e que autores
       ficaram mais visíveis online — e o que isso faz às investigações futuras?
+    objectives:
+      - Medir o enviesamento de um arquivo digitalizado.
+      - Distinguir ausência na coleção de ausência na história.
+      - Propor uma forma de o corrigir ou assinalar.
     intro: >
       As humanidades digitais críticas interrogam as próprias ferramentas e
       infraestruturas digitais: quem as constrói, que pressupostos carregam, que
@@ -504,6 +521,10 @@ lessons:
     question: >
       Num fórum de moradores sobre despejos, como se organiza a interação — e
       como estudar essas conversas sem expor quem as escreveu?
+    objectives:
+      - Descrever interações numa comunidade em linha.
+      - Pseudonimizar um corpus.
+      - Distinguir público de disponível.
     intro: >
       A etnografia digital estuda práticas e comunidades em ambientes online
       (fóruns, redes sociais, jogos), combinando observação prolongada,
@@ -612,6 +633,10 @@ lessons:
     question: >
       Em que concelhos as rendas subiram mais desde 2015 — e onde pesam mais no
       salário? Como transformar uma tabela numa notícia verificável?
+    objectives:
+      - Tirar um título de uma tabela sem exagerar.
+      - Verificar números antes de publicar.
+      - Publicar o método com a notícia.
     intro: >
       O jornalismo de dados usa métodos de análise para encontrar e verificar
       histórias, e publica os dados e o código para que os leitores possam
@@ -725,6 +750,10 @@ lessons:
     question: >
       Como contar a história da Casa-Museu Sarmento numa página em que o leitor
       escolhe o que abrir e quando — sem perder o fio narrativo?
+    objectives:
+      - Combinar narrativa e exploração.
+      - Gerar uma cronologia a partir de dados.
+      - Garantir contexto em qualquer ordem de leitura.
     intro: >
       A narrativa digital interativa combina texto, imagem, dados e escolha do
       leitor: cronologias, *scrollytelling*, mapas narrativos, ficção interativa.

@@ -1,0 +1,308 @@
+course: recolha-dados-digitais
+lessons:
+  pedir-dados-api:
+    - learn: 'Um balcão para programas'
+      md: 'Uma **API** recebe pedidos e devolve dados. O pedido leva **parâmetros** (o que queres) e **cabeçalhos** (quem és).'
+      code: |-
+        import requests
+        r = requests.get("https://praca.example/api/v1/estado")
+        print(r.status_code)
+        print(r.json()["servico"])
+    - match: { '200': 'correu bem', '401': 'falta a chave', '404': 'não existe', '429': 'pedidos a mais' }
+      p: 'Liga cada código de estado ao significado.'
+    - out: |-
+        corpo = {"meta": {"total": 37}, "dados": []}
+        print(corpo["meta"]["total"])
+      a: '37'
+      x: ['total', '0', "{'total': 37}"]
+      e: 'Primeiro entras em meta, depois em total.'
+    - fill: |-
+        import requests
+        chave = {"Authorization": "Bearer chave-de-aula"}
+        r = requests.get("https://praca.example/api/v1/publicacoes", ___=chave)
+        print(r.status_code)
+      p: 'Envia a chave no sítio certo.'
+      a: 'headers'
+      x: ['params', 'timeout']
+      r: '200'
+      e: 'A chave vai nos cabeçalhos. Sem ela, a API responde 401.'
+    - learn: 'Primeiro o estado, depois os dados'
+      md: 'Uma resposta com erro também traz JSON. Confirma `status_code` ou chama `raise_for_status()` **antes** de usar o conteúdo.'
+    - type: |-
+        import requests
+        r = requests.get("https://praca.example/api/v1/estado")
+        dados = r.___()
+        print(dados["versao"])
+      p: 'Transforma a resposta em dicionário.'
+      a: ['json']
+      r: '1'
+      e: 'json() lê o texto da resposta e devolve dicionários e listas.'
+    - tf: 'Todas as publicações com uma hashtag mostram o que pensa a cidade.'
+      a: false
+      e: 'Mostram o que publicou quem usa essa rede e essa hashtag.'
+    - q: 'Onde deves guardar a tua chave de acesso?'
+      a: 'Numa variável de ambiente, fora do código'
+      x: ['No início do programa', 'Num comentário', 'No artigo, em anexo']
+      e: 'O código partilha-se. A chave não.'
+
+  paginar-respeitar-limites:
+    - learn: 'Página a página'
+      md: 'A resposta traz um **cursor**: o marcador da página seguinte. Quando vem `None`, acabou.'
+    - order:
+        - 'paginas = {None: 2, 2: 3, 3: None}'
+        - 'cursor, vistas = None, 0'
+        - 'while True:'
+        - '    vistas += 1'
+        - '    cursor = paginas[cursor]'
+        - '    if cursor is None: break'
+        - 'print(vistas)'
+      p: 'Ordena o ciclo que percorre 3 páginas.'
+      r: '3'
+      alt: [[1, 0, 2, 3, 4, 5, 6], [0, 1, 2, 4, 3, 5, 6], [1, 0, 2, 4, 3, 5, 6]]
+      e: 'Conta a página, avança o cursor e só depois decide se sai.'
+    - out: |-
+        total, limite = 101, 50
+        print(-(-total // limite))
+      a: '3'
+      x: ['2', '2.02', '51']
+      e: '101 publicações, 50 por página: duas cheias e uma com a última.'
+    - q: 'A API respondeu 429 com Retry-After: 60. O que fazes?'
+      a: 'Espero 60 segundos e repito o pedido'
+      x: ['Repito já, várias vezes', 'Ignoro e passo ao seguinte', 'Mudo de chave']
+      e: 'O cabeçalho diz quanto esperar. Ignorá-lo deixa buracos nos dados.'
+    - fill: |-
+        import time
+        cabecalhos = {"Retry-After": "60"}
+        espera = ___(cabecalhos["Retry-After"])
+        time.sleep(espera)
+        print(espera + 1)
+      p: 'Os cabeçalhos são texto. Converte.'
+      a: 'int'
+      x: ['str', 'len']
+      r: '61'
+      e: 'sleep precisa de um número.'
+    - bug: |-
+        dados = []
+        for pagina in [[1, 2], [3, 4]]:
+            dados = pagina
+        print(dados)
+      line: 3
+      fix: '    dados = dados + pagina'
+      e: 'Cada volta apagava a página anterior. É preciso acumular.'
+    - tf: 'Depois de limpar os dados, podes apagar o ficheiro em bruto.'
+      a: false
+      e: 'Sem o original não se refaz nem se verifica a limpeza.'
+    - build: 'Junta a página nova à lista.'
+      a: 'todas|.extend(|pagina|)'
+      x: ['.append(', '.add(']
+      code: |-
+        todas, pagina = [1, 2], [3, 4]
+        ___
+        print(todas)
+      e: 'extend junta os elementos. append meteria uma lista dentro da outra.'
+
+  ler-html:
+    - learn: 'Uma árvore de etiquetas'
+      md: 'O **Beautiful Soup** lê o HTML e deixa-te procurar por etiqueta, classe ou posição com **seletores CSS**.'
+      code: |-
+        from bs4 import BeautifulSoup
+        sopa = BeautifulSoup('<p class="autor">Rita</p>', "html.parser")
+        print(sopa.select_one("p.autor").get_text())
+    - match: { 'h2 a': 'ligação dentro de um título', '.autor': 'classe autor', '#menu': 'elemento com esse id', 'article': 'todas as etiquetas article' }
+      p: 'Liga cada seletor ao que encontra.'
+    - out: |-
+        from bs4 import BeautifulSoup
+        sopa = BeautifulSoup("<li>rio</li><li>cheia</li>", "html.parser")
+        print(len(sopa.select("li")))
+      a: '2'
+      x: ['1', 'rio', '8']
+      e: 'select devolve a lista de todos os elementos encontrados.'
+    - fill: |-
+        from bs4 import BeautifulSoup
+        a = BeautifulSoup('<a href="/rio">Ler</a>', "html.parser").a
+        print(a[___])
+      p: 'Obtém o endereço da ligação.'
+      a: '"href"'
+      x: ['0', '"a"']
+      r: '/rio'
+      e: 'Os atributos leem-se como num dicionário.'
+    - q: 'O texto diz "1 de março". O atributo datetime diz "2024-03-01". Qual guardas?'
+      a: 'O atributo'
+      x: ['O texto', 'Nenhum', 'Só o mês']
+      e: 'O atributo já vem num formato que se ordena e compara.'
+    - bug: |-
+        from bs4 import BeautifulSoup
+        s = BeautifulSoup('<b class="nome">Eva</b>', "html.parser")
+        x = s.select_one("b.autor")
+        print(x)
+      line: 3
+      fix: 'x = s.select_one("b.nome")'
+      e: 'A classe não existe na página, por isso vinha None.'
+    - tf: 'Os nomes em comentários públicos são dados pessoais.'
+      a: true
+      e: 'Públicos ou não, identificam pessoas.'
+
+  raspar-site:
+    - learn: 'As regras da casa'
+      md: 'O ficheiro `/robots.txt` diz o que um programa pode visitar e com que intervalo. Lê-o **antes** de recolher.'
+    - out: |-
+        from urllib.robotparser import RobotFileParser
+        r = RobotFileParser()
+        r.parse(["User-agent: *", "Disallow: /comentarios/"])
+        print(r.can_fetch("estudo", "/comentarios/1"))
+      a: 'False'
+      x: ['True', 'None', '/comentarios/']
+      e: 'A regra proíbe tudo o que comece por /comentarios/.'
+    - fill: |-
+        from urllib.parse import urljoin
+        pagina = "https://jornal.example/noticias"
+        print(urljoin(pagina, ___))
+      p: 'Completa a ligação da página 2.'
+      a: '"/noticias?pagina=2"'
+      x: ['"pagina=2"', '"/2"']
+      r: 'https://jornal.example/noticias?pagina=2'
+      e: 'urljoin junta o endereço relativo ao site.'
+    - order:
+        - 'Ver se há API ou dados publicados'
+        - 'Ler o robots.txt e os termos'
+        - 'Testar os seletores numa página'
+        - 'Percorrer o site com pausas'
+        - 'Guardar em bruto com a data'
+      text: true
+      p: 'Ordena uma recolha responsável.'
+      e: 'Primeiro as alternativas e as regras, só depois o volume.'
+    - q: 'Porque se faz uma pausa entre pedidos?'
+      a: 'Para não sobrecarregar o servidor'
+      x: ['Para o Python descansar', 'Para receber mais dados', 'Porque o HTML é lento']
+      e: 'O site serve outras pessoas ao mesmo tempo.'
+    - bug: |-
+        paginas = ["p1", "p2", "p3"]
+        i = 0
+        while i < len(paginas) - 1:
+            print(paginas[i])
+            i += 1
+      line: 3
+      fix: 'while i < len(paginas):'
+      e: 'O ciclo parava antes da última página.'
+    - tf: 'Se o robots.txt permite, posso republicar os textos.'
+      a: false
+      e: 'Os direitos de autor continuam a valer. robots.txt só fala de visitas.'
+
+  feeds-rss:
+    - learn: 'Notícias para programas'
+      md: 'Um **feed RSS** é um ficheiro XML com um `<item>` por notícia. Feito para ser lido todos os dias.'
+      code: |-
+        import xml.etree.ElementTree as ET
+        r = ET.fromstring("<rss><item><title>Rio</title></item></rss>")
+        print(r.find("item").findtext("title"))
+    - match: { 'title': 'o título', 'link': 'o endereço', 'pubDate': 'a data', 'category': 'a secção' }
+      p: 'Liga cada etiqueta do feed ao conteúdo.'
+    - out: |-
+        import xml.etree.ElementTree as ET
+        r = ET.fromstring("<c><item/><item/><nota/></c>")
+        print(len(list(r.iter("item"))))
+      a: '2'
+      x: ['3', '1', 'item']
+      e: 'iter percorre só as etiquetas com esse nome.'
+    - fill: |-
+        arquivo = {"/a", "/b"}
+        novas = [u for u in ["/b", "/c"] if u ___ arquivo]
+        print(novas)
+      p: 'Fica só com as notícias que ainda não tens.'
+      a: 'not in'
+      x: ['in', '!=']
+      r: "['/c']"
+      e: 'O endereço serve de identificador.'
+    - q: 'O feed mostra 10 notícias e o jornal publica 15 por dia. O que recolhes?'
+      a: 'Várias vezes por dia'
+      x: ['Uma vez por dia', 'Uma vez por semana', 'Só ao domingo']
+      e: 'Com uma visita por dia perdias cinco notícias.'
+    - type: |-
+        from email.utils import parsedate_to_datetime
+        d = parsedate_to_datetime("Sun, 07 Apr 2024 08:00:00 +0000")
+        print(d.___)
+      p: 'Mostra só o mês da data.'
+      a: ['month']
+      r: '4'
+      e: 'Uma data a sério tem year, month e day.'
+    - tf: 'O feed contém sempre todas as notícias do jornal.'
+      a: false
+      e: 'É uma seleção feita pelo jornal, quase sempre só das mais recentes.'
+
+  paginas-dinamicas:
+    - learn: 'A moldura e o quadro'
+      md: 'Uma página **dinâmica** chega vazia e é o JavaScript que a preenche. O `requests` só vê a moldura.'
+    - q: 'O HTML diz só "A carregar…". O que significa?'
+      a: 'Os dados chegam depois, com JavaScript'
+      x: ['O site está em baixo', 'A tua ligação é lenta', 'A página está vazia']
+      e: 'O navegador faz um segundo pedido para buscar os dados.'
+    - out: |-
+        import requests
+        r = requests.get("https://jornal.example/api/ultimas")
+        print(type(r.json()["itens"]).__name__)
+      a: 'list'
+      x: ['str', 'dict', 'int']
+      e: 'A API por trás da página devolve uma lista pronta a usar.'
+    - order:
+        - 'Abrir o painel Rede do navegador'
+        - 'Carregar em "Ver mais"'
+        - 'Encontrar o pedido que traz JSON'
+        - 'Repetir esse pedido em Python'
+      text: true
+      p: 'Ordena a procura da API escondida.'
+      e: 'Primeiro observa, depois provoca o pedido e só então o repetes.'
+    - fill: |-
+        paginas = [{"ha_mais": True}, {"ha_mais": True}, {"ha_mais": False}]
+        i = 0
+        while paginas[i][___]:
+            i += 1
+        print(i + 1)
+      p: 'Conta as páginas até não haver mais.'
+      a: '"ha_mais"'
+      x: ['"pagina"', '0']
+      r: '3'
+      e: 'O ciclo para na primeira página que diz que não há mais.'
+    - match: { 'requests': 'pedidos simples', 'Beautiful Soup': 'ler o HTML', 'Selenium': 'comandar um navegador', 'painel Rede': 'ver os pedidos da página' }
+      p: 'Liga cada ferramenta à sua função.'
+    - tf: 'O Selenium deve ser a primeira opção.'
+      a: false
+      e: 'É lento e frágil. Procura antes uma API ou o pedido de dados.'
+    - q: 'O site passou a bloquear-te. O que é correto?'
+      a: 'Parar e escrever a quem gere o site'
+      x: ['Mudar de IP', 'Fingir ser um navegador', 'Pedir mais depressa']
+      e: 'Contornar bloqueios quebra regras e confiança.'
+
+  documentar-dados:
+    - learn: 'Dados com memória'
+      md: 'A **ficha de dados** diz quem recolheu, quando, com que pedido, o que falta e que riscos há.'
+    - match: { 'Representação': 'quem ficou de fora', 'Medição': 'o que o número significa', 'Pseudónimo': 'código em vez do nome', 'Licença': 'o que os outros podem fazer' }
+      p: 'Liga cada termo à pergunta.'
+    - q: 'Muitos moradores não têm conta na rede social. Que erro é?'
+      a: 'De representação'
+      x: ['De medição', 'De programação', 'Não é um erro']
+      e: 'O problema é quem está, e quem não está, nos dados.'
+    - out: |-
+        import pandas as pd
+        s = pd.Series(["ana", "rui", "ana"])
+        print(s.nunique())
+      a: '2'
+      x: ['3', '1', 'ana']
+      e: 'nunique conta valores diferentes.'
+    - fill: |-
+        data = "2024-04-07T21:35"
+        print(data[___])
+      p: 'Guarda o dia e deita fora a hora.'
+      a: ':10'
+      x: ['10:', ':4']
+      r: '2024-04-07'
+      e: 'Menos detalhe, menos risco de identificar alguém.'
+    - tf: 'Trocar o nome por um código torna os dados anónimos.'
+      a: false
+      e: 'O texto e a hora podem bastar para chegar à pessoa.'
+    - build: 'Que parte das publicações vem da conta mais ativa?'
+      a: 'max(|contagens.values()|)|/|sum(|contagens.values()|)'
+      x: ['*', 'len(']
+      code: |-
+        contagens = {"ana": 6, "rui": 3, "eva": 1}
+        print(___)
+      e: 'Seis em dez. Poucas contas costumam dominar.'

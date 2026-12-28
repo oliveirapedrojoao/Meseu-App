@@ -20,7 +20,7 @@ export default function CourseOverview() {
       <nav className="crumbs" aria-label="Localização"><Link to="/cursos">Cursos</Link> / <span>{course.title}</span></nav>
       <header className="course-head">
         <div>
-          <p className="eyebrow">{course.language} · {course.level} · cerca de {course.hours} h</p>
+          <p className="eyebrow">{course.stage} · {course.language} · {course.level} · cerca de {course.hours} h</p>
           <h1>{course.title}</h1>
           <p className="lead">{course.subtitle}</p>
           <p>{course.description}</p>

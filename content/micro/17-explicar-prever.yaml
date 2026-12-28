@@ -1,0 +1,241 @@
+course: explicar-prever
+lessons:
+  regressao-multipla:
+    - learn: 'Com o resto igual'
+      md: 'A **regressão múltipla** compara casos parecidos no resto e pergunta o que muda quando só **um** fator muda.'
+    - q: 'Sozinha, a idade tem coeficiente 0,46. Com as associações no modelo, quase 0. Porquê?'
+      a: 'As duas andam juntas'
+      x: ['A idade tem erros', 'O modelo falhou', 'Há poucos casos']
+      e: 'O que parecia efeito da idade passava pelas associações.'
+    - out: |-
+        constante, coef = 48, 3
+        associacoes = 2
+        print(constante + coef * associacoes)
+      a: '54'
+      x: ['51', '53', '102']
+      e: 'A previsão é a constante mais o coeficiente vezes o valor.'
+    - match: { 'Coeficiente': 'mudança por unidade', 'Resíduo': 'real menos previsto', 'R²': 'variação descrita', 'Controlo': 'fator mantido constante' }
+      p: 'Liga cada termo ao significado.'
+    - fill: |-
+        real, previsto = 61.0, 56.5
+        print(real ___ previsto)
+      p: 'Calcula o resíduo deste município.'
+      a: '-'
+      x: ['+', '/']
+      r: '4.5'
+      e: 'Votou-se mais 4,5 pontos do que o modelo esperava.'
+    - tf: 'Se nos municípios com mais idosos se vota mais, então os idosos votam mais.'
+      a: false
+      e: 'É a falácia ecológica: dados de municípios não falam de pessoas.'
+    - q: 'O que fazes com os casos de maior resíduo?'
+      a: 'Vou ver o que têm de especial'
+      x: ['Apago-os', 'Ignoro-os', 'Corrijo os valores']
+      e: 'São os que mais ensinam: falta alguma coisa no modelo.'
+
+  regressao-logistica:
+    - learn: 'Sim ou não'
+      md: 'Quando a resposta é 0 ou 1, a **logística** dobra a soma dos fatores para caber entre 0 e 1.'
+    - out: |-
+        import math
+        print(1 / (1 + math.exp(0)))
+      a: '0.5'
+      x: ['0.0', '1.0', '2.0']
+      e: 'Com soma zero, a probabilidade é metade.'
+    - out: |-
+        p = 0.75
+        print(p / (1 - p))
+      a: '3.0'
+      x: ['0.75', '0.25', '4.0']
+      e: 'Três que votam para um que não vota.'
+    - type: |-
+        possibilidades = 3
+        print(possibilidades / (1 + ___))
+      p: 'Volta das possibilidades à probabilidade.'
+      a: ['possibilidades', '3']
+      r: '0.75'
+      e: '3 em cada 4: três para um.'
+    - q: 'Uma razão de possibilidades de 1 quer dizer…'
+      a: 'O fator não muda nada'
+      x: ['O fator duplica o voto', 'Toda a gente vota', 'O modelo falhou']
+      e: 'Multiplicar por 1 deixa tudo igual.'
+    - match: { '> 1': 'aumenta as possibilidades', '= 1': 'sem efeito', '< 1': 'diminui as possibilidades' }
+      p: 'Lê a razão de possibilidades.'
+    - tf: 'Razão de possibilidades 3 significa votar três vezes mais.'
+      a: false
+      e: 'Triplicam as possibilidades. De 0,75 a probabilidade passa a 0,90.'
+
+  explicar-ou-prever:
+    - learn: 'A prova dos casos novos'
+      md: 'Um modelo avalia-se com dados que **não** ajudaram a construí-lo. Senão, medes memória.'
+    - match: { 'Treino': 'para ajustar o modelo', 'Teste': 'para a prova final', 'Validação': 'para escolher o modelo', 'Sobreajuste': 'decorar o ruído' }
+      p: 'Liga cada termo à função.'
+    - out: |-
+        casos = 80
+        teste = round(casos * 0.25)
+        print(casos - teste)
+      a: '60'
+      x: ['20', '80', '25']
+      e: 'Um quarto para teste, o resto para treino.'
+    - q: 'Erro no treino: 0,1. No teste: 7,4. O modelo está…'
+      a: 'Sobreajustado'
+      x: ['Ótimo', 'Demasiado simples', 'Bem validado']
+      e: 'Acerta no que já viu e falha no que é novo.'
+    - out: |-
+        erros = {1: 4.6, 3: 4.9, 8: 5.9}
+        print(min(erros, key=erros.get))
+      a: '1'
+      x: ['4.6', '8', '3']
+      e: 'O modelo mais simples tem o menor erro no teste.'
+    - order:
+        - 'Separar o teste e guardá-lo'
+        - 'Comparar modelos com validação cruzada'
+        - 'Escolher um modelo'
+        - 'Medir o erro no teste, uma só vez'
+      text: true
+      p: 'Ordena uma avaliação honesta.'
+      e: 'O teste só se abre no fim.'
+    - tf: 'Podes escolher o modelo pelo resultado no teste.'
+      a: false
+      e: 'Se o usas para escolher, deixou de ser teste.'
+    - bug: |-
+        import random
+        casos = list(range(100))
+        random.Random(1).shuffle(casos)
+        treino, teste = casos[:80], casos[70:]
+        print(len(set(treino) & set(teste)))
+      line: 4
+      fix: 'treino, teste = casos[:80], casos[80:]'
+      e: 'Dez casos estavam nos dois lados: o teste já não era novo.'
+
+  reduzir-dimensoes:
+    - learn: 'Menos eixos, quase a mesma informação'
+      md: 'A **ACP** junta indicadores que andam juntos em poucos eixos, para se poder ver e comparar.'
+    - q: 'Rendimento em euros, desemprego em %. O que fazes antes da ACP?'
+      a: 'Padronizo as variáveis'
+      x: ['Somo tudo', 'Apago o rendimento', 'Nada']
+      e: 'Senão, a variável com números maiores manda no resultado.'
+    - out: |-
+        import numpy as np
+        x = np.array([10, 20, 30])
+        print((x - x.mean()).tolist())
+      a: '[-10.0, 0.0, 10.0]'
+      x: ['[10.0, 20.0, 30.0]', '[0.0, 10.0, 20.0]', '20.0']
+      e: 'Subtrair a média põe o centro em zero.'
+    - out: |-
+        explicada = [0.55, 0.25, 0.08, 0.12]
+        print(round(sum(explicada[:2]), 2))
+      a: '0.8'
+      x: ['0.55', '1.0', '0.25']
+      e: 'Dois eixos guardam 80% da variação.'
+    - match: { 'Peso': 'quanto conta o indicador', 'Variância explicada': 'quanto guarda o eixo', 'Padronizar': 'pôr na mesma escala' }
+      p: 'Liga cada termo ao significado.'
+    - tf: 'Trocar todos os sinais de um eixo muda o resultado.'
+      a: false
+      e: 'A direção é a mesma. O sinal é arbitrário.'
+    - q: 'O primeiro eixo chama-se "desenvolvimento". Quem o decidiu?'
+      a: 'Quem interpretou os pesos'
+      x: ['O algoritmo', 'Os dados', 'Os municípios']
+      e: 'O nome é uma interpretação, e tem de ser justificado.'
+
+  agrupar-casos:
+    - learn: 'Tipos propostos pelos dados'
+      md: 'O **k-means** escolhe centros, junta cada caso ao mais próximo, muda os centros e repete.'
+    - order:
+        - 'Escolher k centros ao acaso'
+        - 'Juntar cada caso ao centro mais próximo'
+        - 'Mudar cada centro para a média do grupo'
+        - 'Repetir até ninguém mudar de grupo'
+      text: true
+      p: 'Ordena o algoritmo k-means.'
+      e: 'Atribuir e recalcular, até estabilizar.'
+    - out: |-
+        caso, centros = 7, [2, 6, 12]
+        d = [abs(caso - c) for c in centros]
+        print(d.index(min(d)))
+      a: '1'
+      x: ['0', '6', '2']
+      e: 'O centro 6 está à distância 1 e tem o índice 1.'
+    - q: 'A inércia é 560, 298, 151, 136, 124. Quantos grupos sugere o cotovelo?'
+      a: '3'
+      x: ['1', '5', '2']
+      e: 'Até 3 desce muito. A partir daí, ganha-se pouco.'
+    - fill: |-
+        grupo = [2.0, 4.0, 9.0]
+        centro = ___(grupo) / len(grupo)
+        print(centro)
+      p: 'Recalcula o centro do grupo.'
+      a: 'sum'
+      x: ['max', 'min']
+      r: '5.0'
+      e: 'O centro é a média dos casos.'
+    - tf: 'Se pedires 5 grupos, o k-means só os devolve se existirem.'
+      a: false
+      e: 'Devolve sempre 5. A ti cabe verificar se fazem sentido.'
+    - match: { 'k-means': 'grupos redondos', 'Hierárquico': 'tipos dentro de tipos', 'DBSCAN': 'formas irregulares e casos soltos' }
+      p: 'Liga cada método ao que faz melhor.'
+
+  temas-latentes:
+    - learn: 'Palavras que andam juntas'
+      md: 'A **LSA** reduz uma matriz de palavras a poucos eixos. `rio`, `cheia` e `margens` acabam do mesmo lado.'
+    - out: |-
+        pesos = {"rio": -0.6, "ano": 0.0, "carros": 0.7}
+        print(sorted(pesos, key=pesos.get)[0])
+      a: 'rio'
+      x: ['carros', 'ano', '-0.6']
+      e: 'O peso mais baixo está num dos extremos do eixo.'
+    - q: 'Como se lê um eixo da LSA?'
+      a: 'Pelas palavras dos dois extremos'
+      x: ['Só pela palavra mais alta', 'Pela média', 'Pela ordem alfabética']
+      e: 'Um eixo opõe dois conjuntos de palavras.'
+    - match: { 'LSA': 'eixos com sinal', 'LDA': 'probabilidades por tópico', 'Validação': 'comparar com a secção' }
+      p: 'Liga cada termo ao que dá.'
+    - tf: 'Há um número certo de temas para cada corpus.'
+      a: false
+      e: 'Há critérios: estabilidade, utilidade e validação externa.'
+    - fill: |-
+        import numpy as np
+        X = np.ones((4, 3))
+        U, s, Vt = np.linalg.___(X)
+        print(len(s))
+      p: 'Decompõe a matriz.'
+      a: 'svd'
+      x: ['inv', 'det']
+      r: '3'
+      e: 'A mesma decomposição serve para municípios e para notícias.'
+    - q: 'Antes de dar nome a um tema, deves…'
+      a: 'Ler as notícias mais próximas'
+      x: ['Escolher um nome bonito', 'Aumentar os temas', 'Pedir ao programa']
+      e: 'Seis palavras parecem sempre um tema. A leitura confirma.'
+
+  avaliar-justica:
+    - learn: 'Que erros, e em quem?'
+      md: '**Precisão**: dos marcados, quantos eram mesmo? **Cobertura**: dos que eram, quantos foram apanhados?'
+    - out: |-
+        vp, fp = 30, 10
+        print(vp / (vp + fp))
+      a: '0.75'
+      x: ['0.3', '3.0', '0.25']
+      e: 'Dos 40 marcados, 30 eram mesmo ofensivos.'
+    - fill: |-
+        vp, fp, fn = 30, 10, 20
+        print(vp / (vp + ___))
+      p: 'Calcula a cobertura.'
+      a: 'fn'
+      x: ['fp', 'vp']
+      r: '0.6'
+      e: 'A cobertura divide pelos que eram mesmo: apanhados e perdidos.'
+    - match: { 'Falso positivo': 'silenciar por engano', 'Falso negativo': 'deixar passar o insulto', 'Exatidão': 'acertos no total' }
+      p: 'Liga cada termo à consequência.'
+    - q: '95% das publicações são aceitáveis. Um modelo que diz sempre "aceitável" acerta em…'
+      a: '95%, e não serve para nada'
+      x: ['0%', '50%', '5%']
+      e: 'Por isso não basta a exatidão.'
+    - tf: 'Um bom resultado global garante que todos são tratados por igual.'
+      a: false
+      e: 'Calcula as medidas por grupo. O total esconde diferenças.'
+    - out: |-
+        taxas = {"padrão": 0.09, "juvenil": 0.26}
+        print(round(taxas["juvenil"] / taxas["padrão"], 1))
+      a: '2.9'
+      x: ['0.2', '0.3', '1.0']
+      e: 'O registo juvenil é marcado por engano quase três vezes mais.'

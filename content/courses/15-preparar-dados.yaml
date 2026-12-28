@@ -1,0 +1,1099 @@
+id: preparar-dados
+order: 15
+stage: Ciências sociais computacionais
+title: "Preparar Dados: Tabelas, Texto e Redes"
+subtitle: Do ficheiro em bruto à matriz, ao vocabulário e à lista de ligações
+description: >
+  A etapa menos visível e mais demorada de um estudo. Com o pandas, arrumas e cruzas
+  tabelas; com expressões regulares e medidas simples, transformas texto em números;
+  com as menções e as hashtags, constróis redes. Os dados são os que recolheste na
+  unidade anterior: a rede social Praça e o Jornal da Ribeira, ambos fictícios.
+level: Intermédio
+language: Python · SQL
+runtime: python
+hours: 6
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: tabelas-pandas
+    title: Tabelas com pandas
+    method: Data Wrangling (Tratamento de Dados em Tabela)
+    duration: 40
+    skills: [dados, arquivos]
+    question: >
+      Que tipo de conta tem mais seguidores na Praça? Numa folha de cálculo farias
+      filtros e tabelas dinâmicas. E num programa?
+    objectives:
+      - Ler um CSV para um DataFrame e escolher linhas e colunas.
+      - Criar colunas a partir de outras.
+      - Agrupar e resumir com groupby, escolhendo média ou mediana.
+    intro: >
+      O **pandas** é a folha de cálculo do Python: cada tabela é um **DataFrame**, cada
+      coluna uma **Series**. A diferença é que cada passo fica escrito e pode repetir-se.
+    learn:
+      - type: text
+        md: |
+          ## Quatro gestos
+
+          | Quero… | Escrevo |
+          |---|---|
+          | uma coluna | `contas["seguidores"]` |
+          | as linhas que cumprem uma condição | `contas[contas["bairro"] == "Alta"]` |
+          | uma coluna nova | `contas["mil"] = contas["seguidores"] / 1000` |
+          | um resumo por grupo | `contas.groupby("tipo")["seguidores"].median()` |
+      - type: code
+        runnable: true
+        caption: Na primeira vez, a app carrega o pandas. Demora uns segundos.
+        code: |
+          import pandas as pd
+
+          contas = pd.read_csv("dados/praca_contas.csv")
+          print(contas.shape)
+          print(contas.head(3))
+
+          alta = contas[contas["bairro"] == "Alta"]
+          print("Contas da Alta:", len(alta))
+
+          resumo = contas.groupby("tipo")["seguidores"].agg(["count", "mean", "median"]).round(0)
+          print(resumo.sort_values("median", ascending=False))
+      - type: text
+        md: |
+          ## Média ou mediana?
+
+          Nas redes sociais, quase todos têm pouco e poucos têm muito. A **média** é
+          puxada pelos gigantes; a **mediana** diz como é a conta do meio. Quando as duas
+          se afastam, mostra as duas ou desenha a distribuição.
+      - type: callout
+        variant: method
+        title: Lê antes de resumir
+        md: |
+          `head()`, `shape` e `isna().sum()` antes de qualquer média. Um valor em falta
+          lido como zero, ou um número lido como texto, muda tudo sem dar erro.
+    experiment:
+      md: |
+        Compara os gostos por posição no debate. Troca `median` por `mean`.
+      code: |
+        import pandas as pd
+        from humancode import grafico_barras
+
+        pubs = pd.read_csv("dados/praca_publicacoes.csv")
+        por_conta = pubs.groupby("conta")["gostos"].median()
+        grafico_barras(por_conta.nlargest(8), titulo="Gostos por publicação (mediana)")
+      suggestions:
+        - 'Troca `median()` por `sum()` e depois por `count()`. As contas do topo são as mesmas?'
+        - 'Filtra primeiro: `pubs = pubs[pubs["gostos"] > 0]`.'
+    apply:
+      - id: mediana-tipo
+        type: code
+        title: Seguidores por tipo de conta
+        prompt: |
+          Guarda em `medianas` a mediana de `seguidores` por `tipo` de conta, da maior para
+          a menor.
+        starter: |
+          import pandas as pd
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+        tests: |
+          _m = contas.groupby("tipo")["seguidores"].median()
+          assert set(medianas.index) == set(_m.index), "medianas deve ter um valor por tipo de conta."
+          assert all(abs(medianas[t] - _m[t]) < 1e-9 for t in _m.index), "Os valores não são medianas de seguidores."
+          assert list(medianas) == sorted(medianas, reverse=True), "Falta ordenar da maior para a menor."
+        hints:
+          - 'contas.groupby("tipo")["seguidores"].median()'
+          - '.sort_values(ascending=False) ordena da maior para a menor.'
+        solution: |
+          import pandas as pd
+          contas = pd.read_csv("dados/praca_contas.csv")
+          medianas = contas.groupby("tipo")["seguidores"].median().sort_values(ascending=False)
+          print(medianas)
+      - id: envolvimento
+        type: code
+        title: Uma coluna nova
+        prompt: |
+          Em `pubs`, cria a coluna `envolvimento` = gostos + 2 × partilhas. Depois guarda em
+          `top` as 5 publicações com mais envolvimento.
+        starter: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+
+        tests: |
+          assert "envolvimento" in pubs.columns, "Falta a coluna envolvimento em pubs."
+          assert (pubs["envolvimento"] == pubs["gostos"] + 2 * pubs["partilhas"]).all(), "envolvimento = gostos + 2 * partilhas."
+          assert len(top) == 5 and top["envolvimento"].min() >= pubs["envolvimento"].nlargest(5).min(), "top deve ter as 5 linhas com maior envolvimento."
+        hints:
+          - 'pubs["envolvimento"] = pubs["gostos"] + 2 * pubs["partilhas"]'
+          - 'pubs.nlargest(5, "envolvimento")'
+        solution: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          pubs["envolvimento"] = pubs["gostos"] + 2 * pubs["partilhas"]
+          top = pubs.nlargest(5, "envolvimento")
+          print(top[["conta", "envolvimento"]])
+      - id: quiz-peso
+        type: quiz
+        question: Decidiste que uma partilha vale 2 gostos. O que é essa decisão?
+        options:
+          - text: Uma escolha teórica, que deves justificar e testar com outros pesos.
+            correct: true
+            feedback: Certo. Se o resultado muda muito com o peso, a conclusão depende da escolha.
+          - text: Um facto sobre a plataforma.
+            feedback: A plataforma não diz quanto vale uma partilha. Foste tu que decidiste.
+          - text: Um pormenor sem importância.
+            feedback: Pode mudar quem fica no topo. Experimenta com o peso 5.
+    reflection:
+      question: >
+        Que coluna calculada usas no teu trabalho sem nunca a teres justificado?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: largo-longo
+    title: Formato largo e longo
+    method: Tidy Data (Dados Arrumados)
+    duration: 30
+    skills: [dados, visualizacao]
+    question: >
+      A tabela da despesa em cultura tem uma coluna por ano. Porque é que assim é fácil
+      de ler e difícil de analisar?
+    objectives:
+      - Distinguir o formato largo do longo.
+      - Converter com melt e pivot_table.
+      - Tratar valores em falta sem os transformar em zero.
+    intro: >
+      No formato **largo**, cada linha é um município e cada ano uma coluna. No **longo**,
+      cada linha é uma **observação**: um município num ano. O mesmo conteúdo, dois arranjos.
+    learn:
+      - type: text
+        md: |
+          ## O mesmo dado, dois arranjos
+
+          **Largo**, bom para ler:
+
+          | municipio | 2019 | 2020 |
+          |---|---|---|
+          | Bagais | 55.8 | 35.4 |
+
+          **Longo**, bom para filtrar, agrupar e desenhar:
+
+          | municipio | ano | despesa |
+          |---|---|---|
+          | Bagais | 2019 | 55.8 |
+          | Bagais | 2020 | 35.4 |
+
+          `melt` passa de largo a longo; `pivot_table` faz o caminho inverso.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          largo = pd.read_csv("dados/cultura_largo.csv")
+          longo = largo.melt(id_vars="municipio", var_name="ano", value_name="despesa")
+          longo["ano"] = longo["ano"].astype(int)      # os nomes de coluna eram texto
+
+          print(largo.shape, "→", longo.shape)
+          print(longo[longo["municipio"] == "Martelo"])
+          print(longo.groupby("ano")["despesa"].mean().round(1))
+      - type: callout
+        variant: method
+        title: Em falta não é zero
+        md: |
+          Em Martelo falta 2019 (`NaN`): não sabemos quanto se gastou. O pandas ignora os
+          `NaN` nas médias, o que supõe que o município em falta seria parecido com os
+          outros. Diz quantos faltam e se é plausível que faltem por acaso.
+    experiment:
+      md: |
+        Com o formato longo, uma linha por município sai quase de graça. Vês a quebra de 2020?
+      code: |
+        import pandas as pd
+        from humancode import grafico_linhas
+
+        longo = (pd.read_csv("dados/cultura_largo.csv")
+                   .melt(id_vars="municipio", var_name="ano", value_name="despesa")
+                   .dropna())
+        escolha = ["Bagais", "Esmira", "Peneda"]
+        series = {m: dict(zip(g["ano"].astype(int), g["despesa"]))
+                  for m, g in longo[longo["municipio"].isin(escolha)].groupby("municipio")}
+        grafico_linhas(series, titulo="Despesa em cultura por habitante", unidade="€")
+      suggestions:
+        - Escolhe outros três municípios.
+        - 'Desenha a média de todos: `longo.groupby("ano")["despesa"].mean()`.'
+    apply:
+      - id: para-longo
+        type: code
+        title: De largo a longo
+        prompt: |
+          Converte `largo` em `longo`, com as colunas `municipio`, `ano` (inteiro) e
+          `despesa`, e **sem** as linhas em falta.
+        starter: |
+          import pandas as pd
+          largo = pd.read_csv("dados/cultura_largo.csv")
+
+        tests: |
+          assert set(longo.columns) == {"municipio", "ano", "despesa"}, f"Colunas esperadas: municipio, ano, despesa. Tens {list(longo.columns)}."
+          assert longo["despesa"].notna().all(), "Ainda há valores em falta: usa dropna()."
+          assert len(longo) == int(largo.drop(columns="municipio").notna().sum().sum()), "O número de linhas deve ser o de valores presentes."
+          assert pd.api.types.is_integer_dtype(longo["ano"]), "Converte ano para inteiro com astype(int)."
+        hints:
+          - 'largo.melt(id_vars="municipio", var_name="ano", value_name="despesa")'
+          - Depois do melt, usa .dropna() e longo["ano"].astype(int).
+        solution: |
+          import pandas as pd
+          largo = pd.read_csv("dados/cultura_largo.csv")
+          longo = largo.melt(id_vars="municipio", var_name="ano", value_name="despesa").dropna()
+          longo["ano"] = longo["ano"].astype(int)
+          print(longo.head())
+      - id: publicacoes-dia-posicao
+        type: code
+        title: De longo a largo
+        prompt: |
+          A partir de `pubs` (que já tem `posicao` e `semana`), cria `quadro`: uma linha por
+          `semana`, uma coluna por `posicao`, e em cada célula o número de publicações
+          (0 quando não há nenhuma).
+        starter: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv").merge(pd.read_csv("dados/praca_contas.csv"), on="conta")
+          pubs["semana"] = pd.to_datetime(pubs["data"]).dt.isocalendar().week.astype(int)
+
+        tests: |
+          assert set(quadro.columns) == {"favor", "contra", "neutra", "outra"}, "Cada posição deve ser uma coluna."
+          assert int(quadro.to_numpy().sum()) == len(pubs), f"A soma das células deve ser {len(pubs)}."
+          assert not quadro.isna().any().any(), "Usa fill_value=0 para as semanas sem publicações."
+          assert quadro.loc[14, "favor"] == int(((pubs["semana"] == 14) & (pubs["posicao"] == "favor")).sum()), "A contagem da semana 14 não bate certo."
+        hints:
+          - 'pubs.pivot_table(index="semana", columns="posicao", values="id", aggfunc="count", fill_value=0)'
+          - 'pd.crosstab(pubs["semana"], pubs["posicao"]) faz o mesmo.'
+        solution: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv").merge(pd.read_csv("dados/praca_contas.csv"), on="conta")
+          pubs["semana"] = pd.to_datetime(pubs["data"]).dt.isocalendar().week.astype(int)
+          quadro = pubs.pivot_table(index="semana", columns="posicao", values="id", aggfunc="count", fill_value=0)
+          print(quadro)
+      - id: quiz-formato
+        type: quiz
+        question: Um inquérito repetido em 3 anos tem as colunas satisfacao_2020, satisfacao_2021 e satisfacao_2022. Que formato é?
+        options:
+          - text: Largo. O ano está escondido no nome das colunas.
+            correct: true
+            feedback: Certo. Quando um nome de coluna contém um valor (o ano), a tabela está em formato largo.
+          - text: Longo, porque há três medições.
+            feedback: Seria longo se houvesse uma coluna ano e uma linha por pessoa e ano.
+          - text: Nenhum dos dois.
+            feedback: É largo. O melt põe o ano numa coluna própria.
+    reflection:
+      question: >
+        O que é uma observação no teu estudo: a pessoa, a pessoa num ano, a resposta, a carta?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: cruzar-tabelas
+    title: Cruzar tabelas
+    method: Relational Data (Dados Relacionais)
+    duration: 40
+    skills: [dados, arquivos]
+    question: >
+      Que contas pequenas tiveram publicações muito populares? A popularidade está numa
+      tabela e o tamanho da conta noutra.
+    objectives:
+      - Identificar a chave que liga duas tabelas.
+      - Cruzar com merge e com JOIN e verificar o resultado.
+      - Reconhecer linhas perdidas ou duplicadas num cruzamento.
+    intro: >
+      Guardar tudo numa só tabela repete informação e multiplica erros. Por isso os dados
+      vivem em várias tabelas ligadas por uma **chave**, e cruzam-se quando é preciso.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+          juntas = pubs.merge(contas, on="conta", how="left", validate="many_to_one")
+          print(len(pubs), "publicações →", len(juntas), "linhas depois do cruzamento")
+
+          pequenas = juntas[(juntas["seguidores"] < 200) & (juntas["gostos"] >= 50)]
+          print(pequenas.sort_values("gostos", ascending=False)[["conta", "seguidores", "gostos"]])
+      - type: text
+        md: |
+          ## A mesma pergunta em SQL
+
+          O `merge` do pandas é o `JOIN` do SQL. Em bases grandes, o cruzamento faz-se na
+          base de dados e só o resultado vem para o Python.
+      - type: code
+        runnable: true
+        runtime: sql
+        database: praca.sql
+        code: |
+          SELECT p.conta, c.seguidores, p.gostos
+          FROM publicacoes AS p
+          JOIN contas AS c ON c.conta = p.conta
+          WHERE c.seguidores < 200 AND p.gostos >= 50
+          ORDER BY p.gostos DESC;
+      - type: text
+        md: |
+          ## Que linhas sobrevivem?
+
+          | `how=` | Ficam |
+          |---|---|
+          | `inner` | só as que existem nas duas tabelas |
+          | `left` | todas as da esquerda, com `NaN` onde falta par |
+          | `outer` | todas as das duas |
+      - type: callout
+        variant: method
+        title: Conta as linhas antes e depois
+        md: |
+          Se a chave se repete na segunda tabela, cada linha da primeira multiplica-se e as
+          somas ficam erradas sem aviso. `validate="many_to_one"` faz o pandas parar com um
+          erro quando isso acontece.
+    experiment:
+      md: |
+        Muda os limites. Quão pequena é uma conta "pequena", e quão popular é "popular"?
+      code: |
+        import pandas as pd
+        from humancode import grafico_pontos
+
+        juntas = pd.read_csv("dados/praca_publicacoes.csv").merge(pd.read_csv("dados/praca_contas.csv"), on="conta")
+        limite_seguidores, limite_gostos = 200, 50
+        escolha = juntas[(juntas["seguidores"] < limite_seguidores) & (juntas["gostos"] >= limite_gostos)]
+        print(len(escolha), "publicações de", escolha["conta"].nunique(), "contas")
+        pontos = [(l.seguidores, l.gostos, l.conta, l.posicao) for l in juntas[juntas["seguidores"] < 2000].itertuples()]
+        grafico_pontos(pontos, titulo="Seguidores e gostos", eixo_x="seguidores", eixo_y="gostos")
+      suggestions:
+        - Usa a mediana dos seguidores como limite, em vez de um número à escolha.
+    apply:
+      - id: gostos-bairro
+        type: code
+        title: Gostos por bairro
+        prompt: |
+          Cruza as publicações com as contas e guarda em `por_bairro` o **total** de gostos
+          de cada `bairro`.
+        starter: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+        tests: |
+          assert abs(por_bairro.sum() - pubs["gostos"].sum()) < 1e-9, "O total deve ser igual à soma dos gostos de todas as publicações."
+          assert set(por_bairro.index) == set(contas["bairro"]), "Deve haver um valor por bairro."
+          _v = pubs["gostos"].groupby(pubs["conta"].map(dict(zip(contas["conta"], contas["bairro"])))).sum()
+          assert all(por_bairro[b] == _v[b] for b in _v.index), "Os totais por bairro não batem certo."
+        hints:
+          - 'pubs.merge(contas, on="conta") junta o bairro a cada publicação.'
+          - 'Depois, .groupby("bairro")["gostos"].sum()'
+        solution: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+          por_bairro = pubs.merge(contas, on="conta").groupby("bairro")["gostos"].sum()
+          print(por_bairro)
+      - id: sql-silenciosas
+        type: code
+        runtime: sql
+        database: praca.sql
+        title: Quem está calado?
+        prompt: |
+          Em SQL: mostra a `conta` e os `seguidores` das contas do **Centro** com **no máximo
+          2** publicações, da conta com mais seguidores para a que tem menos. Inclui as que
+          não tenham nenhuma.
+        starter: |
+          SELECT c.conta, c.seguidores
+          FROM contas AS c
+        tests: |
+          const esperado = "SELECT c.conta, c.seguidores FROM contas c LEFT JOIN publicacoes p ON p.conta = c.conta WHERE c.bairro = 'Centro' GROUP BY c.conta HAVING COUNT(p.id) <= 2 ORDER BY c.seguidores DESC";
+          assert(colunas.length === 2, "Mostra só duas colunas: conta e seguidores.");
+          assert(mesmoResultado(esperado), `Obtive ${linhas.length} contas. Confirma o bairro, o HAVING COUNT(p.id) <= 2 e o LEFT JOIN.`);
+          assert(linhas.every((l, i) => i === 0 || l[1] <= linhas[i - 1][1]), "Falta ordenar por seguidores, do maior para o menor.");
+        hints:
+          - LEFT JOIN mantém as contas sem publicações.
+          - 'Agrupa por c.conta e filtra os grupos com HAVING COUNT(p.id) <= 2.'
+        solution: |
+          SELECT c.conta, c.seguidores
+          FROM contas AS c
+          LEFT JOIN publicacoes AS p ON p.conta = c.conta
+          WHERE c.bairro = 'Centro'
+          GROUP BY c.conta, c.seguidores
+          HAVING COUNT(p.id) <= 2
+          ORDER BY c.seguidores DESC;
+      - id: quiz-duplicadas
+        type: quiz
+        question: Tinhas 255 publicações e, depois do merge, ficaste com 301 linhas. Porquê?
+        options:
+          - text: Há contas repetidas na segunda tabela.
+            correct: true
+            feedback: Certo. Cada publicação dessas contas apareceu mais do que uma vez.
+          - text: O pandas acrescentou as que faltavam.
+            feedback: O merge não inventa publicações. Repete as que têm vários pares.
+          - text: É normal, o merge junta as duas tabelas.
+            feedback: Num cruzamento de muitos para um, o número de linhas não muda.
+    reflection:
+      question: >
+        Que tabelas do teu projeto partilham uma chave? É mesmo única, ou há homónimos?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: expressoes-regulares
+    title: Expressões regulares
+    method: Regular Expressions (Extração por Padrões)
+    duration: 40
+    skills: [texto, logica]
+    question: >
+      Quem é mencionado, com que hashtags e com que ligações? Tudo isso está dentro do
+      texto das publicações, sem coluna própria.
+    objectives:
+      - Escrever padrões com classes, quantificadores e grupos.
+      - Extrair hashtags, menções e endereços de um texto.
+      - Testar um padrão com casos que deve e não deve apanhar.
+    intro: >
+      Uma **expressão regular** descreve a forma de um texto: "cardinal seguido de
+      letras", "quatro algarismos". É uma pesquisa com molde, em vez de uma palavra.
+    learn:
+      - type: text
+        md: |
+          ## O alfabeto dos padrões
+
+          | Padrão | Apanha |
+          |---|---|
+          | `\w` | uma letra, algarismo ou `_` (com acentos) |
+          | `\d` | um algarismo |
+          | `\s` | um espaço |
+          | `[a-e]` | uma letra de *a* a *e* |
+          | `+` `*` `?` | um ou mais, zero ou mais, zero ou um |
+          | `{4}` | exatamente quatro |
+          | `( )` | um grupo, a parte que queres guardar |
+
+          Escreve sempre os padrões com `r"…"`, para o Python não interpretar as barras.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          texto = "@marta_rua vamos dia 7 de abril? #ReferendoRibeira https://jornal.example/noticias/debate-na-biblioteca"
+          print("Hashtags:", re.findall(r"#\w+", texto))
+          print("Menções: ", re.findall(r"@(\w+)", texto))
+          print("Ligações:", re.findall(r"https?://\S+", texto))
+          print("Data:    ", re.search(r"(\d{1,2}) de (\w+)", texto).groups())
+      - type: text
+        md: |
+          ## Em todas as publicações de uma vez
+
+          No pandas, `.str.findall` aplica o padrão a cada linha e devolve listas;
+          `.explode()` desdobra-as, uma linha por hashtag.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          from humancode import grafico_barras
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          hashtags = pubs["texto"].str.findall(r"#\w+").explode().dropna()
+          print(len(hashtags), "usos de", hashtags.nunique(), "hashtags")
+          grafico_barras(hashtags.value_counts().head(8), titulo="Hashtags mais usadas")
+      - type: callout
+        variant: method
+        title: Um padrão também erra
+        md: |
+          Um padrão apanha a mais (falsos positivos) ou a menos (falsos negativos). Antes de
+          contar, experimenta-o numa lista de casos difíceis: maiúsculas, acentos, pontuação
+          colada, erros de escrita.
+    experiment:
+      md: |
+        Muda o padrão e vê o que apanha em casos difíceis.
+      code: |
+        import re
+
+        padrao = r"#\w+"
+        casos = ["#ZonaSemCarros já!", "viva a #história", "C# é uma linguagem", "n.º 7 #1", "# sozinho", "#rua-para-todos"]
+        for c in casos:
+            print(f"{c:<24}", re.findall(padrao, c))
+      suggestions:
+        - 'Exige uma letra depois do cardinal: `#[^\W\d_]\w*`.'
+        - 'Aceita hífenes: `#[\w-]+`. O que passa a apanhar a mais?'
+    apply:
+      - id: extrair
+        type: code
+        title: Hashtags em minúsculas
+        prompt: |
+          Escreve `hashtags(texto)`: devolve a lista das hashtags em minúsculas e **sem** o
+          `#`. Exemplo: `"Sim! #ZonaSemCarros"` → `["zonasemcarros"]`.
+        starter: |
+          import re
+
+          def hashtags(texto):
+              ...
+
+          print(hashtags("Sim! #ZonaSemCarros #história"))
+        tests: |
+          assert hashtags("Sim! #ZonaSemCarros #história") == ["zonasemcarros", "história"], "Devolve ['zonasemcarros', 'história']."
+          assert hashtags("sem nada") == [], "Sem hashtags, devolve uma lista vazia."
+          assert hashtags("#A,#B.") == ["a", "b"], "A pontuação colada não faz parte da hashtag."
+        hints:
+          - 'O grupo r"#(\w+)" guarda só o que vem depois do cardinal.'
+          - Usa .lower() no texto antes de procurar.
+        solution: |
+          import re
+
+          def hashtags(texto):
+              return re.findall(r"#(\w+)", texto.lower())
+
+          print(hashtags("Sim! #ZonaSemCarros #história"))
+      - id: noticias-partilhadas
+        type: code
+        title: Que notícias circulam?
+        prompt: |
+          As ligações têm a forma `https://jornal.example/noticias/<nome-da-noticia>`. Guarda
+          em `partilhadas` um `Counter` com o nome de cada notícia e quantas vezes foi
+          partilhada.
+        starter: |
+          import re
+          from collections import Counter
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+
+        tests: |
+          assert sum(partilhadas.values()) == int(textos.str.contains("https://jornal.example/noticias/", regex=False).sum()), "O total não bate certo: percorre todos os textos."
+          assert "qualidade-do-ar" in partilhadas, "O nome da notícia tem hífenes: usa [\\w-]+."
+          assert all("/" not in k for k in partilhadas), "Guarda só o nome da notícia, sem o endereço."
+        hints:
+          - 'O padrão r"jornal\.example/noticias/([\w-]+)" guarda só o nome.'
+          - 'Counter(nome for t in textos for nome in re.findall(padrao, t))'
+        solution: |
+          import re
+          from collections import Counter
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+          partilhadas = Counter(n for t in textos for n in re.findall(r"jornal\.example/noticias/([\w-]+)", t))
+          print(partilhadas.most_common())
+      - id: quiz-ano
+        type: quiz
+        question: 'O padrão r"\d{4}" serve para encontrar anos em cartas?'
+        options:
+          - text: Só depois de verificar, porque também apanha "4500 réis" e partes de números maiores.
+            correct: true
+            feedback: Certo. Limita a 1[5-9]\d\d, acrescenta \b nos extremos e revê uma amostra.
+          - text: Sim, um ano tem quatro algarismos.
+            feedback: Também os têm preços, cotas e números de porta.
+          - text: Não, as expressões regulares não leem números.
+            feedback: Leem algarismos como quaisquer outros caracteres.
+    reflection:
+      question: >
+        Que informação do teu material está escondida no texto com uma forma regular?
+        Datas, cotas, moradas, cargos?
+    readings:
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: normalizar-texto
+    title: Normalizar texto
+    method: Text Preprocessing (Pré-processamento de Texto)
+    duration: 40
+    skills: [texto, metodo]
+    question: >
+      "Rendas", "renda" e "RENDA" são a mesma palavra para quem lê. Como o ensinamos ao
+      programa, e o que se perde pelo caminho?
+    objectives:
+      - Construir uma sequência de passos de limpeza e explicar cada um.
+      - Comparar tokens, radicais e lemas.
+      - Medir o efeito de cada decisão no vocabulário.
+    intro: >
+      Cada passo de limpeza é uma decisão sobre o que conta como **igual**. Uma decisão
+      razoável para um estudo pode apagar o que interessa noutro.
+    learn:
+      - type: text
+        md: |
+          ## Token, radical, lema
+
+          | | `casas` | `carros` | `foram` | Como se faz |
+          |---|---|---|---|---|
+          | **token** | casas | carros | foram | separar palavras |
+          | **radical** | cas | carr | for | cortar terminações por regra |
+          | **lema** | casa | carro | ser / ir | dicionário e contexto |
+
+          O radical é rápido e grosseiro: junta `casa` e `casar`. O lema é mais fiel, mas
+          precisa de um modelo da língua, como os do *spaCy* ou do *Stanza*.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          FINAIS = ["amento", "mente", "ações", "ação", "ores", "ados", "adas", "ado", "ada",
+                    "ar", "er", "ir", "ou", "am", "os", "as", "es", "o", "a", "e", "s"]
+
+          def radical(palavra):
+              """Corta a terminação mais longa, se sobrarem pelo menos 3 letras."""
+              for f in FINAIS:
+                  if palavra.endswith(f) and len(palavra) - len(f) >= 3:
+                      return palavra[: -len(f)]
+              return palavra
+
+          for p in ["casas", "casa", "casar", "rendas", "renda", "estacionamento", "estacionar", "rio"]:
+              print(f"{p:<16}{radical(p)}")
+      - type: text
+        md: |
+          ## Bigramas: palavras que andam juntas
+
+          "Zona sem carros" perde o sentido palavra a palavra. Os **n‑gramas** guardam
+          sequências: `zip(tokens, tokens[1:])` dá os pares seguidos.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          import pandas as pd
+          from collections import Counter
+
+          noticias = pd.read_csv("dados/jornal_noticias.csv")
+          pares = Counter()
+          for texto in noticias["texto"]:
+              tokens = re.findall(r"\w+", texto.lower())
+              pares.update(zip(tokens, tokens[1:]))
+          for (a, b), n in pares.most_common(12):
+              print(n, a, b)
+      - type: callout
+        variant: method
+        title: As palavras vazias nem sempre são vazias
+        md: |
+          Tirar `não`, `nós` ou `eu` apaga a negação e a identidade, que podem ser o teu
+          tema. Usa uma lista tua, publica-a e diz o que mudou quando a aplicaste.
+    experiment:
+      md: |
+        Vê quanto encolhe o vocabulário a cada passo.
+      code: |
+        import re
+        import pandas as pd
+        from humancode import grafico_barras
+
+        texto = " ".join(pd.read_csv("dados/jornal_noticias.csv")["texto"])
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+        tokens = re.findall(r"\w+", texto)
+        minusculas = [t.lower() for t in tokens]
+        sem_vazias = [t for t in minusculas if t not in vazias]
+        singular = [re.sub(r"s$", "", t) for t in sem_vazias]
+        etapas = {"tokens": tokens, "minúsculas": minusculas, "sem vazias": sem_vazias, "sem s final": singular}
+        grafico_barras([(k, len(set(v))) for k, v in etapas.items()], titulo="Palavras diferentes", ordenar=False)
+      suggestions:
+        - 'Mostra o que o corte do *s* estragou: `[t for t in set(sem_vazias) if t.endswith("ês") or t.endswith("ís")]`.'
+    apply:
+      - id: limpar
+        type: code
+        title: Limpar uma publicação
+        prompt: |
+          Escreve `limpar(texto)`: tira endereços e menções, passa a minúsculas e devolve a
+          lista de palavras que não estão em `vazias`. As hashtags ficam, sem o `#`.
+        starter: |
+          import re
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          def limpar(texto):
+              ...
+
+          print(limpar("@ze_taxis Os carros não cabem no Centro #CentroVivo https://jornal.example/x"))
+        tests: |
+          _r = limpar("@ze_taxis Os carros não cabem no Centro #CentroVivo https://jornal.example/x")
+          assert "ze_taxis" not in _r, "A menção ainda lá está: apaga @\\w+ antes de separar as palavras."
+          assert "https" not in _r and "jornal" not in _r, "O endereço ainda lá está: apaga https?://\\S+."
+          assert _r == ["carros", "não", "cabem", "centro", "centrovivo"], f"Esperava ['carros', 'não', 'cabem', 'centro', 'centrovivo'] e tens {_r}."
+        hints:
+          - 're.sub(r"https?://\S+|@\w+", " ", texto) apaga as duas coisas.'
+          - 'Depois, re.findall(r"\w+", texto.lower()) e filtra as vazias.'
+        solution: |
+          import re
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          def limpar(texto):
+              texto = re.sub(r"https?://\S+|@\w+", " ", texto)
+              return [t for t in re.findall(r"\w+", texto.lower()) if t not in vazias]
+
+          print(limpar("@ze_taxis Os carros não cabem no Centro #CentroVivo https://jornal.example/x"))
+      - id: bigramas
+        type: code
+        title: O par mais frequente
+        prompt: |
+          Escreve `bigramas(tokens)`, que devolve a lista de pares seguidos. Usa-a para
+          guardar em `par` o bigrama mais frequente de `tokens`.
+        starter: |
+          from collections import Counter
+          tokens = "zona sem carros sim zona sem carros não zona azul".split()
+
+        tests: |
+          assert bigramas(["a", "b", "c"]) == [("a", "b"), ("b", "c")], "bigramas(['a','b','c']) deve dar [('a','b'), ('b','c')]."
+          assert bigramas(["a"]) == [], "Com uma só palavra não há pares."
+          assert par == ("zona", "sem") or par == ("sem", "carros"), f"par deve ser um dos bigramas mais frequentes; tens {par}."
+        hints:
+          - 'list(zip(tokens, tokens[1:]))'
+          - 'Counter(...).most_common(1)[0][0] dá o par mais frequente.'
+        solution: |
+          from collections import Counter
+          tokens = "zona sem carros sim zona sem carros não zona azul".split()
+
+          def bigramas(tokens):
+              return list(zip(tokens, tokens[1:]))
+
+          par = Counter(bigramas(tokens)).most_common(1)[0][0]
+          print(par)
+      - id: quiz-radical
+        type: quiz
+        question: O teu programa junta "casa" e "casar" no mesmo radical. É um problema?
+        options:
+          - text: Depende. Num estudo sobre habitação ou sobre matrimónio, sim.
+            correct: true
+            feedback: Certo. O erro só importa se tocar nos conceitos da tua pergunta. Verifica-o nas palavras-chave.
+          - text: Não, a máquina sabe o que faz.
+            feedback: A regra só corta terminações. Não sabe o que as palavras querem dizer.
+          - text: Sim, e por isso nunca se usam radicais.
+            feedback: Usam-se muito, quando se aceita perder precisão para ganhar contagens.
+    reflection:
+      question: >
+        Que palavra "sem importância" é importante na tua pergunta de investigação?
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: tfidf-semelhanca
+    title: TF-IDF e semelhança
+    method: Vector Space Models (Textos como Vetores)
+    duration: 45
+    skills: [texto, dados]
+    question: >
+      Que palavras distinguem uma notícia das outras? E que notícias falam da mesma
+      coisa, mesmo sem partilharem o título?
+    objectives:
+      - Construir uma matriz documento-termo.
+      - Calcular o TF-IDF e interpretá-lo.
+      - Comparar textos com o cosseno e com o índice de Jaccard.
+    intro: >
+      Um texto pode ser uma linha numa matriz: uma coluna por palavra, um número por
+      célula. A partir daí, "parecido" torna-se uma conta, e a conta tem de ser lida.
+    learn:
+      - type: text
+        md: |
+          ## Contar não chega
+
+          `centro` aparece em muitas notícias; não distingue nenhuma. O **TF‑IDF** dá peso
+          às palavras frequentes *num* texto e raras *nos outros*:
+
+          - **TF**: a parte que a palavra ocupa no texto;
+          - **IDF**: `log(número de textos ÷ textos com a palavra)`. Se está em todos, dá zero.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          import numpy as np
+          import pandas as pd
+
+          noticias = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\w+", f"{n.titulo} {n.texto}".lower()) if t not in vazias and len(t) > 2]
+                  for n in noticias.itertuples()]
+
+          termos = sorted({t for d in docs for t in d})
+          contagens = pd.DataFrame([[d.count(t) for t in termos] for d in docs], index=noticias["slug"], columns=termos)
+          tf = contagens.div(contagens.sum(axis=1), axis=0)
+          idf = np.log(len(docs) / (contagens > 0).sum())
+          tfidf = tf * idf
+
+          print("Matriz:", contagens.shape, "·", f"{(contagens == 0).to_numpy().mean():.0%} são zeros")
+          for slug in ["cheia-de-marco", "rendas-sobem", "ultimas-sondagens"]:
+              print(slug, "→", ", ".join(tfidf.loc[slug].nlargest(5).index))
+      - type: text
+        md: |
+          ## Duas maneiras de medir a parecença
+
+          - **Jaccard**: palavras em comum ÷ palavras diferentes no total. Só vê presença.
+          - **Cosseno**: o ângulo entre os dois vetores. Vê também o peso de cada palavra, e
+            o tamanho dos textos não conta. Vai de 0 (nada em comum) a 1 (iguais).
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+
+          def jaccard(a, b):
+              return len(a & b) / len(a | b)
+
+          def cosseno(u, v):
+              return float(u @ v / (np.linalg.norm(u) * np.linalg.norm(v)))
+
+          print(round(jaccard({"rio", "cheia", "obras"}, {"rio", "água", "obras"}), 2))
+          print(round(cosseno(np.array([2, 1, 0]), np.array([4, 2, 0])), 2), "mesma proporção, o dobro do tamanho")
+          print(round(cosseno(np.array([2, 1, 0]), np.array([0, 0, 3])), 2), "nada em comum")
+      - type: callout
+        variant: method
+        title: Parecido em palavras, não em opinião
+        md: |
+          Um texto a favor e outro contra a mesma medida usam quase as mesmas palavras. A
+          semelhança encontra **assuntos**. Para posições, é preciso ler ou codificar.
+    experiment:
+      md: |
+        Escolhe uma notícia e vê as mais parecidas. Concordas com a ordem?
+      code: |
+        import re
+        import numpy as np
+        import pandas as pd
+        from humancode import grafico_barras
+
+        escolhida = "cheia-de-marco"
+
+        noticias = pd.read_csv("dados/jornal_noticias.csv")
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        docs = [[t for t in re.findall(r"\w+", f"{n.titulo} {n.texto}".lower()) if t not in vazias and len(t) > 2] for n in noticias.itertuples()]
+        termos = sorted({t for d in docs for t in d})
+        X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+        X = X / X.sum(axis=1, keepdims=True) * np.log(len(docs) / (X > 0).sum(axis=0))
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        semelhanca = pd.Series(X @ X[list(noticias["slug"]).index(escolhida)], index=noticias["slug"]).drop(escolhida)
+        grafico_barras(semelhanca.nlargest(6).round(2), titulo=f"Mais parecidas com {escolhida}")
+      suggestions:
+        - 'Experimenta `rendas-sobem`, `festival-do-rio` e `ultimas-sondagens`.'
+        - Retira a multiplicação pelo IDF. A ordem muda?
+    apply:
+      - id: idf
+        type: code
+        title: Calcular o IDF
+        prompt: |
+          Escreve `idf(termo, docs)`: `math.log(N / n)`, em que `N` é o número de documentos
+          e `n` o número de documentos com o termo. Se nenhum o tiver, devolve `0.0`.
+        starter: |
+          import math
+          docs = [["rio", "cheia"], ["rio", "festival"], ["renda", "casa"], ["rio", "casa"]]
+
+          def idf(termo, docs):
+              ...
+
+          print(idf("cheia", docs), idf("rio", docs))
+        tests: |
+          import math as _m
+          assert abs(idf("cheia", docs) - _m.log(4)) < 1e-9, "cheia está em 1 de 4 documentos: log(4/1)."
+          assert abs(idf("rio", docs) - _m.log(4 / 3)) < 1e-9, "rio está em 3 de 4 documentos: log(4/3)."
+          assert idf("museu", docs) == 0, "Um termo que não existe deve dar 0.0, sem dividir por zero."
+          assert idf("x", [["x"], ["x"]]) == 0, "Um termo que está em todos tem IDF zero."
+        hints:
+          - 'n = sum(termo in d for d in docs)'
+          - Trata o caso n == 0 antes de dividir.
+        solution: |
+          import math
+          docs = [["rio", "cheia"], ["rio", "festival"], ["renda", "casa"], ["rio", "casa"]]
+
+          def idf(termo, docs):
+              n = sum(termo in d for d in docs)
+              return math.log(len(docs) / n) if n else 0.0
+
+          print(idf("cheia", docs), idf("rio", docs))
+      - id: mais-parecida
+        type: code
+        title: O texto mais parecido
+        prompt: |
+          Com o índice de Jaccard entre conjuntos de palavras, guarda em `mais_parecido` o
+          nome do texto de `textos` mais semelhante ao `alvo`.
+        starter: |
+          alvo = {"rendas", "casas", "salários", "centro"}
+          textos = {
+              "despejos": {"rendas", "inquilinos", "centro", "casas"},
+              "festival": {"música", "teatro", "rio"},
+              "sondagem": {"referendo", "carros", "centro"},
+          }
+
+        tests: |
+          assert mais_parecido == "despejos", "despejos partilha 3 palavras com o alvo, num total de 5."
+          assert abs(jaccard(alvo, textos["despejos"]) - 0.6) < 1e-9, "jaccard(a, b) = len(a & b) / len(a | b)."
+        hints:
+          - Define a função jaccard(a, b) com & e |.
+          - 'max(textos, key=lambda n: jaccard(alvo, textos[n]))'
+        solution: |
+          alvo = {"rendas", "casas", "salários", "centro"}
+          textos = {
+              "despejos": {"rendas", "inquilinos", "centro", "casas"},
+              "festival": {"música", "teatro", "rio"},
+              "sondagem": {"referendo", "carros", "centro"},
+          }
+
+          def jaccard(a, b):
+              return len(a & b) / len(a | b)
+
+          mais_parecido = max(textos, key=lambda n: jaccard(alvo, textos[n]))
+          print(mais_parecido)
+      - id: quiz-cosseno
+        type: quiz
+        question: Dois artigos têm cosseno 0,85. O que podes concluir?
+        options:
+          - text: Que usam um vocabulário muito parecido.
+            correct: true
+            feedback: Certo. Se é plágio, o mesmo tema ou a mesma agência, tens de ir ler.
+          - text: Que 85% do texto é igual.
+            feedback: O cosseno não é uma percentagem de texto copiado.
+          - text: Que têm a mesma opinião.
+            feedback: Opiniões opostas sobre o mesmo assunto partilham o vocabulário.
+    reflection:
+      question: >
+        O que quer dizer "parecido" no teu material: o mesmo tema, a mesma voz, a mesma
+        fonte? Que medida o capta?
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: texto-para-rede
+    title: Do texto à rede
+    method: Network Construction (Construção de Redes)
+    duration: 40
+    skills: [dados, texto, visualizacao]
+    question: >
+      Quem fala com quem no debate? E que hashtags aparecem juntas? As ligações estão nos
+      textos, mas alguém tem de decidir o que conta como ligação.
+    objectives:
+      - Construir listas de nós e de arestas a partir de texto.
+      - Criar um grafo dirigido e com pesos no NetworkX.
+      - Calcular uma matriz de coocorrência.
+    intro: >
+      Uma rede não se encontra: **constrói-se**. O que é um nó, o que é uma ligação e que
+      peso tem são decisões tuas, e mudam o resultado.
+    learn:
+      - type: text
+        md: |
+          ## Duas tabelas chegam
+
+          - **Lista de nós**: uma linha por conta, com os atributos (tipo, posição…).
+          - **Lista de arestas**: uma linha por ligação, com origem, destino e peso.
+
+          Este formato abre em qualquer programa de redes, como o Gephi.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+          from humancode import grafico_rede
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+          pubs["alvo"] = pubs["texto"].str.findall(r"@(\w+)")
+          mencoes = pubs.explode("alvo").dropna(subset=["alvo"])
+          arestas = mencoes.groupby(["conta", "alvo"]).size().reset_index(name="peso")
+          print(arestas.sort_values("peso", ascending=False).head())
+
+          G = nx.from_pandas_edgelist(arestas, "conta", "alvo", edge_attr="peso", create_using=nx.DiGraph)
+          print(G.number_of_nodes(), "contas,", G.number_of_edges(), "ligações")
+          posicao = dict(zip(contas["conta"], contas["posicao"]))
+          grafico_rede([(a, b, d["peso"]) for a, b, d in G.edges(data=True)], titulo="Quem menciona quem", dirigida=True, grupos=posicao)
+      - type: text
+        md: |
+          ## Coocorrência: o que aparece junto
+
+          Se `D` é a matriz publicação × hashtag (1 se aparece), então `Dᵀ·D` conta, para
+          cada par de hashtags, em quantas publicações aparecem as duas. A diagonal é o
+          número de publicações de cada uma.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          tags = pubs["texto"].str.findall(r"#\w+")
+          D = pd.DataFrame([{t: 1 for t in linha} for linha in tags]).fillna(0).astype(int)
+          C = D.T @ D
+          principais = ["#ZonaSemCarros", "#RuaParaTodos", "#CentroVivo", "#SalvarOComércio", "#ReferendoRibeira"]
+          print(C.loc[principais, principais])
+      - type: callout
+        variant: method
+        title: Mencionar não é concordar
+        md: |
+          Uma menção pode ser elogio, pergunta ou ataque. Uma rede de menções mostra
+          **atenção**, não apoio. Se precisas do sinal, codifica uma amostra à mão.
+    experiment:
+      md: |
+        E se só contarem as menções entre pessoas com posições contrárias?
+      code: |
+        import pandas as pd
+        from humancode import grafico_rede
+
+        pubs = pd.read_csv("dados/praca_publicacoes.csv")
+        contas = pd.read_csv("dados/praca_contas.csv")
+        posicao = dict(zip(contas["conta"], contas["posicao"]))
+        pubs["alvo"] = pubs["texto"].str.findall(r"@(\w+)")
+        m = pubs.explode("alvo").dropna(subset=["alvo"])
+        cruzadas = [(a, b) for a, b in zip(m["conta"], m["alvo"]) if {posicao[a], posicao[b]} == {"favor", "contra"}]
+        print(len(cruzadas), "de", len(m), "menções atravessam o debate")
+        grafico_rede(cruzadas, titulo="Menções entre lados opostos", dirigida=True, grupos=posicao)
+      suggestions:
+        - Lê três dessas publicações. São diálogo ou provocação?
+    apply:
+      - id: lista-arestas
+        type: code
+        title: A lista de arestas
+        prompt: |
+          A partir de `pubs`, cria `pesos`: um `Counter` em que a chave é o par
+          `(quem publica, quem é mencionado)` e o valor o número de menções.
+        starter: |
+          import re
+          from collections import Counter
+          pubs = [
+              {"conta": "ana", "texto": "@rui vamos? @eva também"},
+              {"conta": "ana", "texto": "@rui obrigado"},
+              {"conta": "rui", "texto": "@ana sim!"},
+          ]
+
+        tests: |
+          assert dict(pesos) == {("ana", "rui"): 2, ("ana", "eva"): 1, ("rui", "ana"): 1}, f"Esperava ana→rui 2, ana→eva 1, rui→ana 1; tens {dict(pesos)}."
+        hints:
+          - Dois ciclos, um pelas publicações e outro pelas menções de cada texto.
+          - 're.findall(r"@(\w+)", p["texto"]) dá os mencionados.'
+        solution: |
+          import re
+          from collections import Counter
+          pubs = [
+              {"conta": "ana", "texto": "@rui vamos? @eva também"},
+              {"conta": "ana", "texto": "@rui obrigado"},
+              {"conta": "rui", "texto": "@ana sim!"},
+          ]
+          pesos = Counter((p["conta"], m) for p in pubs for m in re.findall(r"@(\w+)", p["texto"]))
+          print(pesos)
+      - id: coocorrencia
+        type: code
+        title: Que hashtags andam juntas?
+        prompt: |
+          Conta em `pares` (um `Counter`) quantas publicações têm cada par de hashtags. Usa
+          `combinations(sorted(set(tags)), 2)`, para o par ter sempre a mesma ordem.
+        starter: |
+          import re
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+
+        tests: |
+          assert pares[("#RuaParaTodos", "#ZonaSemCarros")] == int((textos.str.contains("#RuaParaTodos") & textos.str.contains("#ZonaSemCarros")).sum()), "O par #RuaParaTodos + #ZonaSemCarros não bate certo."
+          assert all(a < b for a, b in pares), "Ordena as hashtags de cada publicação com sorted, para não separar (a, b) de (b, a)."
+        hints:
+          - 'Para cada texto, tags = re.findall(r"#\w+", texto).'
+          - 'pares.update(combinations(sorted(set(tags)), 2))'
+        solution: |
+          import re
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+          pares = Counter()
+          for texto in textos:
+              pares.update(combinations(sorted(set(re.findall(r"#\w+", texto))), 2))
+          print(pares.most_common())
+      - id: quiz-nos
+        type: quiz
+        question: Só incluíste contas que mencionam ou são mencionadas. Quem falta?
+        options:
+          - text: As contas isoladas, que publicam sem interagir.
+            correct: true
+            feedback: Certo. São parte do resultado. Acrescenta-as a partir da lista de nós.
+          - text: Ninguém, uma rede só tem ligações.
+            feedback: Uma rede pode ter nós sem ligações, e a percentagem deles diz muito.
+          - text: As contas com poucos seguidores.
+            feedback: Os seguidores não entraram na construção desta rede.
+    reflection:
+      question: >
+        No teu material, o que contaria como ligação? Que ligações existem na vida real e
+        nunca aparecem na fonte?
+    readings:
+      - 'Platt, E. L. (2019). *Network Science with Python and NetworkX Quick Start Guide*. Packt.'
+      - 'Fuhse, J. (2021). *Social Networks of Meaning and Communication*. Oxford University Press. [doi](https://doi.org/10.1093/oso/9780190275433.001.0001)'

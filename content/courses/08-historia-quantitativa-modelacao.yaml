@@ -1,5 +1,6 @@
 id: historia-quantitativa-modelacao
 order: 8
+stage: Métodos das humanidades digitais
 title: História Quantitativa, Estatística e Modelação
 subtitle: Séries históricas, simulações e aprendizagem automática — contar, medir e modelar o passado e o social
 description: >
@@ -25,6 +26,10 @@ lessons:
     question: >
       Nos livros de uma paróquia entre 1700 e 1850, em que anos morreu mais gente
       do que nasceu — e coincidem com fomes, guerras ou epidemias conhecidas?
+    objectives:
+      - Construir uma série a partir de registos paroquiais.
+      - Calcular o saldo entre batismos e óbitos.
+      - Separar mudança real de lacuna na fonte.
     intro: >
       A história quantitativa (demografia histórica, história económica, história
       serial) transforma fontes repetitivas — registos paroquiais, preços,
@@ -128,6 +133,10 @@ lessons:
     question: >
       Os anos de trigo caro são também anos de mais óbitos? Quão forte é essa
       relação — e o que não podemos concluir dela?
+    objectives:
+      - Resumir uma variável com média, mediana e desvio.
+      - Calcular e interpretar uma correlação.
+      - Não confundir correlação com causa.
     intro: >
       A análise estatística descreve dados (média, desvio-padrão), mede relações
       (correlação, regressão) e avalia se um padrão podia ter surgido por acaso.
@@ -232,6 +241,10 @@ lessons:
     question: >
       Nos óbitos mensais de 1800 a 1809, o que é tendência, o que é estação do
       ano e o que é acontecimento excecional?
+    objectives:
+      - Suavizar uma série com a média móvel.
+      - Encontrar um perfil sazonal.
+      - Distinguir tendência, estação e acaso.
     intro: >
       Uma série temporal é uma sequência de valores ordenados no tempo. A sua
       análise separa três componentes: **tendência** (evolução de longo prazo),
@@ -338,6 +351,10 @@ lessons:
     question: >
       Numa cidade de 10 000 habitantes, quando atingiria o pico uma epidemia —
       e quanto o atrasaria reduzir os contactos?
+    objectives:
+      - Explicar o modelo SIR.
+      - Comparar cenários mudando um parâmetro.
+      - Dizer para que serve um modelo e para que não serve.
     intro: >
       Um modelo computacional é uma representação simplificada de um sistema,
       escrita como regras que o computador executa. Serve para explorar
@@ -472,6 +489,12 @@ lessons:
     question: >
       Se cada morador só quer que um terço dos vizinhos seja "como ele", que
       cidade emerge ao fim de algumas rondas de mudanças de casa?
+    objectives:
+      - Simular o modelo de segregação de Schelling.
+      - Medir um resultado que ninguém planeou.
+      - Discutir os limites da explicação por emergência.
+    readings:
+      - 'Page, S. E. (2015). What sociologists should know about complexity. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev-soc-073014-112230)'
     intro: >
       Na modelação baseada em agentes, simulam-se indivíduos com regras simples e
       observa-se o padrão coletivo que emerge. O modelo de segregação de Thomas
@@ -646,6 +669,12 @@ lessons:
     question: >
       Pode um programa aprender, a partir de notícias já classificadas, a
       atribuir o tema certo a notícias novas — e como sabemos se acerta?
+    objectives:
+      - Treinar um classificador de texto simples.
+      - Avaliar com casos que o modelo não viu.
+      - Perguntar quem rotulou os dados.
+    readings:
+      - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
     intro: >
       Em aprendizagem automática supervisionada, um modelo aprende com exemplos
       rotulados (treino) e é avaliado em exemplos que nunca viu (teste). Usamos
@@ -812,6 +841,10 @@ lessons:
     question: >
       O que acontece, por dentro, quando uma rede neuronal aprende a distinguir
       paisagens de retratos a partir dos píxeis?
+    objectives:
+      - Programar um neurónio artificial.
+      - Explicar como os pesos se ajustam.
+      - Discutir a opacidade destes modelos.
     intro: >
       A aprendizagem profunda usa redes neuronais com várias camadas que aprendem
       as suas próprias características a partir dos dados brutos. É a tecnologia

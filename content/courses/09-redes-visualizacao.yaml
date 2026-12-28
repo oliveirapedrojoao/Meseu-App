@@ -1,5 +1,6 @@
 id: redes-visualizacao
 order: 9
+stage: Métodos das humanidades digitais
 title: Redes e Visualização
 subtitle: Relações, estruturas e gráficos — mostrar ligações e comunicar dados com honestidade
 description: >
@@ -25,6 +26,12 @@ lessons:
     question: >
       Na correspondência de um arquivo familiar, quem escreve a quem — e quem
       ocupa o centro da rede de cartas?
+    objectives:
+      - Representar relações como nós e ligações.
+      - Calcular grau e densidade.
+      - Lembrar que a rede é a que o arquivo guardou.
+    readings:
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781108653947)'
     intro: >
       A análise de redes representa entidades como **nós** e relações como
       **arestas**, e mede a posição de cada nó na estrutura. As arestas podem ter
@@ -139,6 +146,12 @@ lessons:
     question: >
       Num bairro operário, as associações (mútuas, sindicatos, escolas noturnas)
       ligavam pessoas de profissões diferentes? Quem fazia a ponte entre grupos?
+    objectives:
+      - Passar de associações a uma rede de pessoas.
+      - Interpretar grau e intermediação.
+      - Proteger as pessoas representadas.
+    readings:
+      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [doi](https://doi.org/10.1093/sf/53.2.181)'
     intro: >
       A análise de redes sociais (ARS) estuda a estrutura das relações entre
       atores e conceitos como **centralidade**, **intermediação** (*brokerage*) e
@@ -317,6 +330,10 @@ lessons:
     question: >
       Como mostrar a situação habitacional de 60 inquiridos num gráfico que seja
       honesto, legível e adequado à pergunta?
+    objectives:
+      - Escolher o gráfico pela pergunta.
+      - Preparar os dados para o gráfico.
+      - Corrigir um gráfico que engana.
     intro: >
       Visualizar dados é escolher: que variável vai em que eixo, que tipo de
       gráfico, que ordem, que escala. Esta lição complementa a visualização do
@@ -437,6 +454,10 @@ lessons:
     question: >
       Como dar a ver a estrutura de um fundo de arquivo — secções, séries,
       documentos — a quem nunca o consultou?
+    objectives:
+      - Representar uma hierarquia de arquivo.
+      - Reconstruir uma árvore a partir de uma tabela.
+      - Aplicar a regra da visão geral antes do detalhe.
     intro: >
       A visualização de informação representa estruturas abstratas, nem sempre
       numéricas: hierarquias, redes, cronologias, coleções. O mantra de Ben

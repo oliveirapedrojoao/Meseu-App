@@ -1,5 +1,6 @@
 id: texto-leitura-computacional
 order: 6
+stage: Métodos das humanidades digitais
 title: Texto, Linguagem e Leitura Computacional
 subtitle: Da mineração de texto à hermenêutica digital — ler muitos textos e ler melhor um texto
 description: >
@@ -25,6 +26,12 @@ lessons:
     question: >
       Num arquivo de 60 notícias sobre a cidade, que palavras dominam os textos
       sobre habitação — e o que é que essa contagem diz (e não diz)?
+    objectives:
+      - Passar de um texto a uma tabela de frequências.
+      - Decidir que palavras retirar e porquê.
+      - Distinguir frequência de importância.
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
     intro: >
       A mineração de texto transforma textos em dados contáveis: divide-os em
       palavras (tokens), retira o ruído e procura padrões de frequência e
@@ -162,6 +169,10 @@ lessons:
     question: >
       Como ensinar um programa a dividir um texto em frases, reconhecer nomes
       próprios e encontrar expressões que andam juntas, como "alojamento local"?
+    objectives:
+      - Descrever os passos habituais do PLN.
+      - Escrever um lematizador simples.
+      - Avaliar um extrator com a precisão e a cobertura.
     intro: >
       O processamento de linguagem natural (PLN) é a área que modela a língua
       com computadores. Bibliotecas como spaCy ou Stanza fazem isto com modelos
@@ -290,6 +301,12 @@ lessons:
     question: >
       Sem ler os 60 artigos, é possível descobrir automaticamente de que grandes
       temas fala o arquivo — e verificar se os temas encontrados fazem sentido?
+    objectives:
+      - Explicar como funciona a modelação de tópicos.
+      - Interpretar misturas de tópicos por documento.
+      - Dar nome a um tópico com prudência.
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
     intro: >
       A modelação de tópicos (o modelo mais conhecido é o LDA — *Latent Dirichlet
       Allocation*) supõe que cada documento é uma mistura de tópicos e que cada
@@ -419,6 +436,10 @@ lessons:
     question: >
       As notícias sobre turismo são mais positivas do que as notícias sobre
       habitação? Como medir o "tom" de um texto — e com que limites?
+    objectives:
+      - Medir o tom de um texto com um léxico.
+      - Reconhecer erros com negações e ironia.
+      - Comparar o tom entre temas.
     intro: >
       A análise de sentimentos atribui a um texto uma polaridade (positiva,
       negativa, neutra). A forma mais transparente usa um léxico: uma lista de
@@ -559,6 +580,10 @@ lessons:
     question: >
       Duas investigadoras codificaram os mesmos 20 excertos de discursos. Até que
       ponto concordam — e a concordância é melhor do que o acaso?
+    objectives:
+      - Aplicar um livro de códigos.
+      - Calcular o kappa de Cohen.
+      - Usar o desacordo para melhorar as categorias.
     intro: >
       A análise de conteúdo (Krippendorff, Bardin) classifica unidades de texto
       segundo um livro de códigos explícito. A sua força é a sistematicidade: as
@@ -667,6 +692,10 @@ lessons:
     question: >
       Ao longo de cinco décadas de imprensa, quando é que o turismo se torna um
       assunto — e como o mostrar sem ler cada artigo?
+    objectives:
+      - Seguir palavras ao longo do tempo.
+      - Usar frequências relativas.
+      - Verificar se a composição do corpus mudou.
     intro: >
       Franco Moretti chamou leitura distante (*distant reading*) a estudar a
       literatura através de padrões agregados em milhares de obras, em vez da
@@ -786,6 +815,10 @@ lessons:
     question: >
       Num conto de uma página, como pode o computador ajudar a ler melhor — a
       ver repetições, ecos e mudanças de ritmo que escapam à primeira leitura?
+    objectives:
+      - Criar uma concordância com contexto.
+      - Alternar entre números e leitura.
+      - Escolher passagens com critério.
     intro: >
       A leitura aprofundada (*close reading*) é a análise atenta de um texto curto:
       palavras, imagens, estrutura. O computador não a substitui, mas pode
@@ -907,6 +940,10 @@ lessons:
     question: >
       Se duas decisões técnicas aparentemente neutras mudam o resultado, onde
       está a interpretação: nos dados, no código ou em quem o escreve?
+    objectives:
+      - Mostrar como as decisões mudam o resultado.
+      - Comparar duas formas de preparar o mesmo corpus.
+      - Manter um diário de decisões.
     intro: >
       A hermenêutica digital estuda a interpretação mediada por ferramentas
       digitais: cada escolha de pré-processamento é um ato interpretativo. A

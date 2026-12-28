@@ -1,5 +1,6 @@
 id: pensamento-computacional
 order: 1
+stage: Fundamentos
 title: Pensamento Computacional
 subtitle: Pensar como um programador sem deixar de pensar como cientista social
 description: >
@@ -21,6 +22,10 @@ lessons:
     question: >
       Se tivesses de explicar a um assistente de investigação, passo a passo,
       como organizar 500 respostas a um inquérito, o que lhe dirias?
+    objectives:
+      - Explicar o que é um programa por palavras tuas.
+      - Escrever e correr a primeira instrução em Python.
+      - Distinguir o que o código faz do que fica para ti decidir.
     intro: >
       Programar é escrever instruções suficientemente precisas para que uma máquina
       as execute. Para quem investiga, é sobretudo uma forma de tornar explícito —
@@ -133,6 +138,10 @@ lessons:
     question: >
       Como transformar a pergunta "de que falam os inquiridos quando falam de
       habitação?" num problema que um computador consiga ajudar a resolver?
+    objectives:
+      - Decompor um problema de investigação em passos.
+      - Reconhecer padrões e abstrações nos teus dados.
+      - Dizer o que uma abstração deixa de fora.
     intro: >
       O pensamento computacional assenta em quatro operações — decomposição,
       reconhecimento de padrões, abstração e algoritmos. Todas têm paralelos
@@ -263,6 +272,10 @@ lessons:
     question: >
       Como escrever um protocolo de anonimização de entrevistas tão preciso que
       qualquer pessoa — ou máquina — o aplique da mesma forma?
+    objectives:
+      - Escrever instruções sem ambiguidade.
+      - Prever a ordem em que o Python executa um programa.
+      - Usar pseudocódigo antes de escrever código.
     intro: >
       Um algoritmo é uma sequência finita de instruções precisas. A ordem importa,
       e a ambiguidade é o seu principal inimigo.
@@ -393,6 +406,10 @@ lessons:
     question: >
       Como guardar a informação de um inquirido — idade, região, rendimento,
       satisfação — de forma que o computador a possa tratar corretamente?
+    objectives:
+      - Guardar e atualizar valores em variáveis.
+      - Distinguir texto, números e valores lógicos.
+      - Converter texto em número quando a análise o pede.
     intro: >
       Variáveis são nomes que guardam valores. Cada valor tem um tipo (texto,
       número inteiro, número decimal, verdadeiro/falso) — e o tipo determina
@@ -577,6 +594,10 @@ lessons:
     question: >
       Como percorrer automaticamente centenas de respostas e aplicar a cada uma
       o mesmo critério de classificação?
+    objectives:
+      - Escrever critérios com if, elif e else.
+      - Repetir um procedimento em muitos casos com for.
+      - Justificar os cortes usados numa classificação.
     intro: >
       Condições permitem tomar decisões (se… então…). Ciclos permitem repetir um
       procedimento para cada elemento de um conjunto. Juntos, são o coração da
@@ -792,6 +813,10 @@ lessons:
     question: >
       Como garantir que o mesmo procedimento de classificação é aplicado de forma
       idêntica a todos os casos — hoje, daqui a um ano, e por outra investigadora?
+    objectives:
+      - Definir uma função com parâmetros e resultado.
+      - Reutilizar o mesmo critério em toda a análise.
+      - Ligar funções a reprodutibilidade.
     intro: >
       Uma função é um procedimento com nome, que recebe dados de entrada e devolve
       um resultado. É o equivalente computacional de um protocolo metodológico.
@@ -964,6 +989,10 @@ lessons:
     question: >
       Como organizar um catálogo de cartas de um arquivo — com autor, destinatário,
       ano e local — para depois o pesquisar e cruzar?
+    objectives:
+      - Escolher entre listas e dicionários.
+      - Representar uma tabela como lista de dicionários.
+      - Contar categorias com um dicionário.
     intro: >
       Listas guardam sequências; dicionários associam chaves a valores; uma lista
       de dicionários é, na prática, uma tabela. Escolher a estrutura certa é
@@ -1145,6 +1174,10 @@ lessons:
     question: >
       Dado um conjunto de respostas abertas e um livro de códigos, como produzir
       — e validar — uma primeira codificação temática automática?
+    objectives:
+      - Resolver um problema em cinco passos.
+      - Ler uma mensagem de erro e corrigi-la.
+      - Validar uma codificação automática com leitura.
     intro: >
       Nesta lição juntas tudo: decompor o problema, escolher estruturas de dados,
       escrever funções e ciclos, testar com casos pequenos e ler os erros com calma.

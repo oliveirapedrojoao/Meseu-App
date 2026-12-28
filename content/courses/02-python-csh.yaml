@@ -1,5 +1,6 @@
 id: python-csh
 order: 2
+stage: Fundamentos
 title: Python para Ciências Sociais e Humanidades
 subtitle: Textos, inquéritos e dados para responder a perguntas de investigação
 description: >
@@ -23,6 +24,9 @@ lessons:
       Num inquérito com 60 respostas, 28 pessoas vivem em casa arrendada.
       Como passar destas contagens para resultados comunicáveis — percentagens,
       frases, tabelas?
+    objectives:
+      - Fazer contas e mostrar resultados em Python.
+      - Calcular uma percentagem e indicar a sua base.
     intro: >
       O Python é hoje uma das linguagens mais usadas nas Ciências Sociais
       computacionais e nas Humanidades Digitais. Começamos pelo essencial:
@@ -134,6 +138,10 @@ lessons:
     question: >
       Como ler quatro entrevistas sobre precariedade laboral e localizar, em cada
       uma, as passagens que falam de contratos?
+    objectives:
+      - Procurar, cortar e contar em textos.
+      - Ler uma entrevista a partir de um ficheiro.
+      - Interpretar a ausência de uma palavra com cautela.
     intro: >
       Grande parte dos dados das Ciências Sociais e Humanidades é texto. Em Python,
       texto é uma `str` — e as strings têm métodos poderosos para normalizar,
@@ -288,6 +296,10 @@ lessons:
     question: >
       Num inquérito, a região aparece escrita como "Lisboa", "lisboa ", "LISBOA" e "Lx".
       Como harmonizar os dados sem apagar informação relevante?
+    objectives:
+      - Reconhecer os problemas típicos de dados recolhidos.
+      - Recodificar valores com um dicionário.
+      - Tratar valores em falta sem os esconder.
     intro: >
       A limpeza de dados ocupa frequentemente a maior parte do tempo de uma análise.
       Não é uma tarefa menor: cada decisão de limpeza é uma decisão metodológica
@@ -445,6 +457,10 @@ lessons:
     question: >
       Como abrir o ficheiro de um inquérito sobre habitação, selecionar os inquiridos
       de uma região e calcular o seu rendimento médio?
+    objectives:
+      - Ler um ficheiro CSV linha a linha.
+      - Filtrar casos e calcular médias.
+      - Reconhecer separadores e codificações diferentes.
     intro: >
       O CSV é o formato universal para tabelas: texto simples, uma linha por caso,
       colunas separadas por vírgulas. Excel, SPSS, R e Python leem e escrevem CSV.
@@ -594,6 +610,10 @@ lessons:
     question: >
       A satisfação com a habitação varia consoante a situação habitacional?
       Como construir tabelas de frequências e cruzamentos para o investigar?
+    objectives:
+      - Fazer tabelas de frequências e percentagens.
+      - Cruzar duas variáveis.
+      - Escolher entre percentagens em linha e em coluna.
     intro: >
       Frequências, percentagens e tabelas cruzadas são as ferramentas base da análise
       de inquéritos. Com `collections.Counter` e dicionários, consegues construí-las
@@ -779,6 +799,10 @@ lessons:
     question: >
       O rendimento "típico" dos inquiridos é melhor descrito pela média ou pela
       mediana? E o que nos diz a dispersão?
+    objectives:
+      - Calcular média, mediana e dispersão.
+      - Escolher a medida certa para cada distribuição.
+      - Justificar o que se faz com escalas ordinais.
     intro: >
       A estatística descritiva resume distribuições: medidas de tendência central
       (média, mediana, moda) e de dispersão (desvio-padrão, amplitude, quartis).
@@ -902,6 +926,10 @@ lessons:
     question: >
       Como mudou o vocabulário de discursos parlamentares entre 1976 e 2024?
       Que palavras emergem — e quais desaparecem?
+    objectives:
+      - Dividir um texto em palavras e contar.
+      - Ver cada palavra no seu contexto.
+      - Justificar a lista de palavras vazias.
     intro: >
       A análise de conteúdo assistida por computador combina contagens (frequências,
       palavras-chave) com a leitura em contexto. Vais aprender a tokenizar textos,
@@ -1094,6 +1122,10 @@ lessons:
     question: >
       Como mostrar, de forma honesta e legível, a distribuição das situações
       habitacionais e a satisfação de cada grupo?
+    objectives:
+      - Fazer gráficos com o módulo humancode.
+      - Reconhecer um gráfico que engana.
+      - Escolher um gráfico adequado à pergunta.
     intro: >
       Uma visualização é um argumento visual. Vais aprender a produzir gráficos de
       barras, linhas e tabelas — e a reconhecer as escolhas que tornam um gráfico

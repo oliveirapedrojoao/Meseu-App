@@ -1,5 +1,6 @@
 id: javascript-interfaces
 order: 5
+stage: Fundamentos
 title: JavaScript para Interfaces Web e Visualização
 subtitle: Dados, páginas e visualizações para comunicar investigação na web
 description: >
@@ -24,6 +25,10 @@ lessons:
     question: >
       Quantos anos tinha Amélia Sarmento quando escreveu a carta de 1891 — e como
       escrever essa frase automaticamente para cada correspondente?
+    objectives:
+      - Criar variáveis e compor frases em JavaScript.
+      - Escrever condições com ===.
+      - Distinguir const de let.
     intro: >
       JavaScript é a linguagem que corre em todos os navegadores: é com ela que
       se constroem interfaces, mapas, cronologias e visualizações interativas. Se
@@ -175,6 +180,10 @@ lessons:
     question: >
       Quantos objetos de uma coleção patrimonial já estão digitalizados, e de que
       tipos são?
+    objectives:
+      - Representar registos como objetos.
+      - Percorrer uma coleção e contar.
+      - Explicar o que é JSON e para que serve.
     intro: >
       Na web, os dados viajam quase sempre em JSON: listas (arrays) de objetos com
       pares nome: valor. É o equivalente às listas e dicionários de Python — e às
@@ -323,6 +332,10 @@ lessons:
     question: >
       Como obter rapidamente os títulos dos objetos frágeis, os anos de uma
       coleção ou o objeto mais antigo — com instruções curtas e legíveis?
+    objectives:
+      - Filtrar, transformar e resumir com filter, map e reduce.
+      - Escrever funções flecha.
+      - Encadear passos de forma legível.
     intro: >
       As coleções em JavaScript têm métodos que recebem funções: `filter` escolhe
       elementos, `map` transforma-os, `reduce` resume-os. São a base do
@@ -472,6 +485,10 @@ lessons:
     question: >
       Como transformar os registos de uma coleção em fichas de uma página web —
       legíveis, acessíveis e seguras?
+    objectives:
+      - Transformar registos em HTML.
+      - Tratar o texto antes de o pôr numa página.
+      - Escrever bons textos alternativos.
     intro: >
       Uma interface web é texto HTML. Com JavaScript podemos gerá-lo a partir dos
       dados: uma ficha por objeto, uma linha por carta. No HumanCode, `html(...)`
@@ -630,6 +647,10 @@ lessons:
     question: >
       Como se distribui a coleção no tempo, e que história conta — ou esconde —
       um gráfico?
+    objectives:
+      - Preparar contagens para um gráfico.
+      - Calcular percentagens por grupo.
+      - Indicar sempre o número de casos.
     intro: >
       Visualizar é agregar e escolher. Com os métodos das lições anteriores
       preparamos os dados; `grafico.barras` e `grafico.linhas` desenham-nos. Numa

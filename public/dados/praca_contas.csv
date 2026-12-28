@@ -1,0 +1,47 @@
+conta_id,conta,tipo,bairro,posicao,seguidores,criada_em
+1,marta_rua,pessoa,Alta,favor,316,2020-07-24
+2,junta_centro,instituição,Centro,neutra,2100,2022-05-24
+3,gatos_da_alta,pessoa,Estação,outra,120,2023-04-27
+4,sara_verde,pessoa,Porto Velho,favor,109,2021-07-13
+5,comercio_unido,associação,Porto Velho,contra,1620,2022-12-29
+6,nuno_mapas,pessoa,Alta,favor,127,2023-10-20
+7,tomas_bici,pessoa,Estação,favor,149,2017-12-12
+8,garagem_sul,comércio,Centro,contra,32,2019-12-05
+9,radio_ribeira,media,Centro,neutra,5100,2023-10-17
+10,futebol_campo,associação,Alta,outra,73,2020-11-20
+11,carla_escola,pessoa,Porto Velho,favor,70,2019-05-19
+12,cafe_central,comércio,Centro,contra,36,2018-10-21
+13,rosa_flores,comércio,Alta,contra,127,2020-05-10
+14,respira_centro,associação,Centro,favor,980,2023-11-17
+15,receitas_da_lu,pessoa,Campo Novo,outra,189,2023-02-07
+16,pedala_ribeira,associação,Centro,favor,1850,2018-05-11
+17,teresa_bus,pessoa,Campo Novo,contra,156,2021-08-26
+18,fatima_pv,pessoa,Centro,contra,125,2017-11-07
+19,arquivo_rib,instituição,Centro,outra,452,2022-10-11
+20,avo_celeste,pessoa,Porto Velho,favor,174,2022-02-07
+21,talho_moderno,comércio,Porto Velho,contra,87,2023-01-03
+22,hugo_urbano,pessoa,Porto Velho,favor,262,2023-03-25
+23,mario_estacao,pessoa,Centro,contra,77,2021-02-02
+24,luis_passeio,pessoa,Porto Velho,favor,59,2021-01-12
+25,oficina_norte,comércio,Estação,contra,153,2018-05-08
+26,vitor_carga,comércio,Centro,contra,81,2019-12-31
+27,ines_alta,pessoa,Alta,favor,55,2016-01-12
+28,escola_estacao,instituição,Estação,neutra,226,2016-06-02
+29,rui_andante,pessoa,Centro,favor,123,2016-07-23
+30,camara_ribeira,instituição,Alta,neutra,7400,2018-11-13
+31,leonor_v,pessoa,Porto Velho,favor,47,2017-03-16
+32,cineclube_rib,associação,Estação,outra,1100,2019-10-16
+33,bia_centro,pessoa,Centro,favor,361,2020-01-26
+34,dario_campo,pessoa,Estação,contra,157,2017-05-13
+35,poemas_do_rio,pessoa,Centro,outra,18,2021-08-31
+36,alice_loja,comércio,Porto Velho,contra,52,2016-04-17
+37,celso_p,pessoa,Estação,contra,255,2017-04-26
+38,dina_saude,pessoa,Centro,favor,224,2022-05-22
+39,jornal_ribeira,media,Porto Velho,neutra,9200,2023-12-01
+40,paulo_t,pessoa,Porto Velho,favor,122,2018-08-03
+41,antonio_alta,pessoa,Campo Novo,contra,137,2022-01-01
+42,joana_arq,pessoa,Porto Velho,favor,98,2023-03-25
+43,ze_taxis,comércio,Campo Novo,contra,175,2019-02-06
+44,biblioteca_rib,instituição,Porto Velho,neutra,1300,2020-06-18
+45,clube_a_pe,associação,Estação,favor,85,2018-09-02
+46,lojistas_rib,associação,Estação,contra,740,2021-03-29

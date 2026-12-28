@@ -1,5 +1,5 @@
 // O percurso: uma linha de lições por unidade, com a prova no fim.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Glifo } from "../game/Glifo";
 import { Icon, Sheet } from "../game/ui";
@@ -14,6 +14,17 @@ import { MAX_TEST_MISTAKES } from "./Play";
 /** Ondulação do caminho, em unidades de largura do passo. */
 const WAVE = [0, 1, 1.6, 1, 0, -1, -1.6, -1];
 
+/** Junta unidades seguidas da mesma etapa. */
+function groupByStage(courses: CourseMeta[]) {
+  const out: { name: string; units: CourseMeta[] }[] = [];
+  for (const c of courses) {
+    const last = out[out.length - 1];
+    if (last?.name === c.stage) last.units.push(c);
+    else out.push({ name: c.stage, units: [c] });
+  }
+  return out;
+}
+
 export default function Learn() {
   const { user, courses, progress } = useApp();
   const { state } = useGame();
@@ -24,6 +35,7 @@ export default function Learn() {
   useTutorPageContext({ where: "Percurso" }, []);
   const here = useMemo(() => currentNode(progress, courses, user?.profile.recommendedStart), [progress, courses, user]);
   const today = dayRecord(progress);
+  const stages = useMemo(() => groupByStage(courses), [courses]);
 
   useEffect(() => {
     const target = hash.startsWith("#unidade-") ? document.getElementById(hash.slice(1)) : hereRef.current;
@@ -52,7 +64,11 @@ export default function Learn() {
           <span className="sr-only">Ir para a unidade</span>
           <select value="" onChange={(e) => document.getElementById(`unidade-${e.target.value}`)?.scrollIntoView({ block: "start" })}>
             <option value="">Unidades</option>
-            {courses.map((c, i) => <option key={c.id} value={c.id}>{i + 1}. {c.title}</option>)}
+            {stages.map((s) => (
+              <optgroup key={s.name} label={s.name}>
+                {s.units.map((c) => <option key={c.id} value={c.id}>{courses.indexOf(c) + 1}. {c.title}</option>)}
+              </optgroup>
+            ))}
           </select>
         </label>
       </div>
@@ -61,12 +77,21 @@ export default function Learn() {
         const cp = courseProgress(progress, course);
         const allDone = cp.done === cp.total;
         const trophy = Boolean(progress.unit?.[course.id]?.trophy);
+        const si = stages.findIndex((s) => s.units[0] === course);
         return (
-          <section key={course.id} id={`unidade-${course.id}`} className={`unit u${ci % 4}`} aria-labelledby={`t-${course.id}`}>
+          <Fragment key={course.id}>
+          {si >= 0 && (
+            <header className="stage-head">
+              <p>Etapa {si + 1} de {stages.length}</p>
+              <h2>{stages[si].name}</h2>
+              <p>{stages[si].units.length} unidades · {stages[si].units.reduce((n, c) => n + c.lessons.length, 0)} lições</p>
+            </header>
+          )}
+          <section id={`unidade-${course.id}`} className={`unit u${ci % 4}`} aria-labelledby={`t-${course.id}`}>
             <header className="unit-head">
               <div>
                 <p>Unidade {ci + 1} · {course.language}</p>
-                <h2 id={`t-${course.id}`}>{course.title}</h2>
+                <h3 id={`t-${course.id}`}>{course.title}</h3>
                 <p className="unit-n">{cp.done}/{cp.total} lições{certificateStatus(progress, course).earned && course.certificate ? " · certificado disponível" : ""}</p>
               </div>
               <Link to={`/cursos/${course.id}`} className="unit-guide">Guia</Link>
@@ -105,6 +130,7 @@ export default function Learn() {
               </li>
             </ol>
           </section>
+          </Fragment>
         );
       })}
 
