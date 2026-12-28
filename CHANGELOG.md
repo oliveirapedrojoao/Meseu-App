@@ -6,6 +6,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e o 
 
 ## [Por publicar]
 
+## [2.2.0] — 2026-12-28
+
+As 107 lições ganham um nível de mestrado e as 76 metodologias uma ficha própria.
+
+### Acrescentado
+- **Aprofundar**, a quarta área de cada lição: enquadramento histórico, fundamentos teóricos, o método
+  em profundidade, debates e críticas, estudo de caso, investigação atual, terminologia, perguntas para
+  seminário e referências. As lições existentes mantêm-se como estavam.
+- **Ficha metodológica** em cada uma das 76 metodologias: fundamentos, domínios, pressupostos,
+  procedimento, ferramentas, vantagens, limitações, critérios de escolha e de avaliação.
+- **Laboratórios avançados** executáveis, com simulações, modelos de referência e testes de robustez.
+- **Bibliografia** pública em `/bibliografia`, em APA 7, com pesquisa e filtros por tipo e unidade.
+- `npm run bibliografia` compara cada DOI com os registos da Crossref e da DataCite.
+
 ## [2.1.0] — 2026-12-28
 
 Uma nova etapa do percurso: ciências sociais computacionais, da recolha ao modelo.

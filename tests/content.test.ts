@@ -33,6 +33,15 @@ for (const f of readdirSync(join(root, "content", "courses"))) {
     if (l.experiment?.code) cases.push({ name: `${c.id}/${l.id}/experiment`, ex: { id: "exp", code: l.experiment.code, ...merge(base, l.experiment) } });
   }
 }
+// Laboratórios avançados da área "Aprofundar".
+for (const f of readdirSync(join(root, "content", "aprofundar"))) {
+  const c = load(`courses/${f}`);
+  const { lessons } = load(`aprofundar/${f}`) as { lessons: Record<string, { codigo?: Ex & { code: string } }> };
+  for (const l of c.lessons) {
+    const e = lessons[l.id]?.codigo;
+    if (e) cases.push({ name: `${c.id}/${l.id}/aprofundar`, ex: { id: "aprofundar", code: e.code, ...merge(c, l, e) } });
+  }
+}
 for (const f of readdirSync(join(root, "content", "projects"))) {
   const p = load(`projects/${f}`);
   for (const s of p.steps ?? []) cases.push({ name: `projeto ${p.id}/${s.id}`, ex: { ...s, type: "code" } });

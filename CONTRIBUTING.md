@@ -77,6 +77,40 @@ O código pode importar `numpy`, `pandas`, `networkx` e `bs4`; são carregados q
 `import requests` usa a web simulada de `shared/webSimulada.ts`, com sites em `.example`. As lições não
 fazem pedidos à internet. `time.sleep` avança um relógio simulado e não demora.
 
+### Aprofundamento e bibliografia
+
+Cada lição tem uma área **Aprofundar**, ao nível de um mestrado, em
+[`content/aprofundar/`](content/aprofundar/) (um ficheiro por curso, com o mesmo nome):
+
+| Campo | O que leva |
+| --- | --- |
+| `seccoes` | `tipo` (`historia`, `teoria`, `metodo`, `debate`, `caso`, `tendencias` e, se fizer sentido, `relacoes`), `titulo` e `md` |
+| `codigo` | laboratório avançado: `titulo`, `md`, `code` e, se a linguagem for outra, `runtime` |
+| `ficha` | ficha metodológica, nas lições com `method`: `fundamentos`, `objetivos`, `pressupostos`, `procedimento`, `ferramentas`, `vantagens`, `limites`, `escolher`, `avaliar` |
+| `termos` | pelo menos quatro: `termo` e `def` |
+| `seminario` | três perguntas abertas |
+| `leituras` | referências a juntar às que o texto já cita |
+
+Cita-se pela chave de [`content/bibliografia.yaml`](content/bibliografia.yaml): `@burt1992` dá
+"Burt (1992)" e `[@burt1992, cap. 2; @coleman1988]` dá "(Burt, 1992, cap. 2; Coleman, 1988)". Cada
+referência tem um `tipo`: `classica`, `atual`, `ensino`, `tecnica` ou `digital`.
+
+```yaml
+burt1992:
+  tipo: classica
+  autores: Burt, R. S.
+  ano: 1992
+  titulo: 'Structural holes: The social structure of competition'
+  livro: true
+  em: Harvard University Press
+  isbn: '9780674843714'
+```
+
+**Nunca cites o que não confirmaste.** Usa DOI sempre que exista e corre `npm run bibliografia`, que
+compara cada DOI com o registo da Crossref ou da DataCite (título, autores, ano, volume e páginas).
+Confirma também que a obra diz o que lhe atribuis. `npm test` verifica a extensão, as secções, os
+ISBN, as chaves e as referências repetidas ou por usar.
+
 ### Exercícios curtos
 
 As sessões do percurso usam os ficheiros de [`content/micro/`](content/micro/), com o mesmo nome do

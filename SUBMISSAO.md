@@ -13,7 +13,7 @@ fazer: criar as contas de programador, gerar as chaves de assinatura e preencher
 | Projeto Android (Gradle, AAB assinável) | `android/` |
 | Projeto iOS (Xcode, Swift Package Manager) | `ios/` |
 | Identificador da app | `io.github.oliveirapedrojoao.humancode` (`capacitor.config.json`) |
-| Versão | `2.1.0` (de `package.json`; no iOS, `MARKETING_VERSION` do projeto Xcode); número de compilação = n.º da execução do GitHub Actions |
+| Versão | `2.2.0` (de `package.json`; no iOS, `MARKETING_VERSION` do projeto Xcode); número de compilação = n.º da execução do GitHub Actions |
 | Ícones (adaptável no Android) e ecrã inicial | gerados a partir de `store/fonte/` |
 | Textos das lojas em português europeu | `fastlane/metadata/` |
 | Capturas: telemóvel e tablet Android, iPhone 6,9" e iPad 13" | `fastlane/metadata/android/pt-PT/images/`, `fastlane/screenshots/pt-PT/` |
@@ -96,7 +96,7 @@ Em *Settings → Secrets and variables → Actions → New repository secret*:
 
 A Google só aceita envios automáticos depois do primeiro AAB carregado à mão:
 
-1. Cria uma tag e envia-a: `git tag v2.1.0 && git push origin v2.1.0` (ou corre o workflow
+1. Cria uma tag e envia-a: `git tag v2.2.0 && git push origin v2.2.0` (ou corre o workflow
    *Apps móveis* manualmente). O AAB assinado fica nos *Artifacts* da execução.
 2. Na Play Console: *Testes → Testes internos → Criar versão* → carrega o AAB → notas da versão de
    `changelogs/default.txt`.

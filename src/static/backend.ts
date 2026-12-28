@@ -2,6 +2,7 @@
 // Implementa as mesmas rotas que server/app.ts, mas guarda contas e progresso no
 // localStorage do próprio navegador. Nada sai do dispositivo de quem usa a página.
 import YAML from "yaml";
+import { bibliographyIndex, deepeningOf, type Bibliography, type Deepening } from "../../shared/academic";
 import { attachMicro, pickChallenges, summarizeCourses, summarizeProjects } from "../../shared/contentCore";
 import { DEMO_EMAIL, DEMO_NAME, DEMO_PASSWORD, DEMO_PROFILE, demoProgress } from "../../shared/demoSeed";
 import { offlineTutor, type TutorRequest } from "../../shared/tutorOffline";
@@ -31,6 +32,19 @@ const challenges = YAML.parse(single["/content/challenges.yaml"] ?? "{daily: [],
   daily: Obj[];
   weekly: Obj[];
 };
+
+// A área "Aprofundar" é extensa: cada curso só é carregado quando alguém a abre.
+type DeepeningFile = { course: string; lessons: Record<string, Deepening> };
+const deepeningFiles = import.meta.glob("/content/aprofundar/*.yaml", { query: "?raw", import: "default" }) as Record<string, () => Promise<string>>;
+const bibliographyFile = import.meta.glob("/content/bibliografia.yaml", { query: "?raw", import: "default" }) as Record<string, () => Promise<string>>;
+const readDeepening = async (path: string) => YAML.parse(await deepeningFiles[path]()) as DeepeningFile;
+const readBibliography = async () => YAML.parse((await bibliographyFile["/content/bibliografia.yaml"]?.()) ?? "{}") as Bibliography;
+
+/** O ficheiro de um curso tem o mesmo número de ordem em content/courses e em content/aprofundar. */
+async function deepening(courseId: string) {
+  const path = Object.keys(deepeningFiles).find((p) => p.endsWith(`-${courseId}.yaml`));
+  return deepeningOf(path ? await readDeepening(path) : undefined, await readBibliography());
+}
 
 // ---------- Armazenamento local ----------
 interface StoredUser {
@@ -214,6 +228,8 @@ export async function staticApi(method: string, path: string, body: Obj = {}): P
     }
     case "GET /catalog":
       return ok(catalog);
+    case "GET /bibliography":
+      return ok(bibliographyIndex(await Promise.all(Object.keys(deepeningFiles).sort().map(readDeepening)), await readBibliography()));
     case "GET /courses":
       return ok(summarizeCourses(courses));
     case "GET /projects":
@@ -251,6 +267,10 @@ export async function staticApi(method: string, path: string, body: Obj = {}): P
     }
   }
 
+  if (method === "GET" && (m = path.match(/^\/courses\/([^/?]+)\/aprofundar$/))) {
+    const id = decodeURIComponent(m[1]);
+    return courses.some((c) => c.id === id) ? ok(await deepening(id)) : fail(404, "Curso não encontrado.");
+  }
   if (method === "GET" && (m = path.match(/^\/courses\/([^/?]+)$/))) {
     const c = courses.find((x) => x.id === decodeURIComponent(m![1]));
     return c ? ok(c) : fail(404, "Curso não encontrado.");

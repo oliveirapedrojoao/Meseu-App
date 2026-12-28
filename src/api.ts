@@ -1,3 +1,4 @@
+import type { Bibliography, BibliographyEntry, Deepening } from "../shared/academic";
 import type { Catalog, Challenge, Course, CourseMeta, Project, ProjectMeta, ProgressMap, Recommendation, User } from "./types";
 
 export class ApiError extends Error {
@@ -45,6 +46,9 @@ export const api = {
   catalog: () => request<Catalog>("/catalog"),
   courses: () => request<CourseMeta[]>("/courses"),
   course: (id: string) => request<Course>(`/courses/${encodeURIComponent(id)}`),
+  deepening: (id: string) =>
+    request<{ lessons: Record<string, Deepening>; refs: Bibliography }>(`/courses/${encodeURIComponent(id)}/aprofundar`),
+  bibliography: () => request<BibliographyEntry[]>("/bibliography"),
   projects: () => request<ProjectMeta[]>("/projects"),
   project: (id: string) => request<Project>(`/projects/${encodeURIComponent(id)}`),
   challenges: () =>

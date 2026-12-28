@@ -16,7 +16,7 @@ cada passo técnico uma reflexão metodológica e ética.
 Aprende-se em **lições curtas**, um exercício por ecrã, ao longo de um percurso de 17 unidades,
 em três etapas: **Fundamentos**, **Métodos das humanidades digitais** e **Ciências sociais
 computacionais**. Cada lição tem também um guia completo, com objetivos, teoria, código executável,
-exercícios de programação e leituras.
+exercícios de programação e uma área de **aprofundamento** ao nível de um mestrado, com bibliografia.
 
 ## Como funciona
 
@@ -53,9 +53,26 @@ de classificação entre pessoas. As regras estão em `shared/game.ts`.
 | "O que gostarias de investigar?" | Transforma uma pergunta de investigação em linguagens, ferramentas, passos e cuidados metodológicos |
 | Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 21 percursos e índice pesquisável de 76 metodologias |
 
-O guia de cada lição tem três separadores: **Aprender** (explicação, animações, código executável),
-**Experimentar** (editor com sugestões) e **Aplicar** (exercícios verificados + reflexão escrita).
+O guia de cada lição tem quatro separadores: **Aprender** (explicação, animações, código executável),
+**Experimentar** (editor com sugestões), **Aplicar** (exercícios verificados + reflexão escrita) e
+**Aprofundar** (ver [Aprofundamento e bibliografia](#aprofundamento-e-bibliografia)).
 Os dados de exemplo estão em `public/dados/` e são **fictícios**.
+
+## Aprofundamento e bibliografia
+
+A área **Aprofundar** leva cada uma das 107 lições a um nível de mestrado e doutoramento:
+
+- enquadramento histórico, fundamentos teóricos, método em profundidade, debates e críticas, estudo de
+  caso e investigação atual;
+- um **laboratório avançado** com código para executar;
+- **ficha metodológica** nas 76 metodologias: fundamentos epistemológicos, domínios, pressupostos,
+  procedimento, ferramentas, vantagens, limitações, critérios de escolha e de avaliação;
+- terminologia, perguntas para seminário e referências em APA 7.
+
+As referências estão em `content/bibliografia.yaml`, com cinco tipos: literatura consolidada,
+investigação contemporânea, recursos pedagógicos universitários, documentação técnica e recursos
+digitais. Veem-se todas em `/bibliografia`, com as lições que as usam. `npm run bibliografia` compara
+cada DOI com o registo da Crossref ou da DataCite.
 
 ## Linguagens e ambientes de execução
 
@@ -209,6 +226,8 @@ store/fonte/        fontes do ícone e do ecrã inicial
 content/
   courses/          17 cursos em YAML (01 Pensamento computacional … 17 Explicar e prever)
   micro/            exercícios curtos de cada curso (um ficheiro por curso)
+  aprofundar/       aprofundamento e fichas metodológicas (um ficheiro por curso)
+  bibliografia.yaml referências citadas, com DOI, ISBN ou endereço
   projects/         projetos práticos
   challenges.yaml   desafios diários e semanais
   catalog.yaml      biblioteca de 21 percursos
@@ -217,12 +236,13 @@ SUBMISSAO.md        guia para submeter à Google Play e à App Store
 docs/               versão HTML estática (gerada por `npm run build:docs`, pronta para GitHub Pages)
 public/dados/       dados de exemplo fictícios (CSV, TXT, SQL, XML/TEI, JSON) + manifest.json
 scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py, gerar_dados_metodos.py,
-                    gerar_dados_csc.py) e cópia do Pyodide e das bibliotecas (pylibs.mjs)
+                    gerar_dados_csc.py), cópia do Pyodide e das bibliotecas (pylibs.mjs) e
+                    verificação das referências (verificar_bibliografia.ts)
 server/             API Express + SQLite (auth, progresso, tutor, recomendações)
 shared/             código partilhado cliente/servidor/testes:
                       pyRunner.ts (Python), pyLibs.json (bibliotecas), webSimulada.ts, langRunner.ts (SQL, XML, XPath, JavaScript),
                       game.ts (XP, vidas, série, missões, revisão), micro.ts (exercícios curtos),
-                      pyErrors.ts (erros explicados em PT-PT), tutorOffline.ts, contentCore.ts
+                      academic.ts (citações e bibliografia), pyErrors.ts (erros explicados em PT-PT), tutorOffline.ts, contentCore.ts
 src/
   pages/            páginas (Landing, Percurso, Praticar, Missões, Explorar, Lição, Laboratório, Biblioteca, …)
   game/             sessão de exercícios, estado do jogo, sons e a personagem Glifo
@@ -255,6 +275,8 @@ ficheiro e recarregar a página:
 - **Linguagem:** `runtime: python | sql | xml | xpath | javascript`, definido no curso e
   herdado pelas lições, blocos e exercícios (que o podem substituir). Em SQL, `database:`
   indica o ficheiro `.sql` que cria a base de dados; em XPath, `document:` indica o XML a consultar.
+- **Aprofundamento:** `content/aprofundar/NN-nome.yaml` e `content/bibliografia.yaml`
+  (formato em [CONTRIBUTING.md](CONTRIBUTING.md#aprofundamento-e-bibliografia)).
 - **Exercícios curtos:** `content/micro/NN-nome.yaml`, um bloco por lição
   (formato em [CONTRIBUTING.md](CONTRIBUTING.md#exercícios-curtos)).
 - **Novo projeto:** `content/projects/NN-nome.yaml` com `problem`, `data`, `skills`,

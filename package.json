@@ -1,6 +1,6 @@
 {
   "name": "humancode",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "HumanCode — Programming for the Human Sciences",
   "license": "MIT",
@@ -36,6 +36,7 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "node --test --import tsx tests/*.test.ts",
     "test:e2e": "tsx tests/e2e.mts",
+    "bibliografia": "tsx scripts/verificar_bibliografia.ts",
     "build:app": "vite build --mode app",
     "cap:sync": "npm run build:app && cap sync",
     "cap:android": "npm run cap:sync && cap open android",

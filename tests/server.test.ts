@@ -65,6 +65,19 @@ test("conteúdos são servidos", async () => {
   assert.ok(ch.body.daily.id && ch.body.weekly.id);
 });
 
+test("o aprofundamento e a bibliografia são servidos", async () => {
+  const a = await call("/courses/redes-estrutura-social/aprofundar");
+  assert.equal(a.status, 200);
+  assert.equal(Object.keys(a.body.lessons).length, 7);
+  assert.ok(a.body.lessons.centralidades.ficha.procedimento.length >= 4);
+  assert.ok(a.body.refs.freeman1978.doi, "o curso leva só as referências que usa");
+  assert.equal(a.body.refs.propp1968, undefined);
+  assert.equal((await call("/courses/nao-existe/aprofundar")).status, 404);
+  const b = await call("/bibliography");
+  assert.ok(b.body.length > 700);
+  assert.ok(b.body.every((e: { usedIn: unknown[] }) => e.usedIn.length > 0));
+});
+
 test("apagar conta remove a conta, a sessão e o progresso", async () => {
   let r = await call("/auth/register", "POST", { name: "Rui", email: "rui@exemplo.pt", password: "palavrapasse" });
   assert.equal(r.status, 201);

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
+import { bibliographyIndex, deepeningOf, type Bibliography, type Deepening } from "../shared/academic.ts";
 import { attachMicro, pickChallenges, summarizeCourses, summarizeProjects } from "../shared/contentCore.ts";
 
 // Os conteúdos (cursos, projetos, desafios) vivem em ficheiros YAML na pasta content/.
@@ -32,6 +33,22 @@ export function listCourses() {
 export function getCourse(id: string) {
   const course = readDir<Obj>("courses").find((c) => c.id === id);
   return course && attachMicro([course], readDir<Obj>("micro"))[0];
+}
+
+type DeepeningFile = { course: string; lessons: Record<string, Deepening> };
+
+function readBibliography() {
+  const file = join(contentDir, "bibliografia.yaml");
+  return existsSync(file) ? readYaml<Bibliography>(file) : {};
+}
+
+/** Área "Aprofundar" das lições de um curso, com as referências citadas. */
+export function getDeepening(id: string) {
+  return deepeningOf(readDir<DeepeningFile>("aprofundar").find((f) => f.course === id), readBibliography());
+}
+
+export function getBibliography() {
+  return bibliographyIndex(readDir<DeepeningFile>("aprofundar"), readBibliography());
 }
 
 export function listProjects() {
