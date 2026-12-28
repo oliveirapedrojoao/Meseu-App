@@ -1,6 +1,6 @@
-Nova etapa: ciências sociais computacionais
-• 4 unidades e 28 lições: recolher dados na web, prepará-los, analisar redes e construir modelos
-• pandas, NumPy, NetworkX e Beautiful Soup, sem internet
-• Uma web simulada para treinar a recolha de dados
-• Objetivos em cada lição e leituras para continuar
+Novo: aprofundar cada lição
+• 107 lições com história, teoria, método, debates e casos de investigação, ao nível de um mestrado
+• 76 fichas metodológicas: pressupostos, procedimento, limites e critérios de escolha
+• Laboratórios avançados com código para executar
+• Bibliografia académica com pesquisa e ligação às fontes
 Percurso por etapas, com 107 lições curtas e mais de 700 exercícios.

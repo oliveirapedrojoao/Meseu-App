@@ -2,7 +2,7 @@
 
 O **código** do HumanCode está licenciado sob a [licença MIT](LICENSE).
 
-Os **conteúdos pedagógicos** — cursos, lições, exercícios, projetos e desafios em
+Os **conteúdos pedagógicos** — cursos, lições, aprofundamentos, exercícios, projetos e desafios em
 [`content/`](content/) — e os **conjuntos de dados de exemplo** em
 [`public/dados/`](public/dados/) estão licenciados sob a
 [Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt).
@@ -22,6 +22,9 @@ Leibniz Institute for the Social Sciences, projeto Social ComQuant), publicado c
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). **Foram feitas alterações:** os
 textos, o código, os exercícios e os dados do HumanCode são originais e em português. Os autores do
 curso do GESIS não participaram nesta versão nem a aprovaram.
+
+As obras citadas na área *Aprofundar* são dos respetivos autores e não são reproduzidas aqui. Os
+resumos e as interpretações são do HumanCode, e os eventuais erros também.
 
 ## Dados de exemplo
 

@@ -65,7 +65,7 @@ export default function Library() {
           <h2 id="metodologias-titulo">Índice de metodologias</h2>
           <p className="muted">
             {metodos.length} metodologias das Humanidades Digitais e das Ciências Sociais computacionais, cada uma com uma lição
-            prática: pergunta de investigação, explicação, código para experimentar, exercício verificado e reflexão.
+            prática e uma ficha com pressupostos, procedimento, limites e critérios de escolha.
           </p>
           <label className="method-search">
             <span>Procurar metodologia</span>
@@ -79,6 +79,11 @@ export default function Library() {
                   <strong>{method}</strong>
                   <span className="small muted">{lesson.title} · {course.title}</span>
                 </Link>
+                {user && (
+                  <Link className="method-card-link" to={`/cursos/${course.id}/${lesson.id}?aba=aprofundar#sec-ficha`} aria-label={`Ficha metodológica: ${method}`}>
+                    Ficha metodológica
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

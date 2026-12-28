@@ -248,7 +248,7 @@ await Promise.all(
 console.log(`✓ ${total} lições resolvidas`);
 }
 
-// Os guias: cabem no ecrã nos três separadores e, onde há bibliotecas, o código corre na app.
+// Os guias: cabem no ecrã nos quatro separadores e, onde há bibliotecas, o código corre na app.
 if (part("guias")) {
   const jobs = lessonJobs();
   const total = jobs.length;
@@ -262,13 +262,18 @@ if (part("guias")) {
         try {
           await p.evaluate((r: string) => sessionStorage.setItem("humancode-route", r), `/cursos/${key}`);
           await p.goto(base);
-          for (const tab of ["aprender", "experimentar", "aplicar"]) {
+          for (const tab of ["aprender", "experimentar", "aplicar", "aprofundar"]) {
             if (tab === "experimentar" && !j.l.experiment) continue;
             await p.click(`#tab-${tab}`);
-            await p.waitForSelector(`#panel-${tab} > *`);
+            await p.waitForSelector(tab === "aprofundar" ? "#sec-refs li" : `#panel-${tab} > *`);
             await overflow(`${key} ${tab}`, p);
-            if (tab === "aplicar" || !/import (pandas|networkx|numpy|requests)|from bs4/.test(JSON.stringify([j.l.learn, j.l.experiment]))) continue;
-            for (const box of await p.locator(".runnable").all()) {
+            if (tab === "aprofundar") {
+              if ((await p.locator(".method-card").count()) !== (j.l.method ? 1 : 0)) problems.push(`${key}: ficha metodológica`);
+              const missing = await p.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.deepen a[href^="#"]')].map((a) => a.getAttribute("href")!.slice(1)).filter((id) => !document.getElementById(id)));
+              if (missing.length) problems.push(`${key}: ligações sem destino ${missing.slice(0, 3)}`);
+            }
+            if (tab === "aplicar" || (tab !== "aprofundar" && !/import (pandas|networkx|numpy|requests)|from bs4/.test(JSON.stringify([j.l.learn, j.l.experiment])))) continue;
+            for (const box of await p.locator(tab === "aprofundar" ? ".deepen .runnable" : ".runnable").all()) {
               await box.locator("button:has-text('Executar')").click();
               await box.locator("button:has-text('Executar'):not([disabled])").waitFor();
               if (await box.locator(".error-box").count()) problems.push(`${key} ${tab}: ${(await box.innerText()).slice(-200)}`);
@@ -284,6 +289,17 @@ if (part("guias")) {
     })
   );
   console.log(`✓ ${total} guias abertos e ${ran} exemplos com bibliotecas executados`);
+}
+if (part("fluxo")) {
+  const { p, close } = await open("/bibliografia", "", {});
+  await p.waitForSelector(".bib-list li");
+  const all = await p.locator(".bib-list li").count();
+  await p.fill(".bib-filters input", "granovetter");
+  await p.waitForFunction((n: number) => document.querySelectorAll(".bib-list li").length < n, all);
+  assert.match(await p.locator(".bib-list li").first().innerText(), /weak ties/);
+  await overflow("bibliografia", p);
+  await close();
+  console.log(`✓ bibliografia com ${all} referências`);
 }
 
 await browser.close();

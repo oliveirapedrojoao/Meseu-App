@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { api } from "../api";
 import { mergeSpec } from "../lib/runtime";
 import type { Lesson, RunSpec } from "../types";
@@ -23,6 +24,11 @@ export function Deepen({ courseId, lesson, baseSpec }: { courseId: string; lesso
   }, [courseId]);
 
   const d = data?.lessons[lesson.id];
+  // Quem vem da Biblioteca chega logo à ficha metodológica.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (d && hash) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+  }, [d, hash]);
   const refs = data?.refs ?? {};
   const keys = useMemo(() => (d ? lessonKeys(d) : []), [d]);
   if (error) return <p className="ko-text">{error}</p>;
