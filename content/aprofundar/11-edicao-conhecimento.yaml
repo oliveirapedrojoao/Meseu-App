@@ -226,6 +226,7 @@ lessons:
         original = "\n\n".join([titulo, *paragrafos])
         print("\nTexto intacto depois da codificação:", sem_etiquetas == original)
         print("Candidatas sem aspas:", re.findall(r"[^.]*\b(?:repetiu|dizia|diziam|disse)\b[^.\"]*\.", " ".join(paragrafos), re.I))
+      runtime: python
     ficha:
       fundamentos: Teoria do texto como hierarquia de objetos de conteúdo, corrigida pela experiência das sobreposições, e narratologia. Codificar torna explícita uma leitura e submete-a a regras.
       objetivos: Estruturar textos para pesquisa, comparação, publicação e preservação, com significado independente da apresentação.

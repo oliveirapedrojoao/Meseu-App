@@ -594,6 +594,7 @@ lessons:
 
         mudam = [x[0] for x in d if len({c[x[0]] for c in classes.values()}) > 1]
         print(f"\n{len(mudam)} de {len(d)} povoações mudam de classe:", ", ".join(mudam))
+      runtime: python
     ficha:
       fundamentos: Semiologia gráfica, cartografia crítica e desenho de interação. O mapa digital é uma prática situada, refeita por quem o usa, dentro de escolhas feitas por quem o construiu.
       objetivos: Comunicar conhecimento geográfico a públicos, permitir a exploração de coleções localizadas e apoiar a participação.

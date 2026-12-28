@@ -862,6 +862,7 @@ lessons:
             print(f"  {e:<18} visto por {vistas[e] / 1000:.0%}")
         print(f"Viram tudo o que é essencial: {sum(set(ESSENCIAIS) <= v for v in visitas) / 1000:.0%}")
         print("Percurso mais comum em número de passagens:", Counter(len(v) for v in visitas).most_common(1)[0][0])
+      runtime: python
     ficha:
       fundamentos: Narratologia, teoria do hipertexto e desenho de interação. O sentido nasce da relação entre a estrutura preparada e o percurso de cada pessoa.
       objetivos: Contar processos complexos com perspetivas múltiplas, dar acesso às fontes e envolver públicos em património e investigação.
