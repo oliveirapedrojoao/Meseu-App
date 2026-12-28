@@ -12,9 +12,11 @@ segredos="$pasta/segredos-github.txt"
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$pasta"
-case "$(cd "$pasta" && pwd)/" in
-  "$repo"/*) echo "Escolhe uma pasta fora do repositório: a chave nunca pode ir para o Git." >&2; exit 1 ;;
-esac
+if [ -e "$repo/capacitor.config.json" ]; then
+  case "$(cd "$pasta" && pwd)/" in
+    "$repo"/*) echo "Escolhe uma pasta fora do repositório: a chave nunca pode ir para o Git." >&2; exit 1 ;;
+  esac
+fi
 if [ -e "$chave" ]; then
   echo "Já existe uma chave em $chave. Não a substituo: as atualizações da app dependem dela." >&2
   exit 1

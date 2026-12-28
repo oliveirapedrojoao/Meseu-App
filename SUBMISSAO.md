@@ -71,7 +71,7 @@ Faz o passo 2 antes do 3: sem os segredos, a tag só compila e não assina nem e
 
 ### 2.1 Chave de carregamento (uma vez)
 
-No teu computador, na pasta do repositório (macOS, Linux ou Git Bash no Windows):
+No teu computador, na pasta do repositório (Terminal no macOS e no Linux, Git Bash no Windows):
 
 ```bash
 bash scripts/chave-android.sh
