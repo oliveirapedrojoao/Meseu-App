@@ -28,7 +28,7 @@ function artifact(): Plugin {
     closeBundle() {
       cpSync("public/dados", `${outDir}/dados`, { recursive: true });
       cpSync("public/favicon.svg", `${outDir}/favicon.svg`);
-      for (const page of ["privacidade.html", "suporte.html"]) cpSync(`public/${page}`, `${outDir}/${page}`);
+      for (const page of ["privacidade.html", "suporte.html", "apagar-conta.html"]) cpSync(`public/${page}`, `${outDir}/${page}`);
       // GitHub Pages: servir os ficheiros tal como estão (sem processamento Jekyll).
       writeFileSync(`${outDir}/.nojekyll`, "");
     },
@@ -57,7 +57,7 @@ function mobileApp(): Plugin {
     async closeBundle() {
       cpSync("public/dados", `${outDir}/dados`, { recursive: true });
       cpSync("public/favicon.svg", `${outDir}/favicon.svg`);
-      for (const page of ["privacidade.html", "suporte.html"]) cpSync(`public/${page}`, `${outDir}/${page}`);
+      for (const page of ["privacidade.html", "suporte.html", "apagar-conta.html"]) cpSync(`public/${page}`, `${outDir}/${page}`);
       mkdirSync(`${outDir}/pyodide`, { recursive: true });
       for (const f of PYODIDE_FILES) cpSync(`node_modules/pyodide/${f}`, `${outDir}/pyodide/${f}`);
       // Bibliotecas das lições (pandas, NetworkX…), para a app funcionar toda sem rede.

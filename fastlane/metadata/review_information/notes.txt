@@ -10,6 +10,7 @@ How to review (no account needed):
 Technical notes:
 - "Cristais" (gems) are earned by learning only. There are no in-app purchases, ads, subscriptions or random rewards.
 - The optional daily reminder (Perfil > Lembrete diário) is a local notification, off by default. Permission is requested only when the user turns it on.
+- "Aprofundar" (inside each full guide, under Explorar) and "Bibliografia" list academic references. Their links open in the system browser, never inside the app.
 - The app works fully offline. Profiles, progress and code live only on the device (WebView local storage); there is no backend and no data is collected or transmitted.
 - The code the learner writes (Python via Pyodide/WebAssembly, SQL via sql.js, JavaScript via a sandboxed interpreter) runs locally inside the app's sandbox, for teaching purposes only (guideline 2.5.2). All runtimes are bundled in the app binary; no executable code is downloaded.
 - The tutor is a rule-based offline helper; it does not use AI or the network.

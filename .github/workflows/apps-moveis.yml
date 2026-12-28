@@ -8,6 +8,7 @@
 #   Android: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD,
 #            PLAY_SERVICE_ACCOUNT_JSON
 #   iOS:     APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64
+# Variável opcional: PLAY_RELEASE_STATUS=draft, enquanto a app ainda for um rascunho na Play Console.
 name: Apps móveis
 
 on:
@@ -25,6 +26,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "vite.config.ts"
+      - "scripts/chave-android.sh"
+      - "scripts/verificar-aab.mjs"
       - ".github/workflows/apps-moveis.yml"
   workflow_dispatch:
     inputs:
@@ -79,9 +82,16 @@ jobs:
           HUMANCODE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           HUMANCODE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew --no-daemon bundleRelease
+      - name: Verificar o AAB (versão, API, permissões, conteúdos, tamanho)
+        run: node scripts/verificar-aab.mjs
+      - name: Preparar as notas da versão
+        run: |
+          mkdir -p "$RUNNER_TEMP/novidades"
+          cp fastlane/metadata/android/pt-PT/changelogs/default.txt "$RUNNER_TEMP/novidades/whatsnew-pt-PT"
       - uses: actions/upload-artifact@v4
         with:
-          name: humancode-android-${{ env.BUILD_NUMBER }}
+          # Sem chave, o nome avisa: a Google Play não aceita um AAB por assinar.
+          name: humancode-android-${{ env.BUILD_NUMBER }}${{ env.HAS_KEYSTORE != 'true' && '-sem-assinatura' || '' }}
           path: android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
       - name: Enviar para a Google Play (testes internos)
@@ -92,7 +102,22 @@ jobs:
           packageName: io.github.oliveirapedrojoao.humancode
           releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
           track: internal
-          status: completed
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          whatsNewDirectory: ${{ runner.temp }}/novidades
+      # Sem os segredos, experimenta a assinatura com uma chave descartável, para não haver surpresas
+      # no dia do envio. Este AAB não é guardado: a chave desaparece com a máquina.
+      - name: Ensaiar a assinatura com uma chave descartável
+        if: env.HAS_KEYSTORE != 'true'
+        run: |
+          bash scripts/chave-android.sh "$RUNNER_TEMP/ensaio" > /dev/null
+          SENHA="$(grep -A1 '^ANDROID_KEYSTORE_PASSWORD$' "$RUNNER_TEMP/ensaio/segredos-github.txt" | tail -1)"
+          tail -1 "$RUNNER_TEMP/ensaio/segredos-github.txt" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          cd android
+          HUMANCODE_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks" HUMANCODE_KEYSTORE_PASSWORD="$SENHA" \
+            HUMANCODE_KEY_ALIAS=humancode HUMANCODE_KEY_PASSWORD="$SENHA" HUMANCODE_VERSION_CODE="$BUILD_NUMBER" \
+            ./gradlew --no-daemon bundleRelease
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified"
+          cd .. && node scripts/verificar-aab.mjs
 
   ios:
     name: iOS
@@ -114,6 +139,14 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" build
+          APP="$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/App.app"
+          ler() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Info.plist"; }
+          echo "$(ler CFBundleIdentifier) $(ler CFBundleShortVersionString) ($(ler CFBundleVersion)), SDK $(ler DTSDKName), iOS $(ler MinimumOSVersion) ou superior, $(du -sh "$APP" | cut -f1)"
+          test "$(ler CFBundleIdentifier)" = "$(node -p 'require("./capacitor.config.json").appId')"
+          test "$(ler CFBundleShortVersionString)" = "$(node -p 'require("./package.json").version')"
+          test -f "$APP/PrivacyInfo.xcprivacy"
+          test -f "$APP/public/pyodide/pyodide.asm.wasm"
+          test -f "$APP/public/dados/manifest.json"
       - name: Arquivar, assinar e enviar para o TestFlight
         if: env.PUBLICAR == 'true' && env.HAS_ASC == 'true'
         env:

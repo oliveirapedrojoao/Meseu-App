@@ -19,6 +19,13 @@ As 107 lições ganham um nível de mestrado e as 76 metodologias uma ficha pró
 - **Laboratórios avançados** executáveis, com simulações, modelos de referência e testes de robustez.
 - **Bibliografia** pública em `/bibliografia`, em APA 7, com pesquisa e filtros por tipo e unidade.
 - `npm run bibliografia` compara cada DOI com os registos da Crossref e da DataCite.
+- Página [Apagar a conta e os dados](https://oliveirapedrojoao.github.io/Meseu-App/apagar-conta.html), que a
+  Google Play pede às apps com contas.
+- `scripts/chave-android.sh` cria a chave de carregamento da Google Play e os segredos do GitHub.
+- O workflow *Apps móveis* verifica o AAB e a app iOS, ensaia a assinatura e envia as notas da versão.
+
+### Corrigido
+- Em ecrãs largos, os gráficos altos cabem na caixa do resultado sem ficarem cortados.
 
 ## [2.1.0] — 2026-12-28
 

@@ -110,6 +110,13 @@ async function shoot(browser, base, d) {
   await page.waitForSelector(".prac");
   await snap(7, "praticar");
 
+  // 8. Aprofundar: a ficha metodológica de uma lição
+  await go("/cursos/historia-quantitativa-modelacao/modelacao-agentes?aba=aprofundar#sec-ficha");
+  await page.waitForSelector("#sec-ficha");
+  await page.waitForTimeout(2500); // os editores de código acima da ficha ainda mudam a altura da página
+  await page.evaluate(() => document.getElementById("sec-ficha").scrollIntoView());
+  await snap(8, "aprofundar");
+
   // 2. Prever o resultado do código, com a resposta certa assinalada
   await go("/jogar/redes-visualizacao/analise-redes");
   await until("Escolhe");

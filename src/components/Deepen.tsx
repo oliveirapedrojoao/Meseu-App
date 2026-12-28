@@ -40,7 +40,7 @@ export function Deepen({ courseId, lesson, baseSpec }: { courseId: string; lesso
       resized.disconnect();
       moves.forEach((m) => removeEventListener(m, stop));
     };
-    const timer = setTimeout(stop, 2500);
+    const timer = setTimeout(stop, 5000);
     moves.forEach((m) => addEventListener(m, stop, { passive: true }));
     return stop;
   }, [d, hash]);
