@@ -31,7 +31,7 @@ lessons:
       - Calcular grau e densidade.
       - Lembrar que a rede é a que o arquivo guardou.
     readings:
-      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781108653947)'
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781108653947)'
     intro: >
       A análise de redes representa entidades como **nós** e relações como
       **arestas**, e mede a posição de cada nó na estrutura. As arestas podem ter
@@ -151,7 +151,7 @@ lessons:
       - Interpretar grau e intermediação.
       - Proteger as pessoas representadas.
     readings:
-      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [doi](https://doi.org/10.1093/sf/53.2.181)'
+      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [Ver a publicação](https://doi.org/10.1093/sf/53.2.181)'
     intro: >
       A análise de redes sociais (ARS) estuda a estrutura das relações entre
       atores e conceitos como **centralidade**, **intermediação** (*brokerage*) e

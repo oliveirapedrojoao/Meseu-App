@@ -180,8 +180,8 @@ lessons:
         Que tipo de importância tem a figura central do teu estudo? Qual destas medidas a
         reconheceria?
     readings:
-      - 'Borgatti, S. P. e Everett, M. G. (2006). A graph-theoretic perspective on centrality. *Social Networks*. [doi](https://doi.org/10.1016/j.socnet.2005.11.005)'
-      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781108653947)'
+      - 'Borgatti, S. P. e Everett, M. G. (2006). A graph-theoretic perspective on centrality. *Social Networks*. [Ver a publicação](https://doi.org/10.1016/j.socnet.2005.11.005)'
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781108653947)'
 
   # -------------------------------------------------------------------------
   - id: fecho-intermediacao
@@ -340,9 +340,9 @@ lessons:
       question: >
         De que lado da tua rede profissional te chegam as ideias novas? E o apoio?
     readings:
-      - 'Granovetter, M. S. (1973). The strength of weak ties. *American Journal of Sociology*, 78, 1360–1380. [doi](https://doi.org/10.1086/225469)'
+      - 'Granovetter, M. S. (1973). The strength of weak ties. *American Journal of Sociology*, 78, 1360–1380. [Ver a publicação](https://doi.org/10.1086/225469)'
       - 'Burt, R. S. (2005). *Brokerage and Closure*. Oxford University Press.'
-      - 'Stovel, K. e Shaw, L. (2012). Brokerage. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev-soc-081309-150054)'
+      - 'Stovel, K. e Shaw, L. (2012). Brokerage. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev-soc-081309-150054)'
 
   # -------------------------------------------------------------------------
   - id: comunidades
@@ -496,8 +496,8 @@ lessons:
       question: >
         Que nome darias aos grupos que o algoritmo encontrou? Em que te baseaste para o dar?
     readings:
-      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781108653947)'
-      - 'Lancichinetti, A. e Fortunato, S. (2012). Consensus clustering in complex networks. *Scientific Reports*. [doi](https://doi.org/10.1038/srep00336)'
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781108653947)'
+      - 'Lancichinetti, A. e Fortunato, S. (2012). Consensus clustering in complex networks. *Scientific Reports*. [Ver a publicação](https://doi.org/10.1038/srep00336)'
 
   # -------------------------------------------------------------------------
   - id: homofilia-segregacao
@@ -672,8 +672,8 @@ lessons:
         No teu tema, que atributos separam as pessoas: idade, classe, língua, bairro? Há
         dados para o medir sem as expor?
     readings:
-      - 'Karimi, F. et al. (2018). Homophily influences ranking of minorities in social networks. *Scientific Reports*. [doi](https://doi.org/10.1038/s41598-018-29405-7)'
-      - 'Friedkin, N. E. (2004). Social cohesion. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev.soc.30.012703.110625)'
+      - 'Karimi, F. et al. (2018). Homophily influences ranking of minorities in social networks. *Scientific Reports*. [Ver a publicação](https://doi.org/10.1038/s41598-018-29405-7)'
+      - 'Friedkin, N. E. (2004). Social cohesion. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev.soc.30.012703.110625)'
 
   # -------------------------------------------------------------------------
   - id: nucleo-desigualdade
@@ -843,8 +843,8 @@ lessons:
         Que desigualdade de atenção afeta o teu objeto de estudo? Que fontes ouves mais só
         porque falam mais alto?
     readings:
-      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [doi](https://doi.org/10.1126/science.286.5439.509)'
-      - 'Moody, J. e White, D. R. (2003). Structural cohesion and embeddedness. *American Sociological Review*, 68, 103–127. [doi](https://doi.org/10.2307/3088904)'
+      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [Ver a publicação](https://doi.org/10.1126/science.286.5439.509)'
+      - 'Moody, J. e White, D. R. (2003). Structural cohesion and embeddedness. *American Sociological Review*, 68, 103–127. [Ver a publicação](https://doi.org/10.2307/3088904)'
 
   # -------------------------------------------------------------------------
   - id: redes-tempo-camadas
@@ -1011,9 +1011,9 @@ lessons:
         Que relações diferentes ligam as mesmas pessoas no teu estudo? O que perdes se as
         juntares todas numa só rede?
     readings:
-      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [doi](https://doi.org/10.1093/sf/53.2.181)'
-      - 'Artime, O. et al. (2022). *Multilayer Network Science*. Cambridge University Press. [doi](https://doi.org/10.1017/9781009085809)'
-      - 'Sapiezynski, P. et al. (2019). Interaction data from the Copenhagen Networks Study. *Scientific Data*. [doi](https://doi.org/10.1038/s41597-019-0325-x)'
+      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [Ver a publicação](https://doi.org/10.1093/sf/53.2.181)'
+      - 'Artime, O. et al. (2022). *Multilayer Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781009085809)'
+      - 'Sapiezynski, P. et al. (2019). Interaction data from the Copenhagen Networks Study. *Scientific Data*. [Ver a publicação](https://doi.org/10.1038/s41597-019-0325-x)'
 
   # -------------------------------------------------------------------------
   - id: modelos-de-rede
@@ -1181,5 +1181,5 @@ lessons:
         Que regra simples de comportamento poderia gerar o padrão que estudas? Como a
         distinguirias de outra regra que dê o mesmo resultado?
     readings:
-      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [doi](https://doi.org/10.1126/science.286.5439.509)'
-      - 'Page, S. E. (2015). What sociologists should know about complexity. *Annual Review of Sociology*. [doi](https://doi.org/10.1146/annurev-soc-073014-112230)'
+      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [Ver a publicação](https://doi.org/10.1126/science.286.5439.509)'
+      - 'Page, S. E. (2015). What sociologists should know about complexity. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev-soc-073014-112230)'

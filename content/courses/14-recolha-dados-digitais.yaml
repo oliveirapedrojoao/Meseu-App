@@ -197,9 +197,9 @@ lessons:
         Que plataforma usarias no teu tema? Quem está lá, quem não está, e o que é que
         a API não te mostra?
     readings:
-      - 'Jünger, J. (2022). A brief history of APIs. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
-      - 'Freelon, D. (2018). Computational Research in the Post-API Age. *Political Communication*, 35, 665–668. [doi](https://doi.org/10.1080/10584609.2018.1477506)'
-      - 'Davidson, B. I. et al. (2023). Social media APIs: A quiet threat to the advancement of science. [doi](https://doi.org/10.31234/osf.io/ps32z)'
+      - 'Jünger, J. (2022). A brief history of APIs. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'Freelon, D. (2018). Computational Research in the Post-API Age. *Political Communication*, 35, 665–668. [Ver a publicação](https://doi.org/10.1080/10584609.2018.1477506)'
+      - 'Davidson, B. I. et al. (2023). Social media APIs: A quiet threat to the advancement of science. [Ver a publicação](https://doi.org/10.31234/osf.io/ps32z)'
 
   # -------------------------------------------------------------------------
   - id: paginar-respeitar-limites
@@ -402,7 +402,7 @@ lessons:
         Se a API do teu estudo fechasse amanhã, o que terias guardado que permitisse a
         outra pessoa verificar o teu trabalho?
     readings:
-      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [doi](https://doi.org/10.48550/arXiv.2307.01918)'
+      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [Ver a publicação](https://doi.org/10.48550/arXiv.2307.01918)'
       - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
 
   # -------------------------------------------------------------------------
@@ -574,7 +574,7 @@ lessons:
         Escolhe um site que consultes no teu trabalho. Qual é o padrão que se repete e
         que campos extrairias de cada repetição?
     readings:
-      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
       - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
 
   # -------------------------------------------------------------------------
@@ -749,8 +749,8 @@ lessons:
         Se fosses responsável pelo site que queres raspar, o que gostarias que te
         perguntassem primeiro?
     readings:
-      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
-      - 'Freelon, D. (2018). Computational Research in the Post-API Age. *Political Communication*, 35, 665–668. [doi](https://doi.org/10.1080/10584609.2018.1477506)'
+      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'Freelon, D. (2018). Computational Research in the Post-API Age. *Political Communication*, 35, 665–668. [Ver a publicação](https://doi.org/10.1080/10584609.2018.1477506)'
 
   # -------------------------------------------------------------------------
   - id: feeds-rss
@@ -1061,7 +1061,7 @@ lessons:
         Que diferença faz, para a tua análise, saber que uma página muda conforme quem a
         vê, quando e em que aparelho?
     readings:
-      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
 
   # -------------------------------------------------------------------------
   - id: documentar-dados
@@ -1227,5 +1227,5 @@ lessons:
         Escreve a frase mais honesta que podes dizer sobre os limites dos teus dados. Está
         no teu artigo ou só na tua cabeça?
     readings:
-      - 'Sen, I. et al. (2021). A total error framework for digital traces of human behavior on online platforms. *Public Opinion Quarterly*, 85, 399–422. [doi](https://doi.org/10.1093/poq/nfab018)'
-      - 'Fröhling, L. et al. (2023). Total Error Sheets for Datasets (TES-D). [doi](https://doi.org/10.48550/arXiv.2306.14219)'
+      - 'Sen, I. et al. (2021). A total error framework for digital traces of human behavior on online platforms. *Public Opinion Quarterly*, 85, 399–422. [Ver a publicação](https://doi.org/10.1093/poq/nfab018)'
+      - 'Fröhling, L. et al. (2023). Total Error Sheets for Datasets (TES-D). [Ver a publicação](https://doi.org/10.48550/arXiv.2306.14219)'

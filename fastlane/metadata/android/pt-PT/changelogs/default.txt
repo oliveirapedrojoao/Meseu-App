@@ -1,7 +1,6 @@
-A HumanCode mudou por completo:
-• Percurso com 79 lições curtas e mais de 500 exercícios de um minuto
-• Vidas, série de dias, missões, provas e troféus
-• Revisão espaçada e modo calmo
-• Começa sem criar conta
-• Lembrete diário opcional
-O teu progresso anterior mantém-se.
+Nova etapa: ciências sociais computacionais
+• 4 unidades e 28 lições: recolher dados na web, prepará-los, analisar redes e construir modelos
+• pandas, NumPy, NetworkX e Beautiful Soup, sem internet
+• Uma web simulada para treinar a recolha de dados
+• Objetivos em cada lição e leituras para continuar
+Percurso por etapas, com 107 lições curtas e mais de 700 exercícios.

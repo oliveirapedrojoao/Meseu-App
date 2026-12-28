@@ -384,7 +384,7 @@ lessons:
       - Documentar a proveniência de um resultado.
       - Distinguir reproduzir de replicar.
     readings:
-      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [doi](https://doi.org/10.48550/arXiv.2307.01918)'
+      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [Ver a publicação](https://doi.org/10.48550/arXiv.2307.01918)'
     intro: >
       Uma investigação é reprodutível quando outra pessoa, com os mesmos dados e
       o mesmo código, chega aos mesmos resultados. Isso exige: dados com

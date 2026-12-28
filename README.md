@@ -13,17 +13,19 @@ Não ensina programação "genérica": parte das perguntas de investigação de 
 história, antropologia, ciência política, comunicação ou linguística, usa dados das CSH e junta a
 cada passo técnico uma reflexão metodológica e ética.
 
-Aprende-se em **lições curtas**, um exercício por ecrã, ao longo de um percurso de 13 unidades. Cada
-lição tem também um guia completo, com teoria, código executável e exercícios de programação.
+Aprende-se em **lições curtas**, um exercício por ecrã, ao longo de um percurso de 17 unidades,
+em três etapas: **Fundamentos**, **Métodos das humanidades digitais** e **Ciências sociais
+computacionais**. Cada lição tem também um guia completo, com objetivos, teoria, código executável,
+exercícios de programação e leituras.
 
 ## Como funciona
 
 | Separador | O que tem |
 | --- | --- |
-| **Percurso** | 79 lições em sequência; teste para saltar em frente; prova e troféu no fim de cada unidade |
+| **Percurso** | 107 lições em sequência, por etapas; teste para saltar em frente; prova e troféu no fim de cada unidade |
 | **Praticar** | erros por acertar, revisão espaçada (0, 1, 3, 7, 16 e 35 dias), treino misto, desafio do dia |
 | **Missões** | três missões por dia, série, objetivo diário, proteção da série |
-| **Explorar** | guias completos, projeto, laboratório, biblioteca e 48 metodologias, sem nada bloqueado |
+| **Explorar** | guias completos, projeto, laboratório, biblioteca e 76 metodologias, sem nada bloqueado |
 | **Perfil** | competências, conquistas, certificados, modo calmo, sons, lembrete diário |
 
 Uma lição vale 15 XP. Cada erro custa uma de cinco vidas, que voltam com o tempo ou a praticar; o
@@ -37,18 +39,19 @@ de classificação entre pessoas. As regras estão em `shared/game.ts`.
 | Landing page | Apresentação, demo de código executável, princípios, conta de demonstração |
 | Conta e perfil | Registo, login, perfil (área, papel, experiência, interesses, objetivo) |
 | Início | sem criar conta: cinco perguntas curtas e a primeira lição |
-| Exercícios curtos | 536, de nove tipos (`content/micro/` e perguntas dos guias) |
+| Exercícios curtos | 731, de nove tipos (`content/micro/` e perguntas dos guias) |
 | Curso 1 | **Pensamento Computacional** — 8 módulos, do "O que é programar?" à resolução de problemas |
 | Curso 2 | **Python para Ciências Sociais e Humanidades** — texto, limpeza, CSV, inquéritos, estatística, análise de conteúdo, visualização |
 | Curso 3 | **SQL para Arquivos e Património Digital** — 5 lições: do fichário à tabela, filtros, agregação, JOIN, rede de correspondência |
 | Curso 4 | **Edição Digital de Texto com XML/TEI** — 5 lições: marcação XML, estrutura TEI, abreviaturas e rasuras, XPath, corpus TEI |
 | Curso 5 | **JavaScript para Interfaces Web e Visualização** — 5 lições: tipos, JSON, filter/map/reduce, gerar HTML acessível, visualizar uma coleção |
-| Cursos 6–13 | **48 metodologias**, uma lição por metodologia (ver [Metodologias](#metodologias)) |
+| Cursos 6–13 | **48 metodologias das humanidades digitais**, uma lição por metodologia (ver [Metodologias](#metodologias)) |
+| Cursos 14–17 | **28 métodos das ciências sociais computacionais**: recolher dados na web, prepará-los, analisar redes e construir modelos (ver [Ciências sociais computacionais](#ciências-sociais-computacionais)) |
 | Editor interativo | Cinco linguagens executadas no navegador (Python, SQL, XML/TEI, XPath, JavaScript), em Web Workers isolados, com verificação automática dos exercícios |
 | Tutor de IA | Modos **Explica-me**, **Ajuda-me** e **Corrige comigo**; guia o raciocínio e distingue o correto do metodologicamente adequado |
 | Projeto prático | **Analisar respostas abertas a um inquérito** (6 passos + reflexão crítica) |
 | "O que gostarias de investigar?" | Transforma uma pergunta de investigação em linguagens, ferramentas, passos e cuidados metodológicos |
-| Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 17 percursos e índice pesquisável de 48 metodologias |
+| Extras | Laboratório livre em cinco linguagens, desafios diários e semanais, conquistas, certificados imprimíveis, portefólio, diário metodológico, biblioteca de 21 percursos e índice pesquisável de 76 metodologias |
 
 O guia de cada lição tem três separadores: **Aprender** (explicação, animações, código executável),
 **Experimentar** (editor com sugestões) e **Aplicar** (exercícios verificados + reflexão escrita).
@@ -58,7 +61,7 @@ Os dados de exemplo estão em `public/dados/` e são **fictícios**.
 
 | Linguagem | Motor (no navegador) | Dados de exemplo | Saída |
 | --- | --- | --- | --- |
-| Python | Pyodide (CPython em WebAssembly) | inquéritos, entrevistas, discursos (`.csv`, `.txt`) | texto, gráficos e tabelas (`humancode`) |
+| Python | Pyodide (CPython em WebAssembly), com NumPy, pandas, NetworkX e Beautiful Soup quando o código as importa | inquéritos, entrevistas, discursos, rede social (`.csv`, `.txt`) | texto, gráficos e tabelas (`humancode`) |
 | SQL | SQLite em WebAssembly ([sql.js](https://github.com/sql-js/sql.js)) | `arquivo.sql`: 48 cartas, 12 pessoas, 8 lugares, 36 objetos | tabela de resultados |
 | XML/TEI | [@xmldom/xmldom](https://github.com/xmldom/xmldom) | o próprio documento do aluno | verificação de boa formação + elementos usados |
 | XPath | [xpath](https://github.com/goto100/xpath) (XPath 1.0, prefixo `tei:`) | `carta_tei.xml`, `correspondencia_tei.xml` | resultados por expressão |
@@ -92,10 +95,31 @@ Biblioteca tem um índice pesquisável com ligação a cada lição.
 | 11 · Edição Crítica, TEI e Representação do Conhecimento | Digital Scholarly Editing · TEI-XML Encoding · Knowledge Representation · Ontology Engineering · Knowledge Graphs · Semantic Web · Linked Open Data |
 | 12 · Arquivística Digital, Preservação e Curadoria | Digital Archiving · Digital Preservation · Data Curation · Reproducible Research |
 | 13 · Humanidades Públicas, Participativas e Críticas | Digital Public Humanities · Participatory Humanities · Crowdsourcing · Critical Digital Humanities · Digital Ethnography · Data Journalism · Interactive Storytelling |
+| 14 · Recolher Dados Digitais | Web APIs · Data Harvesting · HTML Parsing · Web Scraping · Web Feeds · Dynamic Scraping · Dataset Documentation |
+| 15 · Preparar Dados | Data Wrangling · Tidy Data · Relational Data · Regular Expressions · Text Preprocessing · Vector Space Models · Network Construction |
+| 16 · Redes e Estrutura Social | Network Centrality · Brokerage and Closure · Community Detection · Homophily and Segregation · Core–Periphery and Inequality · Temporal and Multilayer Networks · Network Models |
+| 17 · Explicar e Prever | Multiple Regression · Logistic Regression · Cross-Validation · Principal Component Analysis · Cluster Analysis · Latent Semantic Analysis · Fairness Evaluation |
 
-Todos os exercícios usam apenas a biblioteca padrão do Python (ou JavaScript/XML no navegador) e
-dados fictícios em `public/dados/`, gerados por `scripts/gerar_dados_metodos.py`. As lições indicam
-as ferramentas profissionais equivalentes (spaCy, Gensim, Transkribus, QGIS, rdflib, Gephi…).
+Até ao curso 13, os exercícios usam só a biblioteca padrão do Python (ou JavaScript/XML no
+navegador). Os cursos 14 a 17 usam as bibliotecas que se encontram na investigação. Os dados são
+fictícios e estão em `public/dados/`. As lições indicam as ferramentas profissionais equivalentes
+(spaCy, Gensim, Transkribus, QGIS, rdflib, Gephi, statsmodels, scikit-learn…).
+
+### Ciências sociais computacionais
+
+Os cursos 14 a 17 seguem as etapas do curso aberto
+[*Introduction to Computational Social Science methods with Python*](https://github.com/gesiscss/css_methods_python),
+do GESIS – Leibniz Institute for the Social Sciences: recolher, preparar e analisar. Os textos, os
+exercícios e os dados são originais, em português. Os créditos estão em
+[LICENSE-CONTEUDOS.md](LICENSE-CONTEUDOS.md).
+
+- **Uma história só.** Uma cidade fictícia vota sobre os carros no centro. Os dados são da rede
+  social Praça, do Jornal da Ribeira, de um inquérito e de 80 municípios (`scripts/gerar_dados_csc.py`).
+- **Web simulada.** `import requests` funciona sem internet: `shared/webSimulada.ts` responde por
+  `praca.example` (API com chave, páginas e limite de pedidos) e `jornal.example` (páginas,
+  `robots.txt`, RSS). Dá para errar sem incomodar ninguém, e `time.sleep` passa num instante.
+- **Contas à vista.** Regressão, validação cruzada, componentes principais e k-means escrevem-se em
+  NumPy; cada lição mostra a versão curta com as bibliotecas habituais.
 
 ## Aplicação móvel (Android e iOS)
 
@@ -146,7 +170,7 @@ navegadores bloqueiam Web Workers nesse modo.
 
 Gera uma versão que corre só no navegador, para publicar como página: a API é
 substituída por um módulo local (`src/static/backend.ts`) que guarda contas e progresso
-no `localStorage`, o Pyodide é carregado do CDN oficial (`cdn.jsdelivr.net/pyodide`) e o
+no `localStorage`, o Pyodide e as bibliotecas são carregados do CDN oficial (`cdn.jsdelivr.net/pyodide`) e o
 tutor funciona em modo offline.
 
 ### Testes
@@ -154,7 +178,7 @@ tutor funciona em modo offline.
 ```bash
 npm test             # conteúdo (todas as soluções passam, todos os pontos de partida falham), executor Python, API
 npm run typecheck
-npm run build:app && npm run test:e2e   # percorre a app no Chromium e resolve as 79 lições (requer playwright)
+npm run build:app && npm run test:e2e   # percorre a app no Chromium e resolve as 107 lições (requer playwright)
 ```
 
 ## Tutor de IA
@@ -183,19 +207,20 @@ android/, ios/      projetos nativos da aplicação móvel (Capacitor)
 fastlane/           textos, capturas e configuração para enviar às lojas
 store/fonte/        fontes do ícone e do ecrã inicial
 content/
-  courses/          13 cursos em YAML (01 Pensamento computacional … 13 Humanidades públicas)
+  courses/          17 cursos em YAML (01 Pensamento computacional … 17 Explicar e prever)
   micro/            exercícios curtos de cada curso (um ficheiro por curso)
   projects/         projetos práticos
   challenges.yaml   desafios diários e semanais
-  catalog.yaml      biblioteca de 17 percursos
+  catalog.yaml      biblioteca de 21 percursos
 .github/            verificação automática (CI), publicação no Pages, modelos de issues e de PR
 SUBMISSAO.md        guia para submeter à Google Play e à App Store
 docs/               versão HTML estática (gerada por `npm run build:docs`, pronta para GitHub Pages)
 public/dados/       dados de exemplo fictícios (CSV, TXT, SQL, XML/TEI, JSON) + manifest.json
-scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py, gerar_dados_metodos.py) e cópia do Pyodide
+scripts/            geração de dados (gerar_dados.py, gerar_dados_dh.py, gerar_dados_metodos.py,
+                    gerar_dados_csc.py) e cópia do Pyodide e das bibliotecas (pylibs.mjs)
 server/             API Express + SQLite (auth, progresso, tutor, recomendações)
 shared/             código partilhado cliente/servidor/testes:
-                      pyRunner.ts (Python), langRunner.ts (SQL, XML, XPath, JavaScript),
+                      pyRunner.ts (Python), pyLibs.json (bibliotecas), webSimulada.ts, langRunner.ts (SQL, XML, XPath, JavaScript),
                       game.ts (XP, vidas, série, missões, revisão), micro.ts (exercícios curtos),
                       pyErrors.ts (erros explicados em PT-PT), tutorOffline.ts, contentCore.ts
 src/

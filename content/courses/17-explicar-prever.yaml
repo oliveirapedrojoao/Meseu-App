@@ -183,7 +183,7 @@ lessons:
         Desenha as setas: que fatores causam o que estudas, e que fatores causam ao mesmo tempo
         a causa e o efeito?
     readings:
-      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
       - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
 
   # -------------------------------------------------------------------------
@@ -352,7 +352,7 @@ lessons:
       question: >
         Que resposta sim/não te interessa estudar? O que perdes ao reduzi-la a dois valores?
     readings:
-      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
       - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
 
   # -------------------------------------------------------------------------
@@ -558,7 +558,7 @@ lessons:
       question: >
         O teu estudo quer explicar ou prever? O que mudaria no desenho se fosse o contrário?
     readings:
-      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
 
   # -------------------------------------------------------------------------
   - id: reduzir-dimensoes
@@ -719,7 +719,7 @@ lessons:
         Que índice usas ou citas no teu trabalho? Sabes que indicadores o compõem e com que
         pesos?
     readings:
-      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
 
   # -------------------------------------------------------------------------
   - id: agrupar-casos
@@ -903,7 +903,7 @@ lessons:
       question: >
         Que tipologias herdaste da tua disciplina? Que casos nunca couberam bem nelas?
     readings:
-      - 'Bacher, J., Pöge, A. e Wenzig, K. (2022). Unsupervised methods: Clustering methods. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [doi](https://doi.org/10.4324/9781003025245)'
+      - 'Bacher, J., Pöge, A. e Wenzig, K. (2022). Unsupervised methods: Clustering methods. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
 
   # -------------------------------------------------------------------------
   - id: temas-latentes
@@ -1268,4 +1268,4 @@ lessons:
         deveria decidir se é aceitável?
     readings:
       - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
-      - 'Lazer, D. M. J. et al. (2020). Computational social science: Obstacles and opportunities. *Science*, 369, 1060–1062. [doi](https://doi.org/10.1126/science.aaz8170)'
+      - 'Lazer, D. M. J. et al. (2020). Computational social science: Obstacles and opportunities. *Science*, 369, 1060–1062. [Ver a publicação](https://doi.org/10.1126/science.aaz8170)'

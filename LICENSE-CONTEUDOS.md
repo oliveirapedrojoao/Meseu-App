@@ -13,14 +13,25 @@ Podes copiar, adaptar e redistribuir estes materiais, incluindo para fins comerc
   repositório e indiques se fizeste alterações;
 - **partilhes** as adaptações sob a mesma licença.
 
+## Créditos
+
+Os cursos 14 a 17 (recolha, preparação, redes e modelos) seguem a organização e os temas de
+[*Introduction to Computational Social Science methods with Python*](https://github.com/gesiscss/css_methods_python),
+de Haiko Lietz, N. Gizem Bacaksizlar Turbic, Pouria Mirelmi, Olga Zagovora e Nicolò Gozzi (GESIS –
+Leibniz Institute for the Social Sciences, projeto Social ComQuant), publicado com a licença
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt). **Foram feitas alterações:** os
+textos, o código, os exercícios e os dados do HumanCode são originais e em português. Os autores do
+curso do GESIS não participaram nesta versão nem a aprovaram.
+
 ## Dados de exemplo
 
 Todos os dados em `public/dados/` são **fictícios**: inquiridos, entrevistas, discursos, pessoas,
 cartas e objetos foram inventados para fins pedagógicos. Qualquer semelhança com pessoas reais é
-coincidência. Os dados são gerados por `scripts/gerar_dados.py` e `scripts/gerar_dados_dh.py`.
+coincidência. Os dados são gerados pelos programas `scripts/gerar_dados*.py`.
 
 ## Bibliotecas de terceiros
 
-A aplicação usa bibliotecas com licenças próprias (por exemplo Pyodide — MPL 2.0; sql.js — MIT;
+A aplicação usa bibliotecas com licenças próprias (por exemplo Pyodide — MPL 2.0; NumPy,
+pandas e NetworkX — BSD; Beautiful Soup — MIT; sql.js — MIT;
 @xmldom/xmldom — MIT; xpath — MIT; Sval — MIT; CodeMirror — MIT; React — MIT). A lista completa está
 em `package.json` e as respetivas licenças em `node_modules/` após `npm install`.

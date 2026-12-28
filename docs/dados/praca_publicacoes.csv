@@ -1,0 +1,256 @@
+id,data,conta,texto,gostos,partilhas
+1001,2024-02-26T11:05,cafe_central,@ze_taxis Mais uma loja fechada na rua direita #SalvarOComércio,4,0
+1002,2024-02-26T17:58,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia",1,0
+1003,2024-02-26T23:49,gatos_da_alta,Este gato manda na rua inteira #gatos,5,0
+1004,2024-02-27T08:12,arquivo_rib,Carta do arquivo de hoje: um pedido de emprego de 1931 #história @cineclube_rib,37,8
+1005,2024-02-27T18:44,carla_escola,"Mais um domingo com o largo cheio de carros #RuaParaTodos O que achas, @sara_verde?",13,3
+1006,2024-02-28T08:00,receitas_da_lu,"Hoje há sopa de abóbora com gengibre #receitas O que achas, @camara_ribeira?",38,2
+1007,2024-02-28T08:09,futebol_campo,Treino aberto no domingo de manhã #futebol @arquivo_rib,19,3
+1008,2024-02-28T18:56,garagem_sul,Mais uma loja fechada na rua direita #SalvarOComércio,2,0
+1009,2024-02-29T17:30,garagem_sul,Vinte minutos à procura de lugar para estacionar #CentroVivo,3,0
+1010,2024-03-01T20:06,poemas_do_rio,O rio corre devagar e eu também #poesia @gatos_da_alta,1,0
+1011,2024-03-02T17:54,marta_rua,Mais um domingo com o largo cheio de carros #RuaParaTodos,114,37
+1012,2024-03-02T21:10,bia_centro,@dina_saude @marta_rua Os passeios da rua direita não servem a ninguém #RuaParaTodos,5,0
+1013,2024-03-02T21:29,arquivo_rib,Carta do arquivo de hoje: um pedido de emprego de 1931 #história,67,12
+1014,2024-03-05T00:09,arquivo_rib,"Carta do arquivo de hoje: um pedido de emprego de 1931 #história O que achas, @poemas_do_rio?",28,10
+1015,2024-03-05T08:19,respira_centro,Os passeios da rua direita não servem a ninguém #RuaParaTodos,25,6
+1016,2024-03-05T17:53,camara_ribeira,Horários novos dos autocarros ao domingo https://jornal.example/noticias/autocarros-ao-domingo,21,7
+1017,2024-03-05T20:49,camara_ribeira,Aviso de cheia para o fim de semana no Porto Velho @marta_rua,118,6
+1018,2024-03-05T22:16,celso_p,Mais uma loja fechada na rua direita #SalvarOComércio,6,0
+1019,2024-03-06T08:55,poemas_do_rio,@gatos_da_alta O rio corre devagar e eu também #poesia,0,0
+1020,2024-03-06T18:42,poemas_do_rio,O rio corre devagar e eu também #poesia @junta_centro,1,0
+1021,2024-03-06T18:56,mario_estacao,@ze_taxis O autocarro voltou a não aparecer #CentroVivo,1,0
+1022,2024-03-06T22:01,ines_alta,Os passeios da rua direita não servem a ninguém #RuaParaTodos,22,2
+1023,2024-03-06T22:40,avo_celeste,Os passeios da rua direita não servem a ninguém #RuaParaTodos,12,2
+1024,2024-03-07T08:22,cafe_central,Mais uma loja fechada na rua direita #SalvarOComércio,1,0
+1025,2024-03-07T11:00,celso_p,"O autocarro voltou a não aparecer #CentroVivo O que achas, @fatima_pv?",9,3
+1026,2024-03-07T15:32,ines_alta,"Os passeios da rua direita não servem a ninguém #RuaParaTodos O que achas, @clube_a_pe?",5,1
+1027,2024-03-07T16:30,respira_centro,Os passeios da rua direita não servem a ninguém #RuaParaTodos,46,3
+1028,2024-03-07T18:00,luis_passeio,Mais um domingo com o largo cheio de carros #RuaParaTodos,6,1
+1029,2024-03-07T20:18,poemas_do_rio,O rio corre devagar e eu também #poesia @gatos_da_alta,4,0
+1030,2024-03-08T09:55,cafe_central,"O autocarro voltou a não aparecer #CentroVivo O que achas, @rosa_flores?",6,0
+1031,2024-03-08T13:19,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia",2,0
+1032,2024-03-08T13:20,respira_centro,Os passeios da rua direita não servem a ninguém #RuaParaTodos @marta_rua,52,16
+1033,2024-03-08T19:36,camara_ribeira,Aviso de cheia para o fim de semana no Porto Velho @escola_estacao,684,225
+1034,2024-03-08T20:11,poemas_do_rio,"@arquivo_rib Um verso por dia, faça chuva ou faça sol #poesia",1,0
+1035,2024-03-09T16:45,sara_verde,Quem anda a pé nesta cidade precisa de sete vidas #RuaParaTodos,3,0
+1036,2024-03-09T16:55,oficina_norte,O autocarro voltou a não aparecer #CentroVivo,14,3
+1037,2024-03-09T17:23,respira_centro,Mais um domingo com o largo cheio de carros #RuaParaTodos,24,9
+1038,2024-03-09T17:59,poemas_do_rio,O rio corre devagar e eu também #poesia,1,0
+1039,2024-03-09T19:01,pedala_ribeira,@teresa_bus Os passeios da rua direita não servem a ninguém #RuaParaTodos,25,6
+1040,2024-03-09T19:45,cafe_central,@lojistas_rib Vinte minutos à procura de lugar para estacionar #CentroVivo,11,1
+1041,2024-03-09T20:04,avo_celeste,Os passeios da rua direita não servem a ninguém #RuaParaTodos,1,0
+1042,2024-03-09T22:27,tomas_bici,"Mais um domingo com o largo cheio de carros #RuaParaTodos O que achas, @bia_centro?",12,1
+1043,2024-03-09T22:44,celso_p,Vinte minutos à procura de lugar para estacionar #CentroVivo @talho_moderno,52,3
+1044,2024-03-10T09:46,respira_centro,@jornal_ribeira Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,129,19
+1045,2024-03-10T10:49,luis_passeio,"@junta_centro Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos",2,0
+1046,2024-03-10T12:03,cafe_central,"Primeiro façam transportes, depois fechem ruas #CentroVivo @vitor_carga",3,1
+1047,2024-03-10T13:45,biblioteca_rib,"Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página O que achas, @escola_estacao?",11,2
+1048,2024-03-10T15:07,avo_celeste,"Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros",3,0
+1049,2024-03-10T15:17,celso_p,@lojistas_rib @vitor_carga Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo,16,1
+1050,2024-03-10T15:52,cafe_central,Vendi metade do costume no domingo do teste #SalvarOComércio @tomas_bici,13,3
+1051,2024-03-10T16:55,cafe_central,"Primeiro façam transportes, depois fechem ruas #CentroVivo",2,0
+1052,2024-03-10T19:41,cafe_central,"Queremos um centro vivo, não um centro vazio #CentroVivo @talho_moderno",11,3
+1053,2024-03-10T19:53,respira_centro,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos @luis_passeio,40,11
+1054,2024-03-10T20:53,avo_celeste,@clube_a_pe Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros,17,2
+1055,2024-03-10T20:55,jornal_ribeira,@camara_ribeira A câmara apresentou hoje o plano para o centro https://jornal.example/noticias/zona-sem-carros-anunciada,125,29
+1056,2024-03-10T21:03,clube_a_pe,Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros,21,5
+1057,2024-03-10T21:30,biblioteca_rib,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,56,10
+1058,2024-03-10T21:40,oficina_norte,Vendi metade do costume no domingo do teste #SalvarOComércio,10,3
+1059,2024-03-10T21:56,alice_loja,"@mario_estacao Dia 7 de abril, vota não no referendo #CentroVivo #ReferendoRibeira",9,1
+1060,2024-03-10T21:56,antonio_alta,Os táxis também são transporte público #CentroVivo,7,1
+1061,2024-03-10T23:13,rui_andante,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar,23,9
+1062,2024-03-10T23:24,joana_arq,"Menos fumo, mais crianças na rua. #ZonaSemCarros #RuaParaTodos @fatima_pv",7,0
+1063,2024-03-11T11:58,lojistas_rib,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,20,1
+1064,2024-03-11T12:11,vitor_carga,"Primeiro façam transportes, depois fechem ruas #CentroVivo",24,1
+1065,2024-03-11T13:04,mario_estacao,Vendi metade do costume no domingo do teste #SalvarOComércio,8,0
+1066,2024-03-11T13:14,avo_celeste,"Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros @respira_centro",25,5
+1067,2024-03-11T13:34,camara_ribeira,"Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página O que achas, @escola_estacao?",114,9
+1068,2024-03-11T16:44,pedala_ribeira,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar @sara_verde,33,12
+1069,2024-03-11T17:28,cafe_central,@antonio_alta @rosa_flores Lê-se cada coisa no jornal https://jornal.example/noticias/comerciantes-pedem-tempo #CentroVivo,4,1
+1070,2024-03-11T18:25,camara_ribeira,"Lembramos que as mesas de voto abrem às 8h no domingo #ReferendoRibeira O que achas, @junta_centro?",354,127
+1071,2024-03-11T19:45,jornal_ribeira,"Sessão de esclarecimento sobre o #ReferendoRibeira na sexta, às 21h, na biblioteca @camara_ribeira",120,16
+1072,2024-03-11T21:02,oficina_norte,@garagem_sul Vendi metade do costume no domingo do teste #SalvarOComércio,1,0
+1073,2024-03-11T22:16,marta_rua,"Hoje atravessei o centro a pé sem medo dos carros. É isto que queremos todos os dias #ZonaSemCarros O que achas, @ines_alta?",4,0
+1074,2024-03-12T07:23,jornal_ribeira,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página,101,18
+1075,2024-03-12T10:12,fatima_pv,"O estacionamento do centro já é pouco, agora querem acabar com ele #SalvarOComércio @teresa_bus",96,15
+1076,2024-03-12T18:56,biblioteca_rib,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página,42,15
+1077,2024-03-12T23:44,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia",6,0
+1078,2024-03-13T08:16,teresa_bus,"O estacionamento do centro já é pouco, agora querem acabar com ele #SalvarOComércio @fatima_pv",26,4
+1079,2024-03-13T10:48,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia",2,0
+1080,2024-03-13T16:11,cafe_central,Os táxis também são transporte público #CentroVivo @ze_taxis,6,1
+1081,2024-03-13T18:46,celso_p,"Primeiro façam transportes, depois fechem ruas #CentroVivo O que achas, @antonio_alta?",102,26
+1082,2024-03-13T19:26,jornal_ribeira,Debate de hoje com moradores e comerciantes. Obrigado a quem participou #ReferendoRibeira,24,7
+1083,2024-03-13T19:54,teresa_bus,Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo @alice_loja,15,5
+1084,2024-03-13T20:08,cineclube_rib,Cinema ao ar livre este sábado #cinema @futebol_campo,9,0
+1085,2024-03-13T20:11,respira_centro,"@ze_taxis Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros",55,12
+1086,2024-03-13T21:38,avo_celeste,Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros,11,0
+1087,2024-03-14T06:57,arquivo_rib,Carta do arquivo de hoje: um pedido de emprego de 1931 #história,21,5
+1088,2024-03-14T08:35,avo_celeste,"@pedala_ribeira Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros",3,1
+1089,2024-03-14T13:15,futebol_campo,Vitória por 2 a 1! Grande jogo #futebol @poemas_do_rio,1,0
+1090,2024-03-14T17:51,bia_centro,@junta_centro O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar,22,2
+1091,2024-03-14T21:22,oficina_norte,@talho_moderno Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo,54,8
+1092,2024-03-14T21:41,comercio_unido,"Dia 7 de abril, vota não no referendo #CentroVivo #ReferendoRibeira O que achas, @sara_verde?",14,3
+1093,2024-03-15T12:50,celso_p,"O estacionamento do centro já é pouco, agora querem acabar com ele #SalvarOComércio @biblioteca_rib",4,0
+1094,2024-03-16T11:30,avo_celeste,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,32,1
+1095,2024-03-16T12:56,camara_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo @jornal_ribeira,37,6
+1096,2024-03-16T18:14,poemas_do_rio,O rio corre devagar e eu também #poesia,1,0
+1097,2024-03-16T23:32,dina_saude,"Menos fumo, mais crianças na rua. #ZonaSemCarros #RuaParaTodos @fatima_pv",4,0
+1098,2024-03-17T08:30,gatos_da_alta,Procura-se dono para um gato preto e branco #gatos @nuno_mapas,15,4
+1099,2024-03-17T14:00,rui_andante,"Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros O que achas, @oficina_norte?",5,1
+1100,2024-03-17T20:08,gatos_da_alta,@cineclube_rib @arquivo_rib Este gato manda na rua inteira #gatos,35,10
+1101,2024-03-17T23:11,oficina_norte,"Dia 7 de abril, vota não no referendo #CentroVivo #ReferendoRibeira",9,1
+1102,2024-03-18T18:11,cafe_central,Os táxis também são transporte público #CentroVivo @celso_p,5,1
+1103,2024-03-18T19:02,lojistas_rib,Os táxis também são transporte público #CentroVivo @ze_taxis,204,33
+1104,2024-03-18T21:43,respira_centro,Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros @sara_verde,42,7
+1105,2024-03-19T10:20,gatos_da_alta,Este gato manda na rua inteira #gatos,15,5
+1106,2024-03-20T17:08,talho_moderno,@radio_ribeira Lê-se cada coisa no jornal https://jornal.example/noticias/comerciantes-pedem-tempo #CentroVivo,4,0
+1107,2024-03-20T20:30,camara_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,67,11
+1108,2024-03-21T09:05,receitas_da_lu,Hoje há sopa de abóbora com gengibre #receitas @poemas_do_rio,38,12
+1109,2024-03-21T11:14,arquivo_rib,@receitas_da_lu @poemas_do_rio Carta do arquivo de hoje: um pedido de emprego de 1931 #história,14,2
+1110,2024-03-21T17:01,luis_passeio,"Menos fumo, mais crianças na rua. #ZonaSemCarros #RuaParaTodos",5,0
+1111,2024-03-21T22:02,avo_celeste,A minha avó voltou a passear no centro ao domingo #ZonaSemCarros,36,13
+1112,2024-03-22T09:35,radio_ribeira,"@camara_ribeira Sessão de esclarecimento sobre o #ReferendoRibeira na sexta, às 21h, na biblioteca",50,3
+1113,2024-03-22T09:39,gatos_da_alta,@poemas_do_rio Procura-se dono para um gato preto e branco #gatos,8,1
+1114,2024-03-22T13:17,cafe_central,"Dia 7 de abril, vota não no referendo #CentroVivo #ReferendoRibeira",4,0
+1115,2024-03-22T14:21,carla_escola,Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros @radio_ribeira,6,1
+1116,2024-03-22T20:21,nuno_mapas,"As ruas são de quem as vive, não de quem estaciona #RuaParaTodos",2,0
+1117,2024-03-22T20:44,carla_escola,"Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros O que achas, @escola_estacao?",5,0
+1118,2024-03-22T21:06,respira_centro,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,14,5
+1119,2024-03-23T08:44,poemas_do_rio,"O rio corre devagar e eu também #poesia O que achas, @gatos_da_alta?",0,0
+1120,2024-03-23T11:14,celso_p,Vendi metade do costume no domingo do teste #SalvarOComércio,28,10
+1121,2024-03-23T19:51,gatos_da_alta,"Este gato manda na rua inteira #gatos O que achas, @futebol_campo?",17,4
+1122,2024-03-23T21:50,jornal_ribeira,Lembramos que as mesas de voto abrem às 8h no domingo #ReferendoRibeira @radio_ribeira,223,84
+1123,2024-03-24T11:24,respira_centro,"Menos fumo, mais crianças na rua. #ZonaSemCarros #RuaParaTodos",7,1
+1124,2024-03-24T17:07,poemas_do_rio,O rio corre devagar e eu também #poesia @receitas_da_lu,6,1
+1125,2024-03-24T21:38,jornal_ribeira,A câmara apresentou hoje o plano para o centro https://jornal.example/noticias/zona-sem-carros-anunciada,289,89
+1126,2024-03-25T11:46,arquivo_rib,Encontrámos uma planta da cidade de 1912 no arquivo #história,21,4
+1127,2024-03-25T17:12,junta_centro,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo @radio_ribeira,9,2
+1128,2024-03-25T18:34,hugo_urbano,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar,8,0
+1129,2024-03-25T20:23,gatos_da_alta,Este gato manda na rua inteira #gatos,8,1
+1130,2024-03-26T20:53,fatima_pv,Quem carrega as caixas até à loja? Ninguém nos perguntou nada #SalvarOComércio,7,1
+1131,2024-03-27T12:55,avo_celeste,"As ruas são de quem as vive, não de quem estaciona #RuaParaTodos",7,1
+1132,2024-03-27T12:55,jornal_ribeira,A câmara apresentou hoje o plano para o centro https://jornal.example/noticias/zona-sem-carros-anunciada @rosa_flores,89,16
+1133,2024-03-27T18:35,tomas_bici,"As ruas são de quem as vive, não de quem estaciona #RuaParaTodos",18,5
+1134,2024-03-27T18:38,alice_loja,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio @dario_campo,4,0
+1135,2024-03-28T18:20,avo_celeste,"As ruas são de quem as vive, não de quem estaciona #RuaParaTodos",23,3
+1136,2024-03-28T18:54,lojistas_rib,"Dia 7 de abril, vota não no referendo #CentroVivo #ReferendoRibeira O que achas, @bia_centro?",83,7
+1137,2024-03-29T01:23,radio_ribeira,A câmara apresentou hoje o plano para o centro https://jornal.example/noticias/zona-sem-carros-anunciada @jornal_ribeira,119,11
+1138,2024-03-29T08:59,respira_centro,"As ruas são de quem as vive, não de quem estaciona #RuaParaTodos O que achas, @oficina_norte?",22,4
+1139,2024-03-29T15:57,junta_centro,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página @camara_ribeira,62,13
+1140,2024-03-29T16:20,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia @futebol_campo",1,0
+1141,2024-03-29T20:45,dario_campo,Quem carrega as caixas até à loja? Ninguém nos perguntou nada #SalvarOComércio,4,0
+1142,2024-03-30T01:16,celso_p,"@biblioteca_rib Queremos um centro vivo, não um centro vazio #CentroVivo",11,3
+1143,2024-03-30T15:12,gatos_da_alta,Procura-se dono para um gato preto e branco #gatos,5,1
+1144,2024-03-31T10:15,celso_p,Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo,5,1
+1145,2024-03-31T12:54,arquivo_rib,@poemas_do_rio Carta do arquivo de hoje: um pedido de emprego de 1931 #história,7,2
+1146,2024-03-31T17:04,escola_estacao,Debate de hoje com moradores e comerciantes. Obrigado a quem participou #ReferendoRibeira @jornal_ribeira,6,0
+1147,2024-03-31T20:48,jornal_ribeira,"Lembramos que as mesas de voto abrem às 8h no domingo #ReferendoRibeira O que achas, @escola_estacao?",70,8
+1148,2024-04-01T08:23,oficina_norte,"@rui_andante Primeiro façam transportes, depois fechem ruas #CentroVivo",17,3
+1149,2024-04-01T09:33,junta_centro,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página @biblioteca_rib,23,1
+1150,2024-04-01T09:40,sara_verde,@carla_escola @luis_passeio A minha avó voltou a passear no centro ao domingo #ZonaSemCarros,7,2
+1151,2024-04-01T18:21,jornal_ribeira,@biblioteca_rib Debate de hoje com moradores e comerciantes. Obrigado a quem participou #ReferendoRibeira,116,38
+1152,2024-04-01T18:26,comercio_unido,Lê-se cada coisa no jornal https://jornal.example/noticias/comerciantes-pedem-tempo #CentroVivo,21,4
+1153,2024-04-01T21:41,avo_celeste,"Dia 7 de abril, vota sim no referendo #ZonaSemCarros #ReferendoRibeira",81,20
+1154,2024-04-02T07:03,fatima_pv,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,9,3
+1155,2024-04-02T17:47,luis_passeio,"@paulo_t Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros",6,2
+1156,2024-04-02T21:30,celso_p,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio @leonor_v,30,9
+1157,2024-04-03T08:13,avo_celeste,@respira_centro Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros,4,0
+1158,2024-04-03T10:56,teresa_bus,Vendi metade do costume no domingo do teste #SalvarOComércio @celso_p,8,3
+1159,2024-04-03T14:30,camara_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,146,46
+1160,2024-04-03T19:04,respira_centro,"Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos",13,2
+1161,2024-04-03T22:24,talho_moderno,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,4,0
+1162,2024-04-04T07:50,avo_celeste,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar,3,0
+1163,2024-04-04T12:15,poemas_do_rio,"@junta_centro @biblioteca_rib Um verso por dia, faça chuva ou faça sol #poesia",3,0
+1164,2024-04-04T14:08,celso_p,"Queremos um centro vivo, não um centro vazio #CentroVivo",17,3
+1165,2024-04-04T17:02,arquivo_rib,"Encontrámos uma planta da cidade de 1912 no arquivo #história O que achas, @futebol_campo?",21,8
+1166,2024-04-04T19:04,hugo_urbano,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar @pedala_ribeira,22,6
+1167,2024-04-04T21:42,dina_saude,@clube_a_pe Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,25,3
+1168,2024-04-04T21:50,luis_passeio,A minha avó voltou a passear no centro ao domingo #ZonaSemCarros @sara_verde,4,0
+1169,2024-04-04T22:40,avo_celeste,"@ines_alta Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros",13,3
+1170,2024-04-04T22:57,hugo_urbano,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar @ze_taxis,14,3
+1171,2024-04-05T08:44,respira_centro,"Dia 7 de abril, vota sim no referendo #ZonaSemCarros #ReferendoRibeira",38,10
+1172,2024-04-05T09:12,nuno_mapas,"Uma cidade para pessoas também é boa para as lojas. Quem passa a pé, entra #ZonaSemCarros @luis_passeio",7,2
+1173,2024-04-05T09:42,cafe_central,"Queremos um centro vivo, não um centro vazio #CentroVivo",10,1
+1174,2024-04-05T11:35,vitor_carga,@paulo_t Os táxis também são transporte público #CentroVivo,9,1
+1175,2024-04-05T13:32,antonio_alta,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,4,1
+1176,2024-04-05T15:32,oficina_norte,"Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio O que achas, @talho_moderno?",4,0
+1177,2024-04-05T18:40,respira_centro,Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros @biblioteca_rib,26,8
+1178,2024-04-05T19:08,gatos_da_alta,Este gato manda na rua inteira #gatos,7,1
+1179,2024-04-05T19:57,paulo_t,@respira_centro Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros,120,30
+1180,2024-04-05T21:22,teresa_bus,Os táxis também são transporte público #CentroVivo @jornal_ribeira,7,0
+1181,2024-04-05T22:36,respira_centro,@pedala_ribeira Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros,12,2
+1182,2024-04-05T23:16,cafe_central,"Lê-se cada coisa no jornal https://jornal.example/noticias/comerciantes-pedem-tempo #CentroVivo O que achas, @tomas_bici?",78,7
+1183,2024-04-06T06:59,leonor_v,Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros @marta_rua,14,1
+1184,2024-04-06T07:42,nuno_mapas,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar,15,5
+1185,2024-04-06T07:58,garagem_sul,"Dia 7 de abril, vota não no referendo #CentroVivo #ReferendoRibeira O que achas, @vitor_carga?",2,0
+1186,2024-04-06T08:19,arquivo_rib,Encontrámos uma planta da cidade de 1912 no arquivo #história,108,41
+1187,2024-04-06T12:09,futebol_campo,@paulo_t Vitória por 2 a 1! Grande jogo #futebol,6,1
+1188,2024-04-06T18:44,sara_verde,"Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos",17,4
+1189,2024-04-07T06:07,celso_p,"Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio O que achas, @escola_estacao?",14,2
+1190,2024-04-07T08:08,celso_p,Quem carrega as caixas até à loja? Ninguém nos perguntou nada #SalvarOComércio,5,1
+1191,2024-04-07T08:17,luis_passeio,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar @paulo_t,1,0
+1192,2024-04-07T10:06,bia_centro,"@joana_arq @ines_alta Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos",20,3
+1193,2024-04-07T12:35,cineclube_rib,Cinema ao ar livre este sábado #cinema,42,15
+1194,2024-04-07T12:59,poemas_do_rio,O rio corre devagar e eu também #poesia,10,1
+1195,2024-04-07T14:05,tomas_bici,"Dia 7 de abril, vota sim no referendo #ZonaSemCarros #ReferendoRibeira",24,1
+1196,2024-04-07T16:11,celso_p,Vendi metade do costume no domingo do teste #SalvarOComércio,28,1
+1197,2024-04-07T17:53,rosa_flores,Quem carrega as caixas até à loja? Ninguém nos perguntou nada #SalvarOComércio,4,0
+1198,2024-04-07T18:19,clube_a_pe,"Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos @bia_centro",5,1
+1199,2024-04-07T19:34,jornal_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,68,26
+1200,2024-04-07T21:26,avo_celeste,"Dia 7 de abril, vota sim no referendo #ZonaSemCarros #ReferendoRibeira",6,1
+1201,2024-04-07T21:34,escola_estacao,Todas as perguntas sobre o plano respondidas aqui https://jornal.example/noticias/perguntas-e-respostas #ReferendoRibeira,9,1
+1202,2024-04-07T23:20,ze_taxis,Os táxis também são transporte público #CentroVivo,13,2
+1203,2024-04-08T07:26,garagem_sul,Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo,3,0
+1204,2024-04-08T07:42,jornal_ribeira,@junta_centro Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,100,13
+1205,2024-04-08T07:59,jornal_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,125,41
+1206,2024-04-08T08:34,cafe_central,@camara_ribeira @radio_ribeira Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo,3,1
+1207,2024-04-08T11:37,fatima_pv,@alice_loja Lê-se cada coisa no jornal https://jornal.example/noticias/comerciantes-pedem-tempo #CentroVivo,17,1
+1208,2024-04-08T12:48,jornal_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,45,9
+1209,2024-04-08T14:36,jornal_ribeira,Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,41,12
+1210,2024-04-08T17:25,nuno_mapas,O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar @teresa_bus,12,4
+1211,2024-04-08T17:26,jornal_ribeira,@camara_ribeira Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página,99,18
+1212,2024-04-08T17:38,celso_p,"Quem carrega as caixas até à loja? Ninguém nos perguntou nada #SalvarOComércio O que achas, @mario_estacao?",4,1
+1213,2024-04-08T17:50,cafe_central,Lê-se cada coisa no jornal https://jornal.example/noticias/comerciantes-pedem-tempo #CentroVivo,6,2
+1214,2024-04-08T18:07,futebol_campo,Vitória por 2 a 1! Grande jogo #futebol,2,0
+1215,2024-04-08T19:49,camara_ribeira,"Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo O que achas, @radio_ribeira?",57,22
+1216,2024-04-08T19:59,teresa_bus,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,15,1
+1217,2024-04-08T20:48,respira_centro,"Menos fumo, mais crianças na rua. #ZonaSemCarros #RuaParaTodos",42,8
+1218,2024-04-08T21:16,joana_arq,"A minha avó voltou a passear no centro ao domingo #ZonaSemCarros O que achas, @cafe_central?",3,0
+1219,2024-04-08T22:17,joana_arq,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos @respira_centro,6,1
+1220,2024-04-09T07:04,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia @receitas_da_lu",3,0
+1221,2024-04-09T07:30,gatos_da_alta,@camara_ribeira Procura-se dono para um gato preto e branco #gatos,15,5
+1222,2024-04-09T07:35,pedala_ribeira,"Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos @marta_rua",8,2
+1223,2024-04-09T16:00,avo_celeste,"Precisamos de mais autocarros e de passeios largos, não de mais estacionamento #RuaParaTodos O que achas, @marta_rua?",14,1
+1224,2024-04-09T17:43,garagem_sul,Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,6,0
+1225,2024-04-09T18:39,jornal_ribeira,@junta_centro Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página,66,20
+1226,2024-04-09T19:17,sara_verde,A minha avó voltou a passear no centro ao domingo #ZonaSemCarros @pedala_ribeira,8,0
+1227,2024-04-09T19:23,respira_centro,"Menos fumo, mais crianças na rua. #ZonaSemCarros #RuaParaTodos @avo_celeste",29,5
+1228,2024-04-09T19:42,biblioteca_rib,@camara_ribeira Horários especiais dos autocarros no domingo https://jornal.example/noticias/autocarros-ao-domingo,28,3
+1229,2024-04-09T20:46,celso_p,@leonor_v @carla_escola Sem carros não há clientes e sem clientes não há lojas #SalvarOComércio,6,2
+1230,2024-04-09T21:01,jornal_ribeira,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página @camara_ribeira,909,225
+1231,2024-04-09T21:24,mario_estacao,Moro longe e não tenho autocarro à noite. Como venho trabalhar? #CentroVivo,102,12
+1232,2024-04-09T22:43,leonor_v,Hoje atravessei o centro a pé sem medo dos carros. É isto que queremos todos os dias #ZonaSemCarros,5,0
+1233,2024-04-10T09:20,luis_passeio,"As ruas são de quem as vive, não de quem estaciona #RuaParaTodos @biblioteca_rib",7,0
+1234,2024-04-10T11:27,celso_p,"Vendi metade do costume no domingo do teste #SalvarOComércio O que achas, @talho_moderno?",8,2
+1235,2024-04-10T13:59,joana_arq,@dario_campo O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar,6,1
+1236,2024-04-10T15:48,hugo_urbano,"O ar do largo está melhor desde o teste de domingo. Os dados estão aqui https://jornal.example/noticias/qualidade-do-ar O que achas, @carla_escola?",6,0
+1237,2024-04-10T16:21,mario_estacao,"Primeiro façam transportes, depois fechem ruas #CentroVivo @bia_centro",5,0
+1238,2024-04-10T16:40,jornal_ribeira,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página,132,35
+1239,2024-04-10T20:50,cafe_central,"Primeiro façam transportes, depois fechem ruas #CentroVivo",3,0
+1240,2024-04-11T09:00,mario_estacao,"O estacionamento do centro já é pouco, agora querem acabar com ele #SalvarOComércio @camara_ribeira",4,0
+1241,2024-04-11T12:03,paulo_t,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,21,6
+1242,2024-04-11T16:12,camara_ribeira,Sabias que o centro já foi zona de peões nos anos 80? Fotografias na nossa página @radio_ribeira,99,18
+1243,2024-04-12T06:50,cafe_central,"Queremos um centro vivo, não um centro vazio #CentroVivo",2,0
+1244,2024-04-12T07:04,gatos_da_alta,Procura-se dono para um gato preto e branco #gatos,14,1
+1245,2024-04-12T09:43,dario_campo,"@hugo_urbano Primeiro façam transportes, depois fechem ruas #CentroVivo",10,2
+1246,2024-04-13T12:11,bia_centro,@joana_arq Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,18,2
+1247,2024-04-13T20:09,avo_celeste,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos @ze_taxis,9,2
+1248,2024-04-13T23:03,rosa_flores,@celso_p Os táxis também são transporte público #CentroVivo,10,1
+1249,2024-04-14T01:40,ze_taxis,"Primeiro façam transportes, depois fechem ruas #CentroVivo",1,0
+1250,2024-04-14T06:53,dario_campo,"Queremos um centro vivo, não um centro vazio #CentroVivo",18,5
+1251,2024-04-14T10:07,celso_p,"Primeiro façam transportes, depois fechem ruas #CentroVivo O que achas, @bia_centro?",7,2
+1252,2024-04-14T11:37,pedala_ribeira,"Fui de bicicleta ao mercado e sobrou-me tempo para um café #ZonaSemCarros O que achas, @bia_centro?",48,4
+1253,2024-04-14T21:00,respira_centro,Obrigado a quem veio à caminhada pelo centro! #RuaParaTodos,23,3
+1254,2024-04-14T23:34,gatos_da_alta,Este gato manda na rua inteira #gatos @poemas_do_rio,3,0
+1255,2024-04-15T00:47,poemas_do_rio,"Um verso por dia, faça chuva ou faça sol #poesia",1,0

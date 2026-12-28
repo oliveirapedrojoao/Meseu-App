@@ -6,6 +6,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e o 
 
 ## [Por publicar]
 
+## [2.1.0] — 2026-12-28
+
+Uma nova etapa do percurso: ciências sociais computacionais, da recolha ao modelo.
+
+### Acrescentado
+- **Quatro unidades e 28 lições**, com guia, exercícios curtos e exercícios de código: *Recolher Dados
+  Digitais*, *Preparar Dados*, *Redes e Estrutura Social* e *Explicar e Prever*. Seguem as etapas do
+  curso aberto do GESIS, com textos, exercícios e dados originais. São mais 195 exercícios curtos.
+- **NumPy, pandas, NetworkX e Beautiful Soup** no Python da app, carregados quando o código os importa.
+  Na app móvel vão incluídos e funcionam sem internet.
+- **Web simulada** para aprender a recolher dados: uma API com chave, páginas e limite de pedidos, e um
+  jornal com `robots.txt`, RSS e páginas dinâmicas. Nada sai do dispositivo.
+- **Objetivos** em todas as lições ("No fim, consegues") e **leituras** nas que têm referências.
+- **Etapas** no percurso: Fundamentos, Métodos das humanidades digitais e Ciências sociais
+  computacionais.
+- Quem já trabalha com Python pode começar na unidade 14.
+
+### Alterado
+- O limite de 10 segundos por execução só conta depois de as bibliotecas estarem carregadas.
+- As ligações externas dentro das lições abrem noutro separador.
+
 ## [2.0.0] — 2026-12-26
 
 A HumanCode passa a ser um percurso de lições curtas, com regras de jogo.

@@ -1,4 +1,4 @@
-import{i,n as S,r as ri,t as ii,u as e}from"./index-Cn-l6oR3.js";var a=Symbol.for(`yaml.alias`),o=Symbol.for(`yaml.document`),s=Symbol.for(`yaml.map`),c=Symbol.for(`yaml.pair`),l=Symbol.for(`yaml.scalar`),u=Symbol.for(`yaml.seq`),d=Symbol.for(`yaml.node.type`),f=e=>!!e&&typeof e==`object`&&e[d]===a,p=e=>!!e&&typeof e==`object`&&e[d]===o,m=e=>!!e&&typeof e==`object`&&e[d]===s,h=e=>!!e&&typeof e==`object`&&e[d]===c,g=e=>!!e&&typeof e==`object`&&e[d]===l,_=e=>!!e&&typeof e==`object`&&e[d]===u;function v(e){if(e&&typeof e==`object`)switch(e[d]){case s:case u:return!0}return!1}function y(e){if(e&&typeof e==`object`)switch(e[d]){case a:case s:case l:case u:return!0}return!1}var b=e=>(g(e)||v(e))&&!!e.anchor,x=Symbol(`break visit`),t=Symbol(`skip children`),C=Symbol(`remove node`);function w(e,t){let n=ee(t);p(e)?T(null,e.contents,n,Object.freeze([e]))===C&&(e.contents=null):T(null,e,n,Object.freeze([]))}function T(e,t,n,r){let i=te(e,t,n,r);if(y(i)||h(i))return ne(e,r,i),T(e,i,n,r);if(typeof i!=`symbol`){if(v(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=T(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===x)return x;else i===C&&(t.items.splice(e,1),--e)}}else if(h(t)){r=Object.freeze(r.concat(t));let e=T(`key`,t.key,n,r);if(e===x)return x;e===C&&(t.key=null);let i=T(`value`,t.value,n,r);if(i===x)return x;i===C&&(t.value=null)}}return i}async function E(e,t){let n=ee(t);p(e)?await D(null,e.contents,n,Object.freeze([e]))===C&&(e.contents=null):await D(null,e,n,Object.freeze([]))}w.BREAK=x,w.SKIP=t,w.REMOVE=C,E.BREAK=x,E.SKIP=t,E.REMOVE=C;async function D(e,t,n,r){let i=await te(e,t,n,r);if(y(i)||h(i))return ne(e,r,i),D(e,i,n,r);if(typeof i!=`symbol`){if(v(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=await D(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===x)return x;else i===C&&(t.items.splice(e,1),--e)}}else if(h(t)){r=Object.freeze(r.concat(t));let e=await D(`key`,t.key,n,r);if(e===x)return x;e===C&&(t.key=null);let i=await D(`value`,t.value,n,r);if(i===x)return x;i===C&&(t.value=null)}}return i}function ee(e){return typeof e==`object`&&(e.Collection||e.Node||e.Value)?Object.assign({Alias:e.Node,Map:e.Node,Scalar:e.Node,Seq:e.Node},e.Value&&{Map:e.Value,Scalar:e.Value,Seq:e.Value},e.Collection&&{Map:e.Collection,Seq:e.Collection},e):e}function te(e,t,n,r){if(typeof n==`function`)return n(e,t,r);if(m(t))return n.Map?.(e,t,r);if(_(t))return n.Seq?.(e,t,r);if(h(t))return n.Pair?.(e,t,r);if(g(t))return n.Scalar?.(e,t,r);if(f(t))return n.Alias?.(e,t,r)}function ne(e,t,n){let r=t[t.length-1];if(v(r))r.items[e]=n;else if(h(r))e===`key`?r.key=n:r.value=n;else if(p(r))r.contents=n;else{let e=f(r)?`alias`:`scalar`;throw Error(`Cannot replace node with ${e} parent`)}}var re={"!":`%21`,",":`%2C`,"[":`%5B`,"]":`%5D`,"{":`%7B`,"}":`%7D`},ie=e=>e.replace(/[!,[\]{}]/g,e=>re[e]),O=class e{constructor(t,n){this.docStart=null,this.docEnd=!1,this.yaml=Object.assign({},e.defaultYaml,t),this.tags=Object.assign({},e.defaultTags,n)}clone(){let t=new e(this.yaml,this.tags);return t.docStart=this.docStart,t}atDocument(){let t=new e(this.yaml,this.tags);switch(this.yaml.version){case`1.1`:this.atNextDocument=!0;break;case`1.2`:this.atNextDocument=!1,this.yaml={explicit:e.defaultYaml.explicit,version:`1.2`},this.tags=Object.assign({},e.defaultTags)}return t}add(t,n){this.atNextDocument&&=(this.yaml={explicit:e.defaultYaml.explicit,version:`1.1`},this.tags=Object.assign({},e.defaultTags),!1);let r=t.trim().split(/[ \t]+/),i=r.shift();switch(i){case`%TAG`:{if(r.length!==2&&(n(0,`%TAG directive should contain exactly two parts`),r.length<2))return!1;let[e,t]=r;return this.tags[e]=t,!0}case`%YAML`:{if(this.yaml.explicit=!0,r.length!==1)return n(0,`%YAML directive should contain exactly one part`),!1;let[e]=r;if(e===`1.1`||e===`1.2`)return this.yaml.version=e,!0;{let t=/^\d+\.\d+$/.test(e);return n(6,`Unsupported YAML version ${e}`,t),!1}}default:return n(0,`Unknown directive ${i}`,!0),!1}}tagName(e,t){if(e===`!`)return`!`;if(e[0]!==`!`)return t(`Not a valid tag: ${e}`),null;if(e[1]===`<`){let n=e.slice(2,-1);return n===`!`||n===`!!`?(t(`Verbatim tags aren't resolved, so ${e} is invalid.`),null):(e[e.length-1]!==`>`&&t(`Verbatim tags must end with a >`),n)}let[,n,r]=e.match(/^(.*!)([^!]*)$/s);r||t(`The ${e} tag has no suffix`);let i=this.tags[n];if(i)try{return i+decodeURIComponent(r)}catch(e){return t(String(e)),null}return n===`!`?e:(t(`Could not resolve tag: ${e}`),null)}tagString(e){for(let[t,n]of Object.entries(this.tags))if(e.startsWith(n))return t+ie(e.substring(n.length));return e[0]===`!`?e:`!<${e}>`}toString(e){let t=this.yaml.explicit?[`%YAML ${this.yaml.version||`1.2`}`]:[],n=Object.entries(this.tags),r;if(e&&n.length>0&&y(e.contents)){let t={};w(e.contents,(e,n)=>{y(n)&&n.tag&&(t[n.tag]=!0)}),r=Object.keys(t)}else r=[];for(let[i,a]of n)i===`!!`&&a===`tag:yaml.org,2002:`||e&&!r.some(e=>e.startsWith(a))||t.push(`%TAG ${i} ${a}`);return t.join(`
+import{i,n as S,r as ri,t as ii,u as e}from"./index-xauGtLpr.js";var a=Symbol.for(`yaml.alias`),o=Symbol.for(`yaml.document`),s=Symbol.for(`yaml.map`),c=Symbol.for(`yaml.pair`),l=Symbol.for(`yaml.scalar`),u=Symbol.for(`yaml.seq`),d=Symbol.for(`yaml.node.type`),f=e=>!!e&&typeof e==`object`&&e[d]===a,p=e=>!!e&&typeof e==`object`&&e[d]===o,m=e=>!!e&&typeof e==`object`&&e[d]===s,h=e=>!!e&&typeof e==`object`&&e[d]===c,g=e=>!!e&&typeof e==`object`&&e[d]===l,_=e=>!!e&&typeof e==`object`&&e[d]===u;function v(e){if(e&&typeof e==`object`)switch(e[d]){case s:case u:return!0}return!1}function y(e){if(e&&typeof e==`object`)switch(e[d]){case a:case s:case l:case u:return!0}return!1}var b=e=>(g(e)||v(e))&&!!e.anchor,x=Symbol(`break visit`),t=Symbol(`skip children`),C=Symbol(`remove node`);function w(e,t){let n=ee(t);p(e)?T(null,e.contents,n,Object.freeze([e]))===C&&(e.contents=null):T(null,e,n,Object.freeze([]))}function T(e,t,n,r){let i=te(e,t,n,r);if(y(i)||h(i))return ne(e,r,i),T(e,i,n,r);if(typeof i!=`symbol`){if(v(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=T(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===x)return x;else i===C&&(t.items.splice(e,1),--e)}}else if(h(t)){r=Object.freeze(r.concat(t));let e=T(`key`,t.key,n,r);if(e===x)return x;e===C&&(t.key=null);let i=T(`value`,t.value,n,r);if(i===x)return x;i===C&&(t.value=null)}}return i}async function E(e,t){let n=ee(t);p(e)?await D(null,e.contents,n,Object.freeze([e]))===C&&(e.contents=null):await D(null,e,n,Object.freeze([]))}w.BREAK=x,w.SKIP=t,w.REMOVE=C,E.BREAK=x,E.SKIP=t,E.REMOVE=C;async function D(e,t,n,r){let i=await te(e,t,n,r);if(y(i)||h(i))return ne(e,r,i),D(e,i,n,r);if(typeof i!=`symbol`){if(v(t)){r=Object.freeze(r.concat(t));for(let e=0;e<t.items.length;++e){let i=await D(e,t.items[e],n,r);if(typeof i==`number`)e=i-1;else if(i===x)return x;else i===C&&(t.items.splice(e,1),--e)}}else if(h(t)){r=Object.freeze(r.concat(t));let e=await D(`key`,t.key,n,r);if(e===x)return x;e===C&&(t.key=null);let i=await D(`value`,t.value,n,r);if(i===x)return x;i===C&&(t.value=null)}}return i}function ee(e){return typeof e==`object`&&(e.Collection||e.Node||e.Value)?Object.assign({Alias:e.Node,Map:e.Node,Scalar:e.Node,Seq:e.Node},e.Value&&{Map:e.Value,Scalar:e.Value,Seq:e.Value},e.Collection&&{Map:e.Collection,Seq:e.Collection},e):e}function te(e,t,n,r){if(typeof n==`function`)return n(e,t,r);if(m(t))return n.Map?.(e,t,r);if(_(t))return n.Seq?.(e,t,r);if(h(t))return n.Pair?.(e,t,r);if(g(t))return n.Scalar?.(e,t,r);if(f(t))return n.Alias?.(e,t,r)}function ne(e,t,n){let r=t[t.length-1];if(v(r))r.items[e]=n;else if(h(r))e===`key`?r.key=n:r.value=n;else if(p(r))r.contents=n;else{let e=f(r)?`alias`:`scalar`;throw Error(`Cannot replace node with ${e} parent`)}}var re={"!":`%21`,",":`%2C`,"[":`%5B`,"]":`%5D`,"{":`%7B`,"}":`%7D`},ie=e=>e.replace(/[!,[\]{}]/g,e=>re[e]),O=class e{constructor(t,n){this.docStart=null,this.docEnd=!1,this.yaml=Object.assign({},e.defaultYaml,t),this.tags=Object.assign({},e.defaultTags,n)}clone(){let t=new e(this.yaml,this.tags);return t.docStart=this.docStart,t}atDocument(){let t=new e(this.yaml,this.tags);switch(this.yaml.version){case`1.1`:this.atNextDocument=!0;break;case`1.2`:this.atNextDocument=!1,this.yaml={explicit:e.defaultYaml.explicit,version:`1.2`},this.tags=Object.assign({},e.defaultTags)}return t}add(t,n){this.atNextDocument&&=(this.yaml={explicit:e.defaultYaml.explicit,version:`1.1`},this.tags=Object.assign({},e.defaultTags),!1);let r=t.trim().split(/[ \t]+/),i=r.shift();switch(i){case`%TAG`:{if(r.length!==2&&(n(0,`%TAG directive should contain exactly two parts`),r.length<2))return!1;let[e,t]=r;return this.tags[e]=t,!0}case`%YAML`:{if(this.yaml.explicit=!0,r.length!==1)return n(0,`%YAML directive should contain exactly one part`),!1;let[e]=r;if(e===`1.1`||e===`1.2`)return this.yaml.version=e,!0;{let t=/^\d+\.\d+$/.test(e);return n(6,`Unsupported YAML version ${e}`,t),!1}}default:return n(0,`Unknown directive ${i}`,!0),!1}}tagName(e,t){if(e===`!`)return`!`;if(e[0]!==`!`)return t(`Not a valid tag: ${e}`),null;if(e[1]===`<`){let n=e.slice(2,-1);return n===`!`||n===`!!`?(t(`Verbatim tags aren't resolved, so ${e} is invalid.`),null):(e[e.length-1]!==`>`&&t(`Verbatim tags must end with a >`),n)}let[,n,r]=e.match(/^(.*!)([^!]*)$/s);r||t(`The ${e} tag has no suffix`);let i=this.tags[n];if(i)try{return i+decodeURIComponent(r)}catch(e){return t(String(e)),null}return n===`!`?e:(t(`Could not resolve tag: ${e}`),null)}tagString(e){for(let[t,n]of Object.entries(this.tags))if(e.startsWith(n))return t+ie(e.substring(n.length));return e[0]===`!`?e:`!<${e}>`}toString(e){let t=this.yaml.explicit?[`%YAML ${this.yaml.version||`1.2`}`]:[],n=Object.entries(this.tags),r;if(e&&n.length>0&&y(e.contents)){let t={};w(e.contents,(e,n)=>{y(n)&&n.tag&&(t[n.tag]=!0)}),r=Object.keys(t)}else r=[];for(let[i,a]of n)i===`!!`&&a===`tag:yaml.org,2002:`||e&&!r.some(e=>e.startsWith(a))||t.push(`%TAG ${i} ${a}`);return t.join(`
 `)}};O.defaultYaml={explicit:!1,version:`1.2`},O.defaultTags={"!!":`tag:yaml.org,2002:`};function ae(e){if(/[\x00-\x19\s,[\]{}]/.test(e)){let t=`Anchor must not contain whitespace or control characters: ${JSON.stringify(e)}`;throw Error(t)}return!0}function oe(e){let t=new Set;return w(e,{Value(e,n){n.anchor&&t.add(n.anchor)}}),t}function se(e,t){for(let n=1;;++n){let r=`${e}${n}`;if(!t.has(r))return r}}function k(e,t,n,r){if(r&&typeof r==`object`){if(Array.isArray(r))for(let t=0,n=r.length;t<n;++t){let n=r[t],i=k(e,r,String(t),n);i===void 0?delete r[t]:i!==n&&(r[t]=i)}else if(r instanceof Map)for(let t of Array.from(r.keys())){let n=r.get(t),i=k(e,r,t,n);i===void 0?r.delete(t):i!==n&&r.set(t,i)}else if(r instanceof Set)for(let t of Array.from(r)){let n=k(e,r,t,t);n===void 0?r.delete(t):n!==t&&(r.delete(t),r.add(n))}else for(let[t,n]of Object.entries(r)){let i=k(e,r,t,n);i===void 0?delete r[t]:i!==n&&(r[t]=i)}}return e.call(t,n,r)}function A(e,t,n){if(Array.isArray(e))return e.map((e,t)=>A(e,String(t),n));if(e&&typeof e.toJSON==`function`){if(!n||!b(e))return e.toJSON(t,n);let r={aliasCount:0,count:1,res:void 0};n.anchors.set(e,r),n.onCreate=e=>{r.res=e,delete n.onCreate};let i=e.toJSON(t,n);return n.onCreate&&n.onCreate(i),i}return typeof e==`bigint`&&!n?.keep?Number(e):e}var ce=class{constructor(e){Object.defineProperty(this,d,{value:e})}clone(){let e=Object.create(Object.getPrototypeOf(this),Object.getOwnPropertyDescriptors(this));return this.range&&(e.range=this.range.slice()),e}toJS(e,{mapAsMap:t,maxAliasCount:n,onAnchor:r,reviver:i}={}){if(!p(e))throw TypeError(`A document argument is required`);let a={anchors:new Map,doc:e,keep:!0,mapAsMap:t===!0,mapKeyWarned:!1,maxAliasCount:typeof n==`number`?n:100},o=A(this,``,a);if(typeof r==`function`)for(let{count:e,res:t}of a.anchors.values())r(t,e);return typeof i==`function`?k(i,{"":o},``,o):o}},le=class extends ce{constructor(e){super(a),this.source=e,Object.defineProperty(this,"tag",{set(){throw Error(`Alias nodes cannot have tags`)}})}resolve(e,t){if(t?.maxAliasCount===0)throw ReferenceError(`Alias resolution is disabled`);let n,r;t?.aliasResolveCache?n=t.aliasResolveCache:(n=[],w(e,{Node:(e,t)=>{(f(t)||b(t))&&n.push(t)}}),t&&(t.aliasResolveCache=n));for(let e of n){if(e===this)break;e.anchor===this.source&&(r=e)}if(r&&t){let{anchors:e,doc:n,maxAliasCount:i}=t,a=e.get(r);if((a||=(A(r,null,t),e.get(r)))?.res===void 0)throw ReferenceError(`This should not happen: Alias anchor was not resolved?`);if(i>=0&&(a.count+=1,a.aliasCount===0&&(a.aliasCount=ue(n,r,e)),a.count*a.aliasCount>i))throw ReferenceError(`Excessive alias count indicates a resource exhaustion attack`)}return r}toJSON(e,t){if(!t)return{source:this.source};let n=this.resolve(t.doc,t);if(!n){let e=`Unresolved alias (the anchor must be set before the alias): ${this.source}`;throw ReferenceError(e)}return t.anchors.get(n).res}toString(e,t,n){let r=`*${this.source}`;if(e){if(ae(this.source),e.options.verifyAliasOrder&&!e.anchors.has(this.source)){let e=`Unresolved alias (the anchor must be set before the alias): ${this.source}`;throw Error(e)}if(e.implicitKey)return`${r} `}return r}};function ue(e,t,n){if(f(t)){let r=t.resolve(e),i=n&&r&&n.get(r);return i?i.count*i.aliasCount:0}if(v(t)){let r=0;for(let i of t.items){let t=ue(e,i,n);t>r&&(r=t)}return r}if(h(t)){let r=ue(e,t.key,n),i=ue(e,t.value,n);return Math.max(r,i)}return 1}var de=e=>!e||typeof e!=`function`&&typeof e!=`object`,j=class extends ce{constructor(e){super(l),this.value=e}toJSON(e,t){return t?.keep?this.value:A(this.value,e,t)}toString(){return String(this.value)}};j.BLOCK_FOLDED=`BLOCK_FOLDED`,j.BLOCK_LITERAL=`BLOCK_LITERAL`,j.PLAIN=`PLAIN`,j.QUOTE_DOUBLE=`QUOTE_DOUBLE`,j.QUOTE_SINGLE=`QUOTE_SINGLE`;var et=`tag:yaml.org,2002:`;function tt(e,t,n){if(p(e)&&(e=e.contents),y(e))return e;if(h(e)){let t=n.schema[s].createNode?.(n.schema,null,n);return t.items.push(e),t}(e instanceof String||e instanceof Number||e instanceof Boolean||typeof BigInt<`u`&&e instanceof BigInt)&&(e=e.valueOf());let{aliasDuplicateObjects:r,onAnchor:i,onTagObj:a,schema:o,sourceObjects:c}=n,l;if(r&&e&&typeof e==`object`){if(l=c.get(e))return l.anchor??(l.anchor=i(e)),new le(l.anchor);l={anchor:null,node:null},c.set(e,l)}t?.startsWith(`!!`)&&(t=et+t.slice(2));let d=function(e,t,n){if(t){let e=n.filter(e=>e.tag===t),r=e.find(e=>!e.format)??e[0];if(!r)throw Error(`Tag ${t} not found`);return r}return n.find(t=>t.identify?.(e)&&!t.format)}(e,t,o.tags);if(!d){if(e&&typeof e.toJSON==`function`&&(e=e.toJSON()),!e||typeof e!=`object`){let t=new j(e);return l&&(l.node=t),t}d=e instanceof Map?o[s]:Symbol.iterator in Object(e)?o[u]:o[s]}a&&(a(d),delete n.onTagObj);let f=d?.createNode?d.createNode(n.schema,e,n):typeof d?.nodeClass?.from==`function`?d.nodeClass.from(n.schema,e,n):new j(e);return t?f.tag=t:d.default||(f.tag=d.tag),l&&(l.node=f),f}function nt(e,t,n){let r=n;for(let e=t.length-1;e>=0;--e){let n=t[e];if(typeof n==`number`&&Number.isInteger(n)&&n>=0){let e=[];e[n]=r,r=e}else r=new Map([[n,r]])}return tt(r,void 0,{aliasDuplicateObjects:!1,keepUndefined:!1,onAnchor:()=>{throw Error(`This should not happen, please report a bug.`)},schema:e,sourceObjects:new Map})}var rt=e=>e==null||typeof e==`object`&&!!e[Symbol.iterator]().next().done,it=class extends ce{constructor(e,t){super(e),Object.defineProperty(this,"schema",{value:t,configurable:!0,enumerable:!1,writable:!0})}clone(e){let t=Object.create(Object.getPrototypeOf(this),Object.getOwnPropertyDescriptors(this));return e&&(t.schema=e),t.items=t.items.map(t=>y(t)||h(t)?t.clone(e):t),this.range&&(t.range=this.range.slice()),t}addIn(e,t){if(rt(e))this.add(t);else{let[n,...r]=e,i=this.get(n,!0);if(v(i))i.addIn(r,t);else if(i===void 0&&this.schema)this.set(n,nt(this.schema,r,t));else throw Error(`Expected YAML collection at ${n}. Remaining path: ${r}`)}}deleteIn(e){let[t,...n]=e;if(n.length===0)return this.delete(t);let r=this.get(t,!0);if(v(r))return r.deleteIn(n);throw Error(`Expected YAML collection at ${t}. Remaining path: ${n}`)}getIn(e,t){let[n,...r]=e,i=this.get(n,!0);return r.length===0?!t&&g(i)?i.value:i:v(i)?i.getIn(r,t):void 0}hasAllNullValues(e){return this.items.every(t=>{if(!h(t))return!1;let n=t.value;return n==null||e&&g(n)&&n.value==null&&!n.commentBefore&&!n.comment&&!n.tag})}hasIn(e){let[t,...n]=e;if(n.length===0)return this.has(t);let r=this.get(t,!0);return v(r)?r.hasIn(n):!1}setIn(e,t){let[n,...r]=e;if(r.length===0)this.set(n,t);else{let e=this.get(n,!0);if(v(e))e.setIn(r,t);else if(e===void 0&&this.schema)this.set(n,nt(this.schema,r,t));else throw Error(`Expected YAML collection at ${n}. Remaining path: ${r}`)}}},at=e=>e.replace(/^(?!$)(?: $)?/gm,`#`);function M(e,t){return/^\n+$/.test(e)?e.substring(1):t?e.replace(/^(?! *$)/gm,t):e}var N=(e,t,n)=>e.endsWith(`
 `)?M(n,t):n.includes(`
 `)?`
@@ -177,8 +177,9 @@ ${n.code.split(`
 `).map((e,t)=>({n:t+1,l:e,e:ih(e,n.language)})).filter(e=>e.e).slice(0,25).map(e=>`${e.n}. \`${e.l.trim()}\` — ${e.e}`).join(`
 `)}
 
-**Na investigação:** cada linha corresponde a uma decisão explícita e verificável — é isso que torna uma análise computacional reprodutível.${t}`:o?`${o.text}${t}`:`Boa pergunta. Consigo explicar conceitos como variáveis, listas, dicionários, ciclos, condições, funções, texto, CSV e contagens, ou explicar o teu código linha a linha (escreve "explica o código"). O que queres compreender melhor?${t}`}var oh=[{id:`texto`,label:`Análise computacional de texto`,keywords:`entrevista.entrevistas.texto.textos.discurso.discursos.respostas abertas.resposta aberta.jornal.jornais.imprensa.notícia.notícias.narrativa.narrativas.corpus.palavra.palavras.conteúdo.tema.temas.carta.cartas.diário.diários.literatura.romance.poema.comentários.transcrição.transcrições.manifesto.parlamento`.split(`.`),reframing:`O teu material é sobretudo linguagem. Computacionalmente, isto torna-se um corpus: um conjunto de documentos que pode ser limpo, segmentado, contado e codificado — sem substituir a leitura interpretativa.`,languages:[`Python`],tools:[`Python (str, collections, re)`,`pandas`,`spaCy / NLTK para português`,`Voyant Tools para exploração rápida`],paths:[`python-csh`,`texto-leitura-computacional`,`humanidades-digitais`],steps:[`Reunir os documentos num formato legível por máquina (txt ou csv), com metadados (data, autor, contexto).`,`Anonimizar dados pessoais antes de qualquer análise.`,`Normalizar o texto (minúsculas, pontuação) e decidir o que conta como 'palavra'.`,`Explorar frequências e palavras-chave em contexto (concordâncias).`,`Construir um livro de códigos (codebook) e aplicar codificação assistida por computador.`,`Voltar aos excertos: validar qualitativamente o que os números sugerem.`],cautions:[`Frequência não é importância: um tema raro pode ser analiticamente central.`,`Listas de palavras (stopwords, dicionários) incorporam decisões teóricas — documenta-as.`,`Entrevistas exigem consentimento informado e anonimização rigorosa (RGPD).`]},{id:`inquerito`,label:`Análise de inquéritos e dados quantitativos`,keywords:`inquérito.inquéritos.questionário.questionários.estatística.percentagem.percentagens.amostra.desigualdade.desigualdades.rendimento.salário.censos.censo.indicador.indicadores.taxa.variável.variáveis.correlação.regressão.média.dados sociais.ine.pordata.eurostat.satisfação.escala`.split(`.`),reframing:`A tua pergunta envolve medir e comparar. Computacionalmente, trabalharás com uma tabela (casos × variáveis), produzindo distribuições, cruzamentos e visualizações — e interrogando sempre como as categorias foram construídas.`,languages:[`Python`,`R`],tools:[`pandas (Python) ou tidyverse (R)`,`statistics / scipy`,`ggplot2 ou matplotlib`,`Quarto para relatórios reproduzíveis`],paths:[`python-csh`,`historia-quantitativa-modelacao`,`r-investigacao-social`],steps:[`Obter o ficheiro de dados e o respetivo dicionário de variáveis.`,`Limpar e recodificar categorias (valores em falta, 'NS/NR', escalas).`,`Descrever: frequências, percentagens, médias e medianas.`,`Cruzar variáveis (por exemplo, situação habitacional × região).`,`Visualizar com rigor: eixos honestos, bases de percentagem explícitas.`,`Só depois avançar para inferência ou modelos, conhecendo os seus pressupostos.`],cautions:[`Verifica a representatividade da amostra antes de generalizar.`,`Categorias como 'género' ou 'etnia' são construções sociais: discute como foram medidas.`,`Correlação não implica causalidade.`]},{id:`arquivo`,label:`Bases de dados e organização de arquivos`,keywords:[`arquivo`,`arquivos`,`coleção`,`coleções`,`acervo`,`registos`,`registo`,`catálogo`,`inventário`,`documentos históricos`,`paroquial`,`paroquiais`,`fontes`,`museu`,`biblioteca`,`fichas`,`metadados`,`base de dados`,`prosopografia`,`genealogia`,`notarial`],reframing:`Estás a lidar com muitas entidades relacionadas (pessoas, documentos, lugares, datas). Uma base de dados relacional permite organizá-las, interrogá-las e cruzá-las com precisão.`,languages:[`SQL`,`Python`],tools:[`SQLite / DB Browser for SQLite`,`SQL`,`OpenRefine para limpeza`,`Normas de metadados (Dublin Core)`],paths:[`sql-bases-dados`,`arquivos-preservacao-curadoria`,`patrimonio-digital`],steps:[`Identificar as entidades (pessoa, documento, lugar) e as relações entre elas.`,`Desenhar tabelas e definir identificadores únicos.`,`Transcrever/normalizar os registos (datas, nomes, grafias antigas).`,`Interrogar a base com consultas SQL (filtros, contagens, junções).`,`Exportar resultados para análise e visualização.`],cautions:[`Normalizar grafias históricas apaga variação que pode ser significativa: guarda sempre a forma original.`,`Os silêncios do arquivo (quem não foi registado) não aparecem nas consultas.`]},{id:`espaco`,label:`Cartografia e análise espacial`,keywords:[`mapa`,`mapas`,`território`,`territorial`,`territoriais`,`cidade`,`cidades`,`bairro`,`bairros`,`região`,`regiões`,`concelho`,`concelhos`,`freguesia`,`freguesias`,`espacial`,`geográfico`,`geografia`,`localização`,`urbano`,`urbana`,`segregação`,`gentrificação`,`mobilidade`],reframing:`A tua pergunta tem uma dimensão espacial. Ligarás dados a unidades territoriais (freguesias, concelhos) ou coordenadas e produzirás mapas que tornam visíveis padrões e desigualdades.`,languages:[`Python`,`R`,`JavaScript`],tools:[`QGIS`,`geopandas (Python) ou sf (R)`,`Leaflet (JavaScript) para mapas interativos`,`Dados abertos: INE, dados.gov.pt`],paths:[`python-csh`,`humanidades-espaciais`,`humanidades-digitais`],steps:[`Obter limites administrativos (ex.: CAOP) e dados por unidade territorial.`,`Juntar dados e geometria através de um código comum.`,`Escolher classes e cores com cuidado (mapas coropléticos).`,`Interpretar padrões e testar se dependem da escala escolhida.`],cautions:[`O problema da unidade de área modificável: mudar a escala pode mudar as conclusões.`,`Mapas de pontos com moradas podem identificar pessoas — agrega ou desfoca.`]},{id:`redes`,label:`Análise de redes`,keywords:[`rede`,`redes`,`relação`,`relações`,`ligação`,`ligações`,`organizações`,`atores`,`actores`,`colaboração`,`parcerias`,`influência`,`elite`,`elites`,`comunidade`,`comunidades`,`correspondência`,`interlocking`,`conexões`],reframing:`O teu foco está nas relações. Representarás atores como nós e relações como arestas, o que permite medir centralidade, detetar comunidades e visualizar estruturas.`,languages:[`Python`,`R`],tools:[`networkx (Python)`,`igraph (R/Python)`,`Gephi para visualização`],paths:[`python-csh`,`redes-visualizacao`,`sql-bases-dados`],steps:[`Definir o que é um nó e o que conta como ligação (e com que peso).`,`Construir uma lista de arestas (quem — liga a — quem).`,`Calcular métricas (grau, intermediação) e detetar comunidades.`,`Visualizar e regressar ao contexto qualitativo das relações.`],cautions:[`As fronteiras da rede (quem incluis) determinam os resultados.`,`Uma ligação nos dados não equivale necessariamente a uma relação social significativa.`]},{id:`web`,label:`Recolha de dados digitais (web e plataformas)`,keywords:[`redes sociais`,`twitter`,`instagram`,`facebook`,`tiktok`,`youtube`,`website`,`websites`,`sites`,`online`,`scraping`,`plataforma`,`plataformas`,`fórum`,`fóruns`,`digital`,`internet`,`hashtag`,`influencers`,`reddit`],reframing:`Os teus dados estão na web. Aprenderás a recolhê-los de forma automatizada (APIs, web scraping), respeitando a lei, os termos de utilização e a ética de investigação.`,languages:[`Python`],tools:[`requests + BeautifulSoup`,`APIs oficiais das plataformas`,`pandas para organizar os dados recolhidos`],paths:[`python-csh`,`humanidades-publicas-criticas`],steps:[`Verificar os termos de utilização, o robots.txt e a existência de uma API oficial.`,`Avaliar implicações éticas e de proteção de dados (RGPD).`,`Recolher uma amostra pequena e documentar o processo.`,`Guardar os dados com metadados de recolha (data, consulta, versão).`],cautions:[`Dados públicos não são automaticamente dados eticamente utilizáveis.`,`As plataformas mudam algoritmos e acessos: a reprodutibilidade é frágil.`]},{id:`narrativa`,label:`Narrativas digitais e visualização interativa`,keywords:[`storytelling`,`narrativa digital`,`exposição`,`exposições`,`interativa`,`interativo`,`visualização interativa`,`website`,`público`,`divulgação`,`museu virtual`,`linha do tempo`,`cronologia`,`jornalismo de dados`,`multimédia`],reframing:`Queres comunicar resultados de forma interativa. JavaScript e ferramentas web permitem criar visualizações, cronologias e narrativas exploráveis pelo público.`,languages:[`JavaScript`,`HTML/CSS`],tools:[`HTML/CSS/JavaScript`,`D3.js ou Observable Plot`,`TimelineJS / StoryMapJS`,`Leaflet`],paths:[`interfaces-web`,`humanidades-publicas-criticas`,`redes-visualizacao`],steps:[`Definir a história e o público antes da tecnologia.`,`Preparar os dados num formato simples (CSV/JSON).`,`Prototipar a visualização e testá-la com leitores reais.`,`Garantir acessibilidade (texto alternativo, contraste, navegação por teclado).`],cautions:[`Toda a visualização é uma argumentação: torna explícitas as escolhas de enquadramento.`]},{id:`edicao`,label:`Edição digital e codificação de fontes textuais`,keywords:[`edição`,`edição crítica`,`edição digital`,`manuscrito`,`manuscritos`,`transcrever`,`tei`,`xml`,`codificação`,`codificar`,`anotar`,`anotação`,`epistolário`,`correspondência`,`fontes textuais`,`património textual`,`paleografia`,`variantes`,`testemunhos`,`abreviaturas`,`marginália`,`diplomática`],reframing:`Trabalhas com fontes textuais cuja forma importa. Codificá-las em XML/TEI torna explícitas as tuas decisões editoriais (abreviaturas, rasuras, entidades) e permite interrogar e publicar o texto sem perder a fidelidade à fonte.`,languages:[`XML/TEI`,`XPath`],tools:[`Diretrizes TEI P5`,`Oxygen XML Editor ou VS Code`,`XPath/XSLT`,`TEI Publisher ou EVT para publicação`],paths:[`edicao-digital`,`edicao-conhecimento`,`sql-bases-dados`],steps:[`Definir os critérios de transcrição e edição (desdobrar abreviaturas? regularizar grafias?).`,`Codificar o cabeçalho TEI com a proveniência da fonte.`,`Marcar a estrutura do texto e os fenómenos relevantes (pessoas, lugares, datas, rasuras).`,`Interrogar o documento ou o corpus com XPath.`,`Publicar versões diplomática e interpretativa a partir do mesmo ficheiro.`],cautions:[`A marcação é interpretação: documenta os critérios para que outros possam discordar com conhecimento de causa.`,`Uma codificação inconsistente produz contagens silenciosamente erradas.`]},{id:`ia`,label:`Inteligência artificial e classificação automática`,keywords:[`inteligência artificial`,`ia`,`machine learning`,`aprendizagem automática`,`classificar`,`classificação`,`automatizar`,`automatização`,`modelo de linguagem`,`modelos de linguagem`,`chatgpt`,`llm`,`algoritmo`,`algoritmos`,`enviesamento`,`previsão`,`prever`],reframing:`A tua pergunta envolve automatizar julgamentos (classificar, prever, resumir). Aprenderás a usar modelos de IA como instrumentos — avaliando a sua validade, enviesamentos e transparência.`,languages:[`Python`],tools:[`Python`,`scikit-learn`,`APIs de modelos de linguagem`,`Anotação manual para validação`],paths:[`python-csh`,`historia-quantitativa-modelacao`,`imagem-reconhecimento`,`ia-metodos-computacionais`],steps:[`Definir categorias com clareza teórica e anotar manualmente uma amostra.`,`Testar a classificação automática contra essa anotação (validação).`,`Medir a concordância e analisar os erros sistemáticos.`,`Documentar o modelo, a versão e as instruções usadas (reprodutibilidade).`],cautions:[`Os modelos reproduzem enviesamentos dos dados de treino.`,`Sem validação humana, uma classificação automática não é um resultado científico.`]},{id:`imagem`,label:`Imagens, digitalização e reconhecimento automático`,keywords:[`imagem`,`imagens`,`fotografia`,`fotografias`,`ocr`,`htr`,`digitalizado`,`digitalizados`,`digitalização`,`pintura`,`pinturas`,`cartaz`,`cartazes`,`visual`,`visuais`,`manuscritos digitalizados`,`reconhecimento`,`ilustrações`,`postais`,`cinema`,`filme`,`filmes`,`multimodal`],reframing:`O teu material é visual ou está em imagens digitalizadas. Aprenderás a extrair texto (OCR/HTR), a medir propriedades visuais e a classificar imagens — avaliando sempre a qualidade do reconhecimento.`,languages:[`Python`],tools:[`Tesseract / Kraken (OCR)`,`Transkribus / eScriptorium (HTR)`,`Pillow, scikit-image ou OpenCV`,`Anotação manual para validação`],paths:[`imagem-reconhecimento`,`texto-leitura-computacional`],steps:[`Digitalizar com qualidade e registar metadados técnicos (resolução, formato).`,`Preparar as imagens: binarização, recorte, segmentação de linhas.`,`Reconhecer texto ou extrair medidas visuais.`,`Avaliar com uma amostra transcrita ou anotada (CER, WER, exatidão).`,`Só então analisar em escala, declarando a taxa de erro.`],cautions:[`Erros de OCR/HTR distorcem pesquisas e contagens: mede-os e reporta-os.`,`Classificar pessoas em imagens levanta problemas éticos sérios.`]},{id:`historia-quantitativa`,label:`Séries históricas, estatística e modelação`,keywords:[`série`,`séries`,`demografia`,`demográfico`,`mortalidade`,`natalidade`,`preços`,`epidemia`,`epidemias`,`peste`,`crise`,`crises`,`simulação`,`simular`,`modelo`,`modelos`,`modelar`,`agentes`,`evolução`,`tendência`,`tendências`,`longo prazo`,`conjuntura`,`quantitativa`,`quantitativo`],reframing:`A tua pergunta pede medir mudanças no tempo ou explorar cenários. Transformarás fontes seriais em séries numéricas e, se fizer sentido, construirás modelos que tornam explícitas as tuas hipóteses.`,languages:[`Python`,`R`],tools:[`Python (statistics, pandas)`,`statsmodels para séries temporais`,`Mesa ou NetLogo para modelos de agentes`],paths:[`historia-quantitativa-modelacao`,`python-csh`,`r-investigacao-social`],steps:[`Fazer a crítica da fonte serial (lacunas, mudanças de registo).`,`Construir a série e descrever tendência, sazonalidade e anomalias.`,`Medir relações com cuidado (correlação não é causalidade).`,`Se útil, modelar o processo e comparar o modelo com as fontes.`],cautions:[`Uma série reflete também a forma como a fonte foi produzida.`,`Um modelo explora hipóteses; não prova o que aconteceu.`]},{id:`conhecimento`,label:`Ontologias, grafos de conhecimento e dados ligados`,keywords:[`ontologia`,`ontologias`,`grafo`,`grafos`,`wikidata`,`linked data`,`dados ligados`,`dados abertos`,`web semântica`,`rdf`,`sparql`,`vocabulário`,`vocabulários`,`autoridades`,`interoperabilidade`,`cidoc`,`metadados ligados`],reframing:`Queres representar entidades e relações de forma explícita e reutilizável. Triplos, ontologias e URI permitem ligar os teus dados a autoridades como o Wikidata e fazer perguntas com vários saltos.`,languages:[`Python`,`RDF/SPARQL`],tools:[`rdflib (Python)`,`Wikidata e o seu serviço SPARQL`,`CIDOC CRM, FOAF, Dublin Core`,`OpenRefine (reconciliação)`],paths:[`edicao-conhecimento`,`arquivos-preservacao-curadoria`],steps:[`Escrever perguntas de competência.`,`Reutilizar vocabulários existentes antes de criar classes novas.`,`Converter os dados em triplos com URI estáveis.`,`Ligar entidades a autoridades externas e publicar com licença aberta.`],cautions:[`Abrir dados sobre pessoas exige cuidado com o RGPD e com as comunidades representadas.`]},{id:`participacao`,label:`Humanidades públicas, participativas e crowdsourcing`,keywords:[`participação`,`participativa`,`participativo`,`comunidade local`,`voluntários`,`crowdsourcing`,`memória`,`memórias`,`co-criação`,`cidadãos`,`transcrição colaborativa`,`etnografia`,`etnográfico`,`ativismo`,`moradores`],reframing:`A tua investigação envolve públicos ou comunidades. Computacionalmente, trabalharás com contributos de muitas pessoas — e com a responsabilidade de avaliar quem participa, como validar e como devolver resultados.`,languages:[`Python`,`JavaScript`],tools:[`Zooniverse / FromThePage`,`Omeka para exposições`,`Python para consenso e análise de participação`],paths:[`humanidades-publicas-criticas`,`interfaces-web`],steps:[`Definir com a comunidade as perguntas e os modos de participação.`,`Desenhar tarefas claras e redundantes (várias pessoas por tarefa).`,`Combinar contributos (consenso) e rever os casos difíceis.`,`Avaliar quem participou e quem ficou de fora.`,`Devolver e creditar os resultados.`],cautions:[`Participação não é trabalho gratuito: reconhece e compensa.`,`Dados de comunidades exigem consentimento e anonimização.`]}],sh={"pensamento-computacional":`Pensamento Computacional`,"edicao-digital":`Edição Digital e Codificação de Texto`,"interfaces-web":`Interfaces Web e Visualização`,"patrimonio-digital":`Património Cultural e Tecnologias Digitais`,"python-csh":`Python para Ciências Sociais e Humanidades`,"r-investigacao-social":`R para Investigação Social`,"sql-bases-dados":`SQL e Bases de Dados`,"humanidades-digitais":`Humanidades Digitais`,"ia-metodos-computacionais":`Inteligência Artificial e Métodos Computacionais`,"texto-leitura-computacional":`Texto, Linguagem e Leitura Computacional`,"imagem-reconhecimento":`Imagem, Reconhecimento e Análise Cultural`,"historia-quantitativa-modelacao":`História Quantitativa, Estatística e Modelação`,"redes-visualizacao":`Redes e Visualização`,"humanidades-espaciais":`Humanidades Espaciais e Cartografia Digital`,"edicao-conhecimento":`Edição Crítica, TEI e Representação do Conhecimento`,"arquivos-preservacao-curadoria":`Arquivística Digital, Preservação e Curadoria`,"humanidades-publicas-criticas":`Humanidades Públicas, Participativas e Críticas`},ch=new Set([`pensamento-computacional`,`python-csh`,`sql-bases-dados`,`edicao-digital`,`interfaces-web`,`texto-leitura-computacional`,`imagem-reconhecimento`,`historia-quantitativa-modelacao`,`redes-visualizacao`,`humanidades-espaciais`,`edicao-conhecimento`,`arquivos-preservacao-curadoria`,`humanidades-publicas-criticas`]);function lh(e){let t=function(e){return` `+e.toLowerCase().replace(/[.,;:!?()"'«»]/g,` `).replace(/\s+/g,` `)+` `}(e),n=oh.map(e=>{let n=e.keywords.filter(e=>t.includes(` `+e+` `)||e.length>6&&t.includes(e));return{m:e,hits:n,score:n.length}}).filter(e=>e.score>0).sort((e,t)=>t.score-e.score),r=n.length?n.slice(0,2):[{m:oh[0],hits:[],score:0}],i=n.length===0,a=e.match(/(\d[\d.\s]*)\s*(entrevistas|respostas|documentos|textos|discursos|cartas|notícias|artigos|registos|casos|pessoas|inquiridos)/i),o=null;if(a){let e=parseInt(a[1].replace(/[.\s]/g,``),10),t=a[2].toLowerCase();o=e<30?`Com ${e} ${t}, a leitura integral continua viável. A programação ajuda sobretudo a organizar, pesquisar e documentar a análise.`:e<=1e3?`Com ${e} ${t}, a escala justifica apoio computacional (contagens, codificação assistida, pesquisa), mas uma leitura atenta de uma amostra continua essencial.`:`Com ${e} ${t}, a leitura integral torna-se impraticável: métodos computacionais (text mining, amostragem sistemática, classificação) passam a ser centrais — e a validação também.`}let s=[...new Set(r.flatMap(e=>e.m.paths))].map(e=>({id:e,title:sh[e]??e,available:ch.has(e)}));return{question:e,generic:i,methods:r.map(e=>({id:e.m.id,label:e.m.label,matched:e.hits,reframing:e.m.reframing})),scale:o,languages:[...new Set(r.flatMap(e=>e.m.languages))],tools:[...new Set(r.flatMap(e=>e.m.tools))],paths:s,steps:r[0].m.steps,cautions:[...new Set(r.flatMap(e=>e.m.cautions))],firstStep:s.find(e=>e.available)??s[0]}}var uh=e=>Object.keys(e).sort().map(t=>im.parse(e[t])),dh=function(e,t){let n=new Map(t.map(e=>[e.course,e.lessons]));return e.map(e=>({...e,lessons:(e.lessons??[]).map(t=>({...t,micro:n.get(e.id)?.[t.id]??[]}))}))}(uh(Object.assign({"/content/courses/01-pensamento-computacional.yaml":`id: pensamento-computacional
+**Na investigação:** cada linha corresponde a uma decisão explícita e verificável — é isso que torna uma análise computacional reprodutível.${t}`:o?`${o.text}${t}`:`Boa pergunta. Consigo explicar conceitos como variáveis, listas, dicionários, ciclos, condições, funções, texto, CSV e contagens, ou explicar o teu código linha a linha (escreve "explica o código"). O que queres compreender melhor?${t}`}var oh=[{id:`texto`,label:`Análise computacional de texto`,keywords:`entrevista.entrevistas.texto.textos.discurso.discursos.respostas abertas.resposta aberta.jornal.jornais.imprensa.notícia.notícias.narrativa.narrativas.corpus.palavra.palavras.conteúdo.tema.temas.carta.cartas.diário.diários.literatura.romance.poema.comentários.transcrição.transcrições.manifesto.parlamento`.split(`.`),reframing:`O teu material é sobretudo linguagem. Computacionalmente, isto torna-se um corpus: um conjunto de documentos que pode ser limpo, segmentado, contado e codificado — sem substituir a leitura interpretativa.`,languages:[`Python`],tools:[`Python (str, collections, re)`,`pandas`,`spaCy / NLTK para português`,`Voyant Tools para exploração rápida`],paths:[`python-csh`,`texto-leitura-computacional`,`preparar-dados`,`humanidades-digitais`],steps:[`Reunir os documentos num formato legível por máquina (txt ou csv), com metadados (data, autor, contexto).`,`Anonimizar dados pessoais antes de qualquer análise.`,`Normalizar o texto (minúsculas, pontuação) e decidir o que conta como 'palavra'.`,`Explorar frequências e palavras-chave em contexto (concordâncias).`,`Construir um livro de códigos (codebook) e aplicar codificação assistida por computador.`,`Voltar aos excertos: validar qualitativamente o que os números sugerem.`],cautions:[`Frequência não é importância: um tema raro pode ser analiticamente central.`,`Listas de palavras (stopwords, dicionários) incorporam decisões teóricas — documenta-as.`,`Entrevistas exigem consentimento informado e anonimização rigorosa (RGPD).`]},{id:`inquerito`,label:`Análise de inquéritos e dados quantitativos`,keywords:`inquérito.inquéritos.questionário.questionários.estatística.percentagem.percentagens.amostra.desigualdade.desigualdades.rendimento.salário.censos.censo.indicador.indicadores.taxa.variável.variáveis.correlação.regressão.eleitores.eleitoral.eleições.abstenção.fatores.tipologia.média.dados sociais.ine.pordata.eurostat.satisfação.escala`.split(`.`),reframing:`A tua pergunta envolve medir e comparar. Computacionalmente, trabalharás com uma tabela (casos × variáveis), produzindo distribuições, cruzamentos e visualizações — e interrogando sempre como as categorias foram construídas.`,languages:[`Python`,`R`],tools:[`pandas (Python) ou tidyverse (R)`,`statistics / scipy`,`ggplot2 ou matplotlib`,`Quarto para relatórios reproduzíveis`],paths:[`python-csh`,`preparar-dados`,`explicar-prever`,`r-investigacao-social`],steps:[`Obter o ficheiro de dados e o respetivo dicionário de variáveis.`,`Limpar e recodificar categorias (valores em falta, 'NS/NR', escalas).`,`Descrever: frequências, percentagens, médias e medianas.`,`Cruzar variáveis (por exemplo, situação habitacional × região).`,`Visualizar com rigor: eixos honestos, bases de percentagem explícitas.`,`Só depois avançar para inferência ou modelos, conhecendo os seus pressupostos.`],cautions:[`Verifica a representatividade da amostra antes de generalizar.`,`Categorias como 'género' ou 'etnia' são construções sociais: discute como foram medidas.`,`Correlação não implica causalidade.`]},{id:`arquivo`,label:`Bases de dados e organização de arquivos`,keywords:[`arquivo`,`arquivos`,`coleção`,`coleções`,`acervo`,`registos`,`registo`,`catálogo`,`inventário`,`documentos históricos`,`paroquial`,`paroquiais`,`fontes`,`museu`,`biblioteca`,`fichas`,`metadados`,`base de dados`,`prosopografia`,`genealogia`,`notarial`],reframing:`Estás a lidar com muitas entidades relacionadas (pessoas, documentos, lugares, datas). Uma base de dados relacional permite organizá-las, interrogá-las e cruzá-las com precisão.`,languages:[`SQL`,`Python`],tools:[`SQLite / DB Browser for SQLite`,`SQL`,`OpenRefine para limpeza`,`Normas de metadados (Dublin Core)`],paths:[`sql-bases-dados`,`arquivos-preservacao-curadoria`,`patrimonio-digital`],steps:[`Identificar as entidades (pessoa, documento, lugar) e as relações entre elas.`,`Desenhar tabelas e definir identificadores únicos.`,`Transcrever/normalizar os registos (datas, nomes, grafias antigas).`,`Interrogar a base com consultas SQL (filtros, contagens, junções).`,`Exportar resultados para análise e visualização.`],cautions:[`Normalizar grafias históricas apaga variação que pode ser significativa: guarda sempre a forma original.`,`Os silêncios do arquivo (quem não foi registado) não aparecem nas consultas.`]},{id:`espaco`,label:`Cartografia e análise espacial`,keywords:[`mapa`,`mapas`,`território`,`territorial`,`territoriais`,`cidade`,`cidades`,`bairro`,`bairros`,`região`,`regiões`,`concelho`,`concelhos`,`freguesia`,`freguesias`,`espacial`,`geográfico`,`geografia`,`localização`,`urbano`,`urbana`,`segregação`,`gentrificação`,`mobilidade`],reframing:`A tua pergunta tem uma dimensão espacial. Ligarás dados a unidades territoriais (freguesias, concelhos) ou coordenadas e produzirás mapas que tornam visíveis padrões e desigualdades.`,languages:[`Python`,`R`,`JavaScript`],tools:[`QGIS`,`geopandas (Python) ou sf (R)`,`Leaflet (JavaScript) para mapas interativos`,`Dados abertos: INE, dados.gov.pt`],paths:[`python-csh`,`humanidades-espaciais`,`humanidades-digitais`],steps:[`Obter limites administrativos (ex.: CAOP) e dados por unidade territorial.`,`Juntar dados e geometria através de um código comum.`,`Escolher classes e cores com cuidado (mapas coropléticos).`,`Interpretar padrões e testar se dependem da escala escolhida.`],cautions:[`O problema da unidade de área modificável: mudar a escala pode mudar as conclusões.`,`Mapas de pontos com moradas podem identificar pessoas — agrega ou desfoca.`]},{id:`redes`,label:`Análise de redes`,keywords:[`rede`,`redes`,`relação`,`relações`,`ligação`,`ligações`,`organizações`,`atores`,`actores`,`colaboração`,`parcerias`,`influência`,`elite`,`elites`,`comunidade`,`comunidades`,`correspondência`,`interlocking`,`conexões`,`polarização`,`homofilia`,`seguidores`],reframing:`O teu foco está nas relações. Representarás atores como nós e relações como arestas, o que permite medir centralidade, detetar comunidades e visualizar estruturas.`,languages:[`Python`,`R`],tools:[`networkx (Python)`,`igraph (R/Python)`,`Gephi para visualização`],paths:[`python-csh`,`redes-visualizacao`,`redes-estrutura-social`,`sql-bases-dados`],steps:[`Definir o que é um nó e o que conta como ligação (e com que peso).`,`Construir uma lista de arestas (quem — liga a — quem).`,`Calcular métricas (grau, intermediação) e detetar comunidades.`,`Visualizar e regressar ao contexto qualitativo das relações.`],cautions:[`As fronteiras da rede (quem incluis) determinam os resultados.`,`Uma ligação nos dados não equivale necessariamente a uma relação social significativa.`]},{id:`web`,label:`Recolha de dados digitais (web e plataformas)`,keywords:[`redes sociais`,`twitter`,`instagram`,`facebook`,`tiktok`,`youtube`,`website`,`websites`,`sites`,`online`,`scraping`,`raspagem`,`api`,`apis`,`rss`,`publicações`,`plataforma`,`plataformas`,`fórum`,`fóruns`,`digital`,`internet`,`hashtag`,`influencers`,`reddit`],reframing:`Os teus dados estão na web. Aprenderás a recolhê-los de forma automatizada (APIs, web scraping), respeitando a lei, os termos de utilização e a ética de investigação.`,languages:[`Python`],tools:[`requests + BeautifulSoup`,`APIs oficiais das plataformas`,`pandas para organizar os dados recolhidos`],paths:[`python-csh`,`recolha-dados-digitais`,`preparar-dados`,`humanidades-publicas-criticas`],steps:[`Verificar os termos de utilização, o robots.txt e a existência de uma API oficial.`,`Avaliar implicações éticas e de proteção de dados (RGPD).`,`Recolher uma amostra pequena e documentar o processo.`,`Guardar os dados com metadados de recolha (data, consulta, versão).`],cautions:[`Dados públicos não são automaticamente dados eticamente utilizáveis.`,`As plataformas mudam algoritmos e acessos: a reprodutibilidade é frágil.`]},{id:`narrativa`,label:`Narrativas digitais e visualização interativa`,keywords:[`storytelling`,`narrativa digital`,`exposição`,`exposições`,`interativa`,`interativo`,`visualização interativa`,`website`,`público`,`divulgação`,`museu virtual`,`linha do tempo`,`cronologia`,`jornalismo de dados`,`multimédia`],reframing:`Queres comunicar resultados de forma interativa. JavaScript e ferramentas web permitem criar visualizações, cronologias e narrativas exploráveis pelo público.`,languages:[`JavaScript`,`HTML/CSS`],tools:[`HTML/CSS/JavaScript`,`D3.js ou Observable Plot`,`TimelineJS / StoryMapJS`,`Leaflet`],paths:[`interfaces-web`,`humanidades-publicas-criticas`,`redes-visualizacao`],steps:[`Definir a história e o público antes da tecnologia.`,`Preparar os dados num formato simples (CSV/JSON).`,`Prototipar a visualização e testá-la com leitores reais.`,`Garantir acessibilidade (texto alternativo, contraste, navegação por teclado).`],cautions:[`Toda a visualização é uma argumentação: torna explícitas as escolhas de enquadramento.`]},{id:`edicao`,label:`Edição digital e codificação de fontes textuais`,keywords:[`edição`,`edição crítica`,`edição digital`,`manuscrito`,`manuscritos`,`transcrever`,`tei`,`xml`,`codificação`,`codificar`,`anotar`,`anotação`,`epistolário`,`correspondência`,`fontes textuais`,`património textual`,`paleografia`,`variantes`,`testemunhos`,`abreviaturas`,`marginália`,`diplomática`],reframing:`Trabalhas com fontes textuais cuja forma importa. Codificá-las em XML/TEI torna explícitas as tuas decisões editoriais (abreviaturas, rasuras, entidades) e permite interrogar e publicar o texto sem perder a fidelidade à fonte.`,languages:[`XML/TEI`,`XPath`],tools:[`Diretrizes TEI P5`,`Oxygen XML Editor ou VS Code`,`XPath/XSLT`,`TEI Publisher ou EVT para publicação`],paths:[`edicao-digital`,`edicao-conhecimento`,`sql-bases-dados`],steps:[`Definir os critérios de transcrição e edição (desdobrar abreviaturas? regularizar grafias?).`,`Codificar o cabeçalho TEI com a proveniência da fonte.`,`Marcar a estrutura do texto e os fenómenos relevantes (pessoas, lugares, datas, rasuras).`,`Interrogar o documento ou o corpus com XPath.`,`Publicar versões diplomática e interpretativa a partir do mesmo ficheiro.`],cautions:[`A marcação é interpretação: documenta os critérios para que outros possam discordar com conhecimento de causa.`,`Uma codificação inconsistente produz contagens silenciosamente erradas.`]},{id:`ia`,label:`Inteligência artificial e classificação automática`,keywords:[`inteligência artificial`,`ia`,`machine learning`,`aprendizagem automática`,`classificar`,`classificação`,`automatizar`,`automatização`,`modelo de linguagem`,`modelos de linguagem`,`chatgpt`,`llm`,`algoritmo`,`algoritmos`,`enviesamento`,`previsão`,`prever`],reframing:`A tua pergunta envolve automatizar julgamentos (classificar, prever, resumir). Aprenderás a usar modelos de IA como instrumentos — avaliando a sua validade, enviesamentos e transparência.`,languages:[`Python`],tools:[`Python`,`scikit-learn`,`APIs de modelos de linguagem`,`Anotação manual para validação`],paths:[`python-csh`,`historia-quantitativa-modelacao`,`explicar-prever`,`imagem-reconhecimento`,`ia-metodos-computacionais`],steps:[`Definir categorias com clareza teórica e anotar manualmente uma amostra.`,`Testar a classificação automática contra essa anotação (validação).`,`Medir a concordância e analisar os erros sistemáticos.`,`Documentar o modelo, a versão e as instruções usadas (reprodutibilidade).`],cautions:[`Os modelos reproduzem enviesamentos dos dados de treino.`,`Sem validação humana, uma classificação automática não é um resultado científico.`]},{id:`imagem`,label:`Imagens, digitalização e reconhecimento automático`,keywords:[`imagem`,`imagens`,`fotografia`,`fotografias`,`ocr`,`htr`,`digitalizado`,`digitalizados`,`digitalização`,`pintura`,`pinturas`,`cartaz`,`cartazes`,`visual`,`visuais`,`manuscritos digitalizados`,`reconhecimento`,`ilustrações`,`postais`,`cinema`,`filme`,`filmes`,`multimodal`],reframing:`O teu material é visual ou está em imagens digitalizadas. Aprenderás a extrair texto (OCR/HTR), a medir propriedades visuais e a classificar imagens — avaliando sempre a qualidade do reconhecimento.`,languages:[`Python`],tools:[`Tesseract / Kraken (OCR)`,`Transkribus / eScriptorium (HTR)`,`Pillow, scikit-image ou OpenCV`,`Anotação manual para validação`],paths:[`imagem-reconhecimento`,`texto-leitura-computacional`],steps:[`Digitalizar com qualidade e registar metadados técnicos (resolução, formato).`,`Preparar as imagens: binarização, recorte, segmentação de linhas.`,`Reconhecer texto ou extrair medidas visuais.`,`Avaliar com uma amostra transcrita ou anotada (CER, WER, exatidão).`,`Só então analisar em escala, declarando a taxa de erro.`],cautions:[`Erros de OCR/HTR distorcem pesquisas e contagens: mede-os e reporta-os.`,`Classificar pessoas em imagens levanta problemas éticos sérios.`]},{id:`historia-quantitativa`,label:`Séries históricas, estatística e modelação`,keywords:[`série`,`séries`,`demografia`,`demográfico`,`mortalidade`,`natalidade`,`preços`,`epidemia`,`epidemias`,`peste`,`crise`,`crises`,`simulação`,`simular`,`modelo`,`modelos`,`modelar`,`agentes`,`evolução`,`tendência`,`tendências`,`longo prazo`,`conjuntura`,`quantitativa`,`quantitativo`],reframing:`A tua pergunta pede medir mudanças no tempo ou explorar cenários. Transformarás fontes seriais em séries numéricas e, se fizer sentido, construirás modelos que tornam explícitas as tuas hipóteses.`,languages:[`Python`,`R`],tools:[`Python (statistics, pandas)`,`statsmodels para séries temporais`,`Mesa ou NetLogo para modelos de agentes`],paths:[`historia-quantitativa-modelacao`,`python-csh`,`r-investigacao-social`],steps:[`Fazer a crítica da fonte serial (lacunas, mudanças de registo).`,`Construir a série e descrever tendência, sazonalidade e anomalias.`,`Medir relações com cuidado (correlação não é causalidade).`,`Se útil, modelar o processo e comparar o modelo com as fontes.`],cautions:[`Uma série reflete também a forma como a fonte foi produzida.`,`Um modelo explora hipóteses; não prova o que aconteceu.`]},{id:`conhecimento`,label:`Ontologias, grafos de conhecimento e dados ligados`,keywords:[`ontologia`,`ontologias`,`grafo`,`grafos`,`wikidata`,`linked data`,`dados ligados`,`dados abertos`,`web semântica`,`rdf`,`sparql`,`vocabulário`,`vocabulários`,`autoridades`,`interoperabilidade`,`cidoc`,`metadados ligados`],reframing:`Queres representar entidades e relações de forma explícita e reutilizável. Triplos, ontologias e URI permitem ligar os teus dados a autoridades como o Wikidata e fazer perguntas com vários saltos.`,languages:[`Python`,`RDF/SPARQL`],tools:[`rdflib (Python)`,`Wikidata e o seu serviço SPARQL`,`CIDOC CRM, FOAF, Dublin Core`,`OpenRefine (reconciliação)`],paths:[`edicao-conhecimento`,`arquivos-preservacao-curadoria`],steps:[`Escrever perguntas de competência.`,`Reutilizar vocabulários existentes antes de criar classes novas.`,`Converter os dados em triplos com URI estáveis.`,`Ligar entidades a autoridades externas e publicar com licença aberta.`],cautions:[`Abrir dados sobre pessoas exige cuidado com o RGPD e com as comunidades representadas.`]},{id:`participacao`,label:`Humanidades públicas, participativas e crowdsourcing`,keywords:[`participação`,`participativa`,`participativo`,`comunidade local`,`voluntários`,`crowdsourcing`,`memória`,`memórias`,`co-criação`,`cidadãos`,`transcrição colaborativa`,`etnografia`,`etnográfico`,`ativismo`,`moradores`],reframing:`A tua investigação envolve públicos ou comunidades. Computacionalmente, trabalharás com contributos de muitas pessoas — e com a responsabilidade de avaliar quem participa, como validar e como devolver resultados.`,languages:[`Python`,`JavaScript`],tools:[`Zooniverse / FromThePage`,`Omeka para exposições`,`Python para consenso e análise de participação`],paths:[`humanidades-publicas-criticas`,`interfaces-web`],steps:[`Definir com a comunidade as perguntas e os modos de participação.`,`Desenhar tarefas claras e redundantes (várias pessoas por tarefa).`,`Combinar contributos (consenso) e rever os casos difíceis.`,`Avaliar quem participou e quem ficou de fora.`,`Devolver e creditar os resultados.`],cautions:[`Participação não é trabalho gratuito: reconhece e compensa.`,`Dados de comunidades exigem consentimento e anonimização.`]}],sh={"pensamento-computacional":`Pensamento Computacional`,"edicao-digital":`Edição Digital e Codificação de Texto`,"interfaces-web":`Interfaces Web e Visualização`,"patrimonio-digital":`Património Cultural e Tecnologias Digitais`,"python-csh":`Python para Ciências Sociais e Humanidades`,"r-investigacao-social":`R para Investigação Social`,"sql-bases-dados":`SQL e Bases de Dados`,"humanidades-digitais":`Humanidades Digitais`,"ia-metodos-computacionais":`Inteligência Artificial e Métodos Computacionais`,"texto-leitura-computacional":`Texto, Linguagem e Leitura Computacional`,"imagem-reconhecimento":`Imagem, Reconhecimento e Análise Cultural`,"historia-quantitativa-modelacao":`História Quantitativa, Estatística e Modelação`,"redes-visualizacao":`Redes e Visualização`,"humanidades-espaciais":`Humanidades Espaciais e Cartografia Digital`,"edicao-conhecimento":`Edição Crítica, TEI e Representação do Conhecimento`,"arquivos-preservacao-curadoria":`Arquivística Digital, Preservação e Curadoria`,"humanidades-publicas-criticas":`Humanidades Públicas, Participativas e Críticas`,"recolha-dados-digitais":`Recolher Dados Digitais`,"preparar-dados":`Preparar Dados: Tabelas, Texto e Redes`,"redes-estrutura-social":`Redes e Estrutura Social`,"explicar-prever":`Explicar e Prever: Modelos para as Ciências Sociais`},ch=new Set([`pensamento-computacional`,`python-csh`,`sql-bases-dados`,`edicao-digital`,`interfaces-web`,`texto-leitura-computacional`,`imagem-reconhecimento`,`historia-quantitativa-modelacao`,`redes-visualizacao`,`humanidades-espaciais`,`edicao-conhecimento`,`arquivos-preservacao-curadoria`,`humanidades-publicas-criticas`,`recolha-dados-digitais`,`preparar-dados`,`redes-estrutura-social`,`explicar-prever`]);function lh(e){let t=function(e){return` `+e.toLowerCase().replace(/[.,;:!?()"'«»]/g,` `).replace(/\s+/g,` `)+` `}(e),n=oh.map(e=>{let n=e.keywords.filter(e=>t.includes(` `+e+` `)||e.length>6&&t.includes(e));return{m:e,hits:n,score:n.length}}).filter(e=>e.score>0).sort((e,t)=>t.score-e.score),r=n.length?n.slice(0,2):[{m:oh[0],hits:[],score:0}],i=n.length===0,a=e.match(/(\d[\d.\s]*)\s*(entrevistas|respostas|documentos|textos|discursos|cartas|notícias|artigos|registos|casos|pessoas|inquiridos)/i),o=null;if(a){let e=parseInt(a[1].replace(/[.\s]/g,``),10),t=a[2].toLowerCase();o=e<30?`Com ${e} ${t}, a leitura integral continua viável. A programação ajuda sobretudo a organizar, pesquisar e documentar a análise.`:e<=1e3?`Com ${e} ${t}, a escala justifica apoio computacional (contagens, codificação assistida, pesquisa), mas uma leitura atenta de uma amostra continua essencial.`:`Com ${e} ${t}, a leitura integral torna-se impraticável: métodos computacionais (text mining, amostragem sistemática, classificação) passam a ser centrais — e a validação também.`}let s=[...new Set(r.flatMap(e=>e.m.paths))].map(e=>({id:e,title:sh[e]??e,available:ch.has(e)}));return{question:e,generic:i,methods:r.map(e=>({id:e.m.id,label:e.m.label,matched:e.hits,reframing:e.m.reframing})),scale:o,languages:[...new Set(r.flatMap(e=>e.m.languages))],tools:[...new Set(r.flatMap(e=>e.m.tools))],paths:s,steps:r[0].m.steps,cautions:[...new Set(r.flatMap(e=>e.m.cautions))],firstStep:s.find(e=>e.available)??s[0]}}var uh=e=>Object.keys(e).sort().map(t=>im.parse(e[t])),dh=function(e,t){let n=new Map(t.map(e=>[e.course,e.lessons]));return e.map(e=>({...e,lessons:(e.lessons??[]).map(t=>({...t,micro:n.get(e.id)?.[t.id]??[]}))}))}(uh(Object.assign({"/content/courses/01-pensamento-computacional.yaml":`id: pensamento-computacional
 order: 1
+stage: Fundamentos
 title: Pensamento Computacional
 subtitle: Pensar como um programador sem deixar de pensar como cientista social
 description: >
@@ -200,6 +201,10 @@ lessons:
     question: >
       Se tivesses de explicar a um assistente de investigação, passo a passo,
       como organizar 500 respostas a um inquérito, o que lhe dirias?
+    objectives:
+      - Explicar o que é um programa por palavras tuas.
+      - Escrever e correr a primeira instrução em Python.
+      - Distinguir o que o código faz do que fica para ti decidir.
     intro: >
       Programar é escrever instruções suficientemente precisas para que uma máquina
       as execute. Para quem investiga, é sobretudo uma forma de tornar explícito —
@@ -312,6 +317,10 @@ lessons:
     question: >
       Como transformar a pergunta "de que falam os inquiridos quando falam de
       habitação?" num problema que um computador consiga ajudar a resolver?
+    objectives:
+      - Decompor um problema de investigação em passos.
+      - Reconhecer padrões e abstrações nos teus dados.
+      - Dizer o que uma abstração deixa de fora.
     intro: >
       O pensamento computacional assenta em quatro operações — decomposição,
       reconhecimento de padrões, abstração e algoritmos. Todas têm paralelos
@@ -442,6 +451,10 @@ lessons:
     question: >
       Como escrever um protocolo de anonimização de entrevistas tão preciso que
       qualquer pessoa — ou máquina — o aplique da mesma forma?
+    objectives:
+      - Escrever instruções sem ambiguidade.
+      - Prever a ordem em que o Python executa um programa.
+      - Usar pseudocódigo antes de escrever código.
     intro: >
       Um algoritmo é uma sequência finita de instruções precisas. A ordem importa,
       e a ambiguidade é o seu principal inimigo.
@@ -572,6 +585,10 @@ lessons:
     question: >
       Como guardar a informação de um inquirido — idade, região, rendimento,
       satisfação — de forma que o computador a possa tratar corretamente?
+    objectives:
+      - Guardar e atualizar valores em variáveis.
+      - Distinguir texto, números e valores lógicos.
+      - Converter texto em número quando a análise o pede.
     intro: >
       Variáveis são nomes que guardam valores. Cada valor tem um tipo (texto,
       número inteiro, número decimal, verdadeiro/falso) — e o tipo determina
@@ -756,6 +773,10 @@ lessons:
     question: >
       Como percorrer automaticamente centenas de respostas e aplicar a cada uma
       o mesmo critério de classificação?
+    objectives:
+      - Escrever critérios com if, elif e else.
+      - Repetir um procedimento em muitos casos com for.
+      - Justificar os cortes usados numa classificação.
     intro: >
       Condições permitem tomar decisões (se… então…). Ciclos permitem repetir um
       procedimento para cada elemento de um conjunto. Juntos, são o coração da
@@ -971,6 +992,10 @@ lessons:
     question: >
       Como garantir que o mesmo procedimento de classificação é aplicado de forma
       idêntica a todos os casos — hoje, daqui a um ano, e por outra investigadora?
+    objectives:
+      - Definir uma função com parâmetros e resultado.
+      - Reutilizar o mesmo critério em toda a análise.
+      - Ligar funções a reprodutibilidade.
     intro: >
       Uma função é um procedimento com nome, que recebe dados de entrada e devolve
       um resultado. É o equivalente computacional de um protocolo metodológico.
@@ -1143,6 +1168,10 @@ lessons:
     question: >
       Como organizar um catálogo de cartas de um arquivo — com autor, destinatário,
       ano e local — para depois o pesquisar e cruzar?
+    objectives:
+      - Escolher entre listas e dicionários.
+      - Representar uma tabela como lista de dicionários.
+      - Contar categorias com um dicionário.
     intro: >
       Listas guardam sequências; dicionários associam chaves a valores; uma lista
       de dicionários é, na prática, uma tabela. Escolher a estrutura certa é
@@ -1324,6 +1353,10 @@ lessons:
     question: >
       Dado um conjunto de respostas abertas e um livro de códigos, como produzir
       — e validar — uma primeira codificação temática automática?
+    objectives:
+      - Resolver um problema em cinco passos.
+      - Ler uma mensagem de erro e corrigi-la.
+      - Validar uma codificação automática com leitura.
     intro: >
       Nesta lição juntas tudo: decompor o problema, escolher estruturas de dados,
       escrever funções e ciclos, testar com casos pequenos e ler os erros com calma.
@@ -1498,6 +1531,7 @@ lessons:
         - Onde entraria a leitura qualitativa e a validação?
 `,"/content/courses/02-python-csh.yaml":`id: python-csh
 order: 2
+stage: Fundamentos
 title: Python para Ciências Sociais e Humanidades
 subtitle: Textos, inquéritos e dados para responder a perguntas de investigação
 description: >
@@ -1521,6 +1555,9 @@ lessons:
       Num inquérito com 60 respostas, 28 pessoas vivem em casa arrendada.
       Como passar destas contagens para resultados comunicáveis — percentagens,
       frases, tabelas?
+    objectives:
+      - Fazer contas e mostrar resultados em Python.
+      - Calcular uma percentagem e indicar a sua base.
     intro: >
       O Python é hoje uma das linguagens mais usadas nas Ciências Sociais
       computacionais e nas Humanidades Digitais. Começamos pelo essencial:
@@ -1632,6 +1669,10 @@ lessons:
     question: >
       Como ler quatro entrevistas sobre precariedade laboral e localizar, em cada
       uma, as passagens que falam de contratos?
+    objectives:
+      - Procurar, cortar e contar em textos.
+      - Ler uma entrevista a partir de um ficheiro.
+      - Interpretar a ausência de uma palavra com cautela.
     intro: >
       Grande parte dos dados das Ciências Sociais e Humanidades é texto. Em Python,
       texto é uma \`str\` — e as strings têm métodos poderosos para normalizar,
@@ -1786,6 +1827,10 @@ lessons:
     question: >
       Num inquérito, a região aparece escrita como "Lisboa", "lisboa ", "LISBOA" e "Lx".
       Como harmonizar os dados sem apagar informação relevante?
+    objectives:
+      - Reconhecer os problemas típicos de dados recolhidos.
+      - Recodificar valores com um dicionário.
+      - Tratar valores em falta sem os esconder.
     intro: >
       A limpeza de dados ocupa frequentemente a maior parte do tempo de uma análise.
       Não é uma tarefa menor: cada decisão de limpeza é uma decisão metodológica
@@ -1943,6 +1988,10 @@ lessons:
     question: >
       Como abrir o ficheiro de um inquérito sobre habitação, selecionar os inquiridos
       de uma região e calcular o seu rendimento médio?
+    objectives:
+      - Ler um ficheiro CSV linha a linha.
+      - Filtrar casos e calcular médias.
+      - Reconhecer separadores e codificações diferentes.
     intro: >
       O CSV é o formato universal para tabelas: texto simples, uma linha por caso,
       colunas separadas por vírgulas. Excel, SPSS, R e Python leem e escrevem CSV.
@@ -2092,6 +2141,10 @@ lessons:
     question: >
       A satisfação com a habitação varia consoante a situação habitacional?
       Como construir tabelas de frequências e cruzamentos para o investigar?
+    objectives:
+      - Fazer tabelas de frequências e percentagens.
+      - Cruzar duas variáveis.
+      - Escolher entre percentagens em linha e em coluna.
     intro: >
       Frequências, percentagens e tabelas cruzadas são as ferramentas base da análise
       de inquéritos. Com \`collections.Counter\` e dicionários, consegues construí-las
@@ -2277,6 +2330,10 @@ lessons:
     question: >
       O rendimento "típico" dos inquiridos é melhor descrito pela média ou pela
       mediana? E o que nos diz a dispersão?
+    objectives:
+      - Calcular média, mediana e dispersão.
+      - Escolher a medida certa para cada distribuição.
+      - Justificar o que se faz com escalas ordinais.
     intro: >
       A estatística descritiva resume distribuições: medidas de tendência central
       (média, mediana, moda) e de dispersão (desvio-padrão, amplitude, quartis).
@@ -2400,6 +2457,10 @@ lessons:
     question: >
       Como mudou o vocabulário de discursos parlamentares entre 1976 e 2024?
       Que palavras emergem — e quais desaparecem?
+    objectives:
+      - Dividir um texto em palavras e contar.
+      - Ver cada palavra no seu contexto.
+      - Justificar a lista de palavras vazias.
     intro: >
       A análise de conteúdo assistida por computador combina contagens (frequências,
       palavras-chave) com a leitura em contexto. Vais aprender a tokenizar textos,
@@ -2592,6 +2653,10 @@ lessons:
     question: >
       Como mostrar, de forma honesta e legível, a distribuição das situações
       habitacionais e a satisfação de cada grupo?
+    objectives:
+      - Fazer gráficos com o módulo humancode.
+      - Reconhecer um gráfico que engana.
+      - Escolher um gráfico adequado à pergunta.
     intro: >
       Uma visualização é um argumento visual. Vais aprender a produzir gráficos de
       barras, linhas e tabelas — e a reconhecer as escolhas que tornam um gráfico
@@ -2738,6 +2803,7 @@ lessons:
         - O que o gráfico mostrava? O que deixava de fora?
 `,"/content/courses/03-sql-arquivos.yaml":`id: sql-arquivos
 order: 3
+stage: Fundamentos
 title: SQL para Arquivos e Património Digital
 subtitle: Organizar, interrogar e cruzar registos de arquivos, coleções e correspondência
 description: >
@@ -2763,6 +2829,10 @@ lessons:
     question: >
       Como transformar as fichas de um arquivo epistolar — quem escreveu a quem,
       quando, de onde e sobre quê — numa estrutura que se possa interrogar?
+    objectives:
+      - Ler a estrutura de uma base de dados.
+      - Fazer a primeira consulta com SELECT.
+      - Explicar para que servem os identificadores.
     intro: >
       Uma base de dados relacional organiza a informação em tabelas ligadas entre
       si. Cada tabela descreve um tipo de entidade (pessoas, cartas, lugares,
@@ -2896,6 +2966,10 @@ lessons:
     question: >
       Que cartas foram escritas em francês antes de 1900? E que objetos do século
       XVIII precisam de intervenção de conservação?
+    objectives:
+      - Filtrar registos com WHERE.
+      - Ordenar resultados com ORDER BY.
+      - Guardar datas num formato que se possa ordenar.
     intro: >
       Raramente queremos ver uma tabela inteira. \`WHERE\` filtra os registos que
       cumprem uma condição e \`ORDER BY\` ordena o resultado — o equivalente a
@@ -3034,6 +3108,10 @@ lessons:
     question: >
       Sobre que assuntos se escrevia mais nesta correspondência? As cartas em
       francês são mais longas do que as em português?
+    objectives:
+      - Contar e resumir com funções de agregação.
+      - Agrupar registos com GROUP BY.
+      - Desconfiar de médias com poucos casos.
     intro: >
       As funções de agregação resumem muitos registos num só valor; \`GROUP BY\`
       calcula esse resumo para cada grupo. É a passagem da ficha individual para
@@ -3167,6 +3245,10 @@ lessons:
     question: >
       Quem escreveu cada carta, de que cidade, e quais são as cidades de onde
       partiu mais correspondência?
+    objectives:
+      - Juntar tabelas com JOIN.
+      - Usar a mesma tabela duas vezes na mesma consulta.
+      - Escolher entre JOIN e LEFT JOIN.
     intro: >
       A força das bases de dados relacionais está em cruzar tabelas. \`JOIN\`
       emparelha os registos de duas tabelas através de uma coluna comum — como
@@ -3304,6 +3386,10 @@ lessons:
     question: >
       Quem está no centro desta rede epistolar — e quem quase não aparece? O que
       a estrutura da base de dados nos deixa (ou não) ver?
+    objectives:
+      - Transformar cartas numa lista de ligações.
+      - Escrever uma consulta dentro de outra.
+      - Ler os silêncios de um arquivo.
     intro: >
       Uma tabela de cartas é também uma lista de ligações entre pessoas. Com SQL
       podemos extrair essa rede — pares remetente → destinatário com o número de
@@ -3439,6 +3525,7 @@ lessons:
         ficaram de fora e como podes torná-lo explícito nos teus resultados?
 `,"/content/courses/04-edicao-digital-tei.yaml":`id: edicao-digital-tei
 order: 4
+stage: Fundamentos
 title: Edição Digital de Texto com XML/TEI
 subtitle: Codificar, descrever e interrogar fontes textuais com XML, TEI e XPath
 description: >
@@ -3463,6 +3550,10 @@ lessons:
     question: >
       Como tornar explícito, para uma máquina, que "Rosa" é uma pessoa, "Braga" um
       lugar e "12 de Maio de 1891" uma data — sem alterar o texto da fonte?
+    objectives:
+      - Marcar um texto com elementos e atributos.
+      - Corrigir um documento mal formado.
+      - Explicar porque marcar é interpretar.
     intro: >
       XML é uma linguagem de marcação: acrescenta ao texto etiquetas que dizem o
       que cada parte é. Não executa nada — descreve. É a base da edição digital
@@ -3606,6 +3697,10 @@ lessons:
     question: >
       Como descrever, no próprio ficheiro, de onde vem uma carta, quem a
       transcreveu e onde está o original?
+    objectives:
+      - Montar o esqueleto de um documento TEI.
+      - Descrever o envio e a receção de uma carta.
+      - Preencher os metadados mínimos de uma edição.
     intro: >
       A TEI (Text Encoding Initiative) é o padrão internacional para codificar
       textos nas Humanidades. Define um vocabulário comum de elementos e obriga a
@@ -3866,6 +3961,10 @@ lessons:
       Como registar, numa edição digital, que a autora escreveu "prox." e
       queria dizer "próxima", que riscou uma palavra, ou que se enganou ao
       escrever?
+    objectives:
+      - Codificar abreviaturas, rasuras e acrescentos.
+      - Guardar a forma original e a corrigida lado a lado.
+      - Escrever critérios de edição claros.
     intro: >
       Uma edição crítica não é uma simples cópia: regista as particularidades da
       fonte e as intervenções do editor. A TEI tem elementos para isso, e
@@ -4037,6 +4136,10 @@ lessons:
     question: >
       Que pessoas são mencionadas na carta de Amélia Sarmento? Em que data foi
       enviada e que abreviaturas o editor desdobrou?
+    objectives:
+      - Percorrer um documento com caminhos XPath.
+      - Filtrar elementos com predicados.
+      - Contar intervenções editoriais.
     intro: >
       Depois de codificado, um documento TEI pode ser interrogado com XPath: uma
       linguagem para apontar para partes de um documento XML, como um endereço.
@@ -4159,6 +4262,10 @@ lessons:
     question: >
       Num pequeno corpus de cartas codificadas, que cartas foram escritas em
       francês, quem as enviou e sobre que assuntos?
+    objectives:
+      - Consultar várias cartas de uma só vez.
+      - Filtrar um corpus por língua e por correspondente.
+      - Detetar inconsistências na codificação.
     intro: >
       Quando muitos documentos seguem a mesma codificação, as perguntas passam a
       ser feitas ao corpus inteiro. Nesta lição consultas \`correspondencia_tei.xml\`:
@@ -4274,6 +4381,7 @@ lessons:
         registarias de forma sistemática em cada documento, e porquê?
 `,"/content/courses/05-javascript-interfaces.yaml":`id: javascript-interfaces
 order: 5
+stage: Fundamentos
 title: JavaScript para Interfaces Web e Visualização
 subtitle: Dados, páginas e visualizações para comunicar investigação na web
 description: >
@@ -4298,6 +4406,10 @@ lessons:
     question: >
       Quantos anos tinha Amélia Sarmento quando escreveu a carta de 1891 — e como
       escrever essa frase automaticamente para cada correspondente?
+    objectives:
+      - Criar variáveis e compor frases em JavaScript.
+      - Escrever condições com ===.
+      - Distinguir const de let.
     intro: >
       JavaScript é a linguagem que corre em todos os navegadores: é com ela que
       se constroem interfaces, mapas, cronologias e visualizações interativas. Se
@@ -4449,6 +4561,10 @@ lessons:
     question: >
       Quantos objetos de uma coleção patrimonial já estão digitalizados, e de que
       tipos são?
+    objectives:
+      - Representar registos como objetos.
+      - Percorrer uma coleção e contar.
+      - Explicar o que é JSON e para que serve.
     intro: >
       Na web, os dados viajam quase sempre em JSON: listas (arrays) de objetos com
       pares nome: valor. É o equivalente às listas e dicionários de Python — e às
@@ -4597,6 +4713,10 @@ lessons:
     question: >
       Como obter rapidamente os títulos dos objetos frágeis, os anos de uma
       coleção ou o objeto mais antigo — com instruções curtas e legíveis?
+    objectives:
+      - Filtrar, transformar e resumir com filter, map e reduce.
+      - Escrever funções flecha.
+      - Encadear passos de forma legível.
     intro: >
       As coleções em JavaScript têm métodos que recebem funções: \`filter\` escolhe
       elementos, \`map\` transforma-os, \`reduce\` resume-os. São a base do
@@ -4746,6 +4866,10 @@ lessons:
     question: >
       Como transformar os registos de uma coleção em fichas de uma página web —
       legíveis, acessíveis e seguras?
+    objectives:
+      - Transformar registos em HTML.
+      - Tratar o texto antes de o pôr numa página.
+      - Escrever bons textos alternativos.
     intro: >
       Uma interface web é texto HTML. Com JavaScript podemos gerá-lo a partir dos
       dados: uma ficha por objeto, uma linha por carta. No HumanCode, \`html(...)\`
@@ -4904,6 +5028,10 @@ lessons:
     question: >
       Como se distribui a coleção no tempo, e que história conta — ou esconde —
       um gráfico?
+    objectives:
+      - Preparar contagens para um gráfico.
+      - Calcular percentagens por grupo.
+      - Indicar sempre o número de casos.
     intro: >
       Visualizar é agregar e escolher. Com os métodos das lições anteriores
       preparamos os dados; \`grafico.barras\` e \`grafico.linhas\` desenham-nos. Numa
@@ -5063,6 +5191,7 @@ lessons:
         decisões de agregação estariam escondidas nela?
 `,"/content/courses/06-texto-leitura-computacional.yaml":`id: texto-leitura-computacional
 order: 6
+stage: Métodos das humanidades digitais
 title: Texto, Linguagem e Leitura Computacional
 subtitle: Da mineração de texto à hermenêutica digital — ler muitos textos e ler melhor um texto
 description: >
@@ -5088,6 +5217,12 @@ lessons:
     question: >
       Num arquivo de 60 notícias sobre a cidade, que palavras dominam os textos
       sobre habitação — e o que é que essa contagem diz (e não diz)?
+    objectives:
+      - Passar de um texto a uma tabela de frequências.
+      - Decidir que palavras retirar e porquê.
+      - Distinguir frequência de importância.
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
     intro: >
       A mineração de texto transforma textos em dados contáveis: divide-os em
       palavras (tokens), retira o ruído e procura padrões de frequência e
@@ -5225,6 +5360,10 @@ lessons:
     question: >
       Como ensinar um programa a dividir um texto em frases, reconhecer nomes
       próprios e encontrar expressões que andam juntas, como "alojamento local"?
+    objectives:
+      - Descrever os passos habituais do PLN.
+      - Escrever um lematizador simples.
+      - Avaliar um extrator com a precisão e a cobertura.
     intro: >
       O processamento de linguagem natural (PLN) é a área que modela a língua
       com computadores. Bibliotecas como spaCy ou Stanza fazem isto com modelos
@@ -5353,6 +5492,12 @@ lessons:
     question: >
       Sem ler os 60 artigos, é possível descobrir automaticamente de que grandes
       temas fala o arquivo — e verificar se os temas encontrados fazem sentido?
+    objectives:
+      - Explicar como funciona a modelação de tópicos.
+      - Interpretar misturas de tópicos por documento.
+      - Dar nome a um tópico com prudência.
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
     intro: >
       A modelação de tópicos (o modelo mais conhecido é o LDA — *Latent Dirichlet
       Allocation*) supõe que cada documento é uma mistura de tópicos e que cada
@@ -5482,6 +5627,10 @@ lessons:
     question: >
       As notícias sobre turismo são mais positivas do que as notícias sobre
       habitação? Como medir o "tom" de um texto — e com que limites?
+    objectives:
+      - Medir o tom de um texto com um léxico.
+      - Reconhecer erros com negações e ironia.
+      - Comparar o tom entre temas.
     intro: >
       A análise de sentimentos atribui a um texto uma polaridade (positiva,
       negativa, neutra). A forma mais transparente usa um léxico: uma lista de
@@ -5622,6 +5771,10 @@ lessons:
     question: >
       Duas investigadoras codificaram os mesmos 20 excertos de discursos. Até que
       ponto concordam — e a concordância é melhor do que o acaso?
+    objectives:
+      - Aplicar um livro de códigos.
+      - Calcular o kappa de Cohen.
+      - Usar o desacordo para melhorar as categorias.
     intro: >
       A análise de conteúdo (Krippendorff, Bardin) classifica unidades de texto
       segundo um livro de códigos explícito. A sua força é a sistematicidade: as
@@ -5730,6 +5883,10 @@ lessons:
     question: >
       Ao longo de cinco décadas de imprensa, quando é que o turismo se torna um
       assunto — e como o mostrar sem ler cada artigo?
+    objectives:
+      - Seguir palavras ao longo do tempo.
+      - Usar frequências relativas.
+      - Verificar se a composição do corpus mudou.
     intro: >
       Franco Moretti chamou leitura distante (*distant reading*) a estudar a
       literatura através de padrões agregados em milhares de obras, em vez da
@@ -5849,6 +6006,10 @@ lessons:
     question: >
       Num conto de uma página, como pode o computador ajudar a ler melhor — a
       ver repetições, ecos e mudanças de ritmo que escapam à primeira leitura?
+    objectives:
+      - Criar uma concordância com contexto.
+      - Alternar entre números e leitura.
+      - Escolher passagens com critério.
     intro: >
       A leitura aprofundada (*close reading*) é a análise atenta de um texto curto:
       palavras, imagens, estrutura. O computador não a substitui, mas pode
@@ -5970,6 +6131,10 @@ lessons:
     question: >
       Se duas decisões técnicas aparentemente neutras mudam o resultado, onde
       está a interpretação: nos dados, no código ou em quem o escreve?
+    objectives:
+      - Mostrar como as decisões mudam o resultado.
+      - Comparar duas formas de preparar o mesmo corpus.
+      - Manter um diário de decisões.
     intro: >
       A hermenêutica digital estuda a interpretação mediada por ferramentas
       digitais: cada escolha de pré-processamento é um ato interpretativo. A
@@ -6091,6 +6256,7 @@ lessons:
         ter mudado as conclusões? Como a documentarias?
 `,"/content/courses/07-imagem-reconhecimento.yaml":`id: imagem-reconhecimento
 order: 7
+stage: Métodos das humanidades digitais
 title: Imagem, Reconhecimento e Análise Cultural
 subtitle: Do OCR à análise multimodal — como os computadores "leem" documentos e imagens
 description: >
@@ -6116,6 +6282,10 @@ lessons:
     question: >
       Uma linha de um jornal digitalizado é só uma grelha de píxeis. Como é que
       um programa descobre que ali está escrita a palavra "CARTAS"?
+    objectives:
+      - Explicar como uma imagem se torna texto.
+      - Reconhecer letras por comparação com modelos.
+      - Prever o efeito dos erros de OCR nas pesquisas.
     intro: >
       O OCR converte imagens de texto impresso em texto editável e pesquisável.
       Os motores atuais (Tesseract, ABBYY, Kraken) usam redes neuronais, mas a
@@ -6245,6 +6415,10 @@ lessons:
     question: >
       Um modelo de HTR transcreveu seis linhas de uma escritura notarial de 1755.
       Está bom o suficiente para pesquisar nomes de pessoas?
+    objectives:
+      - Medir a taxa de erro de uma transcrição.
+      - Explicar o que é uma transcrição de referência.
+      - Decidir como tratar grafias antigas.
     intro: >
       O HTR (Transkribus, eScriptorium/Kraken) aprende a ler uma "mão" a partir de
       páginas transcritas por pessoas (o *ground truth*). Os resultados são
@@ -6388,6 +6562,10 @@ lessons:
     question: >
       Num arquivo de 16 fotografias sem descrição, consegue um programa separar
       as paisagens dos retratos — e quantas vezes se engana?
+    objectives:
+      - Descrever uma imagem com medidas.
+      - Escrever um classificador por regra.
+      - Separar os dados de afinação dos de avaliação.
     intro: >
       A visão computacional ensina computadores a extrair informação de imagens:
       classificar, detetar objetos, segmentar. Os sistemas atuais usam redes
@@ -6508,6 +6686,10 @@ lessons:
     question: >
       Numa página digitalizada com manchas, onde estão as linhas de texto? Como
       separar a tinta do papel envelhecido?
+    objectives:
+      - Ler um histograma de tons.
+      - Separar tinta e papel com um limiar.
+      - Localizar linhas de texto numa página.
     intro: >
       A análise de imagem mede propriedades dos píxeis: histogramas de brilho,
       limiares, contornos, perfis de projeção. São os passos que preparam uma
@@ -6617,6 +6799,10 @@ lessons:
     question: >
       Em 120 pinturas de 1800 a 1939, as telas ficam mais claras e mais saturadas
       depois do impressionismo? Como ver tendências em milhares de imagens?
+    objectives:
+      - Medir brilho e contraste numa coleção.
+      - Comparar períodos com médias.
+      - Distinguir mudança cultural de mudança na recolha.
     intro: >
       Lev Manovich chamou *cultural analytics* ao estudo de grandes coleções de
       artefactos culturais através de medidas visuais e da sua visualização em
@@ -6721,6 +6907,10 @@ lessons:
     question: >
       Nos cartazes políticos de 1974 a 1990, como mudam juntos as palavras, as
       cores e a presença de rostos?
+    objectives:
+      - Juntar texto e imagem na mesma tabela.
+      - Comparar modalidades ao longo do tempo.
+      - Reconhecer que codificar imagens é interpretar.
     intro: >
       A análise multimodal estuda como diferentes modos — texto, imagem, cor, som,
       gesto — constroem significado em conjunto. Computacionalmente, significa
@@ -6827,6 +7017,7 @@ lessons:
         escolares) estudas ou gostarias de estudar? Que modos combinarias?
 `,"/content/courses/08-historia-quantitativa-modelacao.yaml":`id: historia-quantitativa-modelacao
 order: 8
+stage: Métodos das humanidades digitais
 title: História Quantitativa, Estatística e Modelação
 subtitle: Séries históricas, simulações e aprendizagem automática — contar, medir e modelar o passado e o social
 description: >
@@ -6852,6 +7043,10 @@ lessons:
     question: >
       Nos livros de uma paróquia entre 1700 e 1850, em que anos morreu mais gente
       do que nasceu — e coincidem com fomes, guerras ou epidemias conhecidas?
+    objectives:
+      - Construir uma série a partir de registos paroquiais.
+      - Calcular o saldo entre batismos e óbitos.
+      - Separar mudança real de lacuna na fonte.
     intro: >
       A história quantitativa (demografia histórica, história económica, história
       serial) transforma fontes repetitivas — registos paroquiais, preços,
@@ -6955,6 +7150,10 @@ lessons:
     question: >
       Os anos de trigo caro são também anos de mais óbitos? Quão forte é essa
       relação — e o que não podemos concluir dela?
+    objectives:
+      - Resumir uma variável com média, mediana e desvio.
+      - Calcular e interpretar uma correlação.
+      - Não confundir correlação com causa.
     intro: >
       A análise estatística descreve dados (média, desvio-padrão), mede relações
       (correlação, regressão) e avalia se um padrão podia ter surgido por acaso.
@@ -7059,6 +7258,10 @@ lessons:
     question: >
       Nos óbitos mensais de 1800 a 1809, o que é tendência, o que é estação do
       ano e o que é acontecimento excecional?
+    objectives:
+      - Suavizar uma série com a média móvel.
+      - Encontrar um perfil sazonal.
+      - Distinguir tendência, estação e acaso.
     intro: >
       Uma série temporal é uma sequência de valores ordenados no tempo. A sua
       análise separa três componentes: **tendência** (evolução de longo prazo),
@@ -7165,6 +7368,10 @@ lessons:
     question: >
       Numa cidade de 10 000 habitantes, quando atingiria o pico uma epidemia —
       e quanto o atrasaria reduzir os contactos?
+    objectives:
+      - Explicar o modelo SIR.
+      - Comparar cenários mudando um parâmetro.
+      - Dizer para que serve um modelo e para que não serve.
     intro: >
       Um modelo computacional é uma representação simplificada de um sistema,
       escrita como regras que o computador executa. Serve para explorar
@@ -7299,6 +7506,12 @@ lessons:
     question: >
       Se cada morador só quer que um terço dos vizinhos seja "como ele", que
       cidade emerge ao fim de algumas rondas de mudanças de casa?
+    objectives:
+      - Simular o modelo de segregação de Schelling.
+      - Medir um resultado que ninguém planeou.
+      - Discutir os limites da explicação por emergência.
+    readings:
+      - 'Page, S. E. (2015). What sociologists should know about complexity. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev-soc-073014-112230)'
     intro: >
       Na modelação baseada em agentes, simulam-se indivíduos com regras simples e
       observa-se o padrão coletivo que emerge. O modelo de segregação de Thomas
@@ -7473,6 +7686,12 @@ lessons:
     question: >
       Pode um programa aprender, a partir de notícias já classificadas, a
       atribuir o tema certo a notícias novas — e como sabemos se acerta?
+    objectives:
+      - Treinar um classificador de texto simples.
+      - Avaliar com casos que o modelo não viu.
+      - Perguntar quem rotulou os dados.
+    readings:
+      - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
     intro: >
       Em aprendizagem automática supervisionada, um modelo aprende com exemplos
       rotulados (treino) e é avaliado em exemplos que nunca viu (teste). Usamos
@@ -7639,6 +7858,10 @@ lessons:
     question: >
       O que acontece, por dentro, quando uma rede neuronal aprende a distinguir
       paisagens de retratos a partir dos píxeis?
+    objectives:
+      - Programar um neurónio artificial.
+      - Explicar como os pesos se ajustam.
+      - Discutir a opacidade destes modelos.
     intro: >
       A aprendizagem profunda usa redes neuronais com várias camadas que aprendem
       as suas próprias características a partir dos dados brutos. É a tecnologia
@@ -7774,6 +7997,7 @@ lessons:
         transcrição de áudio)? Como verificaste a qualidade do resultado?
 `,"/content/courses/09-redes-visualizacao.yaml":`id: redes-visualizacao
 order: 9
+stage: Métodos das humanidades digitais
 title: Redes e Visualização
 subtitle: Relações, estruturas e gráficos — mostrar ligações e comunicar dados com honestidade
 description: >
@@ -7799,6 +8023,12 @@ lessons:
     question: >
       Na correspondência de um arquivo familiar, quem escreve a quem — e quem
       ocupa o centro da rede de cartas?
+    objectives:
+      - Representar relações como nós e ligações.
+      - Calcular grau e densidade.
+      - Lembrar que a rede é a que o arquivo guardou.
+    readings:
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781108653947)'
     intro: >
       A análise de redes representa entidades como **nós** e relações como
       **arestas**, e mede a posição de cada nó na estrutura. As arestas podem ter
@@ -7913,6 +8143,12 @@ lessons:
     question: >
       Num bairro operário, as associações (mútuas, sindicatos, escolas noturnas)
       ligavam pessoas de profissões diferentes? Quem fazia a ponte entre grupos?
+    objectives:
+      - Passar de associações a uma rede de pessoas.
+      - Interpretar grau e intermediação.
+      - Proteger as pessoas representadas.
+    readings:
+      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [Ver a publicação](https://doi.org/10.1093/sf/53.2.181)'
     intro: >
       A análise de redes sociais (ARS) estuda a estrutura das relações entre
       atores e conceitos como **centralidade**, **intermediação** (*brokerage*) e
@@ -8091,6 +8327,10 @@ lessons:
     question: >
       Como mostrar a situação habitacional de 60 inquiridos num gráfico que seja
       honesto, legível e adequado à pergunta?
+    objectives:
+      - Escolher o gráfico pela pergunta.
+      - Preparar os dados para o gráfico.
+      - Corrigir um gráfico que engana.
     intro: >
       Visualizar dados é escolher: que variável vai em que eixo, que tipo de
       gráfico, que ordem, que escala. Esta lição complementa a visualização do
@@ -8211,6 +8451,10 @@ lessons:
     question: >
       Como dar a ver a estrutura de um fundo de arquivo — secções, séries,
       documentos — a quem nunca o consultou?
+    objectives:
+      - Representar uma hierarquia de arquivo.
+      - Reconstruir uma árvore a partir de uma tabela.
+      - Aplicar a regra da visão geral antes do detalhe.
     intro: >
       A visualização de informação representa estruturas abstratas, nem sempre
       numéricas: hierarquias, redes, cronologias, coleções. O mantra de Ben
@@ -8315,6 +8559,7 @@ lessons:
         interface de exploração? Qual seria a visão geral?
 `,"/content/courses/10-humanidades-espaciais.yaml":`id: humanidades-espaciais
 order: 10
+stage: Métodos das humanidades digitais
 title: Humanidades Espaciais e Cartografia Digital
 subtitle: Lugares, mapas antigos e distâncias — pensar o espaço com dados
 description: >
@@ -8340,6 +8585,10 @@ lessons:
     question: >
       O que muda numa investigação histórica quando cada sé, castelo, mosteiro ou
       porto deixa de ser só um nome e passa a ser um ponto num mapa?
+    objectives:
+      - Usar um dicionário de lugares com coordenadas.
+      - Ler latitude e longitude.
+      - Distinguir espaço vivido de posição no mapa.
     intro: >
       As humanidades espaciais (*spatial turn*) tratam o espaço como categoria de
       análise: onde as coisas acontecem ajuda a explicar porque acontecem. O
@@ -8437,6 +8686,10 @@ lessons:
     question: >
       Que lugares já existiam no século XII? E como cruzar a localização com os
       casos de uma epidemia de 1599?
+    objectives:
+      - Juntar dados históricos a lugares.
+      - Comparar taxas e não totais.
+      - Registar a incerteza no espaço e no tempo.
     intro: >
       Um SIG junta **geometria** (onde) e **atributos** (o quê) em camadas que se
       podem cruzar. O SIG histórico acrescenta o **tempo**: os lugares, as
@@ -8550,6 +8803,10 @@ lessons:
     question: >
       A epidemia de 1599 foi mais intensa perto do Porto? Como medir distâncias
       sobre a superfície da Terra e relacioná-las com a intensidade?
+    objectives:
+      - Calcular distâncias entre lugares.
+      - Relacionar distância e difusão.
+      - Considerar caminhos, custos e fronteiras.
     intro: >
       A análise espacial usa a localização como variável: distâncias, vizinhos
       mais próximos, concentrações, padrões de difusão. A primeira lei da
@@ -8682,6 +8939,10 @@ lessons:
     question: >
       Num mapa antigo sem coordenadas, como transformar a posição de cada vila
       (em píxeis da digitalização) em longitude e latitude?
+    objectives:
+      - Explicar para que servem os pontos de controlo.
+      - Converter posições do mapa antigo em coordenadas.
+      - Medir o erro do resultado.
     intro: >
       Georreferenciar é alinhar uma imagem (mapa antigo, planta, fotografia
       aérea) com um sistema de coordenadas, usando **pontos de controlo**:
@@ -8831,6 +9092,10 @@ lessons:
     question: >
       Como construir, para um público, um mapa interativo de lugares históricos,
       com legenda e fichas — e que escolhas cartográficas comunicam melhor?
+    objectives:
+      - Desenhar um mapa a partir de dados.
+      - Escolher símbolos proporcionais.
+      - Oferecer uma alternativa ao mapa.
     intro: >
       A cartografia digital produz mapas para ecrã: interativos, ligados a dados
       e a narrativas. Bibliotecas como Leaflet ou MapLibre fazem mapas com fundo
@@ -8923,6 +9188,7 @@ lessons:
         cores, legenda) farias a pensar nesse público?
 `,"/content/courses/11-edicao-conhecimento.yaml":`id: edicao-conhecimento
 order: 11
+stage: Métodos das humanidades digitais
 title: Edição Crítica, TEI e Representação do Conhecimento
 subtitle: Do texto com variantes ao grafo de conhecimento e aos dados abertos ligados
 description: >
@@ -8948,6 +9214,10 @@ lessons:
     question: >
       O início de "A Cheia" sobrevive em três testemunhos — manuscrito, primeira
       edição e cópia tardia. Onde divergem, e como registar as variantes?
+    objectives:
+      - Comparar testemunhos de um texto.
+      - Gerar um aparato de variantes.
+      - Distinguir variantes gráficas de substantivas.
     intro: >
       A edição crítica estabelece um texto a partir de vários testemunhos e
       documenta as suas diferenças num **aparato crítico**. A edição digital
@@ -9056,6 +9326,10 @@ lessons:
     question: >
       Como codificar a estrutura de um conto — título, parágrafos, falas,
       personagens — para que possa ser pesquisado, comparado e publicado?
+    objectives:
+      - Codificar um texto narrativo em TEI.
+      - Ligar menções a pessoas identificadas.
+      - Justificar as decisões de marcação.
     intro: >
       O curso de Edição Digital tratou cartas e manuscritos. Aqui codificamos a
       **estrutura literária** de um texto narrativo com a TEI: divisões, títulos,
@@ -9211,6 +9485,10 @@ lessons:
     question: >
       "Amélia Sarmento, professora nascida em Braga, escreveu em 1891 a Rosa
       Teixeira." Como dizer isto de forma que um computador possa raciocinar?
+    objectives:
+      - Escrever afirmações como triplos.
+      - Consultar triplos por padrão.
+      - Associar cada afirmação à sua fonte.
     intro: >
       Representar conhecimento é escolher **entidades**, **propriedades** e
       **relações** e escrevê-las numa forma explícita. A forma mais simples e
@@ -9344,6 +9622,10 @@ lessons:
       Se toda a carta é um documento epistolar, e todo o documento epistolar é um
       documento, como pode o computador concluir que a Carta42 é um documento
       sem que ninguém o tenha escrito?
+    objectives:
+      - Organizar classes e subclasses.
+      - Inferir a que classes pertence um caso.
+      - Começar pelas perguntas a que a ontologia responde.
     intro: >
       Uma ontologia define formalmente as **classes** de um domínio, as suas
       **hierarquias** (subclasses) e as **propriedades** que as ligam. Com ela,
@@ -9469,6 +9751,10 @@ lessons:
     question: >
       Num grafo com pessoas, cartas e cidades, quem é mencionado nas cartas
       recebidas por Rosa Teixeira — e onde nasceram essas pessoas?
+    objectives:
+      - Ler um grafo em N-Triples.
+      - Seguir caminhos entre entidades.
+      - Reconhecer perguntas fáceis num grafo.
     intro: >
       Um grafo de conhecimento junta muitos triplos num grafo navegável: os nós
       são entidades, as arestas são predicados. O Wikidata é o maior grafo de
@@ -9583,6 +9869,10 @@ lessons:
     question: >
       Como escrever uma consulta que encontre "todas as cartas enviadas por
       alguém nascido em Portugal, com a respetiva data" — à maneira do SPARQL?
+    objectives:
+      - Escrever padrões com variáveis.
+      - Combinar condições numa consulta.
+      - Explicar porque se usam URI.
     intro: >
       A web semântica, proposta por Tim Berners-Lee, é um conjunto de normas do
       W3C para publicar dados que as máquinas entendem: **URI** para identificar
@@ -9762,6 +10052,10 @@ lessons:
     question: >
       Como publicar a ficha de uma pessoa do arquivo de forma que outros projetos
       a possam ligar aos seus dados — e ela se ligue a autoridades como o Wikidata?
+    objectives:
+      - Avaliar dados pelas cinco estrelas.
+      - Descrever um objeto em JSON-LD.
+      - Ponderar o que não deve ser aberto.
     intro: >
       Dados abertos ligados (*Linked Open Data*, LOD) são dados publicados com
       licença aberta, em formatos normalizados (RDF), com URI e com **ligações** a
@@ -9881,6 +10175,7 @@ lessons:
         abertos? Que autoridades externas (Wikidata, VIAF, GeoNames) usarias?
 `,"/content/courses/12-arquivos-preservacao-curadoria.yaml":`id: arquivos-preservacao-curadoria
 order: 12
+stage: Métodos das humanidades digitais
 title: Arquivística Digital, Preservação e Curadoria
 subtitle: Descrever, preservar, limpar e reproduzir — para que os dados durem e possam ser verificados
 description: >
@@ -9905,6 +10200,10 @@ lessons:
     question: >
       Como descrever um fundo de arquivo de forma normalizada — e verificar
       automaticamente se a descrição é coerente com os documentos?
+    objectives:
+      - Descrever documentos em vários níveis.
+      - Calcular datas extremas de uma série.
+      - Explicar o respeito pela proveniência.
     intro: >
       A arquivística digital aplica os princípios arquivísticos (proveniência,
       ordem original, descrição multinível) a fundos digitalizados e nado-digitais.
@@ -10027,6 +10326,10 @@ lessons:
     question: >
       Num repositório digital, um ficheiro mudou sem ninguém dar por isso. Como
       detetar a corrupção silenciosa antes que seja tarde?
+    objectives:
+      - Verificar se um ficheiro foi alterado.
+      - Escolher formatos que durem.
+      - Planear cópias com a regra 3-2-1.
     intro: >
       A preservação digital garante que os objetos digitais continuam
       **acessíveis, autênticos e utilizáveis** ao longo do tempo. O modelo OAIS
@@ -10122,6 +10425,10 @@ lessons:
     question: >
       Uma lista de metadados de uma coleção tem duplicados, campos vazios e tipos
       escritos de maneiras diferentes. Como detetar e documentar estes problemas?
+    objectives:
+      - Produzir um relatório de qualidade.
+      - Corrigir sem tocar no original.
+      - Normalizar nomes e datas.
     intro: >
       A curadoria de dados cuida dos dados durante todo o ciclo de vida: recolha,
       limpeza, descrição, publicação e reutilização. Uma parte essencial é o
@@ -10247,6 +10554,12 @@ lessons:
     question: >
       Se outra pessoa correr a tua análise daqui a dois anos, obtém os mesmos
       resultados? O que tens de registar para isso acontecer?
+    objectives:
+      - Fixar a semente e registar versões.
+      - Documentar a proveniência de um resultado.
+      - Distinguir reproduzir de replicar.
+    readings:
+      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [Ver a publicação](https://doi.org/10.48550/arXiv.2307.01918)'
     intro: >
       Uma investigação é reprodutível quando outra pessoa, com os mesmos dados e
       o mesmo código, chega aos mesmos resultados. Isso exige: dados com
@@ -10355,6 +10668,7 @@ lessons:
         Qual seria o primeiro passo?
 `,"/content/courses/13-humanidades-publicas-criticas.yaml":`id: humanidades-publicas-criticas
 order: 13
+stage: Métodos das humanidades digitais
 title: Humanidades Públicas, Participativas e Críticas
 subtitle: Investigar com e para públicos — participação, crítica, etnografia, jornalismo e narrativa
 description: >
@@ -10380,6 +10694,10 @@ lessons:
     question: >
       O mesmo achado de investigação, escrito para uma revista científica e
       para uma exposição online: como medir se o texto é acessível ao público?
+    objectives:
+      - Medir a legibilidade de um texto.
+      - Escrever para um público que não é especialista.
+      - Melhorar a acessibilidade de uma exposição.
     intro: >
       As humanidades públicas digitais comunicam e constroem conhecimento com
       públicos não académicos: exposições virtuais, podcasts, arquivos
@@ -10501,6 +10819,10 @@ lessons:
     question: >
       Num projeto de memória com 40 participantes, quem participou — e quem
       ficou de fora? Os participantes representam a comunidade?
+    objectives:
+      - Comparar participantes com a população.
+      - Identificar quem ficou de fora.
+      - Distinguir participar de fornecer dados.
     intro: >
       Nas humanidades participativas, as comunidades não são só objeto de
       estudo: definem perguntas, recolhem fontes, interpretam e decidem como os
@@ -10610,6 +10932,10 @@ lessons:
     question: >
       Quatro voluntários transcreveram os mesmos registos de um recenseamento.
       Como chegar a uma transcrição final fiável — e onde é preciso rever?
+    objectives:
+      - Obter um consenso entre transcrições.
+      - Medir a desigualdade de participação.
+      - Reconhecer o trabalho voluntário.
     intro: >
       Em projetos de crowdsourcing (Zooniverse, Transcribathon, FromThePage),
       muitas pessoas transcrevem, identificam ou classificam fontes. A qualidade
@@ -10742,6 +11068,10 @@ lessons:
     question: >
       Num arquivo que digitalizou parte do seu acervo, que regiões e que autores
       ficaram mais visíveis online — e o que isso faz às investigações futuras?
+    objectives:
+      - Medir o enviesamento de um arquivo digitalizado.
+      - Distinguir ausência na coleção de ausência na história.
+      - Propor uma forma de o corrigir ou assinalar.
     intro: >
       As humanidades digitais críticas interrogam as próprias ferramentas e
       infraestruturas digitais: quem as constrói, que pressupostos carregam, que
@@ -10859,6 +11189,10 @@ lessons:
     question: >
       Num fórum de moradores sobre despejos, como se organiza a interação — e
       como estudar essas conversas sem expor quem as escreveu?
+    objectives:
+      - Descrever interações numa comunidade em linha.
+      - Pseudonimizar um corpus.
+      - Distinguir público de disponível.
     intro: >
       A etnografia digital estuda práticas e comunidades em ambientes online
       (fóruns, redes sociais, jogos), combinando observação prolongada,
@@ -10967,6 +11301,10 @@ lessons:
     question: >
       Em que concelhos as rendas subiram mais desde 2015 — e onde pesam mais no
       salário? Como transformar uma tabela numa notícia verificável?
+    objectives:
+      - Tirar um título de uma tabela sem exagerar.
+      - Verificar números antes de publicar.
+      - Publicar o método com a notícia.
     intro: >
       O jornalismo de dados usa métodos de análise para encontrar e verificar
       histórias, e publica os dados e o código para que os leitores possam
@@ -11080,6 +11418,10 @@ lessons:
     question: >
       Como contar a história da Casa-Museu Sarmento numa página em que o leitor
       escolhe o que abrir e quando — sem perder o fio narrativo?
+    objectives:
+      - Combinar narrativa e exploração.
+      - Gerar uma cronologia a partir de dados.
+      - Garantir contexto em qualquer ordem de leitura.
     intro: >
       A narrativa digital interativa combina texto, imagem, dados e escolha do
       leitor: cronologias, *scrollytelling*, mapas narrativos, ficção interativa.
@@ -11172,6 +11514,4792 @@ lessons:
       question: >
         Que história da tua investigação contarias de forma interativa? Que
         escolhas darias ao leitor?
+`,"/content/courses/14-recolha-dados-digitais.yaml":`id: recolha-dados-digitais
+order: 14
+stage: Ciências sociais computacionais
+title: Recolher Dados Digitais
+subtitle: APIs, páginas web e feeds — recolher com método, com limites e com registo
+description: >
+  O primeiro passo de um estudo com dados da web. Pedes publicações a uma API,
+  lês e raspas um site de notícias, segues um feed e descobres o que há por trás
+  de uma página dinâmica. O caso é o mesmo até ao fim da unidade 17: um referendo
+  local sobre uma zona sem carros na Ribeira, uma cidade inventada. Os sites são
+  simulados dentro da app, por isso nada sai do teu dispositivo, mas o código é o
+  que escreverias no teu computador. O programa das unidades 14 a 17 segue as
+  etapas recolher, preparar e analisar do curso aberto do GESIS "Introduction to
+  Computational Social Science methods with Python" (CC BY 4.0); os textos, os
+  dados e os exercícios são originais.
+level: Intermédio
+language: Python
+runtime: python
+hours: 6
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: pedir-dados-api
+    title: Pedir dados a uma API
+    method: Web APIs (Interfaces de Acesso a Dados)
+    duration: 35
+    skills: [dados, web]
+    question: >
+      Quantas publicações falam da zona sem carros numa rede social, e como as
+      obtemos sem as copiar à mão?
+    objectives:
+      - Fazer um pedido HTTP com parâmetros e uma chave de acesso.
+      - Ler uma resposta em JSON e verificar o código de estado.
+      - Explicar porque é que os dados de uma API não são uma amostra da população.
+    intro: >
+      Uma **API** é um balcão de atendimento para programas: fazes um pedido com um
+      formato combinado e recebes dados, não uma página para ler. Aqui usamos a API
+      da **Praça**, uma rede social fictícia.
+    learn:
+      - type: text
+        md: |
+          ## Anatomia de um pedido
+
+          | Parte | Exemplo | Para que serve |
+          |---|---|---|
+          | endereço | \`https://praca.example/api/v1/publicacoes\` | o que queres |
+          | parâmetros | \`pesquisa=#ZonaSemCarros\` | o filtro |
+          | cabeçalhos | \`Authorization: Bearer …\` | quem és |
+          | código de estado | \`200\`, \`401\`, \`404\`, \`429\` | como correu |
+
+          Em Python, a biblioteca \`requests\` trata de tudo. A resposta vem quase
+          sempre em **JSON**, que se transforma em dicionários e listas com \`.json()\`.
+      - type: code
+        runnable: true
+        caption: A chave desta API de treino é "chave-de-aula". Uma chave verdadeira nunca se escreve no código que se partilha.
+        code: |
+          import requests
+
+          url = "https://praca.example/api/v1/publicacoes"
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+          parametros = {"pesquisa": "#ZonaSemCarros", "limite": 3}
+
+          resposta = requests.get(url, params=parametros, headers=cabecalhos)
+          print("Estado:", resposta.status_code)
+          print("Endereço pedido:", resposta.url)
+
+          corpo = resposta.json()
+          print("Total de resultados:", corpo["meta"]["total"])
+          for p in corpo["dados"]:
+              print(p["data"], p["conta"], "·", p["metricas"]["gostos"], "gostos")
+      - type: text
+        md: |
+          ## Quando corre mal
+
+          O código de estado diz o que se passou: \`2xx\` correu bem, \`4xx\` o erro está
+          no teu pedido, \`5xx\` o erro está no servidor. Confirma-o **antes** de usar
+          os dados. O método \`raise_for_status()\` interrompe o programa se houver erro,
+          em vez de deixar passar uma resposta vazia.
+      - type: code
+        runnable: true
+        code: |
+          import requests
+
+          sem_chave = requests.get("https://praca.example/api/v1/publicacoes")
+          print(sem_chave.status_code, sem_chave.json()["erro"])
+
+          com_chave = requests.get("https://praca.example/api/v1/contas/conta_que_nao_existe",
+                                   headers={"Authorization": "Bearer chave-de-aula"})
+          print(com_chave.status_code, com_chave.json()["erro"])
+      - type: callout
+        variant: method
+        title: A API decide o que podes saber
+        md: |
+          Uma plataforma escolhe que dados mostra, a quem e por que preço, e pode mudar
+          as regras a meio do teu estudo. Desde 2018 várias redes fecharam ou encareceram
+          o acesso para investigação. Regista a data, os parâmetros e a versão da API.
+      - type: callout
+        variant: ethics
+        title: Guardar a chave fora do código
+        md: |
+          Uma chave identifica-te. Guarda-a numa variável de ambiente ou num ficheiro que
+          não vai para o repositório, e lê-a com \`os.environ["PRACA_CHAVE"]\`.
+    experiment:
+      md: |
+        Muda a pesquisa e as datas. Que hashtag tem mais publicações na semana do
+        referendo?
+      code: |
+        import requests
+        from humancode import grafico_barras
+
+        cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+        totais = {}
+        for tag in ["#ZonaSemCarros", "#CentroVivo", "#SalvarOComércio"]:
+            r = requests.get("https://praca.example/api/v1/publicacoes", headers=cabecalhos,
+                             params={"pesquisa": tag, "desde": "2024-04-01", "ate": "2024-04-07"})
+            totais[tag] = r.json()["meta"]["total"]
+        grafico_barras(totais, titulo="Publicações entre 1 e 7 de abril")
+      suggestions:
+        - Junta \`#RuaParaTodos\` à lista.
+        - Troca as datas para a semana do anúncio (10 a 16 de março).
+    apply:
+      - id: total-pesquisa
+        type: code
+        title: Contar resultados
+        prompt: |
+          Pede à API as publicações com \`#CentroVivo\`. Guarda em \`estado\` o código de
+          estado da resposta e em \`total\` o número total de resultados (está em \`meta\`).
+        starter: |
+          import requests
+          url = "https://praca.example/api/v1/publicacoes"
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+        tests: |
+          import requests as _rq
+          _t = _rq.get("https://praca.example/api/v1/publicacoes", params={"pesquisa": "#CentroVivo"}, headers={"Authorization": "Bearer chave-de-aula"}).json()["meta"]["total"]
+          assert estado == 200, f"estado deve ser 200; tens {estado}. Enviaste os cabeçalhos com a chave?"
+          assert total == _t, f"Esperava {_t} resultados e tens {total}. Confirma o parâmetro pesquisa."
+        hints:
+          - 'O parâmetro chama-se pesquisa: params={"pesquisa": "#CentroVivo"}.'
+          - 'O total está em resposta.json()["meta"]["total"].'
+        solution: |
+          import requests
+          url = "https://praca.example/api/v1/publicacoes"
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+          resposta = requests.get(url, params={"pesquisa": "#CentroVivo"}, headers=cabecalhos)
+          estado = resposta.status_code
+          total = resposta.json()["meta"]["total"]
+          print(estado, total)
+      - id: conta-segura
+        type: code
+        title: Uma função que não falha em silêncio
+        prompt: |
+          Escreve \`obter_conta(nome)\`, que pede \`https://praca.example/api/v1/contas/<nome>\`
+          e devolve o dicionário da conta. Se o estado for 404, devolve \`None\`.
+        starter: |
+          import requests
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+          def obter_conta(nome):
+              ...
+
+          print(obter_conta("jornal_ribeira"))
+        tests: |
+          _c = obter_conta("jornal_ribeira")
+          assert isinstance(_c, dict) and _c.get("tipo") == "media", "obter_conta('jornal_ribeira') deve devolver o dicionário da conta."
+          assert obter_conta("ninguem_aqui") is None, "Quando a conta não existe (404), devolve None."
+        hints:
+          - 'Junta o nome ao endereço com uma f-string: f"https://praca.example/api/v1/contas/{nome}".'
+          - Compara resposta.status_code com 404 antes de chamar .json().
+        solution: |
+          import requests
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+          def obter_conta(nome):
+              resposta = requests.get(f"https://praca.example/api/v1/contas/{nome}", headers=cabecalhos)
+              if resposta.status_code == 404:
+                  return None
+              resposta.raise_for_status()
+              return resposta.json()
+
+          print(obter_conta("jornal_ribeira"))
+      - id: quiz-amostra
+        type: quiz
+        question: Recolheste todas as publicações com uma hashtag. O que podes afirmar?
+        options:
+          - text: O que se publicou com essa hashtag, nessa plataforma e nesse período.
+            correct: true
+            feedback: Certo. É uma população de publicações, não de pessoas nem de opiniões da cidade.
+          - text: O que pensa a população da cidade.
+            feedback: Quem não usa a plataforma, ou não escreve com a hashtag, fica de fora.
+          - text: O que pensam todos os utilizadores da plataforma.
+            feedback: A maioria lê e não publica. Quem publica com hashtags é uma minoria ativa.
+    reflection:
+      question: >
+        Que plataforma usarias no teu tema? Quem está lá, quem não está, e o que é que
+        a API não te mostra?
+    readings:
+      - 'Jünger, J. (2022). A brief history of APIs. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'Freelon, D. (2018). Computational Research in the Post-API Age. *Political Communication*, 35, 665–668. [Ver a publicação](https://doi.org/10.1080/10584609.2018.1477506)'
+      - 'Davidson, B. I. et al. (2023). Social media APIs: A quiet threat to the advancement of science. [Ver a publicação](https://doi.org/10.31234/osf.io/ps32z)'
+
+  # -------------------------------------------------------------------------
+  - id: paginar-respeitar-limites
+    title: Paginação e limites
+    method: Data Harvesting (Recolha Sistemática)
+    duration: 40
+    skills: [dados, web, logica]
+    question: >
+      A API só entrega 50 publicações de cada vez e corta quem pede demais. Como
+      recolher tudo, sem falhas e sem abusar?
+    objectives:
+      - Percorrer resultados paginados com um cursor.
+      - Reagir ao código 429 e esperar o tempo indicado.
+      - Guardar os dados em bruto com o registo da recolha.
+    intro: >
+      Uma recolha séria é um **ciclo**: pede uma página, guarda, vê se há mais, espera
+      se for preciso. E deixa rasto, para que outra pessoa perceba o que foi pedido.
+    learn:
+      - type: text
+        md: |
+          ## O cursor é um marcador de livro
+
+          Cada resposta traz em \`meta.proximo\` o marcador da página seguinte. Envia-se
+          esse valor como parâmetro \`cursor\` no pedido seguinte. Quando vem \`None\`
+          (em JSON, \`null\`), acabou.
+      - type: code
+        runnable: true
+        code: |
+          import requests
+
+          url = "https://praca.example/api/v1/publicacoes"
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+          publicacoes, cursor = [], None
+          while True:
+              r = requests.get(url, headers=cabecalhos, params={"limite": 50, "cursor": cursor})
+              r.raise_for_status()
+              corpo = r.json()
+              publicacoes.extend(corpo["dados"])
+              cursor = corpo["meta"]["proximo"]
+              print(len(publicacoes), "de", corpo["meta"]["total"], "· pedidos que restam:", r.headers["X-RateLimit-Remaining"])
+              if cursor is None:
+                  break
+      - type: text
+        md: |
+          ## Esperar é parte do método
+
+          A Praça aceita **10 pedidos por minuto**. Ao décimo primeiro responde \`429\`
+          e diz no cabeçalho \`Retry-After\` quantos segundos deves esperar. Um bom
+          programa lê esse número, faz a pausa com \`time.sleep()\` e tenta de novo.
+
+          *Aqui as pausas são instantâneas, para não esperares: a app avança um relógio
+          virtual. No teu computador, \`time.sleep(60)\` demora mesmo um minuto.*
+      - type: code
+        runnable: true
+        code: |
+          import time
+          import requests
+
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+          def pedir(url, params=None):
+              """Pede uma página; se a API disser 429, espera e repete."""
+              while True:
+                  r = requests.get(url, params=params, headers=cabecalhos)
+                  if r.status_code != 429:
+                      r.raise_for_status()
+                      return r.json()
+                  espera = int(r.headers["Retry-After"])
+                  print(f"Limite atingido: espero {espera} s")
+                  time.sleep(espera)
+
+          contas = ["marta_rua", "cafe_central", "jornal_ribeira", "ze_taxis", "sara_verde", "bia_centro",
+                    "alice_loja", "teresa_bus", "paulo_t", "celso_p", "gatos_da_alta", "junta_centro"]
+          for c in contas:
+              print(c, pedir(f"https://praca.example/api/v1/contas/{c}")["seguidores"])
+      - type: callout
+        variant: method
+        title: Guardar em bruto, sempre
+        md: |
+          Guarda a resposta tal como chegou, com a data da recolha e os parâmetros, antes
+          de limpar seja o que for. Publicações apagam-se, contas fecham, e só o ficheiro
+          em bruto permite refazer a análise.
+    experiment:
+      md: |
+        Recolhe tudo e vê o ritmo da conversa. Reconheces o dia do anúncio (10 de março)
+        e o do referendo (7 de abril)?
+      code: |
+        import requests
+        from collections import Counter
+        from humancode import grafico_linhas
+
+        cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+        publicacoes, cursor = [], None
+        while True:
+            corpo = requests.get("https://praca.example/api/v1/publicacoes", headers=cabecalhos,
+                                 params={"limite": 50, "cursor": cursor}).json()
+            publicacoes.extend(corpo["dados"])
+            cursor = corpo["meta"]["proximo"]
+            if cursor is None:
+                break
+        por_dia = Counter(p["data"][:10] for p in publicacoes)
+        grafico_linhas(dict(por_dia), titulo="Publicações por dia")
+      suggestions:
+        - Junta uma \`pesquisa\` aos parâmetros e compara o ritmo de duas hashtags.
+        - 'Muda \`limite\` para 10. Quantos pedidos fazes? E o que acontece ao décimo primeiro?'
+    apply:
+      - id: recolher-tudo
+        type: code
+        title: Recolher todas as páginas
+        prompt: |
+          Recolhe **todas** as publicações com \`#RuaParaTodos\`, 10 por página. Guarda-as
+          na lista \`publicacoes\` e o número de pedidos em \`pedidos\`.
+        starter: |
+          import requests
+          url = "https://praca.example/api/v1/publicacoes"
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+          publicacoes, cursor, pedidos = [], None, 0
+        tests: |
+          import csv as _csv
+          _t = sum("#ruaparatodos" in l["texto"].lower() for l in _csv.DictReader(open("dados/praca_publicacoes.csv", encoding="utf-8")))
+          assert len(publicacoes) == _t, f"Esperava {_t} publicações e tens {len(publicacoes)}. Paraste antes de cursor ser None?"
+          assert len({p["id"] for p in publicacoes}) == _t, "Há publicações repetidas: atualiza o cursor em cada volta."
+          assert pedidos == -(-_t // 10), f"Com 10 por página são precisos {-(-_t // 10)} pedidos; contaste {pedidos}."
+        hints:
+          - Usa while True e sai com break quando corpo["meta"]["proximo"] for None.
+          - Dentro do ciclo, soma 1 a pedidos e junta corpo["dados"] à lista com extend.
+        solution: |
+          import requests
+          url = "https://praca.example/api/v1/publicacoes"
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+
+          publicacoes, cursor, pedidos = [], None, 0
+          while True:
+              r = requests.get(url, headers=cabecalhos, params={"pesquisa": "#RuaParaTodos", "limite": 10, "cursor": cursor})
+              pedidos += 1
+              corpo = r.json()
+              publicacoes.extend(corpo["dados"])
+              cursor = corpo["meta"]["proximo"]
+              if cursor is None:
+                  break
+          print(len(publicacoes), pedidos)
+      - id: respeitar-429
+        type: code
+        title: Respeitar o limite
+        prompt: |
+          A lista \`contas\` tem 15 nomes e a API só aceita 10 pedidos por minuto. Preenche
+          \`seguidores\` (\`{conta: número}\`) com todas, esperando o tempo indicado em
+          \`Retry-After\` sempre que receberes \`429\`.
+        starter: |
+          import time
+          import requests
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+          contas = ["marta_rua", "cafe_central", "jornal_ribeira", "ze_taxis", "sara_verde", "bia_centro", "alice_loja",
+                    "teresa_bus", "paulo_t", "celso_p", "gatos_da_alta", "junta_centro", "hugo_urbano", "dina_saude", "leonor_v"]
+          seguidores = {}
+          for c in contas:
+              r = requests.get(f"https://praca.example/api/v1/contas/{c}", headers=cabecalhos)
+              seguidores[c] = r.json().get("seguidores")
+          print(seguidores)
+        tests: |
+          import csv as _csv
+          _v = {l["conta"]: int(l["seguidores"]) for l in _csv.DictReader(open("dados/praca_contas.csv", encoding="utf-8"))}
+          assert set(seguidores) == set(contas), "seguidores deve ter as 15 contas."
+          _f = [c for c in contas if seguidores[c] is None]
+          assert not _f, f"Faltam os dados de {', '.join(_f)}: o pedido recebeu 429. Espera e repete."
+          assert all(seguidores[c] == _v[c] for c in contas), "Há números trocados entre contas."
+        hints:
+          - 'Usa um while: enquanto r.status_code == 429, espera e pede outra vez.'
+          - 'time.sleep(int(r.headers["Retry-After"])) faz a pausa certa.'
+        solution: |
+          import time
+          import requests
+          cabecalhos = {"Authorization": "Bearer chave-de-aula"}
+          contas = ["marta_rua", "cafe_central", "jornal_ribeira", "ze_taxis", "sara_verde", "bia_centro", "alice_loja",
+                    "teresa_bus", "paulo_t", "celso_p", "gatos_da_alta", "junta_centro", "hugo_urbano", "dina_saude", "leonor_v"]
+          seguidores = {}
+          for c in contas:
+              url = f"https://praca.example/api/v1/contas/{c}"
+              r = requests.get(url, headers=cabecalhos)
+              while r.status_code == 429:
+                  time.sleep(int(r.headers["Retry-After"]))
+                  r = requests.get(url, headers=cabecalhos)
+              seguidores[c] = r.json()["seguidores"]
+          print(seguidores)
+      - id: quiz-registo
+        type: quiz
+        question: O que deve ficar registado com cada recolha?
+        options:
+          - text: Data, endereço, parâmetros e número de resultados.
+            correct: true
+            feedback: Certo. Com isso, outra pessoa sabe o que foi pedido e pode avaliar o que falta.
+          - text: Só o ficheiro final já limpo.
+            feedback: Sem os parâmetros não se sabe o que ficou de fora, nem se pode repetir.
+          - text: A chave de acesso, para se poder repetir.
+            feedback: A chave é pessoal e nunca se partilha. Quem repetir usa a sua.
+    reflection:
+      question: >
+        Se a API do teu estudo fechasse amanhã, o que terias guardado que permitisse a
+        outra pessoa verificar o teu trabalho?
+    readings:
+      - 'Schoch, D. et al. (2023). Computational reproducibility in computational social science. [Ver a publicação](https://doi.org/10.48550/arXiv.2307.01918)'
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: ler-html
+    title: Ler uma página HTML
+    method: HTML Parsing (Leitura de Páginas Web)
+    duration: 35
+    skills: [dados, web]
+    question: >
+      Que notícias publicou o jornal local e em que secção? A página mostra-o a quem
+      lê. Como o extrai um programa?
+    objectives:
+      - Reconhecer etiquetas, atributos e classes num documento HTML.
+      - Extrair elementos com seletores CSS e Beautiful Soup.
+      - Transformar uma página numa tabela.
+    intro: >
+      Uma página web é uma árvore de **etiquetas**. Raspar é encontrar o padrão que se
+      repete (cada notícia, cada ficha) e tirar dele sempre os mesmos campos.
+    learn:
+      - type: text
+        md: |
+          ## O padrão da página
+
+          Cada notícia do Jornal da Ribeira está assim no código da página:
+
+          \`\`\`html
+          <article class="noticia">
+            <h2><a href="/noticias/festival-do-rio">Festival do Rio…</a></h2>
+            <p class="meta"><time datetime="2024-03-01">1 de março…</time> ·
+               <span class="seccao">cultura</span></p>
+          </article>
+          \`\`\`
+
+          Um **seletor CSS** descreve o que procuras: \`article.noticia\` (etiqueta com
+          classe), \`h2 a\` (ligação dentro de um título), \`time\` (a data).
+
+          | Beautiful Soup | Devolve |
+          |---|---|
+          | \`sopa.select("article.noticia")\` | lista de todos os que correspondem |
+          | \`artigo.select_one("h2 a")\` | o primeiro, ou \`None\` |
+          | \`x.get_text(strip=True)\` | o texto, sem etiquetas |
+          | \`x["href"]\` | o valor de um atributo |
+      - type: code
+        runnable: true
+        code: |
+          import requests
+          from bs4 import BeautifulSoup
+          from humancode import tabela
+
+          resposta = requests.get("https://jornal.example/noticias")
+          sopa = BeautifulSoup(resposta.text, "html.parser")
+
+          linhas = []
+          for artigo in sopa.select("article.noticia"):
+              ligacao = artigo.select_one("h2 a")
+              linhas.append({
+                  "data": artigo.select_one("time")["datetime"],
+                  "seccao": artigo.select_one("span.seccao").get_text(),
+                  "titulo": ligacao.get_text(strip=True),
+                  "endereco": ligacao["href"],
+              })
+          tabela(linhas, titulo="Notícias da primeira página")
+      - type: callout
+        variant: method
+        title: O atributo diz mais do que o texto
+        md: |
+          O texto visível é \`1 de março de 2024\`; o atributo \`datetime\` é \`2024-03-01\`,
+          pronto a ordenar. Antes de limpares texto, procura a mesma informação nos
+          atributos.
+      - type: callout
+        variant: ethics
+        title: A página está à vista, mas tem autor
+        md: |
+          Poder ler uma página não dá direito a republicá-la. Vê a licença, cita a fonte
+          e guarda só o que a tua pergunta precisa. Nomes em comentários são dados
+          pessoais, mesmo quando são públicos.
+    experiment:
+      md: |
+        A página também tem um bloco de publicidade. Que acontece se procurares só
+        \`article\`?
+      code: |
+        import requests
+        from bs4 import BeautifulSoup
+
+        sopa = BeautifulSoup(requests.get("https://jornal.example/noticias").text, "html.parser")
+        seletor = "article"
+        for x in sopa.select(seletor):
+            print(x.get("class"), "·", x.select_one("h2").get_text(strip=True))
+      suggestions:
+        - 'Troca o seletor por \`article.noticia\` e compara.'
+        - 'Experimenta \`nav a\` ou \`article.publicidade a\`.'
+        - 'Mostra a página inteira com \`print(sopa.prettify()[:1500])\`.'
+    apply:
+      - id: titulos
+        type: code
+        title: Títulos sem publicidade
+        prompt: |
+          Da página \`https://jornal.example/noticias\`, guarda em \`titulos\` a lista dos
+          títulos das notícias (sem a publicidade).
+        starter: |
+          import requests
+          from bs4 import BeautifulSoup
+          sopa = BeautifulSoup(requests.get("https://jornal.example/noticias").text, "html.parser")
+
+        tests: |
+          assert isinstance(titulos, list) and titulos, "titulos deve ser uma lista com textos."
+          assert all(isinstance(t, str) for t in titulos), "Guarda o texto (get_text), não o elemento."
+          assert not any("Colchões" in t for t in titulos), "Apanhaste a publicidade: usa a classe noticia."
+          assert len(titulos) == 8 and titulos[0].startswith("Plano contra cheias"), f"Esperava 8 títulos, pela ordem da página; tens {len(titulos)}."
+        hints:
+          - 'O seletor "article.noticia h2 a" vai direito às ligações dos títulos.'
+        solution: |
+          import requests
+          from bs4 import BeautifulSoup
+          sopa = BeautifulSoup(requests.get("https://jornal.example/noticias").text, "html.parser")
+          titulos = [a.get_text(strip=True) for a in sopa.select("article.noticia h2 a")]
+          print(titulos)
+      - id: ficha-noticia
+        type: code
+        title: Uma notícia, uma ficha
+        prompt: |
+          Escreve \`ler_noticia(slug)\`, que pede \`https://jornal.example/noticias/<slug>\` e
+          devolve um dicionário com \`titulo\` (o \`h1\`), \`autor\` (classe \`autor\`) e \`texto\`
+          (os parágrafos dentro de \`.corpo\`, juntos com um espaço).
+        starter: |
+          import requests
+          from bs4 import BeautifulSoup
+
+          def ler_noticia(slug):
+              ...
+
+          print(ler_noticia("rendas-sobem"))
+        tests: |
+          _n = ler_noticia("rendas-sobem")
+          assert isinstance(_n, dict) and set(_n) >= {"titulo", "autor", "texto"}, "Devolve um dicionário com titulo, autor e texto."
+          assert _n["titulo"] == "Rendas sobem mais depressa do que os salários", "titulo deve ser o texto do h1."
+          assert _n["autor"] == "Helena Prates", "autor está no span com a classe autor."
+          assert _n["texto"].startswith("As rendas das casas subiram") and "limite às rendas." in _n["texto"], "texto deve juntar todos os parágrafos de .corpo."
+          assert "euros" not in _n["texto"], "O texto traz comentários dos leitores: fica só com .corpo p."
+        hints:
+          - 'sopa.select(".corpo p") devolve só os parágrafos da notícia.'
+          - '" ".join(p.get_text(strip=True) for p in …) junta os textos.'
+        solution: |
+          import requests
+          from bs4 import BeautifulSoup
+
+          def ler_noticia(slug):
+              sopa = BeautifulSoup(requests.get(f"https://jornal.example/noticias/{slug}").text, "html.parser")
+              return {
+                  "titulo": sopa.select_one("h1").get_text(strip=True),
+                  "autor": sopa.select_one(".autor").get_text(strip=True),
+                  "texto": " ".join(p.get_text(strip=True) for p in sopa.select(".corpo p")),
+              }
+
+          print(ler_noticia("rendas-sobem"))
+      - id: quiz-none
+        type: quiz
+        question: O teu programa falha com "'NoneType' object has no attribute 'get_text'". O que aconteceu?
+        options:
+          - text: O select_one não encontrou nada naquela página.
+            correct: true
+            feedback: Certo. Pode ser um seletor errado ou uma página sem esse campo. Trata os dois casos.
+          - text: A página não tem texto.
+            feedback: A página pode ter muito texto. O elemento que pediste é que não existe.
+          - text: Falta instalar uma biblioteca.
+            feedback: Isso daria ModuleNotFoundError.
+    reflection:
+      question: >
+        Escolhe um site que consultes no teu trabalho. Qual é o padrão que se repete e
+        que campos extrairias de cada repetição?
+    readings:
+      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: raspar-site
+    title: Raspar um site inteiro
+    method: Web Scraping (Raspagem Web Responsável)
+    duration: 45
+    skills: [dados, web, metodo]
+    question: >
+      Como reunir as 24 notícias do jornal, espalhadas por três páginas, respeitando
+      as regras do site?
+    objectives:
+      - Ler o robots.txt e cumprir as regras e os intervalos que indica.
+      - Seguir ligações de página em página até ao fim.
+      - Construir um corpus com metadados a partir de um site.
+    intro: >
+      Raspar bem é parecido com trabalhar num arquivo: há **regras da casa**, há um
+      ritmo que não perturba os outros leitores e há uma nota para cada documento.
+    learn:
+      - type: text
+        md: |
+          ## As regras da casa: robots.txt
+
+          Quase todos os sites têm um ficheiro \`/robots.txt\` com o que os programas podem
+          visitar e o intervalo entre pedidos. O módulo \`urllib.robotparser\` lê-o por ti.
+      - type: code
+        runnable: true
+        code: |
+          import requests
+          from urllib.robotparser import RobotFileParser
+
+          texto = requests.get("https://jornal.example/robots.txt").text
+          print(texto)
+
+          regras = RobotFileParser()
+          regras.parse(texto.splitlines())
+          for caminho in ["/noticias", "/comentarios/123"]:
+              print(caminho, "→", regras.can_fetch("estudo-ribeira", "https://jornal.example" + caminho))
+          print("Intervalo pedido:", regras.crawl_delay("estudo-ribeira"), "segundos")
+      - type: text
+        md: |
+          ## Seguir a ligação "Mais antigas"
+
+          Em vez de adivinhar quantas páginas há, segue-se a ligação \`a.seguinte\` até
+          deixar de existir. \`urljoin\` completa os endereços relativos, como
+          \`/noticias?pagina=2\`.
+      - type: code
+        runnable: true
+        code: |
+          import time
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+
+          endereco = "https://jornal.example/noticias"
+          ligacoes = []
+          while endereco:
+              sopa = BeautifulSoup(requests.get(endereco).text, "html.parser")
+              novas = [urljoin(endereco, a["href"]) for a in sopa.select("article.noticia h2 a")]
+              ligacoes += novas
+              print(endereco, "→", len(novas), "notícias")
+              seguinte = sopa.select_one("a.seguinte")
+              endereco = urljoin(endereco, seguinte["href"]) if seguinte else None
+              time.sleep(2)   # o intervalo pedido no robots.txt
+          print(len(ligacoes), "ligações;", len(set(ligacoes)), "diferentes")
+      - type: callout
+        variant: ethics
+        title: Permitido, legal e correto são três perguntas
+        md: |
+          O \`robots.txt\` é um pedido, não uma lei; os termos de uso, os direitos de autor e
+          o RGPD também contam. Prefere uma API ou um acordo com quem gere o site,
+          identifica-te no cabeçalho \`User-Agent\` com um contacto da tua instituição e
+          recolhe o mínimo.
+    experiment:
+      md: |
+        Conta as notícias por secção em todo o site, uma página de cada vez.
+      code: |
+        import time
+        import requests
+        from collections import Counter
+        from bs4 import BeautifulSoup
+        from humancode import grafico_barras
+
+        seccoes = Counter()
+        for pagina in range(1, 4):
+            r = requests.get("https://jornal.example/noticias", params={"pagina": pagina})
+            sopa = BeautifulSoup(r.text, "html.parser")
+            seccoes.update(s.get_text() for s in sopa.select("article.noticia span.seccao"))
+            time.sleep(2)
+        grafico_barras(seccoes, titulo="Notícias por secção")
+      suggestions:
+        - Conta por mês, com os 7 primeiros caracteres do \`datetime\`.
+        - 'O que devolve o site se pedires a página 9?'
+    apply:
+      - id: todas-ligacoes
+        type: code
+        title: Percorrer todas as páginas
+        prompt: |
+          Junta em \`ligacoes\` os endereços completos (com \`https://\`) de todas as notícias,
+          seguindo a ligação \`a.seguinte\`. Faz uma pausa de 2 segundos entre pedidos.
+        starter: |
+          import time
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+
+          endereco = "https://jornal.example/noticias"
+          ligacoes = []
+        tests: |
+          import requests as _rq
+          assert len(ligacoes) == 24, f"O jornal tem 24 notícias; tens {len(ligacoes)}. Segue a.seguinte até não existir."
+          assert all(str(l).startswith("https://jornal.example/noticias/") for l in ligacoes), "Usa urljoin para completar os endereços."
+          _t = [t for t, u, e in _rq._registo]
+          assert all(b - a >= 1.9 for a, b in zip(_t, _t[1:])), "O robots.txt pede 2 segundos entre pedidos: usa time.sleep(2)."
+        hints:
+          - 'O ciclo é while endereco: e no fim endereco passa a ser a página seguinte, ou None.'
+          - 'sopa.select_one("a.seguinte") devolve None na última página.'
+        solution: |
+          import time
+          import requests
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+
+          endereco = "https://jornal.example/noticias"
+          ligacoes = []
+          while endereco:
+              sopa = BeautifulSoup(requests.get(endereco).text, "html.parser")
+              ligacoes += [urljoin(endereco, a["href"]) for a in sopa.select("article.noticia h2 a")]
+              seguinte = sopa.select_one("a.seguinte")
+              endereco = urljoin(endereco, seguinte["href"]) if seguinte else None
+              time.sleep(2)
+          print(len(ligacoes))
+      - id: permitido
+        type: code
+        title: Perguntar antes de entrar
+        prompt: |
+          Com as regras do \`robots.txt\` do jornal, guarda em \`permitidos\` só os \`caminhos\`
+          que o programa \`"estudo-ribeira"\` pode visitar.
+        starter: |
+          import requests
+          from urllib.robotparser import RobotFileParser
+          caminhos = ["/noticias", "/comentarios/zona-sem-carros", "/feed.xml", "/pesquisa", "/ultimas"]
+
+        tests: |
+          assert isinstance(permitidos, list), "permitidos deve ser uma lista."
+          assert "/pesquisa" not in permitidos and "/comentarios/zona-sem-carros" not in permitidos, "O robots.txt proíbe /pesquisa e /comentarios/."
+          assert permitidos == ["/noticias", "/feed.xml", "/ultimas"], "Ficam /noticias, /feed.xml e /ultimas, por esta ordem."
+        hints:
+          - 'regras.parse(texto.splitlines()) carrega as regras.'
+          - 'regras.can_fetch("estudo-ribeira", "https://jornal.example" + c) devolve True ou False.'
+        solution: |
+          import requests
+          from urllib.robotparser import RobotFileParser
+          caminhos = ["/noticias", "/comentarios/zona-sem-carros", "/feed.xml", "/pesquisa", "/ultimas"]
+          regras = RobotFileParser()
+          regras.parse(requests.get("https://jornal.example/robots.txt").text.splitlines())
+          permitidos = [c for c in caminhos if regras.can_fetch("estudo-ribeira", "https://jornal.example" + c)]
+          print(permitidos)
+      - id: ordem-raspagem
+        type: order
+        title: Um plano de raspagem
+        prompt: Ordena os passos de uma recolha responsável.
+        items:
+          - Ver se existe uma API ou um conjunto de dados já publicado
+          - Ler o robots.txt e os termos de uso
+          - Testar os seletores numa única página
+          - Percorrer todas as páginas com pausas
+          - Guardar os dados em bruto com a data da recolha
+        explanation: Primeiro procura uma alternativa à raspagem; só depois de as regras e os seletores estarem certos se percorre o site.
+    reflection:
+      question: >
+        Se fosses responsável pelo site que queres raspar, o que gostarias que te
+        perguntassem primeiro?
+    readings:
+      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'Freelon, D. (2018). Computational Research in the Post-API Age. *Political Communication*, 35, 665–668. [Ver a publicação](https://doi.org/10.1080/10584609.2018.1477506)'
+
+  # -------------------------------------------------------------------------
+  - id: feeds-rss
+    title: Seguir um feed RSS
+    method: Web Feeds (Fluxos de Notícias)
+    duration: 30
+    skills: [dados, web]
+    question: >
+      Como acompanhar um jornal todos os dias, sem voltar a raspar o site inteiro?
+    objectives:
+      - Ler um feed RSS com o módulo xml.etree.
+      - Converter datas de texto em datas a sério.
+      - Juntar recolhas sucessivas sem repetir registos.
+    intro: >
+      Um **feed RSS** é um ficheiro XML com as últimas notícias, feito para ser lido
+      por programas. É a forma mais simples e mais educada de seguir um site.
+    learn:
+      - type: text
+        md: |
+          ## Uma lista com estrutura fixa
+
+          Dentro de \`<channel>\` há um \`<item>\` por notícia, com \`<title>\`, \`<link>\`,
+          \`<category>\`, \`<pubDate>\` e \`<description>\`. O XML já conheces das edições TEI:
+          aqui lemo-lo com \`xml.etree.ElementTree\`, que vem com o Python.
+      - type: code
+        runnable: true
+        code: |
+          import requests
+          import xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+
+          resposta = requests.get("https://jornal.example/feed.xml")
+          raiz = ET.fromstring(resposta.content)
+          for item in raiz.iter("item"):
+              data = parsedate_to_datetime(item.findtext("pubDate"))
+              print(data.date(), "·", item.findtext("category"), "·", item.findtext("title"))
+      - type: text
+        md: |
+          ## Recolher um pouco todos os dias
+
+          O feed só mostra as dez notícias mais recentes. Quem o lê todos os dias acumula
+          um corpus; quem se esquece uma semana fica com um buraco. Para não guardar
+          duas vezes a mesma notícia, usa-se um **identificador**, aqui o endereço.
+      - type: code
+        runnable: true
+        code: |
+          arquivo = {"/a": "Rendas sobem", "/b": "Cheia do rio"}   # recolha de ontem
+          hoje = [("/b", "Cheia do rio"), ("/c", "Sim vence")]      # recolha de hoje
+
+          novas = [(url, t) for url, t in hoje if url not in arquivo]
+          arquivo.update(novas)
+          print("novas:", novas)
+          print("arquivo:", len(arquivo), "notícias")
+      - type: callout
+        variant: method
+        title: O feed é uma seleção
+        md: |
+          Quem escolhe o que entra no feed é o jornal, e o resumo nem sempre é a notícia.
+          Se vais comparar jornais, confirma que todos publicam tudo no feed, ou descreve
+          a diferença.
+    experiment:
+      md: |
+        Que secções aparecem no feed? Compara com o site inteiro da lição anterior.
+      code: |
+        import requests
+        import xml.etree.ElementTree as ET
+        from collections import Counter
+        from humancode import grafico_barras
+
+        raiz = ET.fromstring(requests.get("https://jornal.example/feed.xml").content)
+        seccoes = Counter(i.findtext("category") for i in raiz.iter("item"))
+        grafico_barras(seccoes, titulo="Secções nas 10 notícias do feed")
+      suggestions:
+        - Mostra o \`description\` das notícias da secção cidade.
+    apply:
+      - id: feed-lista
+        type: code
+        title: Do feed à lista de dicionários
+        prompt: |
+          Lê o feed \`https://jornal.example/feed.xml\` e guarda em \`noticias\` uma lista de
+          dicionários com \`titulo\`, \`endereco\` e \`data\` (texto no formato \`AAAA-MM-DD\`).
+        starter: |
+          import requests
+          import xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+
+        tests: |
+          assert isinstance(noticias, list) and len(noticias) == 10, "O feed tem 10 notícias: percorre raiz.iter('item')."
+          assert set(noticias[0]) >= {"titulo", "endereco", "data"}, "Cada notícia precisa de titulo, endereco e data."
+          assert noticias[0]["data"] == "2024-04-09", f"A data deve ser texto como 2024-04-09; tens {noticias[0]['data']!r}."
+          assert noticias[0]["endereco"].startswith("https://jornal.example/noticias/"), "endereco vem de <link>."
+        hints:
+          - 'item.findtext("title") dá o texto de uma etiqueta.'
+          - 'parsedate_to_datetime(texto).date().isoformat() converte a data.'
+        solution: |
+          import requests
+          import xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+          raiz = ET.fromstring(requests.get("https://jornal.example/feed.xml").content)
+          noticias = [{
+              "titulo": i.findtext("title"),
+              "endereco": i.findtext("link"),
+              "data": parsedate_to_datetime(i.findtext("pubDate")).date().isoformat(),
+          } for i in raiz.iter("item")]
+          print(noticias[:2])
+      - id: sem-repetir
+        type: code
+        title: Juntar recolhas sem repetir
+        prompt: |
+          Escreve \`juntar(arquivo, novas)\`: devolve uma lista nova com tudo o que está em
+          \`arquivo\` e só as notícias de \`novas\` cujo \`endereco\` ainda não existe.
+        starter: |
+          arquivo = [{"endereco": "/a", "titulo": "Rendas sobem"}]
+          novas = [{"endereco": "/a", "titulo": "Rendas sobem"}, {"endereco": "/b", "titulo": "Sim vence"}]
+
+          def juntar(arquivo, novas):
+              return arquivo + novas
+
+          print(len(juntar(arquivo, novas)))
+        tests: |
+          _a = [{"endereco": "/x"}, {"endereco": "/y"}]
+          _r = juntar(_a, [{"endereco": "/y"}, {"endereco": "/z"}, {"endereco": "/z"}])
+          assert [n["endereco"] for n in _r] == ["/x", "/y", "/z"], "Compara os endereços e não repitas nem dentro das novas."
+          assert len(_a) == 2, "Não alteres a lista arquivo original: devolve uma nova."
+        hints:
+          - Guarda num conjunto os endereços já vistos.
+          - Sempre que acrescentas uma notícia, junta o endereço ao conjunto.
+        solution: |
+          arquivo = [{"endereco": "/a", "titulo": "Rendas sobem"}]
+          novas = [{"endereco": "/a", "titulo": "Rendas sobem"}, {"endereco": "/b", "titulo": "Sim vence"}]
+
+          def juntar(arquivo, novas):
+              vistos = {n["endereco"] for n in arquivo}
+              resultado = list(arquivo)
+              for n in novas:
+                  if n["endereco"] not in vistos:
+                      vistos.add(n["endereco"])
+                      resultado.append(n)
+              return resultado
+
+          print(len(juntar(arquivo, novas)))
+      - id: quiz-feed
+        type: quiz
+        question: Recolheste um feed todos os dias, exceto duas semanas em agosto. O que fazes?
+        options:
+          - text: Registo a falha e verifico se o site permite recuperar essas datas.
+            correct: true
+            feedback: Certo. Uma falha declarada é um limite; uma falha escondida é um erro.
+          - text: Nada, em agosto há poucas notícias.
+            feedback: Isso é uma suposição. E o gráfico por mês mostraria uma queda que não existiu.
+          - text: Preencho as datas com a média dos outros dias.
+            feedback: Inventar notícias não é um método de recolha.
+    reflection:
+      question: >
+        Que fontes da tua área mudam todos os dias? O que perderias se só começasses a
+        recolher daqui a um ano?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: paginas-dinamicas
+    title: Páginas dinâmicas
+    method: Dynamic Scraping (Raspagem de Páginas Dinâmicas)
+    duration: 35
+    skills: [dados, web, logica]
+    question: >
+      A página "Últimas" mostra a noite do referendo minuto a minuto, mas o HTML que
+      recebes diz só "A carregar…". Onde estão os dados?
+    objectives:
+      - Reconhecer uma página preenchida por JavaScript.
+      - Encontrar o pedido de dados que a página faz.
+      - Decidir quando é preciso automatizar um navegador.
+    intro: >
+      Muitas páginas chegam vazias e é o navegador que as preenche, com um programa em
+      **JavaScript**. O \`requests\` não executa JavaScript: vê a moldura sem o quadro.
+    learn:
+      - type: code
+        runnable: true
+        caption: O que o programa recebe não é o que vês no ecrã.
+        code: |
+          import requests
+          from bs4 import BeautifulSoup
+
+          sopa = BeautifulSoup(requests.get("https://jornal.example/ultimas").text, "html.parser")
+          print("Conteúdo:", sopa.select_one("#ultimas").get_text(strip=True))
+          print("Programa:", sopa.select_one("script")["src"])
+          print(requests.get("https://jornal.example/js/ultimas.js").text[:330])
+      - type: text
+        md: |
+          ## Seguir o pedido
+
+          O programa faz \`fetch("/api/ultimas?pagina=1")\`: a página tem uma pequena API
+          por trás. No navegador, vê-se no painel **Rede** das ferramentas de
+          programador. Pedir esses dados diretamente é mais rápido, mais estável e
+          pesa menos no servidor do que simular cliques.
+      - type: code
+        runnable: true
+        code: |
+          import requests
+
+          pagina, itens = 1, []
+          while True:
+              corpo = requests.get("https://jornal.example/api/ultimas", params={"pagina": pagina}).json()
+              itens += corpo["itens"]
+              if not corpo["ha_mais"]:
+                  break
+              pagina += 1
+          for n in reversed(itens):
+              print(n["hora"], n["texto"])
+      - type: text
+        md: |
+          ## Quando não há pedido visível
+
+          Se os dados só aparecem depois de cliques, scroll ou início de sessão, usa-se um
+          navegador automático, como o **Selenium** ou o **Playwright**. No teu computador:
+
+          \`\`\`python
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+
+          navegador = webdriver.Firefox()
+          navegador.get("https://exemplo.org/ultimas")
+          navegador.find_element(By.ID, "mais").click()
+          html = navegador.page_source      # e segue-se com o Beautiful Soup
+          navegador.quit()
+          \`\`\`
+
+          É lento e parte-se com facilidade. Deixa-o para último.
+      - type: callout
+        variant: ethics
+        title: Uma API que não está documentada
+        md: |
+          Um endereço que descobriste não é um convite. Pode mudar sem aviso, e contornar
+          inícios de sessão ou bloqueios viola quase sempre os termos de uso. Se o acesso
+          exige um truque, escreve primeiro a quem gere o site.
+    experiment:
+      md: |
+        Desenha a noite do referendo: quantas notícias por hora?
+      code: |
+        import requests
+        from collections import Counter
+        from humancode import grafico_barras
+
+        horas = Counter()
+        for pagina in (1, 2, 3):
+            corpo = requests.get("https://jornal.example/api/ultimas", params={"pagina": pagina}).json()
+            horas.update(n["hora"][:2] + "h" for n in corpo["itens"])
+        grafico_barras(sorted(horas.items()), titulo="Notícias por hora", ordenar=False)
+      suggestions:
+        - Procura as notícias com a palavra "Participação".
+    apply:
+      - id: api-escondida
+        type: code
+        title: Todas as últimas
+        prompt: |
+          Percorre \`https://jornal.example/api/ultimas\` com o parâmetro \`pagina\` enquanto
+          \`ha_mais\` for verdadeiro. Guarda em \`itens\` todos os registos, por ordem
+          **cronológica** (o mais antigo primeiro).
+        starter: |
+          import requests
+          url = "https://jornal.example/api/ultimas"
+          itens = []
+
+        tests: |
+          assert len(itens) == 9, f"São 9 registos em 3 páginas; tens {len(itens)}."
+          _h = [i["hora"] for i in itens]
+          assert _h == sorted(_h), "Falta pôr por ordem cronológica: o primeiro deve ser o das 08:00."
+        hints:
+          - Repete o pedido com pagina += 1 até corpo["ha_mais"] ser False.
+          - 'sorted(itens, key=lambda i: i["hora"]) ordena pela hora.'
+        solution: |
+          import requests
+          url = "https://jornal.example/api/ultimas"
+          itens = []
+          pagina = 1
+          while True:
+              corpo = requests.get(url, params={"pagina": pagina}).json()
+              itens += corpo["itens"]
+              if not corpo["ha_mais"]:
+                  break
+              pagina += 1
+          itens = sorted(itens, key=lambda i: i["hora"])
+          print(itens[0], itens[-1])
+      - id: quiz-ferramenta
+        type: quiz
+        question: Uma página carrega tabelas ao fazer scroll. Por onde começas?
+        options:
+          - text: Procuro no painel Rede o pedido que traz os dados.
+            correct: true
+            feedback: Certo. Se existir, um pedido simples substitui o navegador automático.
+          - text: Instalo o Selenium e simulo o scroll.
+            feedback: Pode vir a ser preciso, mas é a opção mais lenta e frágil. Vê primeiro os pedidos.
+          - text: Raspo o HTML com o Beautiful Soup.
+            feedback: O HTML inicial não tem as tabelas, porque só chegam depois.
+      - id: quiz-bloqueio
+        type: quiz
+        question: O site começou a responder 403 aos teus pedidos. O que é correto fazer?
+        options:
+          - text: Parar e contactar quem gere o site.
+            correct: true
+            feedback: Certo. O bloqueio é uma resposta, e um acordo escrito vale mais do que um truque.
+          - text: Mudar de endereço IP para continuar.
+            feedback: Contornar um bloqueio quebra a confiança e, muitas vezes, os termos de uso.
+          - text: Repetir os pedidos mais depressa, antes que piore.
+            feedback: Isso sobrecarrega o servidor e confirma a razão do bloqueio.
+    reflection:
+      question: >
+        Que diferença faz, para a tua análise, saber que uma página muda conforme quem a
+        vê, quando e em que aparelho?
+    readings:
+      - 'Bosse, S., Dahlhaus, L. e Engel, U. (2022). Web data mining. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: documentar-dados
+    title: Documentar os dados
+    method: Dataset Documentation (Fichas de Dados)
+    duration: 40
+    skills: [metodo, dados]
+    question: >
+      O que precisa de saber quem encontrar os teus dados daqui a cinco anos? E o que
+      não devia lá encontrar?
+    objectives:
+      - Distinguir erros de medição e de representação em traços digitais.
+      - Preencher uma ficha de dados com números calculados, não de memória.
+      - Pseudonimizar contas e reduzir o detalhe antes de partilhar.
+    intro: >
+      Dados da web não foram feitos para investigação. A **ficha de dados** diz como
+      nasceram, quem ficou de fora e o que se pode, ou não, concluir com eles.
+    learn:
+      - type: text
+        md: |
+          ## Dois tipos de erro
+
+          | | Pergunta | Exemplo na Praça |
+          |---|---|---|
+          | **Representação** | *Quem* está nos dados? | moradores sem conta, contas institucionais, contas apagadas |
+          | **Medição** | *O que* significa o que contamos? | um "gosto" é apoio, ironia ou hábito? |
+
+          Uma ficha responde a perguntas simples: porque se recolheu, quando, com que
+          pedido, quantos registos, o que falta, que riscos há para as pessoas e com que
+          licença se partilha.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          p = pd.read_csv("dados/praca_publicacoes.csv")
+          ficha = {
+              "conjunto": "Publicações da Praça sobre o referendo",
+              "registos": len(p),
+              "contas": p["conta"].nunique(),
+              "período": f'{p["data"].min()[:10]} a {p["data"].max()[:10]}',
+              "valores em falta": int(p.isna().sum().sum()),
+              "publicações das 5 contas mais ativas": f'{p["conta"].value_counts().head(5).sum() / len(p):.0%}',
+          }
+          for campo, valor in ficha.items():
+              print(f"{campo:<40}{valor}")
+      - type: text
+        md: |
+          ## Pseudonimizar
+
+          Trocar o nome da conta por um código estável permite ligar as publicações da
+          mesma pessoa sem mostrar quem é. Uma **função de hash com sal** faz isso: o
+          mesmo nome dá sempre o mesmo código, e sem o sal não se reconstrói a lista.
+          Guarda o sal à parte, como uma chave.
+      - type: code
+        runnable: true
+        code: |
+          import hashlib
+
+          SAL = "guardar-fora-do-repositorio"
+
+          def codigo(conta):
+              return "c_" + hashlib.sha256((SAL + conta).encode()).hexdigest()[:8]
+
+          for c in ["marta_rua", "cafe_central", "marta_rua"]:
+              print(c, "→", codigo(c))
+      - type: callout
+        variant: ethics
+        title: O código não chega
+        md: |
+          Basta procurar uma frase num motor de busca para chegar ao autor. Antes de
+          partilhar, retira o texto literal ou parafraseia, troca a hora pelo dia e agrega
+          grupos pequenos. Pseudonimizar reduz o risco; não anonimiza.
+    experiment:
+      md: |
+        Quem domina os dados? Vê que parte das publicações vem de cada tipo de conta.
+      code: |
+        import pandas as pd
+        from humancode import grafico_barras
+
+        p = pd.read_csv("dados/praca_publicacoes.csv")
+        c = pd.read_csv("dados/praca_contas.csv")
+        juntos = p.merge(c, on="conta")
+        partes = juntos["tipo"].value_counts(normalize=True) * 100
+        grafico_barras(partes.round(1), titulo="Publicações por tipo de conta", unidade="%")
+      suggestions:
+        - 'Troca \`tipo\` por \`bairro\`. Que bairro fala mais?'
+        - 'Compara com a parte de cada tipo nas contas: \`c["tipo"].value_counts(normalize=True)\`.'
+    apply:
+      - id: ficha-numeros
+        type: code
+        title: Os números da ficha
+        prompt: |
+          Com \`dados/praca_publicacoes.csv\`, cria o dicionário \`ficha\` com \`registos\`,
+          \`contas\` (quantas contas diferentes), \`inicio\` e \`fim\` (datas \`AAAA-MM-DD\`).
+        starter: |
+          import pandas as pd
+          p = pd.read_csv("dados/praca_publicacoes.csv")
+
+        tests: |
+          import csv as _csv
+          _l = list(_csv.DictReader(open("dados/praca_publicacoes.csv", encoding="utf-8")))
+          assert ficha.get("registos") == len(_l), f"registos deve ser {len(_l)}."
+          assert ficha.get("contas") == len({l["conta"] for l in _l}), "contas é o número de contas diferentes: usa nunique()."
+          assert str(ficha.get("inicio")) == min(l["data"] for l in _l)[:10], "inicio deve ser a primeira data, só com os 10 primeiros caracteres."
+          assert str(ficha.get("fim")) == max(l["data"] for l in _l)[:10], "fim deve ser a última data."
+        hints:
+          - 'p["conta"].nunique() conta valores diferentes.'
+          - 'p["data"].min()[:10] corta a hora.'
+        solution: |
+          import pandas as pd
+          p = pd.read_csv("dados/praca_publicacoes.csv")
+          ficha = {"registos": len(p), "contas": p["conta"].nunique(), "inicio": p["data"].min()[:10], "fim": p["data"].max()[:10]}
+          print(ficha)
+      - id: versao-partilhavel
+        type: code
+        title: Uma versão para partilhar
+        prompt: |
+          Cria \`partilha\`, uma tabela só com \`autor\` (o código da conta, com a função
+          \`codigo\`), \`dia\` (os 10 primeiros caracteres da data) e \`gostos\`. Sem o nome da
+          conta nem o texto.
+        starter: |
+          import hashlib
+          import pandas as pd
+          SAL = "guardar-fora-do-repositorio"
+
+          def codigo(conta):
+              return "c_" + hashlib.sha256((SAL + conta).encode()).hexdigest()[:8]
+
+          p = pd.read_csv("dados/praca_publicacoes.csv")
+        tests: |
+          assert list(partilha.columns) == ["autor", "dia", "gostos"], f"As colunas devem ser autor, dia e gostos; tens {list(partilha.columns)}."
+          assert len(partilha) == len(p), "Não percas linhas."
+          assert partilha["autor"].str.startswith("c_").all() and partilha["autor"].nunique() == p["conta"].nunique(), "Cada conta deve ter um código, sempre o mesmo."
+          assert partilha["dia"].str.len().eq(10).all(), "dia deve ter só AAAA-MM-DD."
+        hints:
+          - 'p["conta"].map(codigo) aplica a função a cada linha.'
+          - 'p["data"].str[:10] corta o texto da data.'
+        solution: |
+          import hashlib
+          import pandas as pd
+          SAL = "guardar-fora-do-repositorio"
+
+          def codigo(conta):
+              return "c_" + hashlib.sha256((SAL + conta).encode()).hexdigest()[:8]
+
+          p = pd.read_csv("dados/praca_publicacoes.csv")
+          partilha = pd.DataFrame({"autor": p["conta"].map(codigo), "dia": p["data"].str[:10], "gostos": p["gostos"]})
+          print(partilha.head())
+      - id: quiz-erro
+        type: quiz
+        question: Contas "gostos" para medir apoio à medida, mas há quem ponha gosto por ironia. Que erro é?
+        options:
+          - text: Um erro de medição.
+            correct: true
+            feedback: Certo. O indicador não mede bem o conceito, mesmo que os dados estejam completos.
+          - text: Um erro de representação.
+            feedback: Esse seria sobre quem está nos dados. Aqui o problema é o que o número significa.
+          - text: Um erro de programação.
+            feedback: O código pode estar perfeito e o indicador continuar a ser fraco.
+    reflection:
+      question: >
+        Escreve a frase mais honesta que podes dizer sobre os limites dos teus dados. Está
+        no teu artigo ou só na tua cabeça?
+    readings:
+      - 'Sen, I. et al. (2021). A total error framework for digital traces of human behavior on online platforms. *Public Opinion Quarterly*, 85, 399–422. [Ver a publicação](https://doi.org/10.1093/poq/nfab018)'
+      - 'Fröhling, L. et al. (2023). Total Error Sheets for Datasets (TES-D). [Ver a publicação](https://doi.org/10.48550/arXiv.2306.14219)'
+`,"/content/courses/15-preparar-dados.yaml":`id: preparar-dados
+order: 15
+stage: Ciências sociais computacionais
+title: "Preparar Dados: Tabelas, Texto e Redes"
+subtitle: Do ficheiro em bruto à matriz, ao vocabulário e à lista de ligações
+description: >
+  A etapa menos visível e mais demorada de um estudo. Com o pandas, arrumas e cruzas
+  tabelas; com expressões regulares e medidas simples, transformas texto em números;
+  com as menções e as hashtags, constróis redes. Os dados são os que recolheste na
+  unidade anterior: a rede social Praça e o Jornal da Ribeira, ambos fictícios.
+level: Intermédio
+language: Python · SQL
+runtime: python
+hours: 6
+prerequisite: python-csh
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: tabelas-pandas
+    title: Tabelas com pandas
+    method: Data Wrangling (Tratamento de Dados em Tabela)
+    duration: 40
+    skills: [dados, arquivos]
+    question: >
+      Que tipo de conta tem mais seguidores na Praça? Numa folha de cálculo farias
+      filtros e tabelas dinâmicas. E num programa?
+    objectives:
+      - Ler um CSV para um DataFrame e escolher linhas e colunas.
+      - Criar colunas a partir de outras.
+      - Agrupar e resumir com groupby, escolhendo média ou mediana.
+    intro: >
+      O **pandas** é a folha de cálculo do Python: cada tabela é um **DataFrame**, cada
+      coluna uma **Series**. A diferença é que cada passo fica escrito e pode repetir-se.
+    learn:
+      - type: text
+        md: |
+          ## Quatro gestos
+
+          | Quero… | Escrevo |
+          |---|---|
+          | uma coluna | \`contas["seguidores"]\` |
+          | as linhas que cumprem uma condição | \`contas[contas["bairro"] == "Alta"]\` |
+          | uma coluna nova | \`contas["mil"] = contas["seguidores"] / 1000\` |
+          | um resumo por grupo | \`contas.groupby("tipo")["seguidores"].median()\` |
+      - type: code
+        runnable: true
+        caption: Na primeira vez, a app carrega o pandas. Demora uns segundos.
+        code: |
+          import pandas as pd
+
+          contas = pd.read_csv("dados/praca_contas.csv")
+          print(contas.shape)
+          print(contas.head(3))
+
+          alta = contas[contas["bairro"] == "Alta"]
+          print("Contas da Alta:", len(alta))
+
+          resumo = contas.groupby("tipo")["seguidores"].agg(["count", "mean", "median"]).round(0)
+          print(resumo.sort_values("median", ascending=False))
+      - type: text
+        md: |
+          ## Média ou mediana?
+
+          Nas redes sociais, quase todos têm pouco e poucos têm muito. A **média** é
+          puxada pelos gigantes; a **mediana** diz como é a conta do meio. Quando as duas
+          se afastam, mostra as duas ou desenha a distribuição.
+      - type: callout
+        variant: method
+        title: Lê antes de resumir
+        md: |
+          \`head()\`, \`shape\` e \`isna().sum()\` antes de qualquer média. Um valor em falta
+          lido como zero, ou um número lido como texto, muda tudo sem dar erro.
+    experiment:
+      md: |
+        Compara os gostos por posição no debate. Troca \`median\` por \`mean\`.
+      code: |
+        import pandas as pd
+        from humancode import grafico_barras
+
+        pubs = pd.read_csv("dados/praca_publicacoes.csv")
+        por_conta = pubs.groupby("conta")["gostos"].median()
+        grafico_barras(por_conta.nlargest(8), titulo="Gostos por publicação (mediana)")
+      suggestions:
+        - 'Troca \`median()\` por \`sum()\` e depois por \`count()\`. As contas do topo são as mesmas?'
+        - 'Filtra primeiro: \`pubs = pubs[pubs["gostos"] > 0]\`.'
+    apply:
+      - id: mediana-tipo
+        type: code
+        title: Seguidores por tipo de conta
+        prompt: |
+          Guarda em \`medianas\` a mediana de \`seguidores\` por \`tipo\` de conta, da maior para
+          a menor.
+        starter: |
+          import pandas as pd
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+        tests: |
+          _m = contas.groupby("tipo")["seguidores"].median()
+          assert set(medianas.index) == set(_m.index), "medianas deve ter um valor por tipo de conta."
+          assert all(abs(medianas[t] - _m[t]) < 1e-9 for t in _m.index), "Os valores não são medianas de seguidores."
+          assert list(medianas) == sorted(medianas, reverse=True), "Falta ordenar da maior para a menor."
+        hints:
+          - 'contas.groupby("tipo")["seguidores"].median()'
+          - '.sort_values(ascending=False) ordena da maior para a menor.'
+        solution: |
+          import pandas as pd
+          contas = pd.read_csv("dados/praca_contas.csv")
+          medianas = contas.groupby("tipo")["seguidores"].median().sort_values(ascending=False)
+          print(medianas)
+      - id: envolvimento
+        type: code
+        title: Uma coluna nova
+        prompt: |
+          Em \`pubs\`, cria a coluna \`envolvimento\` = gostos + 2 × partilhas. Depois guarda em
+          \`top\` as 5 publicações com mais envolvimento.
+        starter: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+
+        tests: |
+          assert "envolvimento" in pubs.columns, "Falta a coluna envolvimento em pubs."
+          assert (pubs["envolvimento"] == pubs["gostos"] + 2 * pubs["partilhas"]).all(), "envolvimento = gostos + 2 * partilhas."
+          assert len(top) == 5 and top["envolvimento"].min() >= pubs["envolvimento"].nlargest(5).min(), "top deve ter as 5 linhas com maior envolvimento."
+        hints:
+          - 'pubs["envolvimento"] = pubs["gostos"] + 2 * pubs["partilhas"]'
+          - 'pubs.nlargest(5, "envolvimento")'
+        solution: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          pubs["envolvimento"] = pubs["gostos"] + 2 * pubs["partilhas"]
+          top = pubs.nlargest(5, "envolvimento")
+          print(top[["conta", "envolvimento"]])
+      - id: quiz-peso
+        type: quiz
+        question: Decidiste que uma partilha vale 2 gostos. O que é essa decisão?
+        options:
+          - text: Uma escolha teórica, que deves justificar e testar com outros pesos.
+            correct: true
+            feedback: Certo. Se o resultado muda muito com o peso, a conclusão depende da escolha.
+          - text: Um facto sobre a plataforma.
+            feedback: A plataforma não diz quanto vale uma partilha. Foste tu que decidiste.
+          - text: Um pormenor sem importância.
+            feedback: Pode mudar quem fica no topo. Experimenta com o peso 5.
+    reflection:
+      question: >
+        Que coluna calculada usas no teu trabalho sem nunca a teres justificado?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: largo-longo
+    title: Formato largo e longo
+    method: Tidy Data (Dados Arrumados)
+    duration: 30
+    skills: [dados, visualizacao]
+    question: >
+      A tabela da despesa em cultura tem uma coluna por ano. Porque é que assim é fácil
+      de ler e difícil de analisar?
+    objectives:
+      - Distinguir o formato largo do longo.
+      - Converter com melt e pivot_table.
+      - Tratar valores em falta sem os transformar em zero.
+    intro: >
+      No formato **largo**, cada linha é um município e cada ano uma coluna. No **longo**,
+      cada linha é uma **observação**: um município num ano. O mesmo conteúdo, dois arranjos.
+    learn:
+      - type: text
+        md: |
+          ## O mesmo dado, dois arranjos
+
+          **Largo**, bom para ler:
+
+          | municipio | 2019 | 2020 |
+          |---|---|---|
+          | Bagais | 55.8 | 35.4 |
+
+          **Longo**, bom para filtrar, agrupar e desenhar:
+
+          | municipio | ano | despesa |
+          |---|---|---|
+          | Bagais | 2019 | 55.8 |
+          | Bagais | 2020 | 35.4 |
+
+          \`melt\` passa de largo a longo; \`pivot_table\` faz o caminho inverso.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          largo = pd.read_csv("dados/cultura_largo.csv")
+          longo = largo.melt(id_vars="municipio", var_name="ano", value_name="despesa")
+          longo["ano"] = longo["ano"].astype(int)      # os nomes de coluna eram texto
+
+          print(largo.shape, "→", longo.shape)
+          print(longo[longo["municipio"] == "Martelo"])
+          print(longo.groupby("ano")["despesa"].mean().round(1))
+      - type: callout
+        variant: method
+        title: Em falta não é zero
+        md: |
+          Em Martelo falta 2019 (\`NaN\`): não sabemos quanto se gastou. O pandas ignora os
+          \`NaN\` nas médias, o que supõe que o município em falta seria parecido com os
+          outros. Diz quantos faltam e se é plausível que faltem por acaso.
+    experiment:
+      md: |
+        Com o formato longo, uma linha por município sai quase de graça. Vês a quebra de 2020?
+      code: |
+        import pandas as pd
+        from humancode import grafico_linhas
+
+        longo = (pd.read_csv("dados/cultura_largo.csv")
+                   .melt(id_vars="municipio", var_name="ano", value_name="despesa")
+                   .dropna())
+        escolha = ["Bagais", "Esmira", "Peneda"]
+        series = {m: dict(zip(g["ano"].astype(int), g["despesa"]))
+                  for m, g in longo[longo["municipio"].isin(escolha)].groupby("municipio")}
+        grafico_linhas(series, titulo="Despesa em cultura por habitante", unidade="€")
+      suggestions:
+        - Escolhe outros três municípios.
+        - 'Desenha a média de todos: \`longo.groupby("ano")["despesa"].mean()\`.'
+    apply:
+      - id: para-longo
+        type: code
+        title: De largo a longo
+        prompt: |
+          Converte \`largo\` em \`longo\`, com as colunas \`municipio\`, \`ano\` (inteiro) e
+          \`despesa\`, e **sem** as linhas em falta.
+        starter: |
+          import pandas as pd
+          largo = pd.read_csv("dados/cultura_largo.csv")
+
+        tests: |
+          assert set(longo.columns) == {"municipio", "ano", "despesa"}, f"Colunas esperadas: municipio, ano, despesa. Tens {list(longo.columns)}."
+          assert longo["despesa"].notna().all(), "Ainda há valores em falta: usa dropna()."
+          assert len(longo) == int(largo.drop(columns="municipio").notna().sum().sum()), "O número de linhas deve ser o de valores presentes."
+          assert pd.api.types.is_integer_dtype(longo["ano"]), "Converte ano para inteiro com astype(int)."
+        hints:
+          - 'largo.melt(id_vars="municipio", var_name="ano", value_name="despesa")'
+          - Depois do melt, usa .dropna() e longo["ano"].astype(int).
+        solution: |
+          import pandas as pd
+          largo = pd.read_csv("dados/cultura_largo.csv")
+          longo = largo.melt(id_vars="municipio", var_name="ano", value_name="despesa").dropna()
+          longo["ano"] = longo["ano"].astype(int)
+          print(longo.head())
+      - id: publicacoes-dia-posicao
+        type: code
+        title: De longo a largo
+        prompt: |
+          A partir de \`pubs\` (que já tem \`posicao\` e \`semana\`), cria \`quadro\`: uma linha por
+          \`semana\`, uma coluna por \`posicao\`, e em cada célula o número de publicações
+          (0 quando não há nenhuma).
+        starter: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv").merge(pd.read_csv("dados/praca_contas.csv"), on="conta")
+          pubs["semana"] = pd.to_datetime(pubs["data"]).dt.isocalendar().week.astype(int)
+
+        tests: |
+          assert set(quadro.columns) == {"favor", "contra", "neutra", "outra"}, "Cada posição deve ser uma coluna."
+          assert int(quadro.to_numpy().sum()) == len(pubs), f"A soma das células deve ser {len(pubs)}."
+          assert not quadro.isna().any().any(), "Usa fill_value=0 para as semanas sem publicações."
+          assert quadro.loc[14, "favor"] == int(((pubs["semana"] == 14) & (pubs["posicao"] == "favor")).sum()), "A contagem da semana 14 não bate certo."
+        hints:
+          - 'pubs.pivot_table(index="semana", columns="posicao", values="id", aggfunc="count", fill_value=0)'
+          - 'pd.crosstab(pubs["semana"], pubs["posicao"]) faz o mesmo.'
+        solution: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv").merge(pd.read_csv("dados/praca_contas.csv"), on="conta")
+          pubs["semana"] = pd.to_datetime(pubs["data"]).dt.isocalendar().week.astype(int)
+          quadro = pubs.pivot_table(index="semana", columns="posicao", values="id", aggfunc="count", fill_value=0)
+          print(quadro)
+      - id: quiz-formato
+        type: quiz
+        question: Um inquérito repetido em 3 anos tem as colunas satisfacao_2020, satisfacao_2021 e satisfacao_2022. Que formato é?
+        options:
+          - text: Largo. O ano está escondido no nome das colunas.
+            correct: true
+            feedback: Certo. Quando um nome de coluna contém um valor (o ano), a tabela está em formato largo.
+          - text: Longo, porque há três medições.
+            feedback: Seria longo se houvesse uma coluna ano e uma linha por pessoa e ano.
+          - text: Nenhum dos dois.
+            feedback: É largo. O melt põe o ano numa coluna própria.
+    reflection:
+      question: >
+        O que é uma observação no teu estudo: a pessoa, a pessoa num ano, a resposta, a carta?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: cruzar-tabelas
+    title: Cruzar tabelas
+    method: Relational Data (Dados Relacionais)
+    duration: 40
+    skills: [dados, arquivos]
+    question: >
+      Que contas pequenas tiveram publicações muito populares? A popularidade está numa
+      tabela e o tamanho da conta noutra.
+    objectives:
+      - Identificar a chave que liga duas tabelas.
+      - Cruzar com merge e com JOIN e verificar o resultado.
+      - Reconhecer linhas perdidas ou duplicadas num cruzamento.
+    intro: >
+      Guardar tudo numa só tabela repete informação e multiplica erros. Por isso os dados
+      vivem em várias tabelas ligadas por uma **chave**, e cruzam-se quando é preciso.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+          juntas = pubs.merge(contas, on="conta", how="left", validate="many_to_one")
+          print(len(pubs), "publicações →", len(juntas), "linhas depois do cruzamento")
+
+          pequenas = juntas[(juntas["seguidores"] < 200) & (juntas["gostos"] >= 50)]
+          print(pequenas.sort_values("gostos", ascending=False)[["conta", "seguidores", "gostos"]])
+      - type: text
+        md: |
+          ## A mesma pergunta em SQL
+
+          O \`merge\` do pandas é o \`JOIN\` do SQL. Em bases grandes, o cruzamento faz-se na
+          base de dados e só o resultado vem para o Python.
+      - type: code
+        runnable: true
+        runtime: sql
+        database: praca.sql
+        code: |
+          SELECT p.conta, c.seguidores, p.gostos
+          FROM publicacoes AS p
+          JOIN contas AS c ON c.conta = p.conta
+          WHERE c.seguidores < 200 AND p.gostos >= 50
+          ORDER BY p.gostos DESC;
+      - type: text
+        md: |
+          ## Que linhas sobrevivem?
+
+          | \`how=\` | Ficam |
+          |---|---|
+          | \`inner\` | só as que existem nas duas tabelas |
+          | \`left\` | todas as da esquerda, com \`NaN\` onde falta par |
+          | \`outer\` | todas as das duas |
+      - type: callout
+        variant: method
+        title: Conta as linhas antes e depois
+        md: |
+          Se a chave se repete na segunda tabela, cada linha da primeira multiplica-se e as
+          somas ficam erradas sem aviso. \`validate="many_to_one"\` faz o pandas parar com um
+          erro quando isso acontece.
+    experiment:
+      md: |
+        Muda os limites. Quão pequena é uma conta "pequena", e quão popular é "popular"?
+      code: |
+        import pandas as pd
+        from humancode import grafico_pontos
+
+        juntas = pd.read_csv("dados/praca_publicacoes.csv").merge(pd.read_csv("dados/praca_contas.csv"), on="conta")
+        limite_seguidores, limite_gostos = 200, 50
+        escolha = juntas[(juntas["seguidores"] < limite_seguidores) & (juntas["gostos"] >= limite_gostos)]
+        print(len(escolha), "publicações de", escolha["conta"].nunique(), "contas")
+        pontos = [(l.seguidores, l.gostos, l.conta, l.posicao) for l in juntas[juntas["seguidores"] < 2000].itertuples()]
+        grafico_pontos(pontos, titulo="Seguidores e gostos", eixo_x="seguidores", eixo_y="gostos")
+      suggestions:
+        - Usa a mediana dos seguidores como limite, em vez de um número à escolha.
+    apply:
+      - id: gostos-bairro
+        type: code
+        title: Gostos por bairro
+        prompt: |
+          Cruza as publicações com as contas e guarda em \`por_bairro\` o **total** de gostos
+          de cada \`bairro\`.
+        starter: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+        tests: |
+          assert abs(por_bairro.sum() - pubs["gostos"].sum()) < 1e-9, "O total deve ser igual à soma dos gostos de todas as publicações."
+          assert set(por_bairro.index) == set(contas["bairro"]), "Deve haver um valor por bairro."
+          _v = pubs["gostos"].groupby(pubs["conta"].map(dict(zip(contas["conta"], contas["bairro"])))).sum()
+          assert all(por_bairro[b] == _v[b] for b in _v.index), "Os totais por bairro não batem certo."
+        hints:
+          - 'pubs.merge(contas, on="conta") junta o bairro a cada publicação.'
+          - 'Depois, .groupby("bairro")["gostos"].sum()'
+        solution: |
+          import pandas as pd
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+          por_bairro = pubs.merge(contas, on="conta").groupby("bairro")["gostos"].sum()
+          print(por_bairro)
+      - id: sql-silenciosas
+        type: code
+        runtime: sql
+        database: praca.sql
+        title: Quem está calado?
+        prompt: |
+          Em SQL: mostra a \`conta\` e os \`seguidores\` das contas do **Centro** com **no máximo
+          2** publicações, da conta com mais seguidores para a que tem menos. Inclui as que
+          não tenham nenhuma.
+        starter: |
+          SELECT c.conta, c.seguidores
+          FROM contas AS c
+        tests: |
+          const esperado = "SELECT c.conta, c.seguidores FROM contas c LEFT JOIN publicacoes p ON p.conta = c.conta WHERE c.bairro = 'Centro' GROUP BY c.conta HAVING COUNT(p.id) <= 2 ORDER BY c.seguidores DESC";
+          assert(colunas.length === 2, "Mostra só duas colunas: conta e seguidores.");
+          assert(mesmoResultado(esperado), \`Obtive \${linhas.length} contas. Confirma o bairro, o HAVING COUNT(p.id) <= 2 e o LEFT JOIN.\`);
+          assert(linhas.every((l, i) => i === 0 || l[1] <= linhas[i - 1][1]), "Falta ordenar por seguidores, do maior para o menor.");
+        hints:
+          - LEFT JOIN mantém as contas sem publicações.
+          - 'Agrupa por c.conta e filtra os grupos com HAVING COUNT(p.id) <= 2.'
+        solution: |
+          SELECT c.conta, c.seguidores
+          FROM contas AS c
+          LEFT JOIN publicacoes AS p ON p.conta = c.conta
+          WHERE c.bairro = 'Centro'
+          GROUP BY c.conta, c.seguidores
+          HAVING COUNT(p.id) <= 2
+          ORDER BY c.seguidores DESC;
+      - id: quiz-duplicadas
+        type: quiz
+        question: Tinhas 255 publicações e, depois do merge, ficaste com 301 linhas. Porquê?
+        options:
+          - text: Há contas repetidas na segunda tabela.
+            correct: true
+            feedback: Certo. Cada publicação dessas contas apareceu mais do que uma vez.
+          - text: O pandas acrescentou as que faltavam.
+            feedback: O merge não inventa publicações. Repete as que têm vários pares.
+          - text: É normal, o merge junta as duas tabelas.
+            feedback: Num cruzamento de muitos para um, o número de linhas não muda.
+    reflection:
+      question: >
+        Que tabelas do teu projeto partilham uma chave? É mesmo única, ou há homónimos?
+    readings:
+      - 'Weidmann, N. B. (2023). *Data Management for Social Scientists*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: expressoes-regulares
+    title: Expressões regulares
+    method: Regular Expressions (Extração por Padrões)
+    duration: 40
+    skills: [texto, logica]
+    question: >
+      Quem é mencionado, com que hashtags e com que ligações? Tudo isso está dentro do
+      texto das publicações, sem coluna própria.
+    objectives:
+      - Escrever padrões com classes, quantificadores e grupos.
+      - Extrair hashtags, menções e endereços de um texto.
+      - Testar um padrão com casos que deve e não deve apanhar.
+    intro: >
+      Uma **expressão regular** descreve a forma de um texto: "cardinal seguido de
+      letras", "quatro algarismos". É uma pesquisa com molde, em vez de uma palavra.
+    learn:
+      - type: text
+        md: |
+          ## O alfabeto dos padrões
+
+          | Padrão | Apanha |
+          |---|---|
+          | \`\\w\` | uma letra, algarismo ou \`_\` (com acentos) |
+          | \`\\d\` | um algarismo |
+          | \`\\s\` | um espaço |
+          | \`[a-e]\` | uma letra de *a* a *e* |
+          | \`+\` \`*\` \`?\` | um ou mais, zero ou mais, zero ou um |
+          | \`{4}\` | exatamente quatro |
+          | \`( )\` | um grupo, a parte que queres guardar |
+
+          Escreve sempre os padrões com \`r"…"\`, para o Python não interpretar as barras.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          texto = "@marta_rua vamos dia 7 de abril? #ReferendoRibeira https://jornal.example/noticias/debate-na-biblioteca"
+          print("Hashtags:", re.findall(r"#\\w+", texto))
+          print("Menções: ", re.findall(r"@(\\w+)", texto))
+          print("Ligações:", re.findall(r"https?://\\S+", texto))
+          print("Data:    ", re.search(r"(\\d{1,2}) de (\\w+)", texto).groups())
+      - type: text
+        md: |
+          ## Em todas as publicações de uma vez
+
+          No pandas, \`.str.findall\` aplica o padrão a cada linha e devolve listas;
+          \`.explode()\` desdobra-as, uma linha por hashtag.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          from humancode import grafico_barras
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          hashtags = pubs["texto"].str.findall(r"#\\w+").explode().dropna()
+          print(len(hashtags), "usos de", hashtags.nunique(), "hashtags")
+          grafico_barras(hashtags.value_counts().head(8), titulo="Hashtags mais usadas")
+      - type: callout
+        variant: method
+        title: Um padrão também erra
+        md: |
+          Um padrão apanha a mais (falsos positivos) ou a menos (falsos negativos). Antes de
+          contar, experimenta-o numa lista de casos difíceis: maiúsculas, acentos, pontuação
+          colada, erros de escrita.
+    experiment:
+      md: |
+        Muda o padrão e vê o que apanha em casos difíceis.
+      code: |
+        import re
+
+        padrao = r"#\\w+"
+        casos = ["#ZonaSemCarros já!", "viva a #história", "C# é uma linguagem", "n.º 7 #1", "# sozinho", "#rua-para-todos"]
+        for c in casos:
+            print(f"{c:<24}", re.findall(padrao, c))
+      suggestions:
+        - 'Exige uma letra depois do cardinal: \`#[^\\W\\d_]\\w*\`.'
+        - 'Aceita hífenes: \`#[\\w-]+\`. O que passa a apanhar a mais?'
+    apply:
+      - id: extrair
+        type: code
+        title: Hashtags em minúsculas
+        prompt: |
+          Escreve \`hashtags(texto)\`: devolve a lista das hashtags em minúsculas e **sem** o
+          \`#\`. Exemplo: \`"Sim! #ZonaSemCarros"\` → \`["zonasemcarros"]\`.
+        starter: |
+          import re
+
+          def hashtags(texto):
+              ...
+
+          print(hashtags("Sim! #ZonaSemCarros #história"))
+        tests: |
+          assert hashtags("Sim! #ZonaSemCarros #história") == ["zonasemcarros", "história"], "Devolve ['zonasemcarros', 'história']."
+          assert hashtags("sem nada") == [], "Sem hashtags, devolve uma lista vazia."
+          assert hashtags("#A,#B.") == ["a", "b"], "A pontuação colada não faz parte da hashtag."
+        hints:
+          - 'O grupo r"#(\\w+)" guarda só o que vem depois do cardinal.'
+          - Usa .lower() no texto antes de procurar.
+        solution: |
+          import re
+
+          def hashtags(texto):
+              return re.findall(r"#(\\w+)", texto.lower())
+
+          print(hashtags("Sim! #ZonaSemCarros #história"))
+      - id: noticias-partilhadas
+        type: code
+        title: Que notícias circulam?
+        prompt: |
+          As ligações têm a forma \`https://jornal.example/noticias/<nome-da-noticia>\`. Guarda
+          em \`partilhadas\` um \`Counter\` com o nome de cada notícia e quantas vezes foi
+          partilhada.
+        starter: |
+          import re
+          from collections import Counter
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+
+        tests: |
+          assert sum(partilhadas.values()) == int(textos.str.contains("https://jornal.example/noticias/", regex=False).sum()), "O total não bate certo: percorre todos os textos."
+          assert "qualidade-do-ar" in partilhadas, "O nome da notícia tem hífenes: usa [\\\\w-]+."
+          assert all("/" not in k for k in partilhadas), "Guarda só o nome da notícia, sem o endereço."
+        hints:
+          - 'O padrão r"jornal\\.example/noticias/([\\w-]+)" guarda só o nome.'
+          - 'Counter(nome for t in textos for nome in re.findall(padrao, t))'
+        solution: |
+          import re
+          from collections import Counter
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+          partilhadas = Counter(n for t in textos for n in re.findall(r"jornal\\.example/noticias/([\\w-]+)", t))
+          print(partilhadas.most_common())
+      - id: quiz-ano
+        type: quiz
+        question: 'O padrão r"\\d{4}" serve para encontrar anos em cartas?'
+        options:
+          - text: Só depois de verificar, porque também apanha "4500 réis" e partes de números maiores.
+            correct: true
+            feedback: Certo. Limita a 1[5-9]\\d\\d, acrescenta \\b nos extremos e revê uma amostra.
+          - text: Sim, um ano tem quatro algarismos.
+            feedback: Também os têm preços, cotas e números de porta.
+          - text: Não, as expressões regulares não leem números.
+            feedback: Leem algarismos como quaisquer outros caracteres.
+    reflection:
+      question: >
+        Que informação do teu material está escondida no texto com uma forma regular?
+        Datas, cotas, moradas, cargos?
+    readings:
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: normalizar-texto
+    title: Normalizar texto
+    method: Text Preprocessing (Pré-processamento de Texto)
+    duration: 40
+    skills: [texto, metodo]
+    question: >
+      "Rendas", "renda" e "RENDA" são a mesma palavra para quem lê. Como o ensinamos ao
+      programa, e o que se perde pelo caminho?
+    objectives:
+      - Construir uma sequência de passos de limpeza e explicar cada um.
+      - Comparar tokens, radicais e lemas.
+      - Medir o efeito de cada decisão no vocabulário.
+    intro: >
+      Cada passo de limpeza é uma decisão sobre o que conta como **igual**. Uma decisão
+      razoável para um estudo pode apagar o que interessa noutro.
+    learn:
+      - type: text
+        md: |
+          ## Token, radical, lema
+
+          | | \`casas\` | \`carros\` | \`foram\` | Como se faz |
+          |---|---|---|---|---|
+          | **token** | casas | carros | foram | separar palavras |
+          | **radical** | cas | carr | for | cortar terminações por regra |
+          | **lema** | casa | carro | ser / ir | dicionário e contexto |
+
+          O radical é rápido e grosseiro: junta \`casa\` e \`casar\`. O lema é mais fiel, mas
+          precisa de um modelo da língua, como os do *spaCy* ou do *Stanza*.
+      - type: code
+        runnable: true
+        code: |
+          import re
+
+          FINAIS = ["amento", "mente", "ações", "ação", "ores", "ados", "adas", "ado", "ada",
+                    "ar", "er", "ir", "ou", "am", "os", "as", "es", "o", "a", "e", "s"]
+
+          def radical(palavra):
+              """Corta a terminação mais longa, se sobrarem pelo menos 3 letras."""
+              for f in FINAIS:
+                  if palavra.endswith(f) and len(palavra) - len(f) >= 3:
+                      return palavra[: -len(f)]
+              return palavra
+
+          for p in ["casas", "casa", "casar", "rendas", "renda", "estacionamento", "estacionar", "rio"]:
+              print(f"{p:<16}{radical(p)}")
+      - type: text
+        md: |
+          ## Bigramas: palavras que andam juntas
+
+          "Zona sem carros" perde o sentido palavra a palavra. Os **n‑gramas** guardam
+          sequências: \`zip(tokens, tokens[1:])\` dá os pares seguidos.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          import pandas as pd
+          from collections import Counter
+
+          noticias = pd.read_csv("dados/jornal_noticias.csv")
+          pares = Counter()
+          for texto in noticias["texto"]:
+              tokens = re.findall(r"\\w+", texto.lower())
+              pares.update(zip(tokens, tokens[1:]))
+          for (a, b), n in pares.most_common(12):
+              print(n, a, b)
+      - type: callout
+        variant: method
+        title: As palavras vazias nem sempre são vazias
+        md: |
+          Tirar \`não\`, \`nós\` ou \`eu\` apaga a negação e a identidade, que podem ser o teu
+          tema. Usa uma lista tua, publica-a e diz o que mudou quando a aplicaste.
+    experiment:
+      md: |
+        Vê quanto encolhe o vocabulário a cada passo.
+      code: |
+        import re
+        import pandas as pd
+        from humancode import grafico_barras
+
+        texto = " ".join(pd.read_csv("dados/jornal_noticias.csv")["texto"])
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+        tokens = re.findall(r"\\w+", texto)
+        minusculas = [t.lower() for t in tokens]
+        sem_vazias = [t for t in minusculas if t not in vazias]
+        singular = [re.sub(r"s$", "", t) for t in sem_vazias]
+        etapas = {"tokens": tokens, "minúsculas": minusculas, "sem vazias": sem_vazias, "sem s final": singular}
+        grafico_barras([(k, len(set(v))) for k, v in etapas.items()], titulo="Palavras diferentes", ordenar=False)
+      suggestions:
+        - 'Mostra o que o corte do *s* estragou: \`[t for t in set(sem_vazias) if t.endswith("ês") or t.endswith("ís")]\`.'
+    apply:
+      - id: limpar
+        type: code
+        title: Limpar uma publicação
+        prompt: |
+          Escreve \`limpar(texto)\`: tira endereços e menções, passa a minúsculas e devolve a
+          lista de palavras que não estão em \`vazias\`. As hashtags ficam, sem o \`#\`.
+        starter: |
+          import re
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          def limpar(texto):
+              ...
+
+          print(limpar("@ze_taxis Os carros não cabem no Centro #CentroVivo https://jornal.example/x"))
+        tests: |
+          _r = limpar("@ze_taxis Os carros não cabem no Centro #CentroVivo https://jornal.example/x")
+          assert "ze_taxis" not in _r, "A menção ainda lá está: apaga @\\\\w+ antes de separar as palavras."
+          assert "https" not in _r and "jornal" not in _r, "O endereço ainda lá está: apaga https?://\\\\S+."
+          assert _r == ["carros", "não", "cabem", "centro", "centrovivo"], f"Esperava ['carros', 'não', 'cabem', 'centro', 'centrovivo'] e tens {_r}."
+        hints:
+          - 're.sub(r"https?://\\S+|@\\w+", " ", texto) apaga as duas coisas.'
+          - 'Depois, re.findall(r"\\w+", texto.lower()) e filtra as vazias.'
+        solution: |
+          import re
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+
+          def limpar(texto):
+              texto = re.sub(r"https?://\\S+|@\\w+", " ", texto)
+              return [t for t in re.findall(r"\\w+", texto.lower()) if t not in vazias]
+
+          print(limpar("@ze_taxis Os carros não cabem no Centro #CentroVivo https://jornal.example/x"))
+      - id: bigramas
+        type: code
+        title: O par mais frequente
+        prompt: |
+          Escreve \`bigramas(tokens)\`, que devolve a lista de pares seguidos. Usa-a para
+          guardar em \`par\` o bigrama mais frequente de \`tokens\`.
+        starter: |
+          from collections import Counter
+          tokens = "zona sem carros sim zona sem carros não zona azul".split()
+
+        tests: |
+          assert bigramas(["a", "b", "c"]) == [("a", "b"), ("b", "c")], "bigramas(['a','b','c']) deve dar [('a','b'), ('b','c')]."
+          assert bigramas(["a"]) == [], "Com uma só palavra não há pares."
+          assert par == ("zona", "sem") or par == ("sem", "carros"), f"par deve ser um dos bigramas mais frequentes; tens {par}."
+        hints:
+          - 'list(zip(tokens, tokens[1:]))'
+          - 'Counter(...).most_common(1)[0][0] dá o par mais frequente.'
+        solution: |
+          from collections import Counter
+          tokens = "zona sem carros sim zona sem carros não zona azul".split()
+
+          def bigramas(tokens):
+              return list(zip(tokens, tokens[1:]))
+
+          par = Counter(bigramas(tokens)).most_common(1)[0][0]
+          print(par)
+      - id: quiz-radical
+        type: quiz
+        question: O teu programa junta "casa" e "casar" no mesmo radical. É um problema?
+        options:
+          - text: Depende. Num estudo sobre habitação ou sobre matrimónio, sim.
+            correct: true
+            feedback: Certo. O erro só importa se tocar nos conceitos da tua pergunta. Verifica-o nas palavras-chave.
+          - text: Não, a máquina sabe o que faz.
+            feedback: A regra só corta terminações. Não sabe o que as palavras querem dizer.
+          - text: Sim, e por isso nunca se usam radicais.
+            feedback: Usam-se muito, quando se aceita perder precisão para ganhar contagens.
+    reflection:
+      question: >
+        Que palavra "sem importância" é importante na tua pergunta de investigação?
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: tfidf-semelhanca
+    title: TF-IDF e semelhança
+    method: Vector Space Models (Textos como Vetores)
+    duration: 45
+    skills: [texto, dados]
+    question: >
+      Que palavras distinguem uma notícia das outras? E que notícias falam da mesma
+      coisa, mesmo sem partilharem o título?
+    objectives:
+      - Construir uma matriz documento-termo.
+      - Calcular o TF-IDF e interpretá-lo.
+      - Comparar textos com o cosseno e com o índice de Jaccard.
+    intro: >
+      Um texto pode ser uma linha numa matriz: uma coluna por palavra, um número por
+      célula. A partir daí, "parecido" torna-se uma conta, e a conta tem de ser lida.
+    learn:
+      - type: text
+        md: |
+          ## Contar não chega
+
+          \`centro\` aparece em muitas notícias; não distingue nenhuma. O **TF‑IDF** dá peso
+          às palavras frequentes *num* texto e raras *nos outros*:
+
+          - **TF**: a parte que a palavra ocupa no texto;
+          - **IDF**: \`log(número de textos ÷ textos com a palavra)\`. Se está em todos, dá zero.
+      - type: code
+        runnable: true
+        code: |
+          import re
+          import numpy as np
+          import pandas as pd
+
+          noticias = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\\w+", f"{n.titulo} {n.texto}".lower()) if t not in vazias and len(t) > 2]
+                  for n in noticias.itertuples()]
+
+          termos = sorted({t for d in docs for t in d})
+          contagens = pd.DataFrame([[d.count(t) for t in termos] for d in docs], index=noticias["slug"], columns=termos)
+          tf = contagens.div(contagens.sum(axis=1), axis=0)
+          idf = np.log(len(docs) / (contagens > 0).sum())
+          tfidf = tf * idf
+
+          print("Matriz:", contagens.shape, "·", f"{(contagens == 0).to_numpy().mean():.0%} são zeros")
+          for slug in ["cheia-de-marco", "rendas-sobem", "ultimas-sondagens"]:
+              print(slug, "→", ", ".join(tfidf.loc[slug].nlargest(5).index))
+      - type: text
+        md: |
+          ## Duas maneiras de medir a parecença
+
+          - **Jaccard**: palavras em comum ÷ palavras diferentes no total. Só vê presença.
+          - **Cosseno**: o ângulo entre os dois vetores. Vê também o peso de cada palavra, e
+            o tamanho dos textos não conta. Vai de 0 (nada em comum) a 1 (iguais).
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+
+          def jaccard(a, b):
+              return len(a & b) / len(a | b)
+
+          def cosseno(u, v):
+              return float(u @ v / (np.linalg.norm(u) * np.linalg.norm(v)))
+
+          print(round(jaccard({"rio", "cheia", "obras"}, {"rio", "água", "obras"}), 2))
+          print(round(cosseno(np.array([2, 1, 0]), np.array([4, 2, 0])), 2), "mesma proporção, o dobro do tamanho")
+          print(round(cosseno(np.array([2, 1, 0]), np.array([0, 0, 3])), 2), "nada em comum")
+      - type: callout
+        variant: method
+        title: Parecido em palavras, não em opinião
+        md: |
+          Um texto a favor e outro contra a mesma medida usam quase as mesmas palavras. A
+          semelhança encontra **assuntos**. Para posições, é preciso ler ou codificar.
+    experiment:
+      md: |
+        Escolhe uma notícia e vê as mais parecidas. Concordas com a ordem?
+      code: |
+        import re
+        import numpy as np
+        import pandas as pd
+        from humancode import grafico_barras
+
+        escolhida = "cheia-de-marco"
+
+        noticias = pd.read_csv("dados/jornal_noticias.csv")
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        docs = [[t for t in re.findall(r"\\w+", f"{n.titulo} {n.texto}".lower()) if t not in vazias and len(t) > 2] for n in noticias.itertuples()]
+        termos = sorted({t for d in docs for t in d})
+        X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+        X = X / X.sum(axis=1, keepdims=True) * np.log(len(docs) / (X > 0).sum(axis=0))
+        X = X / np.linalg.norm(X, axis=1, keepdims=True)
+        semelhanca = pd.Series(X @ X[list(noticias["slug"]).index(escolhida)], index=noticias["slug"]).drop(escolhida)
+        grafico_barras(semelhanca.nlargest(6).round(2), titulo=f"Mais parecidas com {escolhida}")
+      suggestions:
+        - 'Experimenta \`rendas-sobem\`, \`festival-do-rio\` e \`ultimas-sondagens\`.'
+        - Retira a multiplicação pelo IDF. A ordem muda?
+    apply:
+      - id: idf
+        type: code
+        title: Calcular o IDF
+        prompt: |
+          Escreve \`idf(termo, docs)\`: \`math.log(N / n)\`, em que \`N\` é o número de documentos
+          e \`n\` o número de documentos com o termo. Se nenhum o tiver, devolve \`0.0\`.
+        starter: |
+          import math
+          docs = [["rio", "cheia"], ["rio", "festival"], ["renda", "casa"], ["rio", "casa"]]
+
+          def idf(termo, docs):
+              ...
+
+          print(idf("cheia", docs), idf("rio", docs))
+        tests: |
+          import math as _m
+          assert abs(idf("cheia", docs) - _m.log(4)) < 1e-9, "cheia está em 1 de 4 documentos: log(4/1)."
+          assert abs(idf("rio", docs) - _m.log(4 / 3)) < 1e-9, "rio está em 3 de 4 documentos: log(4/3)."
+          assert idf("museu", docs) == 0, "Um termo que não existe deve dar 0.0, sem dividir por zero."
+          assert idf("x", [["x"], ["x"]]) == 0, "Um termo que está em todos tem IDF zero."
+        hints:
+          - 'n = sum(termo in d for d in docs)'
+          - Trata o caso n == 0 antes de dividir.
+        solution: |
+          import math
+          docs = [["rio", "cheia"], ["rio", "festival"], ["renda", "casa"], ["rio", "casa"]]
+
+          def idf(termo, docs):
+              n = sum(termo in d for d in docs)
+              return math.log(len(docs) / n) if n else 0.0
+
+          print(idf("cheia", docs), idf("rio", docs))
+      - id: mais-parecida
+        type: code
+        title: O texto mais parecido
+        prompt: |
+          Com o índice de Jaccard entre conjuntos de palavras, guarda em \`mais_parecido\` o
+          nome do texto de \`textos\` mais semelhante ao \`alvo\`.
+        starter: |
+          alvo = {"rendas", "casas", "salários", "centro"}
+          textos = {
+              "despejos": {"rendas", "inquilinos", "centro", "casas"},
+              "festival": {"música", "teatro", "rio"},
+              "sondagem": {"referendo", "carros", "centro"},
+          }
+
+        tests: |
+          assert mais_parecido == "despejos", "despejos partilha 3 palavras com o alvo, num total de 5."
+          assert abs(jaccard(alvo, textos["despejos"]) - 0.6) < 1e-9, "jaccard(a, b) = len(a & b) / len(a | b)."
+        hints:
+          - Define a função jaccard(a, b) com & e |.
+          - 'max(textos, key=lambda n: jaccard(alvo, textos[n]))'
+        solution: |
+          alvo = {"rendas", "casas", "salários", "centro"}
+          textos = {
+              "despejos": {"rendas", "inquilinos", "centro", "casas"},
+              "festival": {"música", "teatro", "rio"},
+              "sondagem": {"referendo", "carros", "centro"},
+          }
+
+          def jaccard(a, b):
+              return len(a & b) / len(a | b)
+
+          mais_parecido = max(textos, key=lambda n: jaccard(alvo, textos[n]))
+          print(mais_parecido)
+      - id: quiz-cosseno
+        type: quiz
+        question: Dois artigos têm cosseno 0,85. O que podes concluir?
+        options:
+          - text: Que usam um vocabulário muito parecido.
+            correct: true
+            feedback: Certo. Se é plágio, o mesmo tema ou a mesma agência, tens de ir ler.
+          - text: Que 85% do texto é igual.
+            feedback: O cosseno não é uma percentagem de texto copiado.
+          - text: Que têm a mesma opinião.
+            feedback: Opiniões opostas sobre o mesmo assunto partilham o vocabulário.
+    reflection:
+      question: >
+        O que quer dizer "parecido" no teu material: o mesmo tema, a mesma voz, a mesma
+        fonte? Que medida o capta?
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: texto-para-rede
+    title: Do texto à rede
+    method: Network Construction (Construção de Redes)
+    duration: 40
+    skills: [dados, texto, visualizacao]
+    question: >
+      Quem fala com quem no debate? E que hashtags aparecem juntas? As ligações estão nos
+      textos, mas alguém tem de decidir o que conta como ligação.
+    objectives:
+      - Construir listas de nós e de arestas a partir de texto.
+      - Criar um grafo dirigido e com pesos no NetworkX.
+      - Calcular uma matriz de coocorrência.
+    intro: >
+      Uma rede não se encontra: **constrói-se**. O que é um nó, o que é uma ligação e que
+      peso tem são decisões tuas, e mudam o resultado.
+    learn:
+      - type: text
+        md: |
+          ## Duas tabelas chegam
+
+          - **Lista de nós**: uma linha por conta, com os atributos (tipo, posição…).
+          - **Lista de arestas**: uma linha por ligação, com origem, destino e peso.
+
+          Este formato abre em qualquer programa de redes, como o Gephi.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+          from humancode import grafico_rede
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          contas = pd.read_csv("dados/praca_contas.csv")
+
+          pubs["alvo"] = pubs["texto"].str.findall(r"@(\\w+)")
+          mencoes = pubs.explode("alvo").dropna(subset=["alvo"])
+          arestas = mencoes.groupby(["conta", "alvo"]).size().reset_index(name="peso")
+          print(arestas.sort_values("peso", ascending=False).head())
+
+          G = nx.from_pandas_edgelist(arestas, "conta", "alvo", edge_attr="peso", create_using=nx.DiGraph)
+          print(G.number_of_nodes(), "contas,", G.number_of_edges(), "ligações")
+          posicao = dict(zip(contas["conta"], contas["posicao"]))
+          grafico_rede([(a, b, d["peso"]) for a, b, d in G.edges(data=True)], titulo="Quem menciona quem", dirigida=True, grupos=posicao)
+      - type: text
+        md: |
+          ## Coocorrência: o que aparece junto
+
+          Se \`D\` é a matriz publicação × hashtag (1 se aparece), então \`Dᵀ·D\` conta, para
+          cada par de hashtags, em quantas publicações aparecem as duas. A diagonal é o
+          número de publicações de cada uma.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          tags = pubs["texto"].str.findall(r"#\\w+")
+          D = pd.DataFrame([{t: 1 for t in linha} for linha in tags]).fillna(0).astype(int)
+          C = D.T @ D
+          principais = ["#ZonaSemCarros", "#RuaParaTodos", "#CentroVivo", "#SalvarOComércio", "#ReferendoRibeira"]
+          print(C.loc[principais, principais])
+      - type: callout
+        variant: method
+        title: Mencionar não é concordar
+        md: |
+          Uma menção pode ser elogio, pergunta ou ataque. Uma rede de menções mostra
+          **atenção**, não apoio. Se precisas do sinal, codifica uma amostra à mão.
+    experiment:
+      md: |
+        E se só contarem as menções entre pessoas com posições contrárias?
+      code: |
+        import pandas as pd
+        from humancode import grafico_rede
+
+        pubs = pd.read_csv("dados/praca_publicacoes.csv")
+        contas = pd.read_csv("dados/praca_contas.csv")
+        posicao = dict(zip(contas["conta"], contas["posicao"]))
+        pubs["alvo"] = pubs["texto"].str.findall(r"@(\\w+)")
+        m = pubs.explode("alvo").dropna(subset=["alvo"])
+        cruzadas = [(a, b) for a, b in zip(m["conta"], m["alvo"]) if {posicao[a], posicao[b]} == {"favor", "contra"}]
+        print(len(cruzadas), "de", len(m), "menções atravessam o debate")
+        grafico_rede(cruzadas, titulo="Menções entre lados opostos", dirigida=True, grupos=posicao)
+      suggestions:
+        - Lê três dessas publicações. São diálogo ou provocação?
+    apply:
+      - id: lista-arestas
+        type: code
+        title: A lista de arestas
+        prompt: |
+          A partir de \`pubs\`, cria \`pesos\`: um \`Counter\` em que a chave é o par
+          \`(quem publica, quem é mencionado)\` e o valor o número de menções.
+        starter: |
+          import re
+          from collections import Counter
+          pubs = [
+              {"conta": "ana", "texto": "@rui vamos? @eva também"},
+              {"conta": "ana", "texto": "@rui obrigado"},
+              {"conta": "rui", "texto": "@ana sim!"},
+          ]
+
+        tests: |
+          assert dict(pesos) == {("ana", "rui"): 2, ("ana", "eva"): 1, ("rui", "ana"): 1}, f"Esperava ana→rui 2, ana→eva 1, rui→ana 1; tens {dict(pesos)}."
+        hints:
+          - Dois ciclos, um pelas publicações e outro pelas menções de cada texto.
+          - 're.findall(r"@(\\w+)", p["texto"]) dá os mencionados.'
+        solution: |
+          import re
+          from collections import Counter
+          pubs = [
+              {"conta": "ana", "texto": "@rui vamos? @eva também"},
+              {"conta": "ana", "texto": "@rui obrigado"},
+              {"conta": "rui", "texto": "@ana sim!"},
+          ]
+          pesos = Counter((p["conta"], m) for p in pubs for m in re.findall(r"@(\\w+)", p["texto"]))
+          print(pesos)
+      - id: coocorrencia
+        type: code
+        title: Que hashtags andam juntas?
+        prompt: |
+          Conta em \`pares\` (um \`Counter\`) quantas publicações têm cada par de hashtags. Usa
+          \`combinations(sorted(set(tags)), 2)\`, para o par ter sempre a mesma ordem.
+        starter: |
+          import re
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+
+        tests: |
+          assert pares[("#RuaParaTodos", "#ZonaSemCarros")] == int((textos.str.contains("#RuaParaTodos") & textos.str.contains("#ZonaSemCarros")).sum()), "O par #RuaParaTodos + #ZonaSemCarros não bate certo."
+          assert all(a < b for a, b in pares), "Ordena as hashtags de cada publicação com sorted, para não separar (a, b) de (b, a)."
+        hints:
+          - 'Para cada texto, tags = re.findall(r"#\\w+", texto).'
+          - 'pares.update(combinations(sorted(set(tags)), 2))'
+        solution: |
+          import re
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          textos = pd.read_csv("dados/praca_publicacoes.csv")["texto"]
+          pares = Counter()
+          for texto in textos:
+              pares.update(combinations(sorted(set(re.findall(r"#\\w+", texto))), 2))
+          print(pares.most_common())
+      - id: quiz-nos
+        type: quiz
+        question: Só incluíste contas que mencionam ou são mencionadas. Quem falta?
+        options:
+          - text: As contas isoladas, que publicam sem interagir.
+            correct: true
+            feedback: Certo. São parte do resultado. Acrescenta-as a partir da lista de nós.
+          - text: Ninguém, uma rede só tem ligações.
+            feedback: Uma rede pode ter nós sem ligações, e a percentagem deles diz muito.
+          - text: As contas com poucos seguidores.
+            feedback: Os seguidores não entraram na construção desta rede.
+    reflection:
+      question: >
+        No teu material, o que contaria como ligação? Que ligações existem na vida real e
+        nunca aparecem na fonte?
+    readings:
+      - 'Platt, E. L. (2019). *Network Science with Python and NetworkX Quick Start Guide*. Packt.'
+      - 'Fuhse, J. (2021). *Social Networks of Meaning and Communication*. Oxford University Press. [Ver a publicação](https://doi.org/10.1093/oso/9780190275433.001.0001)'
+`,"/content/courses/16-redes-estrutura-social.yaml":`id: redes-estrutura-social
+order: 16
+stage: Ciências sociais computacionais
+title: Redes e Estrutura Social
+subtitle: Posições, pontes, grupos e desigualdades — do lugar de cada um à forma do todo
+description: >
+  Depois de recolher e preparar, analisa-se. Esta unidade vai do nível micro ao macro:
+  a posição de cada conta, os grupos, a segregação entre lados de um debate, a mudança no
+  tempo e a comparação com redes ao acaso. Trabalhas com o NetworkX e com a rede da
+  Praça, a rede social fictícia da Ribeira.
+level: Avançado
+language: Python
+runtime: python
+hours: 6
+prerequisite: redes-visualizacao
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: centralidades
+    title: Medidas de centralidade
+    method: Network Centrality (Centralidade em Redes)
+    duration: 40
+    skills: [dados, visualizacao]
+    question: >
+      Quem é importante no debate sobre o centro: quem tem mais ligações, quem está mais
+      perto de todos ou quem liga os que não se conhecem?
+    objectives:
+      - Calcular grau, proximidade e intermediação com o NetworkX.
+      - Escolher a medida pela teoria e não pelo resultado.
+      - Explicar porque é que as medidas discordam.
+    intro: >
+      "Importante" quer dizer coisas diferentes. Cada **centralidade** é uma definição de
+      importância escrita como conta: popularidade, alcance ou controlo.
+    learn:
+      - type: text
+        md: |
+          ## Três ideias de importância
+
+          | Medida | Pergunta | Serve para estudar |
+          |---|---|---|
+          | **grau** | com quantos se liga? | popularidade, atividade |
+          | **proximidade** (*closeness*) | a quantos passos está dos outros? | rapidez a saber ou a espalhar |
+          | **intermediação** (*betweenness*) | em quantos caminhos mais curtos está? | mediação, controlo |
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+          from humancode import tabela
+
+          ligacoes = pd.read_csv("dados/praca_seguidores.csv")
+          G = nx.from_pandas_edgelist(ligacoes, "seguidor", "seguida")
+          print(G)
+
+          medidas = pd.DataFrame({
+              "grau": nx.degree_centrality(G),
+              "proximidade": nx.closeness_centrality(G),
+              "intermediação": nx.betweenness_centrality(G),
+          }).round(3)
+          for m in medidas:
+              print(f"{m:<14}", ", ".join(medidas[m].nlargest(4).index))
+      - type: text
+        md: |
+          ## Onde discordam é que está o interesse
+
+          As instituições (jornal, câmara, junta) lideram tudo: quase todos as seguem. Se as
+          tirarmos e olharmos só para quem tomou partido, aparecem outras contas no topo da
+          intermediação. São as que têm amigos dos dois lados.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+          inter = pd.Series(nx.betweenness_centrality(H)).nlargest(6).round(3)
+          for conta, valor in inter.items():
+              print(f"{conta:<14}{posicao[conta]:<8}grau {H.degree(conta):<4}intermediação {valor}")
+      - type: callout
+        variant: method
+        title: Decide a medida antes de ver o resultado
+        md: |
+          Com quatro medidas há quatro vencedores. Escolher no fim a que confirma a tua ideia
+          é pescar. Escreve a hipótese primeiro: "quem medeia tem mais convites para debates"
+          pede intermediação, não grau.
+    experiment:
+      md: |
+        Desenha grau contra intermediação. Quem está fora da nuvem?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_pontos
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+        incluir = ("favor", "contra")
+        H = G.subgraph([n for n in G if posicao[n] in incluir])
+        inter = nx.betweenness_centrality(H)
+        grafico_pontos([(H.degree(n), round(inter[n], 3), n, posicao[n]) for n in H],
+                       titulo="Ligações e mediação", eixo_x="grau", eixo_y="intermediação")
+      suggestions:
+        - 'Junta \`"neutra"\` a \`incluir\`. O que acontece às contas de ponte?'
+    apply:
+      - id: tres-medidas
+        type: code
+        title: Uma tabela de centralidades
+        prompt: |
+          Para o grafo \`G\`, cria o DataFrame \`medidas\` com as colunas \`grau\` e
+          \`intermediacao\` (as versões normalizadas do NetworkX). Guarda em \`mediadora\` a
+          pessoa com maior intermediação.
+        starter: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("rui", "eva"), ("eva", "gil"),
+                        ("gil", "ivo"), ("gil", "lia"), ("ivo", "lia")])
+
+        tests: |
+          assert set(medidas.columns) == {"grau", "intermediacao"}, "As colunas devem ser grau e intermediacao."
+          assert abs(medidas.loc["eva", "grau"] - 0.6) < 1e-9, "Usa nx.degree_centrality(G): eva liga-se a 3 de 5 pessoas."
+          assert abs(medidas.loc["ana", "intermediacao"]) < 1e-9, "Usa nx.betweenness_centrality(G)."
+          assert mediadora in ("eva", "gil"), "A ponte é eva–gil: uma delas tem o valor máximo."
+        hints:
+          - 'pd.DataFrame({"grau": nx.degree_centrality(G), ...})'
+          - 'medidas["intermediacao"].idxmax() dá o nome.'
+        solution: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("rui", "eva"), ("eva", "gil"),
+                        ("gil", "ivo"), ("gil", "lia"), ("ivo", "lia")])
+          medidas = pd.DataFrame({"grau": nx.degree_centrality(G), "intermediacao": nx.betweenness_centrality(G)})
+          mediadora = medidas["intermediacao"].idxmax()
+          print(medidas.round(2), mediadora)
+      - id: proximidade
+        type: code
+        title: Proximidade à mão
+        prompt: |
+          Escreve \`proximidade(G, no)\`: (número de outros nós) ÷ (soma das distâncias a
+          todos). Usa \`nx.shortest_path_length(G, no)\`, que devolve \`{nó: distância}\`.
+        starter: |
+          import networkx as nx
+          G = nx.path_graph(["ana", "rui", "eva", "gil"])
+
+          def proximidade(G, no):
+              ...
+
+          print(proximidade(G, "rui"))
+        tests: |
+          import networkx as _nx
+          for _n in G:
+              assert abs(proximidade(G, _n) - _nx.closeness_centrality(G)[_n]) < 1e-9, f"Para {_n} esperava {_nx.closeness_centrality(G)[_n]:.3f}."
+        hints:
+          - 'distancias = nx.shortest_path_length(G, no) inclui o próprio nó, a distância 0.'
+          - '(len(G) - 1) / sum(distancias.values())'
+        solution: |
+          import networkx as nx
+          G = nx.path_graph(["ana", "rui", "eva", "gil"])
+
+          def proximidade(G, no):
+              distancias = nx.shortest_path_length(G, no)
+              return (len(G) - 1) / sum(distancias.values())
+
+          print(proximidade(G, "rui"))
+      - id: quiz-medida
+        type: quiz
+        question: Queres saber quem pode bloquear a informação entre dois grupos. Que medida usas?
+        options:
+          - text: Intermediação.
+            correct: true
+            feedback: Certo. Mede quantos caminhos passam por essa pessoa.
+          - text: Grau.
+            feedback: Alguém com muitas ligações dentro de um só grupo não controla a passagem para o outro.
+          - text: Número de seguidores.
+            feedback: É popularidade na plataforma e nem sequer usa a estrutura da rede.
+    reflection:
+      question: >
+        Que tipo de importância tem a figura central do teu estudo? Qual destas medidas a
+        reconheceria?
+    readings:
+      - 'Borgatti, S. P. e Everett, M. G. (2006). A graph-theoretic perspective on centrality. *Social Networks*. [Ver a publicação](https://doi.org/10.1016/j.socnet.2005.11.005)'
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781108653947)'
+
+  # -------------------------------------------------------------------------
+  - id: fecho-intermediacao
+    title: Grupos fechados e pontes
+    method: Brokerage and Closure (Fecho e Intermediação)
+    duration: 40
+    skills: [metodo, dados]
+    question: >
+      É melhor ter amigos que se conhecem entre si ou amigos que não se conhecem?
+      Depende do que precisas: apoio ou novidade.
+    objectives:
+      - Medir o fecho com triângulos e coeficiente de agrupamento.
+      - Identificar pontes e buracos estruturais.
+      - Ligar as medidas às teorias de Granovetter e de Burt.
+    intro: >
+      Quando os teus contactos se conhecem entre si, há **fecho**: confiança, vigilância,
+      apoio. Quando não se conhecem, és uma **ponte**: chega-te informação de mundos
+      diferentes.
+    learn:
+      - type: text
+        md: |
+          ## Contar triângulos
+
+          O **coeficiente de agrupamento** de uma pessoa é a parte dos pares dos seus
+          contactos que também se ligam entre si. Com 4 contactos há 6 pares; se 3 se
+          conhecem, o coeficiente é 0,5.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          H = nx.Graph(G.subgraph([n for n in G if posicao[n] in ("favor", "contra")]))
+
+          quadro = pd.DataFrame({
+              "contactos": dict(H.degree()),
+              "agrupamento": nx.clustering(H),
+              "restrição": nx.constraint(H),
+          }).round(2)
+          print(quadro.sort_values("restrição").head(5))
+          print("Média do agrupamento:", round(nx.average_clustering(H), 2))
+      - type: text
+        md: |
+          ## A força dos laços fracos
+
+          Granovetter mostrou que muita gente soube do emprego por **conhecidos**, não por
+          amigos próximos. Os amigos sabem o que já sabes; os conhecidos trazem notícias de
+          outros círculos. Burt chamou **buraco estrutural** ao vazio entre grupos, e mediu
+          a vantagem de quem o ocupa com a **restrição**: quanto mais baixa, mais livre.
+      - type: callout
+        variant: method
+        title: A posição não é a pessoa
+        md: |
+          Estar numa ponte pode ser poder ou pode ser isolamento de ambos os lados. A medida
+          diz *onde* alguém está; só a entrevista diz *como o vive*.
+    experiment:
+      md: |
+        Retira uma conta de ponte. Quantas ligações entre os dois lados desaparecem?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_rede
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+        H = nx.Graph(G.subgraph([n for n in G if posicao[n] in ("favor", "contra")]))
+
+        def entre_lados(R):
+            return sum(posicao[a] != posicao[b] for a, b in R.edges())
+
+        retirar = "teresa_bus"
+        print("Antes:", entre_lados(H))
+        H.remove_node(retirar)
+        print(f"Sem {retirar}:", entre_lados(H))
+        grafico_rede(H.edges(), titulo=f"A rede sem {retirar}", grupos=posicao)
+      suggestions:
+        - 'Experimenta \`joana_arq\`, \`vitor_carga\` ou uma conta qualquer, como \`sara_verde\`.'
+    apply:
+      - id: agrupamento
+        type: code
+        title: Quantos contactos se conhecem?
+        prompt: |
+          Escreve \`agrupamento(G, no)\`: a parte dos pares de vizinhos que estão ligados entre
+          si. Com menos de 2 vizinhos, devolve \`0\`.
+        starter: |
+          import networkx as nx
+          from itertools import combinations
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("ana", "gil"), ("rui", "eva")])
+
+          def agrupamento(G, no):
+              ...
+
+          print(agrupamento(G, "ana"))
+        tests: |
+          assert abs(agrupamento(G, "ana") - 1 / 3) < 1e-9, "ana tem 3 pares de vizinhos e só rui–eva se conhecem: 1/3."
+          assert agrupamento(G, "rui") == 1, "Os dois vizinhos de rui conhecem-se: 1."
+          assert agrupamento(G, "gil") == 0, "gil só tem um vizinho: devolve 0."
+        hints:
+          - 'pares = list(combinations(G.neighbors(no), 2))'
+          - 'G.has_edge(a, b) diz se dois nós estão ligados.'
+        solution: |
+          import networkx as nx
+          from itertools import combinations
+          G = nx.Graph([("ana", "rui"), ("ana", "eva"), ("ana", "gil"), ("rui", "eva")])
+
+          def agrupamento(G, no):
+              pares = list(combinations(G.neighbors(no), 2))
+              if not pares:
+                  return 0
+              return sum(G.has_edge(a, b) for a, b in pares) / len(pares)
+
+          print(agrupamento(G, "ana"))
+      - id: pontes-contas
+        type: code
+        title: Quem tem um pé em cada lado?
+        prompt: |
+          Para cada conta de \`H\`, conta os vizinhos com posição **diferente** da sua. Guarda
+          em \`pontes\` a lista das contas com 3 ou mais, da que tem mais para a que tem menos.
+        starter: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+        tests: |
+          _c = {n: sum(posicao[v] != posicao[n] for v in H[n]) for n in H}
+          assert set(pontes) == {n for n in _c if _c[n] >= 3}, f"Esperava {len([1 for v in _c.values() if v >= 3])} contas com 3 ou mais vizinhos do outro lado."
+          assert [_c[n] for n in pontes] == sorted((_c[n] for n in pontes), reverse=True), "Falta ordenar da que tem mais para a que tem menos."
+        hints:
+          - 'sum(posicao[v] != posicao[n] for v in H[n]) conta os vizinhos do outro lado.'
+          - Guarda as contagens num dicionário e ordena com sorted(..., key=contagem.get, reverse=True).
+        solution: |
+          import pandas as pd
+          import networkx as nx
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+          contagem = {n: sum(posicao[v] != posicao[n] for v in H[n]) for n in H}
+          pontes = [n for n in sorted(contagem, key=contagem.get, reverse=True) if contagem[n] >= 3]
+          print([(n, contagem[n]) for n in pontes])
+      - id: quiz-fecho
+        type: quiz
+        question: Numa aldeia onde todos se conhecem, o agrupamento é muito alto. O que favorece isso?
+        options:
+          - text: Confiança e controlo social, mas menos novidade.
+            correct: true
+            feedback: Certo. O fecho facilita o apoio e a vigilância; a novidade vem de fora.
+          - text: Muita informação nova todos os dias.
+            feedback: Todos sabem o mesmo. A informação nova chega por pontes.
+          - text: Conflito permanente.
+            feedback: Pode haver conflito, mas o agrupamento não o mede.
+    reflection:
+      question: >
+        De que lado da tua rede profissional te chegam as ideias novas? E o apoio?
+    readings:
+      - 'Granovetter, M. S. (1973). The strength of weak ties. *American Journal of Sociology*, 78, 1360–1380. [Ver a publicação](https://doi.org/10.1086/225469)'
+      - 'Burt, R. S. (2005). *Brokerage and Closure*. Oxford University Press.'
+      - 'Stovel, K. e Shaw, L. (2012). Brokerage. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev-soc-081309-150054)'
+
+  # -------------------------------------------------------------------------
+  - id: comunidades
+    title: Encontrar comunidades
+    method: Community Detection (Deteção de Comunidades)
+    duration: 45
+    skills: [dados, metodo]
+    question: >
+      Sem sabermos quem é a favor e quem é contra, a rede de seguidores revela os lados do
+      debate?
+    objectives:
+      - Aplicar os algoritmos de Louvain e de Girvan-Newman.
+      - Interpretar a modularidade.
+      - Validar grupos encontrados com informação externa.
+    intro: >
+      Uma **comunidade** é um conjunto de nós com mais ligações entre si do que com o resto.
+      O algoritmo propõe grupos; dizer o que são é trabalho teu.
+    learn:
+      - type: text
+        md: |
+          ## Dois caminhos
+
+          - **Girvan-Newman**: corta, uma a uma, as ligações por onde passam mais caminhos.
+            Quando as pontes caem, os grupos separam-se.
+          - **Louvain**: cada nó junta-se ao vizinho que mais aumenta a **modularidade**, e
+            repete com os grupos formados.
+
+          A modularidade compara as ligações dentro dos grupos com as que haveria ao acaso.
+          Perto de 0, não há estrutura; acima de 0,3, costuma haver.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+          grupos = nx.community.louvain_communities(H, seed=1)
+          print("Modularidade:", round(nx.community.modularity(H, grupos), 2))
+          for i, g in enumerate(grupos, 1):
+              print(f"Grupo {i}: {len(g)} contas →", posicao[list(g)].value_counts().to_dict())
+      - type: text
+        md: |
+          ## Uma coincidência perfeita pede desconfiança
+
+          Os grupos coincidem com as posições, que o algoritmo não conhecia. Aqui os dados
+          são inventados e a divisão é nítida. Em redes reais, corre o algoritmo várias
+          vezes com sementes diferentes: grupos que mudam de cada vez não são grupos.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          for semente in range(5):      # agora com todas as contas
+              grupos = nx.community.louvain_communities(G, seed=semente)
+              print(semente, sorted((len(g) for g in grupos), reverse=True), round(nx.community.modularity(G, grupos), 3))
+      - type: callout
+        variant: method
+        title: O algoritmo encontra sempre grupos
+        md: |
+          Até numa rede ao acaso o Louvain devolve comunidades. Compara a modularidade com a de
+          redes aleatórias do mesmo tamanho e procura confirmação fora da rede: bairro,
+          profissão, entrevistas.
+    experiment:
+      md: |
+        O parâmetro \`resolution\` controla o tamanho dos grupos. Com que valor aparecem
+        subgrupos dentro de cada lado?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_rede
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+        H = G.subgraph([n for n in G if posicao[n] in ("favor", "contra")])
+
+        grupos = nx.community.louvain_communities(H, seed=1, resolution=1.0)
+        cor = {n: f"grupo {i}" for i, g in enumerate(grupos, 1) for n in g}
+        print(len(grupos), "grupos")
+        grafico_rede(H.edges(), titulo="Comunidades na Praça", grupos=cor)
+      suggestions:
+        - 'Muda \`resolution\` para 0.5, 1.5 e 2.'
+        - Que grupo continua junto quando aumentas a resolução?
+    apply:
+      - id: girvan-newman
+        type: code
+        title: Cortar as pontes
+        prompt: |
+          Em cada volta, retira de \`H\` a ligação com maior intermediação
+          (\`nx.edge_betweenness_centrality\`), até a rede se partir em dois componentes. Guarda
+          em \`cortes\` quantas ligações retiraste e em \`grupos\` a lista dos componentes.
+        starter: |
+          import networkx as nx
+          H = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "x"), ("x", "y"), ("y", "z"), ("x", "z"), ("b", "y")])
+          cortes = 0
+        tests: |
+          assert cortes == 2, f"São precisos 2 cortes (c–x e b–y); fizeste {cortes}."
+          assert sorted(map(sorted, grupos)) == [["a", "b", "c"], ["x", "y", "z"]], "Os grupos devem ser {a, b, c} e {x, y, z}."
+        hints:
+          - 'while nx.is_connected(H): repete enquanto a rede for uma só.'
+          - 'max(inter, key=inter.get) dá a ligação a retirar; H.remove_edge(*ligacao).'
+        solution: |
+          import networkx as nx
+          H = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "x"), ("x", "y"), ("y", "z"), ("x", "z"), ("b", "y")])
+          cortes = 0
+          while nx.is_connected(H):
+              inter = nx.edge_betweenness_centrality(H)
+              H.remove_edge(*max(inter, key=inter.get))
+              cortes += 1
+          grupos = list(nx.connected_components(H))
+          print(cortes, grupos)
+      - id: pureza
+        type: code
+        title: Os grupos coincidem com as posições?
+        prompt: |
+          Calcula a **pureza** dos \`grupos\`: em cada grupo conta as contas da posição mais
+          comum, soma tudo e divide pelo total. Guarda em \`pureza\`.
+        starter: |
+          from collections import Counter
+          grupos = [{"ana", "rui", "eva"}, {"gil", "ivo"}]
+          posicao = {"ana": "favor", "rui": "favor", "eva": "contra", "gil": "contra", "ivo": "contra"}
+
+        tests: |
+          assert abs(pureza - 0.8) < 1e-9, f"2 em 3 no primeiro grupo e 2 em 2 no segundo: (2 + 2) / 5 = 0.8; tens {pureza}."
+        hints:
+          - 'Counter(posicao[n] for n in g).most_common(1)[0][1] dá a contagem da posição mais comum.'
+          - Divide a soma pelo número total de contas.
+        solution: |
+          from collections import Counter
+          grupos = [{"ana", "rui", "eva"}, {"gil", "ivo"}]
+          posicao = {"ana": "favor", "rui": "favor", "eva": "contra", "gil": "contra", "ivo": "contra"}
+          certos = sum(Counter(posicao[n] for n in g).most_common(1)[0][1] for g in grupos)
+          pureza = certos / sum(len(g) for g in grupos)
+          print(pureza)
+      - id: quiz-modularidade
+        type: quiz
+        question: Modularidade de 0,04. O que dizes no artigo?
+        options:
+          - text: Que não há evidência de uma divisão clara em comunidades.
+            correct: true
+            feedback: Certo. É quase o que se espera ao acaso. Também é um resultado.
+          - text: Que encontraste 4 comunidades.
+            feedback: O algoritmo devolve sempre grupos. Com modularidade tão baixa, não os interpretes.
+          - text: Que é preciso outro algoritmo que dê mais.
+            feedback: Procurar até dar é escolher o resultado.
+    reflection:
+      question: >
+        Que nome darias aos grupos que o algoritmo encontrou? Em que te baseaste para o dar?
+    readings:
+      - 'Menczer, F., Fortunato, S. e Davis, C. A. (2020). *A First Course in Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781108653947)'
+      - 'Lancichinetti, A. e Fortunato, S. (2012). Consensus clustering in complex networks. *Scientific Reports*. [Ver a publicação](https://doi.org/10.1038/srep00336)'
+
+  # -------------------------------------------------------------------------
+  - id: homofilia-segregacao
+    title: Homofilia e segregação
+    method: Homophily and Segregation (Homofilia e Segregação)
+    duration: 40
+    skills: [dados, metodo]
+    question: >
+      Na Praça, cada lado só ouve o seu? Quanta segregação há, e quanta haveria só por
+      acaso?
+    objectives:
+      - Construir uma matriz de mistura entre grupos.
+      - Calcular o índice E-I e a assortatividade.
+      - Comparar o observado com o esperado ao acaso.
+    intro: >
+      **Homofilia** é ligar-se mais a semelhantes. Pode vir de uma preferência ou da
+      oportunidade: se quase todos à tua volta são iguais a ti, não precisas de escolher.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          from humancode import tabela
+
+          contas = pd.read_csv("dados/praca_contas.csv")
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = contas.set_index("conta")["posicao"]
+          lig["de"], lig["para"] = lig["seguidor"].map(posicao), lig["seguida"].map(posicao)
+
+          lados = lig[lig["de"].isin(["favor", "contra"]) & lig["para"].isin(["favor", "contra"])]
+          mistura = pd.crosstab(lados["de"], lados["para"])
+          print(mistura)
+          print((mistura.div(mistura.sum(axis=1), axis=0) * 100).round(0))
+      - type: text
+        md: |
+          ## Um número entre −1 e +1
+
+          O **índice E‑I** compara ligações para fora (*external*) e para dentro
+          (*internal*):
+
+          > E‑I = (externas − internas) ÷ (externas + internas)
+
+          −1 é segregação total, +1 é só contacto com o outro lado. Mas zero **não** quer
+          dizer "sem homofilia": depende do tamanho dos grupos. Num grupo com 90% das pessoas,
+          quase todas as ligações são internas mesmo sem preferência.
+      - type: code
+        runnable: true
+        code: |
+          import random
+          import pandas as pd
+
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          lados = [n for n in posicao if posicao[n] in ("favor", "contra")]
+          pares = [(a, b) for a, b in zip(lig["seguidor"], lig["seguida"]) if a in lados and b in lados]
+
+          def indice_ei(pos):
+              fora = sum(pos[a] != pos[b] for a, b in pares)
+              return (fora - (len(pares) - fora)) / len(pares)
+
+          observado = indice_ei(posicao)
+          random.seed(1)
+          acaso = []
+          for _ in range(500):                       # baralha as posições, mantém a rede
+              nova = dict(zip(lados, random.sample([posicao[n] for n in lados], len(lados))))
+              acaso.append(indice_ei(nova))
+          print("Observado:", round(observado, 2))
+          print("Ao acaso: entre", round(min(acaso), 2), "e", round(max(acaso), 2))
+      - type: callout
+        variant: method
+        title: Baralhar para comparar
+        md: |
+          Trocar as posições ao acaso, mantendo a rede, mostra o que se obteria sem relação
+          entre posição e ligações. É um **teste de permutação**: não precisa de fórmulas e
+          explica-se numa frase.
+    experiment:
+      md: |
+        A segregação existe também entre bairros? Compara os dois atributos.
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_barras
+
+        G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        contas = pd.read_csv("dados/praca_contas.csv").set_index("conta")
+        valores = {}
+        for atributo in ["posicao", "bairro", "tipo"]:
+            nx.set_node_attributes(G, contas[atributo].to_dict(), atributo)
+            valores[atributo] = round(nx.attribute_assortativity_coefficient(G, atributo), 2)
+        print(valores)
+        grafico_barras(valores, titulo="Assortatividade: 0 é acaso, 1 é segregação total")
+      suggestions:
+        - Retira as contas neutras e repete. Porque sobe o valor da posição?
+    apply:
+      - id: indice-ei
+        type: code
+        title: O índice E-I
+        prompt: |
+          Escreve \`indice_ei(ligacoes, grupo)\`, em que \`ligacoes\` é uma lista de pares e
+          \`grupo\` um dicionário \`{pessoa: grupo}\`.
+        starter: |
+          ligacoes = [("ana", "rui"), ("ana", "eva"), ("eva", "gil"), ("rui", "ana")]
+          grupo = {"ana": "A", "rui": "A", "eva": "B", "gil": "B"}
+
+          def indice_ei(ligacoes, grupo):
+              ...
+
+          print(indice_ei(ligacoes, grupo))
+        tests: |
+          assert abs(indice_ei(ligacoes, grupo) - (-0.5)) < 1e-9, "Há 1 ligação externa e 3 internas: (1 − 3) / 4 = −0.5."
+          assert indice_ei([("ana", "eva")], grupo) == 1, "Só ligações externas dá 1."
+          assert indice_ei([("ana", "rui")], grupo) == -1, "Só ligações internas dá −1."
+        hints:
+          - 'externas = sum(grupo[a] != grupo[b] for a, b in ligacoes)'
+          - As internas são o total menos as externas.
+        solution: |
+          ligacoes = [("ana", "rui"), ("ana", "eva"), ("eva", "gil"), ("rui", "ana")]
+          grupo = {"ana": "A", "rui": "A", "eva": "B", "gil": "B"}
+
+          def indice_ei(ligacoes, grupo):
+              externas = sum(grupo[a] != grupo[b] for a, b in ligacoes)
+              internas = len(ligacoes) - externas
+              return (externas - internas) / (externas + internas)
+
+          print(indice_ei(ligacoes, grupo))
+      - id: esperado-acaso
+        type: code
+        title: Quanto seria ao acaso?
+        prompt: |
+          Se as ligações fossem ao acaso, a parte de ligações entre os dois lados seria
+          \`2 × p × (1 − p)\`, com \`p\` a proporção de contas a favor. Calcula \`esperada\` e
+          \`observada\` (a parte real de \`pares\` entre lados) e a \`razao\` observada ÷ esperada.
+        starter: |
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          lados = [n for n in posicao if posicao[n] in ("favor", "contra")]
+          pares = [(a, b) for a, b in zip(lig["seguidor"], lig["seguida"]) if a in lados and b in lados]
+
+        tests: |
+          _p = sum(posicao[n] == "favor" for n in lados) / len(lados)
+          assert abs(esperada - 2 * _p * (1 - _p)) < 1e-9, "esperada = 2 * p * (1 - p), com p calculado sobre lados."
+          assert abs(observada - sum(posicao[a] != posicao[b] for a, b in pares) / len(pares)) < 1e-9, "observada é a parte dos pares com posições diferentes."
+          assert abs(razao - observada / esperada) < 1e-9 and razao < 0.5, "razao = observada / esperada."
+        hints:
+          - 'p = sum(posicao[n] == "favor" for n in lados) / len(lados)'
+          - Uma razão de 0,2 quer dizer um quinto das ligações que haveria ao acaso.
+        solution: |
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"].to_dict()
+          lados = [n for n in posicao if posicao[n] in ("favor", "contra")]
+          pares = [(a, b) for a, b in zip(lig["seguidor"], lig["seguida"]) if a in lados and b in lados]
+          p = sum(posicao[n] == "favor" for n in lados) / len(lados)
+          esperada = 2 * p * (1 - p)
+          observada = sum(posicao[a] != posicao[b] for a, b in pares) / len(pares)
+          razao = observada / esperada
+          print(round(esperada, 2), round(observada, 2), round(razao, 2))
+      - id: quiz-causa
+        type: quiz
+        question: Encontraste forte homofilia por posição. O que a causou?
+        options:
+          - text: Não se sabe só com esta rede. Pode ser escolha, influência ou o algoritmo da plataforma.
+            correct: true
+            feedback: Certo. Para distinguir escolha de influência é preciso acompanhar a rede no tempo.
+          - text: As pessoas só seguem quem pensa como elas.
+            feedback: É uma hipótese. Também podem ter mudado de opinião por seguirem essas pessoas.
+          - text: O algoritmo de recomendação.
+            feedback: É possível, mas esta rede não o mostra.
+    reflection:
+      question: >
+        No teu tema, que atributos separam as pessoas: idade, classe, língua, bairro? Há
+        dados para o medir sem as expor?
+    readings:
+      - 'Karimi, F. et al. (2018). Homophily influences ranking of minorities in social networks. *Scientific Reports*. [Ver a publicação](https://doi.org/10.1038/s41598-018-29405-7)'
+      - 'Friedkin, N. E. (2004). Social cohesion. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev.soc.30.012703.110625)'
+
+  # -------------------------------------------------------------------------
+  - id: nucleo-desigualdade
+    title: Núcleo, periferia e desigualdade
+    method: Core–Periphery and Inequality (Núcleo-Periferia e Desigualdade)
+    duration: 35
+    skills: [dados, visualizacao]
+    question: >
+      A atenção na Praça está bem distribuída, ou meia dúzia de contas fica com quase tudo?
+    objectives:
+      - Desenhar e ler uma distribuição de graus.
+      - Medir a concentração com o índice de Gini.
+      - Separar núcleo e periferia com os k-cores.
+    intro: >
+      Em quase todas as redes sociais, poucos têm muito e muitos têm pouco. Medir essa
+      desigualdade permite comparar plataformas, épocas e grupos.
+    learn:
+      - type: text
+        md: |
+          ## O índice de Gini
+
+          É o mesmo que se usa para os rendimentos: 0 quando todos têm o mesmo, perto de 1
+          quando um só tem tudo. Com os valores ordenados do menor para o maior:
+
+          \`gini = Σ (2i − n − 1) · xᵢ ÷ (n · Σ xᵢ)\`
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          def gini(valores):
+              x = np.sort(np.array(valores, dtype=float))
+              n = len(x)
+              i = np.arange(1, n + 1)
+              return float(((2 * i - n - 1) * x).sum() / (n * x.sum()))
+
+          contas = pd.read_csv("dados/praca_contas.csv")
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          print("Todos iguais:         ", gini([5, 5, 5, 5]))
+          print("Seguidores:           ", round(gini(contas["seguidores"]), 2))
+          print("Publicações por conta:", round(gini(pubs["conta"].value_counts()), 2))
+          print("Gostos por conta:     ", round(gini(pubs.groupby("conta")["gostos"].sum()), 2))
+          dez = contas["seguidores"].nlargest(5).sum() / contas["seguidores"].sum()
+          print(f"As 5 maiores contas têm {dez:.0%} dos seguidores")
+      - type: text
+        md: |
+          ## Núcleo e periferia
+
+          Um **k‑core** é o que sobra quando se retiram, em cadeia, todos os nós com menos de
+          *k* ligações. O núcleo mais denso é o grupo onde todos se ligam a muitos do próprio
+          grupo; quem cai cedo está na **periferia**.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          import networkx as nx
+
+          G = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          nucleo = pd.Series(nx.core_number(G))
+          print("Contas por camada:", nucleo.value_counts().sort_index().to_dict())
+          print("Na periferia:")
+          print(posicao[nucleo[nucleo < 7].index].value_counts().to_dict())
+      - type: callout
+        variant: method
+        title: Quem se cala não é quem não importa
+        md: |
+          A periferia da rede pode ser o centro da tua pergunta: quem não tem tempo, não tem
+          conta ou não se sente seguro para falar. A rede mede participação, não relevância.
+    experiment:
+      md: |
+        Desenha a distribuição. A maioria das contas está à esquerda, e a cauda à direita.
+      code: |
+        import pandas as pd
+        from collections import Counter
+        from humancode import grafico_barras
+
+        lig = pd.read_csv("dados/praca_seguidores.csv")
+        entrada = lig["seguida"].value_counts()
+        dist = Counter(entrada)
+        grafico_barras([(g, dist[g]) for g in sorted(dist)], titulo="Contas por número de seguidores na amostra", ordenar=False)
+      suggestions:
+        - 'Compara com o grau de saída: troca \`seguida\` por \`seguidor\`. É mais ou menos desigual? Porquê?'
+    apply:
+      - id: gini
+        type: code
+        title: Entrada e saída
+        prompt: |
+          Com a função \`gini\`, calcula \`gini_entrada\` (quantas vezes cada conta é \`seguida\`) e
+          \`gini_saida\` (quantas contas segue cada \`seguidor\`).
+        starter: |
+          import numpy as np
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+
+          def gini(valores):
+              x = np.sort(np.array(valores, dtype=float))
+              n = len(x)
+              return float(((2 * np.arange(1, n + 1) - n - 1) * x).sum() / (n * x.sum()))
+
+        tests: |
+          assert abs(gini_entrada - gini(lig["seguida"].value_counts())) < 1e-9, "gini_entrada usa as contagens da coluna seguida."
+          assert abs(gini_saida - gini(lig["seguidor"].value_counts())) < 1e-9, "gini_saida usa as contagens da coluna seguidor."
+        hints:
+          - 'lig["seguida"].value_counts() dá as contagens por conta.'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          lig = pd.read_csv("dados/praca_seguidores.csv")
+
+          def gini(valores):
+              x = np.sort(np.array(valores, dtype=float))
+              n = len(x)
+              return float(((2 * np.arange(1, n + 1) - n - 1) * x).sum() / (n * x.sum()))
+
+          gini_entrada = gini(lig["seguida"].value_counts())
+          gini_saida = gini(lig["seguidor"].value_counts())
+          print(round(gini_entrada, 2), round(gini_saida, 2))
+      - id: descascar
+        type: code
+        title: Descascar a rede
+        prompt: |
+          Escreve \`k_core(G, k)\`: retira, em cadeia, todos os nós com menos de \`k\` ligações e
+          devolve o **conjunto** dos nós que ficam. Não alteres o grafo original.
+        starter: |
+          import networkx as nx
+          G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d"), ("d", "e")])
+
+          def k_core(G, k):
+              ...
+
+          print(k_core(G, 2))
+        tests: |
+          assert set(k_core(G, 2)) == {"a", "b", "c"}, "Sai e; depois d fica só com uma ligação e também sai."
+          assert set(k_core(G, 3)) == set(), "Com k = 3 não sobra ninguém."
+          assert len(G) == 5, "Não alteres G: trabalha numa cópia (G.copy())."
+        hints:
+          - Repete enquanto houver nós com grau menor do que k.
+          - 'fora = [n for n in H if H.degree(n) < k]; H.remove_nodes_from(fora)'
+        solution: |
+          import networkx as nx
+          G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d"), ("d", "e")])
+
+          def k_core(G, k):
+              H = G.copy()
+              while True:
+                  fora = [n for n in H if H.degree(n) < k]
+                  if not fora:
+                      return set(H)
+                  H.remove_nodes_from(fora)
+
+          print(k_core(G, 2))
+      - id: quiz-gini
+        type: quiz
+        question: O Gini dos gostos é 0,75 na plataforma A e 0,45 na B. O que concluis?
+        options:
+          - text: Em A a atenção está mais concentrada, se a recolha foi igual nas duas.
+            correct: true
+            feedback: Certo. Amostras de tamanho ou critério diferentes mudam o Gini.
+          - text: Em B as publicações são melhores.
+            feedback: O índice mede distribuição, não qualidade.
+          - text: Em A há mais gostos no total.
+            feedback: O Gini não depende do total, só de como se reparte.
+    reflection:
+      question: >
+        Que desigualdade de atenção afeta o teu objeto de estudo? Que fontes ouves mais só
+        porque falam mais alto?
+    readings:
+      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [Ver a publicação](https://doi.org/10.1126/science.286.5439.509)'
+      - 'Moody, J. e White, D. R. (2003). Structural cohesion and embeddedness. *American Sociological Review*, 68, 103–127. [Ver a publicação](https://doi.org/10.2307/3088904)'
+
+  # -------------------------------------------------------------------------
+  - id: redes-tempo-camadas
+    title: Redes no tempo e em camadas
+    method: Temporal and Multilayer Networks (Redes Temporais e Multicamada)
+    duration: 45
+    skills: [dados, visualizacao]
+    question: >
+      Com a aproximação do referendo, os dois lados falaram mais um com o outro? E quem se
+      segue é também quem conversa?
+    objectives:
+      - Dividir um fluxo de ligações em períodos.
+      - Comparar a mesma medida entre períodos.
+      - Comparar camadas de relações entre as mesmas pessoas.
+    intro: >
+      Uma rede desenhada de uma vez junta o que nunca aconteceu ao mesmo tempo. Separá-la em
+      **fotografias** mostra a mudança; separá-la em **camadas** mostra relações diferentes.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+          pubs["alvo"] = pubs["texto"].str.findall(r"@(\\w+)")
+          m = pubs.explode("alvo").dropna(subset=["alvo"])
+          m["fase"] = pd.cut(pd.to_datetime(m["data"]), pd.to_datetime(["2024-01-01", "2024-03-10", "2024-04-01", "2024-12-31"]),
+                             labels=["antes", "debate", "votação"], right=False)
+
+          m["de"], m["para"] = m["conta"].map(posicao), m["alvo"].map(posicao)
+          lados = m[m["de"].isin(["favor", "contra"]) & m["para"].isin(["favor", "contra"])]
+          quadro = lados.groupby("fase", observed=True).apply(
+              lambda g: pd.Series({"menções": len(g), "para o outro lado (%)": round(100 * (g["de"] != g["para"]).mean())}))
+          print(quadro)
+      - type: text
+        md: |
+          ## O tamanho da janela decide o que vês
+
+          Janelas curtas têm poucas ligações e saltam muito; janelas longas escondem a
+          mudança. Usa datas com sentido (o anúncio, a votação), mostra os totais ao lado das
+          percentagens e repete com outra divisão.
+      - type: text
+        md: |
+          ## Camadas: seguir, mencionar, pertencer
+
+          As mesmas pessoas ligam-se de várias formas. Seguir custa um clique; mencionar é
+          dirigir-se a alguém; pertencer à mesma coletividade é encontrar-se todas as semanas.
+          Compara-se a **sobreposição** das camadas com o índice de Jaccard entre ligações.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+          from itertools import combinations
+
+          seg = pd.read_csv("dados/praca_seguidores.csv")
+          pubs = pd.read_csv("dados/praca_publicacoes.csv")
+          col = pd.read_csv("dados/praca_coletividades.csv")
+
+          pubs["alvo"] = pubs["texto"].str.findall(r"@(\\w+)")
+          m = pubs.explode("alvo").dropna(subset=["alvo"])
+          camadas = {
+              "seguir": {frozenset(p) for p in zip(seg["seguidor"], seg["seguida"])},
+              "mencionar": {frozenset(p) for p in zip(m["conta"], m["alvo"])},
+              "coletividade": {frozenset(p) for _, g in col.groupby("coletividade") for p in combinations(g["conta"], 2)},
+          }
+          for a, b in combinations(camadas, 2):
+              A, B = camadas[a], camadas[b]
+              print(f"{a:<10} × {b:<13}{len(A & B):>4} em comum · Jaccard {len(A & B) / len(A | B):.2f}")
+      - type: callout
+        variant: method
+        title: Poucos casos, muita cautela
+        md: |
+          Antes do anúncio há 13 menções entre os lados. Uma só a mais muda a percentagem em
+          quase 8 pontos. Quando os números são pequenos, mostra-os e não apenas a percentagem.
+    experiment:
+      md: |
+        Uma medida por semana: que parte das menções atravessa o debate?
+      code: |
+        import pandas as pd
+        from humancode import grafico_linhas
+
+        pubs = pd.read_csv("dados/praca_publicacoes.csv")
+        posicao = pd.read_csv("dados/praca_contas.csv").set_index("conta")["posicao"]
+        pubs["alvo"] = pubs["texto"].str.findall(r"@(\\w+)")
+        m = pubs.explode("alvo").dropna(subset=["alvo"])
+        m["de"], m["para"] = m["conta"].map(posicao), m["alvo"].map(posicao)
+        m = m[m["de"].isin(["favor", "contra"]) & m["para"].isin(["favor", "contra"])]
+        m["semana"] = pd.to_datetime(m["data"]).dt.isocalendar().week
+        cruzadas = (m["de"] != m["para"]).groupby(m["semana"]).mean() * 100
+        print("Menções por semana:", {int(k): int(v) for k, v in m["semana"].value_counts().sort_index().items()})
+        grafico_linhas({int(k): round(v) for k, v in cruzadas.items()}, titulo="Menções ao outro lado por semana", unidade="%")
+      suggestions:
+        - Agrupa de duas em duas semanas. A tendência mantém-se?
+    apply:
+      - id: fotografias
+        type: code
+        title: Uma rede por fase
+        prompt: |
+          Preenche \`redes\`: um dicionário com um \`nx.DiGraph\` para \`"antes"\` e outro para
+          \`"depois"\` do dia \`2024-03-10\` (inclusive em \`"depois"\`), com as ligações de \`fluxo\`.
+        starter: |
+          import networkx as nx
+          fluxo = [("2024-03-01", "ana", "rui"), ("2024-03-08", "rui", "eva"), ("2024-03-10", "eva", "ana"),
+                   ("2024-03-15", "ana", "gil"), ("2024-04-02", "ana", "gil")]
+          redes = {"antes": nx.DiGraph(), "depois": nx.DiGraph()}
+
+        tests: |
+          assert set(redes["antes"].edges()) == {("ana", "rui"), ("rui", "eva")}, "antes deve ter ana→rui e rui→eva."
+          assert set(redes["depois"].edges()) == {("eva", "ana"), ("ana", "gil")}, "depois deve ter eva→ana (dia 10) e ana→gil."
+        hints:
+          - 'Datas no formato AAAA-MM-DD comparam-se como texto: data < "2024-03-10".'
+          - 'redes[fase].add_edge(a, b)'
+        solution: |
+          import networkx as nx
+          fluxo = [("2024-03-01", "ana", "rui"), ("2024-03-08", "rui", "eva"), ("2024-03-10", "eva", "ana"),
+                   ("2024-03-15", "ana", "gil"), ("2024-04-02", "ana", "gil")]
+          redes = {"antes": nx.DiGraph(), "depois": nx.DiGraph()}
+          for data, a, b in fluxo:
+              redes["antes" if data < "2024-03-10" else "depois"].add_edge(a, b)
+          print({k: list(g.edges()) for k, g in redes.items()})
+      - id: dualidade
+        type: code
+        title: Coletividades ligadas por membros
+        prompt: |
+          Uma coletividade liga pessoas, e uma pessoa liga coletividades. Conta em \`comuns\`
+          (um \`Counter\`) quantos membros partilha cada par de coletividades, com o par por
+          ordem alfabética.
+        starter: |
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          col = pd.read_csv("dados/praca_coletividades.csv")
+
+        tests: |
+          _m = {c: set(g["conta"]) for c, g in col.groupby("coletividade")}
+          _e = {(a, b): len(_m[a] & _m[b]) for a in _m for b in _m if a < b and _m[a] & _m[b]}
+          assert {k: v for k, v in comuns.items() if v} == _e, "Percorre as pessoas: cada uma liga todas as coletividades a que pertence."
+        hints:
+          - 'for pessoa, g in col.groupby("conta"): percorre cada pessoa.'
+          - 'comuns.update(combinations(sorted(g["coletividade"]), 2))'
+        solution: |
+          from collections import Counter
+          from itertools import combinations
+          import pandas as pd
+          col = pd.read_csv("dados/praca_coletividades.csv")
+          comuns = Counter()
+          for pessoa, g in col.groupby("conta"):
+              comuns.update(combinations(sorted(g["coletividade"]), 2))
+          print(comuns.most_common(5))
+      - id: quiz-janela
+        type: quiz
+        question: Com janelas de um dia a rede parece caótica; com janelas de um mês, estável. Qual está certa?
+        options:
+          - text: Nenhuma por si. A janela deve seguir o ritmo do fenómeno e ser justificada.
+            correct: true
+            feedback: Certo. Mostra que a conclusão não depende de uma única divisão.
+          - text: A de um mês, porque é mais limpa.
+            feedback: Limpa pode querer dizer que a mudança foi apagada.
+          - text: A de um dia, porque tem mais detalhe.
+            feedback: Com poucas ligações por dia, o que se vê é sobretudo acaso.
+    reflection:
+      question: >
+        Que relações diferentes ligam as mesmas pessoas no teu estudo? O que perdes se as
+        juntares todas numa só rede?
+    readings:
+      - 'Breiger, R. L. (1974). The duality of persons and groups. *Social Forces*, 53, 181–190. [Ver a publicação](https://doi.org/10.1093/sf/53.2.181)'
+      - 'Artime, O. et al. (2022). *Multilayer Network Science*. Cambridge University Press. [Ver a publicação](https://doi.org/10.1017/9781009085809)'
+      - 'Sapiezynski, P. et al. (2019). Interaction data from the Copenhagen Networks Study. *Scientific Data*. [Ver a publicação](https://doi.org/10.1038/s41597-019-0325-x)'
+
+  # -------------------------------------------------------------------------
+  - id: modelos-de-rede
+    title: Modelos de rede
+    method: Network Models (Modelos Generativos de Redes)
+    duration: 45
+    skills: [modelacao, dados]
+    question: >
+      Porque é que o mundo é pequeno e porque é que há sempre alguém com ligações a mais?
+      Que regras simples bastam para gerar essas redes?
+    objectives:
+      - Gerar redes aleatórias, de mundo pequeno e com ligação preferencial.
+      - Comparar uma rede observada com um modelo de referência.
+      - Usar modelos para testar mecanismos e não para copiar a realidade.
+    intro: >
+      Um **modelo de rede** é uma receita: "liga ao acaso", "liga aos vizinhos e às vezes a
+      longe", "liga a quem já tem muitas ligações". Se a receita gera o padrão, é uma
+      explicação possível.
+    learn:
+      - type: text
+        md: |
+          ## Três receitas
+
+          | Modelo | Regra | O que produz |
+          |---|---|---|
+          | **Aleatório** | cada ligação ao acaso | caminhos curtos, poucos triângulos |
+          | **Mundo pequeno** (Watts–Strogatz) | vizinhos ligados, alguns atalhos | caminhos curtos *e* muitos triângulos |
+          | **Ligação preferencial** (Barabási–Albert) | os novos ligam-se aos mais ligados | poucos com muitíssimas ligações |
+      - type: code
+        runnable: true
+        code: |
+          import networkx as nx
+
+          print("atalhos   triângulos   distância média")
+          for p in [0, 0.01, 0.05, 0.1, 0.5, 1]:
+              G = nx.connected_watts_strogatz_graph(100, 6, p, seed=3)
+              print(f"{p:<10}{nx.average_clustering(G):<13.2f}{nx.average_shortest_path_length(G):.2f}")
+      - type: text
+        md: |
+          Com 1% de atalhos, os triângulos mantêm-se e a distância cai de quase 9 para menos
+          de 6. É por isso que uma notícia sai de uma aldeia muito depressa: bastam poucos
+          laços para fora.
+      - type: code
+        runnable: true
+        caption: O mesmo número de ligações, repartidas de forma muito diferente.
+        code: |
+          import networkx as nx
+
+          preferencial = nx.barabasi_albert_graph(200, 2, seed=1)
+          aleatoria = nx.gnm_random_graph(200, preferencial.number_of_edges(), seed=1)
+          for nome, G in [("preferencial", preferencial), ("aleatória", aleatoria)]:
+              graus = sorted((d for _, d in G.degree()), reverse=True)
+              print(f"{nome:<14}máximo {graus[0]:<4} · os 10 maiores têm {sum(graus[:10]) / sum(graus):.0%} das ligações")
+      - type: callout
+        variant: method
+        title: Um modelo que acerta não é uma prova
+        md: |
+          Várias receitas dão a mesma forma. Que a ligação preferencial gere desigualdade
+          mostra que ela **basta**, não que foi ela. Para decidir, observa o processo: quem
+          entra depois segue mesmo os maiores?
+    experiment:
+      md: |
+        A rede da Praça tem mais triângulos do que uma rede ao acaso com o mesmo tamanho?
+      code: |
+        import pandas as pd
+        import networkx as nx
+        from humancode import grafico_barras
+
+        praca = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+        n, m = praca.number_of_nodes(), praca.number_of_edges()
+        acaso = [nx.average_clustering(nx.gnm_random_graph(n, m, seed=s)) for s in range(50)]
+
+        print("Praça:", round(nx.average_clustering(praca), 3))
+        print("Ao acaso: média", round(sum(acaso) / 50, 3), "· máximo", round(max(acaso), 3))
+        grafico_barras({"Praça": round(nx.average_clustering(praca), 3), "acaso (média)": round(sum(acaso) / 50, 3)}, titulo="Agrupamento médio")
+      suggestions:
+        - 'Faz a mesma comparação com \`nx.average_shortest_path_length\`.'
+        - 'Usa \`nx.double_edge_swap\` para baralhar as ligações e manter o grau de cada conta.'
+    apply:
+      - id: ligacao-preferencial
+        type: code
+        title: Quem tem, mais terá
+        prompt: |
+          Completa \`crescer(n)\`: começa com dois nós ligados e acrescenta um de cada vez até
+          haver \`n\`. Cada nó novo liga-se a **um** nó da lista \`pontas\`, escolhido ao acaso. Como
+          cada nó aparece em \`pontas\` uma vez por ligação, os mais ligados saem mais vezes.
+        starter: |
+          import random
+          import networkx as nx
+
+          def crescer(n, semente=1):
+              random.seed(semente)
+              G = nx.Graph([(0, 1)])
+              pontas = [0, 1]
+              # acrescenta os nós 2, 3, …, n − 1
+              return G
+
+          G = crescer(200)
+          print(max(d for _, d in G.degree()))
+        tests: |
+          _G = crescer(300, semente=5)
+          assert _G.number_of_nodes() == 300 and _G.number_of_edges() == 299, "Com n nós deve haver n − 1 ligações: uma por cada nó novo."
+          _m = [max(d for _, d in crescer(300, semente=s).degree()) for s in range(12)]
+          assert sum(_m) / 12 > 14, "Os nós mais ligados cresceram pouco: junta às pontas o alvo E o nó novo depois de cada ligação."
+        hints:
+          - 'for novo in range(2, n): alvo = random.choice(pontas)'
+          - 'Depois de G.add_edge(novo, alvo), faz pontas += [novo, alvo].'
+        solution: |
+          import random
+          import networkx as nx
+
+          def crescer(n, semente=1):
+              random.seed(semente)
+              G = nx.Graph([(0, 1)])
+              pontas = [0, 1]
+              for novo in range(2, n):
+                  alvo = random.choice(pontas)
+                  G.add_edge(novo, alvo)
+                  pontas += [novo, alvo]
+              return G
+
+          G = crescer(200)
+          print(max(d for _, d in G.degree()))
+      - id: comparar-acaso
+        type: code
+        title: Mais do que o acaso?
+        prompt: |
+          Gera 100 redes com \`nx.gnm_random_graph(n, m, seed=s)\` (s de 0 a 99) do tamanho da
+          Praça. Guarda em \`quantas\` o número das que têm agrupamento médio **maior ou igual**
+          ao da rede \`praca\`.
+        starter: |
+          import pandas as pd
+          import networkx as nx
+          praca = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          n, m = praca.number_of_nodes(), praca.number_of_edges()
+
+        tests: |
+          _o = nx.average_clustering(praca)
+          _q = sum(nx.average_clustering(nx.gnm_random_graph(n, m, seed=s)) >= _o for s in range(100))
+          assert quantas == _q, f"Esperava {_q}. Compara cada rede ao acaso com nx.average_clustering(praca)."
+        hints:
+          - Calcula primeiro o valor observado, fora do ciclo.
+          - 'sum(nx.average_clustering(...) >= observado for s in range(100))'
+        solution: |
+          import pandas as pd
+          import networkx as nx
+          praca = nx.from_pandas_edgelist(pd.read_csv("dados/praca_seguidores.csv"), "seguidor", "seguida")
+          n, m = praca.number_of_nodes(), praca.number_of_edges()
+          observado = nx.average_clustering(praca)
+          quantas = sum(nx.average_clustering(nx.gnm_random_graph(n, m, seed=s)) >= observado for s in range(100))
+          print(quantas)
+      - id: quiz-modelo
+        type: quiz
+        question: Uma rede tem caminhos curtos e muitos triângulos. Que modelo a imita melhor?
+        options:
+          - text: Mundo pequeno (Watts–Strogatz).
+            correct: true
+            feedback: Certo. Junta vizinhanças fechadas com alguns atalhos.
+          - text: Rede aleatória.
+            feedback: Tem caminhos curtos, mas quase não tem triângulos.
+          - text: Uma grelha sem atalhos.
+            feedback: Tem triângulos, mas as distâncias são longas.
+    reflection:
+      question: >
+        Que regra simples de comportamento poderia gerar o padrão que estudas? Como a
+        distinguirias de outra regra que dê o mesmo resultado?
+    readings:
+      - 'Barabási, A.-L. e Albert, R. (1999). Emergence of scaling in random networks. *Science*, 286. [Ver a publicação](https://doi.org/10.1126/science.286.5439.509)'
+      - 'Page, S. E. (2015). What sociologists should know about complexity. *Annual Review of Sociology*. [Ver a publicação](https://doi.org/10.1146/annurev-soc-073014-112230)'
+`,"/content/courses/17-explicar-prever.yaml":`id: explicar-prever
+order: 17
+stage: Ciências sociais computacionais
+title: "Explicar e Prever: Modelos para as Ciências Sociais"
+subtitle: Regressão, validação, dimensões, tipologias e temas — com as contas à vista
+description: >
+  A última etapa: transformar dados preparados em respostas. Regressão para explicar,
+  validação para prever sem te enganares, dimensões e tipologias para resumir, temas
+  latentes em notícias e, no fim, a pergunta que decide se um modelo se pode usar: a quem
+  é que ele falha mais? As contas fazem-se com o NumPy, passo a passo, e cada lição mostra
+  a versão curta com as bibliotecas habituais.
+level: Avançado
+language: Python
+runtime: python
+hours: 6
+prerequisite: historia-quantitativa-modelacao
+certificate: true
+
+lessons:
+  # -------------------------------------------------------------------------
+  - id: regressao-multipla
+    title: Regressão com vários fatores
+    method: Multiple Regression (Regressão Linear Múltipla)
+    duration: 45
+    skills: [dados, metodo]
+    question: >
+      Vota-se mais nos municípios envelhecidos. É da idade, ou de outra coisa que anda
+      sempre com ela?
+    objectives:
+      - Ajustar uma regressão com várias variáveis em NumPy.
+      - Interpretar um coeficiente "com o resto constante".
+      - Reconhecer uma relação que desaparece quando se controla um fator.
+    intro: >
+      Uma correlação junta tudo o que varia ao mesmo tempo. A **regressão múltipla** compara
+      municípios parecidos no resto, e pergunta o que muda quando só um fator muda.
+    learn:
+      - type: text
+        md: |
+          ## Um efeito que se evapora
+
+          \`dados/municipios.csv\` tem 80 municípios inventados. A \`participacao\` é a
+          percentagem de eleitores que votaram; \`associacoes\` é o número de associações por
+          mil habitantes. Compara os dois modelos: o coeficiente da idade quase desaparece.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          m = pd.read_csv("dados/municipios.csv")
+
+          def regressao(dados, y, xs):
+              """Mínimos quadrados: devolve os coeficientes e o R²."""
+              A = np.column_stack([np.ones(len(dados)), dados[xs]])
+              b, *_ = np.linalg.lstsq(A, dados[y], rcond=None)
+              residuos = dados[y] - A @ b
+              r2 = 1 - (residuos ** 2).sum() / ((dados[y] - dados[y].mean()) ** 2).sum()
+              return {k: round(float(v), 2) for k, v in zip(["constante", *xs], b)}, f"R² = {r2:.2f}"
+
+          print("Só a idade:   ", regressao(m, "participacao", ["idade_media"]))
+          print("+ associações:", regressao(m, "participacao", ["idade_media", "associacoes"]))
+          print("Completo:     ", regressao(m, "participacao", ["idade_media", "associacoes", "desemprego", "jornais"]))
+      - type: text
+        md: |
+          ## Ler um coeficiente
+
+          No modelo completo, \`associacoes\` ≈ 3: **entre municípios com a mesma idade média,
+          desemprego e jornais**, mais uma associação por mil habitantes acompanha mais 3
+          pontos de participação. O **R²** é a parte da variação que o modelo descreve.
+
+          No teu computador, o *statsmodels* faz o mesmo e junta erros-padrão e intervalos:
+
+          \`\`\`python
+          import statsmodels.formula.api as smf
+          smf.ols("participacao ~ idade_media + associacoes + desemprego + jornais", data=m).fit().summary()
+          \`\`\`
+      - type: callout
+        variant: method
+        title: Controlar é uma decisão teórica
+        md: |
+          Se o envelhecimento *leva* a mais associações e estas a mais voto, a idade tem um
+          efeito, só que indireto, e controlar as associações esconde-o. Desenha as setas entre
+          as variáveis antes de as pôr no modelo.
+    experiment:
+      md: |
+        Vê a relação em cada tipo de município. A linha geral conta a mesma história que os
+        grupos?
+      code: |
+        import pandas as pd
+        from humancode import grafico_pontos
+
+        x = "idade_media"
+
+        m = pd.read_csv("dados/municipios.csv")
+        print("Correlação geral:", round(m[x].corr(m["participacao"]), 2))
+        for tipo, g in m.groupby("tipo"):
+            print(f"  {tipo:<11}", round(g[x].corr(g["participacao"]), 2))
+        grafico_pontos([(l[x], l["participacao"], l["municipio"], l["tipo"]) for _, l in m.iterrows()],
+                       titulo="Participação por município", eixo_x=x, eixo_y="participação (%)")
+      suggestions:
+        - 'Troca \`x\` por \`associacoes\`, \`desemprego\` ou \`rendimento\`.'
+    apply:
+      - id: sem-e-com
+        type: code
+        title: Com e sem controlo
+        prompt: |
+          Usa a função \`coeficientes(y, xs)\`. Guarda em \`sozinho\` o coeficiente de
+          \`ensino_superior\` quando é o único fator de \`participacao\`, e em \`controlado\` o
+          mesmo coeficiente quando também entram \`associacoes\` e \`desemprego\`.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+
+          def coeficientes(y, xs):
+              A = np.column_stack([np.ones(len(m)), m[xs]])
+              b, *_ = np.linalg.lstsq(A, m[y], rcond=None)
+              return dict(zip(["constante", *xs], b))
+
+        tests: |
+          assert abs(sozinho - coeficientes("participacao", ["ensino_superior"])["ensino_superior"]) < 1e-9, "sozinho: só ensino_superior na lista xs."
+          assert abs(controlado - coeficientes("participacao", ["ensino_superior", "associacoes", "desemprego"])["ensino_superior"]) < 1e-9, "controlado: ensino_superior, associacoes e desemprego na lista xs."
+        hints:
+          - 'coeficientes("participacao", ["ensino_superior"])["ensino_superior"]'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+
+          def coeficientes(y, xs):
+              A = np.column_stack([np.ones(len(m)), m[xs]])
+              b, *_ = np.linalg.lstsq(A, m[y], rcond=None)
+              return dict(zip(["constante", *xs], b))
+
+          sozinho = coeficientes("participacao", ["ensino_superior"])["ensino_superior"]
+          controlado = coeficientes("participacao", ["ensino_superior", "associacoes", "desemprego"])["ensino_superior"]
+          print(round(sozinho, 3), round(controlado, 3))
+      - id: residuos
+        type: code
+        title: Os casos que o modelo não explica
+        prompt: |
+          O modelo já dá a \`prevista\`. Acrescenta a \`m\` a coluna \`residuo\` (participação menos
+          prevista) e guarda em \`surpresas\` os nomes dos 3 municípios com maior resíduo **em
+          valor absoluto**.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          A = np.column_stack([np.ones(len(m)), m[["associacoes", "desemprego", "jornais"]]])
+          b, *_ = np.linalg.lstsq(A, m["participacao"], rcond=None)
+          m["prevista"] = A @ b
+
+        tests: |
+          assert "residuo" in m.columns and abs(m["residuo"].mean()) < 1e-6, "residuo = participacao - prevista."
+          _t = m.loc[(m["participacao"] - m["prevista"]).abs().nlargest(3).index, "municipio"]
+          assert set(surpresas) == set(_t), f"Esperava {', '.join(_t)}: usa o valor absoluto."
+        hints:
+          - 'm["residuo"].abs().nlargest(3).index dá as linhas.'
+          - 'm.loc[indices, "municipio"] dá os nomes.'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          A = np.column_stack([np.ones(len(m)), m[["associacoes", "desemprego", "jornais"]]])
+          b, *_ = np.linalg.lstsq(A, m["participacao"], rcond=None)
+          m["prevista"] = A @ b
+          m["residuo"] = m["participacao"] - m["prevista"]
+          surpresas = list(m.loc[m["residuo"].abs().nlargest(3).index, "municipio"])
+          print(surpresas)
+      - id: quiz-ecologica
+        type: quiz
+        question: Nos municípios com mais idosos vota-se mais. Podes concluir que os idosos votam mais?
+        options:
+          - text: Não. Os dados são de municípios, não de pessoas.
+            correct: true
+            feedback: Certo. É a falácia ecológica. Para falar de pessoas, usa o inquérito da próxima lição.
+          - text: Sim, é a mesma coisa.
+            feedback: Nesses municípios podem ser os jovens a votar mais. Os totais não o mostram.
+          - text: Sim, se o R² for alto.
+            feedback: Um bom ajuste entre municípios continua a não dizer nada sobre indivíduos.
+    reflection:
+      question: >
+        Desenha as setas: que fatores causam o que estudas, e que fatores causam ao mesmo tempo
+        a causa e o efeito?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'McLevey, J. (2022). *Doing Computational Social Science*. SAGE.'
+
+  # -------------------------------------------------------------------------
+  - id: regressao-logistica
+    title: Regressão logística
+    method: Logistic Regression (Regressão Logística)
+    duration: 45
+    skills: [dados, modelacao]
+    question: >
+      Votar ou não votar: o que distingue as pessoas que foram às urnas no referendo?
+    objectives:
+      - Explicar porque é que uma resposta sim/não precisa de outro modelo.
+      - Passar de probabilidade a possibilidades (odds) e voltar.
+      - Interpretar uma razão de possibilidades sem a confundir com risco.
+    intro: >
+      A resposta é 0 ou 1, mas queremos uma **probabilidade**. A regressão logística soma os
+      fatores como a linear e, no fim, dobra a soma para caber entre 0 e 1.
+    learn:
+      - type: text
+        md: |
+          ## Da soma à probabilidade
+
+          A função logística transforma qualquer número numa probabilidade:
+          \`p = 1 ÷ (1 + e^(−z))\`. Com \`z = 0\` dá 0,5; muito negativo aproxima-se de 0; muito
+          positivo, de 1.
+
+          As **possibilidades** (*odds*) são \`p ÷ (1 − p)\`: se votam 3 em cada 4, são 3 para 1.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          from humancode import grafico_linhas
+
+          def logistica(z):
+              return 1 / (1 + np.exp(-z))
+
+          for p in [0.2, 0.5, 0.75]:
+              print(f"probabilidade {p} → possibilidades {p / (1 - p):.2f}")
+          grafico_linhas({float(z): round(float(logistica(z)), 3) for z in np.linspace(-6, 6, 25)}, titulo="A curva logística")
+      - type: text
+        md: |
+          ## Ajustar ao inquérito
+
+          400 respostas fictícias: \`idade\`, \`escolaridade\` (anos), \`associado\` (pertence a uma
+          associação), \`confianca\` nas instituições (0 a 10) e \`votou\`. O ajuste parte de zero e
+          corrige os coeficientes até deixarem de mudar.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          d = pd.read_csv("dados/inquerito_referendo.csv")
+          fatores = ["idade", "escolaridade", "associado", "confianca"]
+
+          def ajustar_logistica(X, y, passos=25):
+              A = np.column_stack([np.ones(len(X)), X])
+              b = np.zeros(A.shape[1])
+              for _ in range(passos):
+                  p = 1 / (1 + np.exp(-A @ b))
+                  b += np.linalg.solve(A.T @ (A * (p * (1 - p))[:, None]), A.T @ (y - p))
+              return b
+
+          b = ajustar_logistica(d[fatores].to_numpy(float), d["votou"].to_numpy())
+          for nome, coef in zip(["constante", *fatores], b):
+              print(f"{nome:<14}{coef:>7.2f}   razão de possibilidades {np.exp(coef):.2f}")
+      - type: text
+        md: |
+          Pertencer a uma associação multiplica as **possibilidades** de votar por cerca de 3,
+          com o resto igual. Não quer dizer "vota três vezes mais": se a probabilidade já é
+          alta, a diferença em pontos é pequena.
+
+          Com o *scikit-learn*: \`LogisticRegression(penalty=None).fit(X, y)\`.
+      - type: callout
+        variant: method
+        title: Quem respondeu ao inquérito?
+        md: |
+          Quem não vota também responde menos a inquéritos, e há quem diga que votou sem ter
+          votado. O modelo descreve **as respostas**, com esses dois filtros pelo meio.
+    experiment:
+      md: |
+        Muda o perfil e vê a probabilidade prevista.
+      code: |
+        import numpy as np
+        from humancode import grafico_barras
+
+        # coeficientes do modelo ajustado acima
+        b = {"constante": -5.87, "idade": 0.044, "escolaridade": 0.177, "associado": 1.11, "confianca": 0.293}
+
+        def probabilidade(idade, escolaridade, associado, confianca):
+            z = (b["constante"] + b["idade"] * idade + b["escolaridade"] * escolaridade
+                 + b["associado"] * associado + b["confianca"] * confianca)
+            return 1 / (1 + np.exp(-z))
+
+        perfis = {"25 anos, 12 de escola": (25, 12, 0, 5), "o mesmo, numa associação": (25, 12, 1, 5), "70 anos, 4 de escola": (70, 4, 0, 5)}
+        grafico_barras({k: round(100 * probabilidade(*v)) for k, v in perfis.items()}, titulo="Probabilidade de votar", unidade="%", ordenar=False)
+      suggestions:
+        - 'Sobe a confiança de 5 para 9 em todos. Quem ganha mais pontos?'
+    apply:
+      - id: logistica
+        type: code
+        title: Ida e volta
+        prompt: |
+          Escreve \`possibilidades(p)\` e \`probabilidade(o)\`, que convertem entre probabilidade e
+          possibilidades nos dois sentidos.
+        starter: |
+          def possibilidades(p):
+              ...
+
+          def probabilidade(o):
+              ...
+
+          print(possibilidades(0.75), probabilidade(3))
+        tests: |
+          assert abs(possibilidades(0.75) - 3) < 1e-9, "possibilidades(0.75) deve dar 3."
+          assert abs(probabilidade(3) - 0.75) < 1e-9, "probabilidade(3) deve dar 0.75."
+          assert all(abs(probabilidade(possibilidades(p)) - p) < 1e-9 for p in (0.1, 0.5, 0.9)), "As duas funções devem desfazer-se uma à outra."
+        hints:
+          - 'possibilidades: p / (1 - p)'
+          - 'probabilidade: o / (1 + o)'
+        solution: |
+          def possibilidades(p):
+              return p / (1 - p)
+
+          def probabilidade(o):
+              return o / (1 + o)
+
+          print(possibilidades(0.75), probabilidade(3))
+      - id: razao-observada
+        type: code
+        title: A razão, sem modelo
+        prompt: |
+          Calcula, diretamente dos dados, as possibilidades de votar entre quem pertence a uma
+          associação e entre quem não pertence. Guarda em \`razao\` a primeira a dividir pela
+          segunda.
+        starter: |
+          import pandas as pd
+          d = pd.read_csv("dados/inquerito_referendo.csv")
+
+        tests: |
+          _p = d.groupby("associado")["votou"].mean()
+          _r = (_p[1] / (1 - _p[1])) / (_p[0] / (1 - _p[0]))
+          assert abs(razao - _r) < 1e-9, f"Esperava cerca de {_r:.2f}: possibilidades dos associados ÷ possibilidades dos não associados."
+        hints:
+          - 'p = d.groupby("associado")["votou"].mean() dá p[0] e p[1].'
+          - 'possibilidades = p / (1 - p); razao = possibilidades[1] / possibilidades[0]'
+        solution: |
+          import pandas as pd
+          d = pd.read_csv("dados/inquerito_referendo.csv")
+          p = d.groupby("associado")["votou"].mean()
+          possibilidades = p / (1 - p)
+          razao = possibilidades[1] / possibilidades[0]
+          print(round(razao, 2))
+      - id: quiz-razao
+        type: quiz
+        question: Razão de possibilidades 3. A probabilidade de base é 0,75. Com o fator, passa a…
+        options:
+          - text: 'Cerca de 0,90: as possibilidades vão de 3 para 9.'
+            correct: true
+            feedback: Certo. 9 ÷ (1 + 9) = 0,90. São 15 pontos, não o triplo.
+          - text: 2,25, o triplo.
+            feedback: Uma probabilidade nunca passa de 1. O que triplica são as possibilidades.
+          - text: 0,78, mais três pontos.
+            feedback: A razão multiplica possibilidades, não soma pontos.
+    reflection:
+      question: >
+        Que resposta sim/não te interessa estudar? O que perdes ao reduzi-la a dois valores?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+      - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: explicar-ou-prever
+    title: Explicar ou prever?
+    method: Cross-Validation (Validação Cruzada)
+    duration: 45
+    skills: [metodo, modelacao]
+    question: >
+      Um modelo que acerta em todos os municípios que conhece serve para os que ainda não viu?
+    objectives:
+      - Separar dados de treino e de teste.
+      - Reconhecer o sobreajuste numa curva de erro.
+      - Fazer validação cruzada e escolher o modelo mais simples que chega.
+    intro: >
+      Explicar pergunta *porquê*; prever pergunta *o que vem a seguir*. As duas precisam da
+      mesma prova: o modelo tem de funcionar em dados que **não** ajudaram a construí-lo.
+    learn:
+      - type: text
+        md: |
+          ## Decorar não é aprender
+
+          Um polinómio de grau alto segue os pontos do treino, ruído incluído, e falha nos
+          pontos novos. É o **sobreajuste**: o erro no treino desce sempre; no teste, a partir
+          de certo grau, sobe. Aqui sobe logo do grau 1 para o 2, porque a relação é quase uma
+          reta.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+          from humancode import grafico_linhas
+
+          m = pd.read_csv("dados/municipios.csv")
+          x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+
+          ordem = np.random.default_rng(1).permutation(len(m))
+          treino, teste = ordem[:20], ordem[20:]
+
+          def erro(coef, i):
+              """Erro médio, em pontos percentuais (RMSE)."""
+              return float(np.sqrt(((np.polyval(coef, x[i]) - y[i]) ** 2).mean()))
+
+          curva = {"treino": {}, "teste": {}}
+          for grau in range(1, 9):
+              coef = np.polyfit(x[treino], y[treino], grau)
+              curva["treino"][grau] = round(erro(coef, treino), 2)
+              curva["teste"][grau] = round(erro(coef, teste), 2)
+          print(curva)
+          grafico_linhas(curva, titulo="Erro por grau do polinómio", unidade="pontos")
+      - type: text
+        md: |
+          ## Validação cruzada
+
+          Com poucos casos, uma só divisão depende da sorte. Na **validação cruzada** os dados
+          dividem-se em *k* partes; cada parte serve uma vez de teste e as outras de treino. O
+          erro é a média das *k* provas.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          m = pd.read_csv("dados/municipios.csv")
+
+          def validacao_cruzada(xs, k=5, semente=1):
+              ordem = np.random.default_rng(semente).permutation(len(m))
+              A = np.column_stack([np.ones(len(m)), m[xs]])
+              y = m["participacao"].to_numpy()
+              erros = []
+              for parte in np.array_split(ordem, k):
+                  resto = np.setdiff1d(ordem, parte)
+                  b, *_ = np.linalg.lstsq(A[resto], y[resto], rcond=None)
+                  erros.append(np.sqrt(((A[parte] @ b - y[parte]) ** 2).mean()))
+              return round(float(np.mean(erros)), 2)
+
+          print("Idade:                          ", validacao_cruzada(["idade_media"]))
+          print("Associações, desemprego, jornais:", validacao_cruzada(["associacoes", "desemprego", "jornais"]))
+          print("Tudo o que há na tabela:        ", validacao_cruzada(["populacao", "idade_media", "ensino_superior", "desemprego",
+                                                                         "rendimento", "servicos", "associacoes", "jornais"]))
+      - type: callout
+        variant: method
+        title: O teste usa-se uma vez
+        md: |
+          Se escolheres o modelo por aquilo que dá no teste, o teste passou a treino. Escolhe com
+          validação cruzada e guarda uma parte dos dados para a avaliação final, que se faz uma
+          vez e se publica, corra como correr.
+    experiment:
+      md: |
+        Com mais dados de treino, o modelo complicado ainda se perde?
+      code: |
+        import numpy as np
+        import pandas as pd
+
+        m = pd.read_csv("dados/municipios.csv")
+        x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+        n_treino, grau = 20, 6
+
+        testes = []
+        for semente in range(30):
+            ordem = np.random.default_rng(semente).permutation(len(m))
+            tr, te = ordem[:n_treino], ordem[n_treino:]
+            coef = np.polyfit(x[tr], y[tr], grau)
+            testes.append(np.sqrt(((np.polyval(coef, x[te]) - y[te]) ** 2).mean()))
+        print(f"grau {grau}, {n_treino} casos de treino: erro mediano no teste {np.median(testes):.1f}, pior {max(testes):.1f}")
+      suggestions:
+        - 'Passa \`n_treino\` para 60 com o mesmo grau.'
+        - 'Volta a 20 e baixa o \`grau\` para 1.'
+    apply:
+      - id: dividir
+        type: code
+        title: Treino e teste
+        prompt: |
+          Escreve \`dividir(casos, parte_teste, semente)\`: baralha uma **cópia** dos casos com
+          \`random.Random(semente)\` e devolve \`(treino, teste)\`, com \`round(len(casos) *
+          parte_teste)\` casos no teste.
+        starter: |
+          import random
+
+          def dividir(casos, parte_teste=0.25, semente=1):
+              ...
+
+          print(dividir(list(range(8))))
+        tests: |
+          _o = list(range(20))
+          _tr, _te = dividir(_o, 0.25, 3)
+          assert len(_te) == 5 and len(_tr) == 15, "Com 20 casos e 0.25, o teste tem 5 e o treino 15."
+          assert sorted(_tr + _te) == list(range(20)), "Cada caso deve ficar de um só lado, sem repetir nem perder."
+          assert _o == list(range(20)), "Não baralhes a lista original: faz uma cópia com list(casos)."
+          assert dividir(_o, 0.25, 3) == (_tr, _te), "Com a mesma semente, a divisão deve ser igual."
+          assert _te != _o[-5:] or _tr != _o[:15], "Falta baralhar antes de dividir."
+        hints:
+          - 'casos = list(casos); random.Random(semente).shuffle(casos)'
+          - 'n = round(len(casos) * parte_teste); devolve casos[n:], casos[:n]'
+        solution: |
+          import random
+
+          def dividir(casos, parte_teste=0.25, semente=1):
+              casos = list(casos)
+              random.Random(semente).shuffle(casos)
+              n = round(len(casos) * parte_teste)
+              return casos[n:], casos[:n]
+
+          print(dividir(list(range(8))))
+      - id: escolher-grau
+        type: code
+        title: Escolher com validação cruzada
+        prompt: |
+          \`erro_cv(grau)\` já dá o erro de validação cruzada. Calcula-o para os graus de 1 a 6 em
+          \`erros\` (\`{grau: erro}\`) e guarda em \`melhor\` o grau com menor erro.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+          partes = np.array_split(np.random.default_rng(2).permutation(len(m)), 8)
+
+          def erro_cv(grau):
+              erros = []
+              for p in partes:
+                  resto = np.setdiff1d(np.arange(len(m)), p)
+                  coef = np.polyfit(x[resto], y[resto], grau)
+                  erros.append(((np.polyval(coef, x[p]) - y[p]) ** 2).mean())
+              return float(np.sqrt(np.mean(erros)))
+
+        tests: |
+          assert set(erros) == set(range(1, 7)), "erros deve ter as chaves de 1 a 6."
+          assert all(abs(erros[g] - erro_cv(g)) < 1e-9 for g in erros), "O valor de cada grau deve ser erro_cv(grau)."
+          assert melhor == min(erros, key=erros.get), "melhor é o grau com o menor erro."
+        hints:
+          - '{g: erro_cv(g) for g in range(1, 7)}'
+          - 'min(erros, key=erros.get)'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          x, y = m["associacoes"].to_numpy(), m["participacao"].to_numpy()
+          partes = np.array_split(np.random.default_rng(2).permutation(len(m)), 8)
+
+          def erro_cv(grau):
+              erros = []
+              for p in partes:
+                  resto = np.setdiff1d(np.arange(len(m)), p)
+                  coef = np.polyfit(x[resto], y[resto], grau)
+                  erros.append(((np.polyval(coef, x[p]) - y[p]) ** 2).mean())
+              return float(np.sqrt(np.mean(erros)))
+
+          erros = {g: erro_cv(g) for g in range(1, 7)}
+          melhor = min(erros, key=erros.get)
+          print({g: round(e, 2) for g, e in erros.items()}, melhor)
+      - id: quiz-sobreajuste
+        type: quiz
+        question: Erro no treino 0,2; erro no teste 6,1. O que se passa?
+        options:
+          - text: Sobreajuste. O modelo decorou o treino.
+            correct: true
+            feedback: Certo. Simplifica o modelo ou arranja mais dados.
+          - text: O modelo é ótimo, o erro é 0,2.
+            feedback: O erro que conta é o dos casos novos.
+          - text: O teste tem dados errados.
+            feedback: Pode acontecer, mas uma diferença destas é a assinatura do sobreajuste.
+    reflection:
+      question: >
+        O teu estudo quer explicar ou prever? O que mudaria no desenho se fosse o contrário?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: reduzir-dimensoes
+    title: Reduzir dimensões
+    method: Principal Component Analysis (Análise em Componentes Principais)
+    duration: 45
+    skills: [dados, visualizacao]
+    question: >
+      Sete indicadores por município são demais para ver de uma vez. Há um ou dois eixos
+      escondidos que os resumam?
+    objectives:
+      - Padronizar variáveis e explicar porque é preciso.
+      - Calcular componentes principais com a decomposição SVD.
+      - Interpretar pesos e variância explicada, e distinguir componente de conceito.
+    intro: >
+      Quando vários indicadores sobem e descem juntos, medem em parte a mesma coisa. A
+      **análise em componentes principais** (ACP) encontra as direções que guardam mais
+      variação, e deixa ver tudo num só gráfico.
+    learn:
+      - type: text
+        md: |
+          ## Primeiro, a mesma escala
+
+          O rendimento varia em centenas e o desemprego em unidades. Sem **padronizar**
+          (subtrair a média e dividir pelo desvio-padrão), o rendimento mandava em tudo só por
+          causa da unidade.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+          from humancode import grafico_pontos
+
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          U, s, Vt = np.linalg.svd(Z.to_numpy(), full_matrices=False)
+          explicada = s ** 2 / (s ** 2).sum()
+          print("Variância explicada:", [f"{v:.0%}" for v in explicada[:4]])
+
+          pesos = pd.DataFrame(Vt[:2].T, index=vars_, columns=["eixo 1", "eixo 2"]).round(2)
+          print(pesos)
+          P = Z.to_numpy() @ Vt[:2].T
+          grafico_pontos([(round(a, 2), round(b, 2), n, t) for (a, b), n, t in zip(P, m["municipio"], m["tipo"])],
+                         titulo="Municípios em dois eixos", eixo_x="eixo 1", eixo_y="eixo 2")
+      - type: text
+        md: |
+          ## Dar nome aos eixos
+
+          O eixo 1 opõe municípios envelhecidos e com muitas associações a municípios
+          populosos, com mais rendimento e mais ensino superior. O eixo 2 separa os que têm
+          desemprego e indústria dos que vivem de serviços. O sinal é arbitrário: \`−\` e \`+\` podem
+          trocar sem mudar nada.
+
+          Com o *scikit-learn*: \`PCA(n_components=2).fit_transform(StandardScaler().fit_transform(X))\`.
+      - type: callout
+        variant: method
+        title: Um eixo não é um conceito
+        md: |
+          A componente é uma média ponderada do que decidiste medir. Chamar-lhe
+          "desenvolvimento" ou "democracia" é um salto teórico. Quem constrói índices tem de
+          justificar que os indicadores medem o conceito e testar se o resultado resiste a
+          tirar um deles.
+    experiment:
+      md: |
+        Retira a padronização e vê que variável toma conta do primeiro eixo.
+      code: |
+        import numpy as np
+        import pandas as pd
+
+        padronizar = False
+
+        m = pd.read_csv("dados/municipios.csv")
+        vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+        X = m[vars_] - m[vars_].mean()
+        if padronizar:
+            X = X / m[vars_].std()
+        U, s, Vt = np.linalg.svd(X.to_numpy(), full_matrices=False)
+        print("Primeiro eixo explica", f"{s[0] ** 2 / (s ** 2).sum():.0%}")
+        print(pd.Series(Vt[0], index=vars_).round(2))
+      suggestions:
+        - 'Muda \`padronizar\` para \`True\` e compara os pesos.'
+    apply:
+      - id: padronizar
+        type: code
+        title: Pôr tudo na mesma escala
+        prompt: |
+          Escreve \`padronizar(tabela)\`: devolve uma tabela em que cada coluna tem média 0 e
+          desvio-padrão 1.
+        starter: |
+          import pandas as pd
+          t = pd.DataFrame({"rendimento": [900, 1100, 1300], "desemprego": [5, 9, 7]})
+
+          def padronizar(tabela):
+              ...
+
+          print(padronizar(t))
+        tests: |
+          _z = padronizar(t)
+          assert abs(_z.mean()).max() < 1e-9, "A média de cada coluna deve ser 0."
+          assert abs(_z.std() - 1).max() < 1e-9 or abs(_z.std(ddof=0) - 1).max() < 1e-9, "O desvio-padrão de cada coluna deve ser 1."
+          assert t["rendimento"].iloc[0] == 900, "Não alteres a tabela original."
+        hints:
+          - '(tabela - tabela.mean()) / tabela.std() funciona coluna a coluna.'
+        solution: |
+          import pandas as pd
+          t = pd.DataFrame({"rendimento": [900, 1100, 1300], "desemprego": [5, 9, 7]})
+
+          def padronizar(tabela):
+              return (tabela - tabela.mean()) / tabela.std()
+
+          print(padronizar(t))
+      - id: quantos-eixos
+        type: code
+        title: Quantos eixos chegam?
+        prompt: |
+          Com a lista \`explicada\` (a parte de variância de cada eixo), guarda em \`eixos\` o
+          menor número de eixos que, somados, explicam pelo menos 80%.
+        starter: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          s = np.linalg.svd(Z.to_numpy(), compute_uv=False)
+          explicada = s ** 2 / (s ** 2).sum()
+
+        tests: |
+          _a = np.cumsum(explicada)
+          assert eixos == int(np.argmax(_a >= 0.8)) + 1, f"As somas acumuladas são {[round(float(v), 2) for v in _a[:4]]}: vê a primeira que chega a 0.80."
+        hints:
+          - np.cumsum(explicada) dá as somas acumuladas.
+          - 'int(np.argmax(acumulada >= 0.8)) + 1 conta os eixos.'
+        solution: |
+          import numpy as np
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          s = np.linalg.svd(Z.to_numpy(), compute_uv=False)
+          explicada = s ** 2 / (s ** 2).sum()
+          eixos = int(np.argmax(np.cumsum(explicada) >= 0.8)) + 1
+          print(eixos)
+      - id: quiz-indice
+        type: quiz
+        question: Alguém propõe um "índice de coesão social" que é o primeiro eixo de uma ACP. O que perguntas primeiro?
+        options:
+          - text: Que indicadores entraram e porque medem coesão.
+            correct: true
+            feedback: Certo. O eixo só pode falar do que lá foi posto.
+          - text: Se explica mais de 90% da variância.
+            feedback: Pode explicar muito e medir outra coisa, como a riqueza.
+          - text: Que programa foi usado.
+            feedback: Interessa para reproduzir, mas não diz se o índice mede coesão.
+    reflection:
+      question: >
+        Que índice usas ou citas no teu trabalho? Sabes que indicadores o compõem e com que
+        pesos?
+    readings:
+      - 'De Veaux, R. D. e Eck, A. (2022). Machine learning methods for computational social science. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: agrupar-casos
+    title: Agrupar casos numa tipologia
+    method: Cluster Analysis (Análise de Agrupamentos)
+    duration: 45
+    skills: [modelacao, dados]
+    question: >
+      Que tipos de município há neste país inventado? Podem os dados propor uma tipologia
+      sem lhes dizermos as categorias?
+    objectives:
+      - Programar o algoritmo k-means.
+      - Escolher o número de grupos com o gráfico do cotovelo e com a teoria.
+      - Descrever e validar uma tipologia.
+    intro: >
+      Construir tipos é um gesto antigo das ciências sociais. O **agrupamento** faz uma
+      proposta a partir das distâncias entre casos. A ti cabe dizer se os tipos fazem sentido.
+    learn:
+      - type: text
+        md: |
+          ## k-means em três passos
+
+          1. Escolhe *k* casos ao acaso como **centros**.
+          2. Junta cada caso ao centro mais próximo.
+          3. Muda cada centro para a média do seu grupo, e volta ao passo 2 até nada mudar.
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = ((m[vars_] - m[vars_].mean()) / m[vars_].std()).to_numpy()
+
+          def k_medias(Z, k, semente=0, voltas=30):
+              rng = np.random.default_rng(semente)
+              centros = Z[rng.choice(len(Z), k, replace=False)]
+              for _ in range(voltas):
+                  distancias = ((Z[:, None] - centros) ** 2).sum(axis=2)
+                  grupo = distancias.argmin(axis=1)
+                  centros = np.array([Z[grupo == j].mean(axis=0) if (grupo == j).any() else centros[j] for j in range(k)])
+              return grupo, float(((Z - centros[grupo]) ** 2).sum())
+
+          m["grupo"], inercia = k_medias(Z, 3)
+          print(m.groupby("grupo")[vars_].mean().round(1).T)
+          print(pd.crosstab(m["grupo"], m["tipo"]))
+      - type: text
+        md: |
+          ## Quantos grupos?
+
+          Com mais grupos, a distância aos centros (**inércia**) desce sempre. Procura-se o
+          **cotovelo**: o ponto a partir do qual mais um grupo já ganha pouco. Quando o cotovelo
+          não é nítido, decide a teoria: que número de tipos consegues descrever e usar?
+      - type: code
+        runnable: true
+        code: |
+          import numpy as np
+          import pandas as pd
+          from humancode import grafico_linhas
+
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["populacao", "idade_media", "ensino_superior", "desemprego", "rendimento", "servicos", "associacoes"]
+          Z = ((m[vars_] - m[vars_].mean()) / m[vars_].std()).to_numpy()
+
+          def inercia(Z, k, semente):
+              rng = np.random.default_rng(semente)
+              c = Z[rng.choice(len(Z), k, replace=False)]
+              for _ in range(30):
+                  g = ((Z[:, None] - c) ** 2).sum(axis=2).argmin(axis=1)
+                  c = np.array([Z[g == j].mean(axis=0) if (g == j).any() else c[j] for j in range(k)])
+              return float(((Z - c[g]) ** 2).sum())
+
+          # várias sementes: fica a melhor, porque o ponto de partida conta
+          curva = {k: round(min(inercia(Z, k, s) for s in range(8))) for k in range(1, 8)}
+          grafico_linhas(curva, titulo="O cotovelo: inércia por número de grupos")
+          print(curva)
+      - type: callout
+        variant: method
+        title: O k-means encontra sempre k grupos
+        md: |
+          Pede-lhe cinco e dá cinco, haja ou não tipos. Além disso, supõe grupos redondos e de
+          tamanho parecido. Para formas irregulares ou casos soltos há o **DBSCAN**; para ver
+          tipos dentro de tipos, o agrupamento **hierárquico**. Se dois métodos concordam, a
+          tipologia ganha força.
+    experiment:
+      md: |
+        Agrupa só com duas variáveis e vê o resultado no gráfico.
+      code: |
+        import numpy as np
+        import pandas as pd
+        from humancode import grafico_pontos
+
+        a, b, k = "desemprego", "servicos", 3
+
+        m = pd.read_csv("dados/municipios.csv")
+        Z = ((m[[a, b]] - m[[a, b]].mean()) / m[[a, b]].std()).to_numpy()
+        rng = np.random.default_rng(0)
+        c = Z[rng.choice(len(Z), k, replace=False)]
+        for _ in range(30):
+            g = ((Z[:, None] - c) ** 2).sum(axis=2).argmin(axis=1)
+            c = np.array([Z[g == j].mean(axis=0) if (g == j).any() else c[j] for j in range(k)])
+        print(pd.crosstab(g, m["tipo"], rownames=["grupo"]))
+        grafico_pontos([(x, y, n, f"grupo {i}") for x, y, n, i in zip(m[a], m[b], m["municipio"], g)], titulo="Grupos com duas variáveis", eixo_x=a, eixo_y=b)
+      suggestions:
+        - 'Troca \`a\` e \`b\` por \`idade_media\` e \`rendimento\`.'
+        - 'Muda \`k\` para 5. Consegues dar nome aos cinco grupos?'
+    apply:
+      - id: centro-proximo
+        type: code
+        title: O passo da atribuição
+        prompt: |
+          Escreve \`atribuir(casos, centros)\`: para cada caso (par de números), devolve o
+          **índice** do centro mais próximo, pela distância ao quadrado.
+        starter: |
+          casos = [(1, 1), (2, 1), (8, 9), (9, 8)]
+          centros = [(0, 0), (10, 10)]
+
+          def atribuir(casos, centros):
+              ...
+
+          print(atribuir(casos, centros))
+        tests: |
+          assert list(atribuir(casos, centros)) == [0, 0, 1, 1], "Os dois primeiros casos ficam com o centro 0 e os outros com o 1."
+          assert list(atribuir([(5, 0)], [(0, 0), (9, 0), (5, 1)])) == [2], "O centro mais próximo de (5, 0) é (5, 1), o índice 2."
+        hints:
+          - 'A distância ao quadrado é (x - cx) ** 2 + (y - cy) ** 2.'
+          - 'min(range(len(centros)), key=lambda j: ...) dá o índice do menor.'
+        solution: |
+          casos = [(1, 1), (2, 1), (8, 9), (9, 8)]
+          centros = [(0, 0), (10, 10)]
+
+          def atribuir(casos, centros):
+              def distancia(c, j):
+                  return (c[0] - centros[j][0]) ** 2 + (c[1] - centros[j][1]) ** 2
+              return [min(range(len(centros)), key=lambda j: distancia(c, j)) for c in casos]
+
+          print(atribuir(casos, centros))
+      - id: perfil
+        type: code
+        title: O retrato de cada tipo
+        prompt: |
+          \`m\` já tem a coluna \`grupo\`. Cria \`retrato\`: para cada grupo, a média padronizada de
+          cada variável de \`Z\` (0 é a média do país). Guarda em \`marca\` a variável que mais
+          distingue o grupo \`0\`, isto é, a de maior valor absoluto.
+        starter: |
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["idade_media", "ensino_superior", "desemprego", "rendimento", "servicos"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          m["grupo"] = m["tipo"].map({"industrial": 0, "interior": 1, "litoral": 2})
+
+        tests: |
+          _r = Z.groupby(m["grupo"]).mean()
+          assert retrato.shape == (3, 5) and abs(retrato.to_numpy() - _r.to_numpy()).max() < 1e-9, "retrato = Z agrupado por m['grupo'], com a média."
+          assert marca == _r.loc[0].abs().idxmax(), f"Olha para a linha do grupo 0: {_r.loc[0].round(1).to_dict()}."
+        hints:
+          - 'Z.groupby(m["grupo"]).mean()'
+          - 'retrato.loc[0].abs().idxmax()'
+        solution: |
+          import pandas as pd
+          m = pd.read_csv("dados/municipios.csv")
+          vars_ = ["idade_media", "ensino_superior", "desemprego", "rendimento", "servicos"]
+          Z = (m[vars_] - m[vars_].mean()) / m[vars_].std()
+          m["grupo"] = m["tipo"].map({"industrial": 0, "interior": 1, "litoral": 2})
+          retrato = Z.groupby(m["grupo"]).mean()
+          marca = retrato.loc[0].abs().idxmax()
+          print(retrato.round(1), marca)
+      - id: quiz-tipos
+        type: quiz
+        question: Mudaste a semente do k-means e três municípios mudaram de grupo. O que fazes?
+        options:
+          - text: Digo que são casos de fronteira e corro várias sementes.
+            correct: true
+            feedback: Certo. A instabilidade é informação. Esses casos merecem ser lidos um a um.
+          - text: Escolho a semente que dá o resultado que esperava.
+            feedback: Isso é escolher a conclusão antes da análise.
+          - text: Nada, é só um pormenor técnico.
+            feedback: Pode ser o caso que contraria a tua tipologia.
+    reflection:
+      question: >
+        Que tipologias herdaste da tua disciplina? Que casos nunca couberam bem nelas?
+    readings:
+      - 'Bacher, J., Pöge, A. e Wenzig, K. (2022). Unsupervised methods: Clustering methods. Em U. Engel et al. (eds.), *Handbook of Computational Social Science*, vol. 2. [Ver a publicação](https://doi.org/10.4324/9781003025245)'
+
+  # -------------------------------------------------------------------------
+  - id: temas-latentes
+    title: Temas latentes em notícias
+    method: Latent Semantic Analysis (Análise Semântica Latente)
+    duration: 45
+    skills: [texto, modelacao]
+    question: >
+      De que falou o Jornal da Ribeira? E quantos temas é razoável dizer que há?
+    objectives:
+      - Aplicar a redução de dimensões a uma matriz de texto.
+      - Interpretar um eixo pelas palavras dos dois extremos.
+      - Justificar o número de temas com critérios e com leitura.
+    intro: >
+      Palavras diferentes podem falar do mesmo: \`rio\`, \`cheia\`, \`margens\`. A **análise
+      semântica latente** (LSA) junta-as em eixos, com a mesma decomposição que usaste
+      nos municípios. Se já viste a modelação de tópicos com LDA, repara na diferença.
+    learn:
+      - type: code
+        runnable: true
+        code: |
+          import re
+          import numpy as np
+          import pandas as pd
+
+          n = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+          termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})     # só palavras em 2 ou mais notícias
+          X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+          X *= np.log(len(docs) / (X > 0).sum(axis=0))
+          X /= np.linalg.norm(X, axis=1, keepdims=True)
+          print("Notícias × palavras:", X.shape)
+
+          U, s, Vt = np.linalg.svd(X, full_matrices=False)
+          for k in range(1, 4):
+              ordem = np.argsort(Vt[k])
+              print(f"\\nEixo {k}")
+              print("  um extremo:  ", ", ".join(termos[i] for i in ordem[:6]))
+              print("  outro extremo:", ", ".join(termos[i] for i in ordem[::-1][:6]))
+      - type: text
+        md: |
+          ## Um eixo tem dois lados
+
+          Ao contrário de um tópico do LDA, um eixo da LSA opõe duas coisas: de um lado o
+          referendo e os carros, do outro o rio e as cheias. Uma notícia é um **ponto** nesses
+          eixos, e notícias próximas falam do mesmo, mesmo com palavras diferentes.
+
+          | | LSA | LDA |
+          |---|---|---|
+          | resultado | eixos com sinal | probabilidades por tópico |
+          | repetição | sempre igual | muda com a semente |
+          | leitura | pelos extremos | pelas palavras mais prováveis |
+      - type: text
+        md: |
+          ## Quantos temas?
+
+          Não há número certo, há critérios:
+
+          1. **Estabilidade**: os temas mantêm-se quando mudas um pouco os dados?
+          2. **Utilidade**: consegues dar nome a cada um e distingui-lo dos outros?
+          3. **Validação externa**: batem certo com algo que não entrou no modelo, como a secção?
+      - type: callout
+        variant: method
+        title: Lê as notícias, não só as palavras
+        md: |
+          Uma lista de seis palavras parece sempre um tema. Antes de lhe dar nome, abre as três
+          notícias mais próximas de cada extremo e confirma que falam mesmo disso.
+    experiment:
+      md: |
+        Com quantos eixos é que a notícia mais próxima de cada uma é mais vezes da mesma
+        secção? O modelo nunca viu as secções.
+      code: |
+        import re
+        import numpy as np
+        import pandas as pd
+        from humancode import grafico_linhas
+
+        n = pd.read_csv("dados/jornal_noticias.csv")
+        vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+        docs = [[t for t in re.findall(r"\\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+        termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})
+        X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+        X *= np.log(len(docs) / (X > 0).sum(axis=0))
+        X /= np.linalg.norm(X, axis=1, keepdims=True)
+        U, s, Vt = np.linalg.svd(X, full_matrices=False)
+        seccao = n["seccao"].to_numpy()
+
+        def acerto(k):
+            L = U[:, :k] * s[:k]
+            L /= np.linalg.norm(L, axis=1, keepdims=True)
+            S = L @ L.T
+            np.fill_diagonal(S, -1)
+            return round(100 * float((seccao == seccao[S.argmax(axis=1)]).mean()))
+
+        grafico_linhas({k: acerto(k) for k in range(1, 13)}, titulo="Vizinha mais próxima da mesma secção", unidade="%")
+      suggestions:
+        - Ao acaso seria perto de 22%. O que ganhas com 4 eixos em vez de 12?
+    apply:
+      - id: palavras-extremo
+        type: code
+        title: Ler um eixo
+        prompt: |
+          Escreve \`extremos(pesos, n)\`: recebe \`{palavra: peso}\` e devolve duas listas, as \`n\`
+          palavras com peso mais baixo e as \`n\` com peso mais alto (da mais alta para a mais
+          baixa).
+        starter: |
+          pesos = {"rio": -0.6, "cheia": -0.4, "ano": 0.0, "carros": 0.5, "referendo": 0.7}
+
+          def extremos(pesos, n):
+              ...
+
+          print(extremos(pesos, 2))
+        tests: |
+          _b, _a = extremos(pesos, 2)
+          assert list(_b) == ["rio", "cheia"], "As mais baixas são rio e cheia, por esta ordem."
+          assert list(_a) == ["referendo", "carros"], "As mais altas são referendo e carros, da maior para a menor."
+        hints:
+          - 'ordem = sorted(pesos, key=pesos.get)'
+          - 'ordem[:n] são as mais baixas; ordem[::-1][:n] as mais altas.'
+        solution: |
+          pesos = {"rio": -0.6, "cheia": -0.4, "ano": 0.0, "carros": 0.5, "referendo": 0.7}
+
+          def extremos(pesos, n):
+              ordem = sorted(pesos, key=pesos.get)
+              return ordem[:n], ordem[::-1][:n]
+
+          print(extremos(pesos, 2))
+      - id: vizinhas
+        type: code
+        title: A notícia mais próxima
+        prompt: |
+          \`L\` tem as notícias em 4 eixos, já com comprimento 1. Escreve \`vizinha(slug)\`, que
+          devolve o \`slug\` da notícia mais próxima (maior cosseno), sem ser ela própria.
+        starter: |
+          import re
+          import numpy as np
+          import pandas as pd
+          n = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+          termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})
+          X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+          X = X * np.log(len(docs) / (X > 0).sum(axis=0))
+          X = X / np.linalg.norm(X, axis=1, keepdims=True)
+          U, s, _ = np.linalg.svd(X, full_matrices=False)
+          L = U[:, :4] * s[:4]
+          L = L / np.linalg.norm(L, axis=1, keepdims=True)
+          slugs = list(n["slug"])
+
+        tests: |
+          _S = L @ L.T
+          np.fill_diagonal(_S, -2)
+          for _i in (0, 3, 7, 20):
+              assert vizinha(slugs[_i]) == slugs[int(_S[_i].argmax())], f"A vizinha de {slugs[_i]} devia ser {slugs[int(_S[_i].argmax())]}."
+        hints:
+          - 'cossenos = L @ L[slugs.index(slug)] compara com todas de uma vez.'
+          - Põe um valor muito baixo na posição da própria notícia antes do argmax.
+        solution: |
+          import re
+          import numpy as np
+          import pandas as pd
+          n = pd.read_csv("dados/jornal_noticias.csv")
+          vazias = set(open("dados/stopwords_pt.txt", encoding="utf-8").read().split())
+          docs = [[t for t in re.findall(r"\\w+", f"{l.titulo} {l.etiquetas} {l.texto}".lower()) if t not in vazias and len(t) > 2] for l in n.itertuples()]
+          termos = sorted({t for d in docs for t in d if sum(t in e for e in docs) > 1})
+          X = np.array([[d.count(t) for t in termos] for d in docs], dtype=float)
+          X = X * np.log(len(docs) / (X > 0).sum(axis=0))
+          X = X / np.linalg.norm(X, axis=1, keepdims=True)
+          U, s, _ = np.linalg.svd(X, full_matrices=False)
+          L = U[:, :4] * s[:4]
+          L = L / np.linalg.norm(L, axis=1, keepdims=True)
+          slugs = list(n["slug"])
+
+          def vizinha(slug):
+              i = slugs.index(slug)
+              cossenos = L @ L[i]
+              cossenos[i] = -2
+              return slugs[int(cossenos.argmax())]
+
+          print(vizinha("cheia-de-marco"))
+      - id: quiz-temas
+        type: quiz
+        question: Com 5 temas tudo é claro; com 30 há temas que ninguém consegue nomear. O que defendes?
+        options:
+          - text: Os 5, e digo que outros números deram resultados semelhantes ou piores.
+            correct: true
+            feedback: Certo. Interpretabilidade e estabilidade contam, e a comparação fica registada.
+          - text: Os 30, porque têm mais detalhe.
+            feedback: Detalhe que não se consegue interpretar não é conhecimento.
+          - text: O número que o programa traz por omissão.
+            feedback: Esse valor foi escolhido por quem escreveu o programa, para outros dados.
+    reflection:
+      question: >
+        Se duas pessoas derem nomes diferentes ao mesmo tema, quem tem razão? Como o
+        resolverias numa equipa?
+    readings:
+      - 'Hovy, D. (2020). *Text Analysis in Python for Social Scientists: Discovery and Exploration*. Cambridge University Press.'
+
+  # -------------------------------------------------------------------------
+  - id: avaliar-justica
+    title: Avaliar um classificador com justiça
+    method: Fairness Evaluation (Avaliação e Justiça Algorítmica)
+    duration: 45
+    skills: [metodo, dados]
+    question: >
+      Um classificador marca publicações ofensivas e acerta em 87% dos casos. Acerta o mesmo
+      para toda a gente?
+    objectives:
+      - Calcular precisão, cobertura e F1 a partir da matriz de confusão.
+      - Comparar taxas de erro entre grupos.
+      - Relacionar o tipo de erro com quem o paga.
+    intro: >
+      A exatidão esconde duas perguntas: **que erros** faz o modelo e **em quem**. Um sistema
+      treinado com a língua padrão tende a ver ofensa onde há gíria ou outra variedade.
+    learn:
+      - type: text
+        md: |
+          ## Dois erros, dois custos
+
+          | | O modelo diz "ofensivo" | O modelo diz "aceitável" |
+          |---|---|---|
+          | **É ofensivo** | verdadeiro positivo | falso negativo: o insulto fica |
+          | **Não é** | falso positivo: alguém é silenciado | verdadeiro negativo |
+
+          - **Precisão**: dos marcados, quantos eram mesmo?
+          - **Cobertura** (*recall*): dos ofensivos, quantos foram apanhados?
+          - **F1**: a média harmónica das duas, que só é alta se ambas o forem.
+      - type: code
+        runnable: true
+        code: |
+          import pandas as pd
+
+          d = pd.read_csv("dados/moderacao.csv")      # rótulo humano e decisão do modelo
+          vp = int(((d["humano"] == 1) & (d["modelo"] == 1)).sum())
+          fp = int(((d["humano"] == 0) & (d["modelo"] == 1)).sum())
+          fn = int(((d["humano"] == 1) & (d["modelo"] == 0)).sum())
+          precisao, cobertura = vp / (vp + fp), vp / (vp + fn)
+
+          print(f"Exatidão  {(d['humano'] == d['modelo']).mean():.0%}")
+          print(f"Precisão  {precisao:.0%}")
+          print(f"Cobertura {cobertura:.0%}")
+          print(f"F1        {2 * precisao * cobertura / (precisao + cobertura):.2f}")
+          print(f"Dizer sempre 'aceitável' acertava em {(d['humano'] == 0).mean():.0%}")
+      - type: code
+        runnable: true
+        caption: 'O "registo" é a variedade de língua da publicação. Dados fictícios.'
+        code: |
+          import pandas as pd
+          from humancode import grafico_barras
+
+          d = pd.read_csv("dados/moderacao.csv")
+          inocentes = d[d["humano"] == 0]
+          falsos = inocentes.groupby("registo")["modelo"].agg(["mean", "size"])
+          print(falsos.rename(columns={"mean": "taxa de falsos positivos", "size": "publicações aceitáveis"}).round(2))
+          grafico_barras((falsos["mean"] * 100).round(), titulo="Publicações aceitáveis marcadas como ofensivas", unidade="%")
+      - type: text
+        md: |
+          Quem escreve em registo juvenil é silenciado por engano três vezes mais do que quem
+          escreve em registo padrão. O valor global não o mostrava. **Publica sempre as medidas
+          por grupo**, com o número de casos de cada um.
+      - type: callout
+        variant: ethics
+        title: O rótulo humano também tem lado
+        md: |
+          Quem anotou os dados falava que variedade? Um modelo pode copiar com precisão um juízo
+          enviesado. Anotadores de vários grupos, a medida do acordo entre eles e um caminho para
+          contestar a decisão fazem parte do método.
+    experiment:
+      md: |
+        E se cada erro tivesse um preço? Muda os custos e vê que grupo paga mais.
+      code: |
+        import pandas as pd
+        from humancode import grafico_barras
+
+        custo_fp, custo_fn = 1, 1     # silenciar alguém · deixar passar um insulto
+
+        d = pd.read_csv("dados/moderacao.csv")
+        d["custo"] = 0
+        d.loc[(d["humano"] == 0) & (d["modelo"] == 1), "custo"] = custo_fp
+        d.loc[(d["humano"] == 1) & (d["modelo"] == 0), "custo"] = custo_fn
+        grafico_barras((d.groupby("registo")["custo"].mean() * 100).round(1), titulo="Custo por 100 publicações")
+      suggestions:
+        - 'Põe \`custo_fn = 5\`. Quem paga mais agora?'
+    apply:
+      - id: medidas
+        type: code
+        title: Precisão, cobertura e F1
+        prompt: |
+          Escreve \`avaliar(humano, modelo)\`, que recebe duas listas de 0 e 1 e devolve um
+          dicionário com \`precisao\`, \`cobertura\` e \`f1\`.
+        starter: |
+          humano = [1, 1, 1, 0, 0, 0, 0, 1]
+          modelo = [1, 0, 1, 1, 0, 0, 0, 1]
+
+          def avaliar(humano, modelo):
+              ...
+
+          print(avaliar(humano, modelo))
+        tests: |
+          _r = avaliar(humano, modelo)
+          assert abs(_r["precisao"] - 0.75) < 1e-9, "O modelo marcou 4 e 3 eram mesmo: precisão 0.75."
+          assert abs(_r["cobertura"] - 0.75) < 1e-9, "Havia 4 ofensivas e apanhou 3: cobertura 0.75."
+          _r2 = avaliar([1, 1, 0, 0], [1, 0, 0, 0])
+          assert abs(_r2["f1"] - 2 / 3) < 1e-9, "Com precisão 1 e cobertura 0.5, o F1 é 2 × 1 × 0.5 ÷ 1.5 ≈ 0.67."
+        hints:
+          - 'vp = sum(h == 1 and m == 1 for h, m in zip(humano, modelo))'
+          - f1 = 2 * precisao * cobertura / (precisao + cobertura)
+        solution: |
+          humano = [1, 1, 1, 0, 0, 0, 0, 1]
+          modelo = [1, 0, 1, 1, 0, 0, 0, 1]
+
+          def avaliar(humano, modelo):
+              pares = list(zip(humano, modelo))
+              vp = sum(h == 1 and m == 1 for h, m in pares)
+              fp = sum(h == 0 and m == 1 for h, m in pares)
+              fn = sum(h == 1 and m == 0 for h, m in pares)
+              precisao, cobertura = vp / (vp + fp), vp / (vp + fn)
+              return {"precisao": precisao, "cobertura": cobertura, "f1": 2 * precisao * cobertura / (precisao + cobertura)}
+
+          print(avaliar(humano, modelo))
+      - id: por-grupo
+        type: code
+        title: Quem fica com os falsos negativos?
+        prompt: |
+          Para cada \`registo\`, calcula a parte das publicações **ofensivas** (\`humano\` = 1) que o
+          modelo deixou passar. Guarda em \`escapam\` (\`{registo: taxa}\` ou uma Series) e em
+          \`pior\` o registo com a taxa mais alta.
+        starter: |
+          import pandas as pd
+          d = pd.read_csv("dados/moderacao.csv")
+
+        tests: |
+          _o = d[d["humano"] == 1]
+          _t = 1 - _o.groupby("registo")["modelo"].mean()
+          assert all(abs(escapam[r] - _t[r]) < 1e-9 for r in _t.index), "Olha só para humano == 1 e calcula a parte com modelo == 0."
+          assert pior == _t.idxmax(), f"A taxa mais alta é a do registo {_t.idxmax()}."
+        hints:
+          - 'ofensivas = d[d["humano"] == 1]'
+          - '1 - ofensivas.groupby("registo")["modelo"].mean() dá a taxa das que escaparam.'
+        solution: |
+          import pandas as pd
+          d = pd.read_csv("dados/moderacao.csv")
+          ofensivas = d[d["humano"] == 1]
+          escapam = 1 - ofensivas.groupby("registo")["modelo"].mean()
+          pior = escapam.idxmax()
+          print(escapam.round(2), pior)
+      - id: quiz-usar
+        type: quiz
+        question: O modelo tem F1 de 0,80 no total e o triplo dos falsos positivos num grupo. Usas para apagar publicações sozinho?
+        options:
+          - text: Não. Serve, no máximo, para pôr casos na fila de uma pessoa que decide.
+            correct: true
+            feedback: Certo. O erro recai sobre um grupo e a decisão deve poder ser contestada.
+          - text: Sim, 0,80 é um bom valor.
+            feedback: O total esconde quem é silenciado por engano.
+          - text: Sim, se avisar que pode haver erros.
+            feedback: Um aviso não repara a desigualdade nem devolve a publicação.
+    reflection:
+      question: >
+        Se usasses um classificador no teu estudo, em quem recairia cada tipo de erro? Quem
+        deveria decidir se é aceitável?
+    readings:
+      - 'Hovy, D. (2021). *Text Analysis in Python for Social Scientists: Prediction and Classification*. Cambridge University Press.'
+      - 'Lazer, D. M. J. et al. (2020). Computational social science: Obstacles and opportunities. *Science*, 369, 1060–1062. [Ver a publicação](https://doi.org/10.1126/science.aaz8170)'
 `})),uh(Object.assign({"/content/micro/01-pensamento-computacional.yaml":`# Exercícios curtos das sessões (um passo por ecrã). Formato descrito em CONTRIBUTING.md.
 course: pensamento-computacional
 lessons:
@@ -13906,6 +19034,1083 @@ lessons:
     - tf: 'Mais efeitos e animações tornam sempre a história melhor.'
       a: false
       e: 'A interação deve servir o que se quer contar.'
+`,"/content/micro/14-recolha-dados-digitais.yaml":`course: recolha-dados-digitais
+lessons:
+  pedir-dados-api:
+    - learn: 'Um balcão para programas'
+      md: 'Uma **API** recebe pedidos e devolve dados. O pedido leva **parâmetros** (o que queres) e **cabeçalhos** (quem és).'
+      code: |-
+        import requests
+        r = requests.get("https://praca.example/api/v1/estado")
+        print(r.status_code)
+        print(r.json()["servico"])
+    - match: { '200': 'correu bem', '401': 'falta a chave', '404': 'não existe', '429': 'pedidos a mais' }
+      p: 'Liga cada código de estado ao significado.'
+    - out: |-
+        corpo = {"meta": {"total": 37}, "dados": []}
+        print(corpo["meta"]["total"])
+      a: '37'
+      x: ['total', '0', "{'total': 37}"]
+      e: 'Primeiro entras em meta, depois em total.'
+    - fill: |-
+        import requests
+        chave = {"Authorization": "Bearer chave-de-aula"}
+        r = requests.get("https://praca.example/api/v1/publicacoes", ___=chave)
+        print(r.status_code)
+      p: 'Envia a chave no sítio certo.'
+      a: 'headers'
+      x: ['params', 'timeout']
+      r: '200'
+      e: 'A chave vai nos cabeçalhos. Sem ela, a API responde 401.'
+    - learn: 'Primeiro o estado, depois os dados'
+      md: 'Uma resposta com erro também traz JSON. Confirma \`status_code\` ou chama \`raise_for_status()\` **antes** de usar o conteúdo.'
+    - type: |-
+        import requests
+        r = requests.get("https://praca.example/api/v1/estado")
+        dados = r.___()
+        print(dados["versao"])
+      p: 'Transforma a resposta em dicionário.'
+      a: ['json']
+      r: '1'
+      e: 'json() lê o texto da resposta e devolve dicionários e listas.'
+    - tf: 'Todas as publicações com uma hashtag mostram o que pensa a cidade.'
+      a: false
+      e: 'Mostram o que publicou quem usa essa rede e essa hashtag.'
+    - q: 'Onde deves guardar a tua chave de acesso?'
+      a: 'Numa variável de ambiente, fora do código'
+      x: ['No início do programa', 'Num comentário', 'No artigo, em anexo']
+      e: 'O código partilha-se. A chave não.'
+
+  paginar-respeitar-limites:
+    - learn: 'Página a página'
+      md: 'A resposta traz um **cursor**: o marcador da página seguinte. Quando vem \`None\`, acabou.'
+    - order:
+        - 'paginas = {None: 2, 2: 3, 3: None}'
+        - 'cursor, vistas = None, 0'
+        - 'while True:'
+        - '    vistas += 1'
+        - '    cursor = paginas[cursor]'
+        - '    if cursor is None: break'
+        - 'print(vistas)'
+      p: 'Ordena o ciclo que percorre 3 páginas.'
+      r: '3'
+      alt: [[1, 0, 2, 3, 4, 5, 6], [0, 1, 2, 4, 3, 5, 6], [1, 0, 2, 4, 3, 5, 6]]
+      e: 'Conta a página, avança o cursor e só depois decide se sai.'
+    - out: |-
+        total, limite = 101, 50
+        print(-(-total // limite))
+      a: '3'
+      x: ['2', '2.02', '51']
+      e: '101 publicações, 50 por página: duas cheias e uma com a última.'
+    - q: 'A API respondeu 429 com Retry-After: 60. O que fazes?'
+      a: 'Espero 60 segundos e repito o pedido'
+      x: ['Repito já, várias vezes', 'Ignoro e passo ao seguinte', 'Mudo de chave']
+      e: 'O cabeçalho diz quanto esperar. Ignorá-lo deixa buracos nos dados.'
+    - fill: |-
+        import time
+        cabecalhos = {"Retry-After": "60"}
+        espera = ___(cabecalhos["Retry-After"])
+        time.sleep(espera)
+        print(espera + 1)
+      p: 'Os cabeçalhos são texto. Converte.'
+      a: 'int'
+      x: ['str', 'len']
+      r: '61'
+      e: 'sleep precisa de um número.'
+    - bug: |-
+        dados = []
+        for pagina in [[1, 2], [3, 4]]:
+            dados = pagina
+        print(dados)
+      line: 3
+      fix: '    dados = dados + pagina'
+      e: 'Cada volta apagava a página anterior. É preciso acumular.'
+    - tf: 'Depois de limpar os dados, podes apagar o ficheiro em bruto.'
+      a: false
+      e: 'Sem o original não se refaz nem se verifica a limpeza.'
+    - build: 'Junta a página nova à lista.'
+      a: 'todas|.extend(|pagina|)'
+      x: ['.append(', '.add(']
+      code: |-
+        todas, pagina = [1, 2], [3, 4]
+        ___
+        print(todas)
+      e: 'extend junta os elementos. append meteria uma lista dentro da outra.'
+
+  ler-html:
+    - learn: 'Uma árvore de etiquetas'
+      md: 'O **Beautiful Soup** lê o HTML e deixa-te procurar por etiqueta, classe ou posição com **seletores CSS**.'
+      code: |-
+        from bs4 import BeautifulSoup
+        sopa = BeautifulSoup('<p class="autor">Rita</p>', "html.parser")
+        print(sopa.select_one("p.autor").get_text())
+    - match: { 'h2 a': 'ligação dentro de um título', '.autor': 'classe autor', '#menu': 'elemento com esse id', 'article': 'todas as etiquetas article' }
+      p: 'Liga cada seletor ao que encontra.'
+    - out: |-
+        from bs4 import BeautifulSoup
+        sopa = BeautifulSoup("<li>rio</li><li>cheia</li>", "html.parser")
+        print(len(sopa.select("li")))
+      a: '2'
+      x: ['1', 'rio', '8']
+      e: 'select devolve a lista de todos os elementos encontrados.'
+    - fill: |-
+        from bs4 import BeautifulSoup
+        a = BeautifulSoup('<a href="/rio">Ler</a>', "html.parser").a
+        print(a[___])
+      p: 'Obtém o endereço da ligação.'
+      a: '"href"'
+      x: ['0', '"a"']
+      r: '/rio'
+      e: 'Os atributos leem-se como num dicionário.'
+    - q: 'O texto diz "1 de março". O atributo datetime diz "2024-03-01". Qual guardas?'
+      a: 'O atributo'
+      x: ['O texto', 'Nenhum', 'Só o mês']
+      e: 'O atributo já vem num formato que se ordena e compara.'
+    - bug: |-
+        from bs4 import BeautifulSoup
+        s = BeautifulSoup('<b class="nome">Eva</b>', "html.parser")
+        x = s.select_one("b.autor")
+        print(x)
+      line: 3
+      fix: 'x = s.select_one("b.nome")'
+      e: 'A classe não existe na página, por isso vinha None.'
+    - tf: 'Os nomes em comentários públicos são dados pessoais.'
+      a: true
+      e: 'Públicos ou não, identificam pessoas.'
+
+  raspar-site:
+    - learn: 'As regras da casa'
+      md: 'O ficheiro \`/robots.txt\` diz o que um programa pode visitar e com que intervalo. Lê-o **antes** de recolher.'
+    - out: |-
+        from urllib.robotparser import RobotFileParser
+        r = RobotFileParser()
+        r.parse(["User-agent: *", "Disallow: /comentarios/"])
+        print(r.can_fetch("estudo", "/comentarios/1"))
+      a: 'False'
+      x: ['True', 'None', '/comentarios/']
+      e: 'A regra proíbe tudo o que comece por /comentarios/.'
+    - fill: |-
+        from urllib.parse import urljoin
+        pagina = "https://jornal.example/noticias"
+        print(urljoin(pagina, ___))
+      p: 'Completa a ligação da página 2.'
+      a: '"/noticias?pagina=2"'
+      x: ['"pagina=2"', '"/2"']
+      r: 'https://jornal.example/noticias?pagina=2'
+      e: 'urljoin junta o endereço relativo ao site.'
+    - order:
+        - 'Ver se há API ou dados publicados'
+        - 'Ler o robots.txt e os termos'
+        - 'Testar os seletores numa página'
+        - 'Percorrer o site com pausas'
+        - 'Guardar em bruto com a data'
+      text: true
+      p: 'Ordena uma recolha responsável.'
+      e: 'Primeiro as alternativas e as regras, só depois o volume.'
+    - q: 'Porque se faz uma pausa entre pedidos?'
+      a: 'Para não sobrecarregar o servidor'
+      x: ['Para o Python descansar', 'Para receber mais dados', 'Porque o HTML é lento']
+      e: 'O site serve outras pessoas ao mesmo tempo.'
+    - bug: |-
+        paginas = ["p1", "p2", "p3"]
+        i = 0
+        while i < len(paginas) - 1:
+            print(paginas[i])
+            i += 1
+      line: 3
+      fix: 'while i < len(paginas):'
+      e: 'O ciclo parava antes da última página.'
+    - tf: 'Se o robots.txt permite, posso republicar os textos.'
+      a: false
+      e: 'Os direitos de autor continuam a valer. robots.txt só fala de visitas.'
+
+  feeds-rss:
+    - learn: 'Notícias para programas'
+      md: 'Um **feed RSS** é um ficheiro XML com um \`<item>\` por notícia. Feito para ser lido todos os dias.'
+      code: |-
+        import xml.etree.ElementTree as ET
+        r = ET.fromstring("<rss><item><title>Rio</title></item></rss>")
+        print(r.find("item").findtext("title"))
+    - match: { 'title': 'o título', 'link': 'o endereço', 'pubDate': 'a data', 'category': 'a secção' }
+      p: 'Liga cada etiqueta do feed ao conteúdo.'
+    - out: |-
+        import xml.etree.ElementTree as ET
+        r = ET.fromstring("<c><item/><item/><nota/></c>")
+        print(len(list(r.iter("item"))))
+      a: '2'
+      x: ['3', '1', 'item']
+      e: 'iter percorre só as etiquetas com esse nome.'
+    - fill: |-
+        arquivo = {"/a", "/b"}
+        novas = [u for u in ["/b", "/c"] if u ___ arquivo]
+        print(novas)
+      p: 'Fica só com as notícias que ainda não tens.'
+      a: 'not in'
+      x: ['in', '!=']
+      r: "['/c']"
+      e: 'O endereço serve de identificador.'
+    - q: 'O feed mostra 10 notícias e o jornal publica 15 por dia. O que recolhes?'
+      a: 'Várias vezes por dia'
+      x: ['Uma vez por dia', 'Uma vez por semana', 'Só ao domingo']
+      e: 'Com uma visita por dia perdias cinco notícias.'
+    - type: |-
+        from email.utils import parsedate_to_datetime
+        d = parsedate_to_datetime("Sun, 07 Apr 2024 08:00:00 +0000")
+        print(d.___)
+      p: 'Mostra só o mês da data.'
+      a: ['month']
+      r: '4'
+      e: 'Uma data a sério tem year, month e day.'
+    - tf: 'O feed contém sempre todas as notícias do jornal.'
+      a: false
+      e: 'É uma seleção feita pelo jornal, quase sempre só das mais recentes.'
+
+  paginas-dinamicas:
+    - learn: 'A moldura e o quadro'
+      md: 'Uma página **dinâmica** chega vazia e é o JavaScript que a preenche. O \`requests\` só vê a moldura.'
+    - q: 'O HTML diz só "A carregar…". O que significa?'
+      a: 'Os dados chegam depois, com JavaScript'
+      x: ['O site está em baixo', 'A tua ligação é lenta', 'A página está vazia']
+      e: 'O navegador faz um segundo pedido para buscar os dados.'
+    - out: |-
+        import requests
+        r = requests.get("https://jornal.example/api/ultimas")
+        print(type(r.json()["itens"]).__name__)
+      a: 'list'
+      x: ['str', 'dict', 'int']
+      e: 'A API por trás da página devolve uma lista pronta a usar.'
+    - order:
+        - 'Abrir o painel Rede do navegador'
+        - 'Carregar em "Ver mais"'
+        - 'Encontrar o pedido que traz JSON'
+        - 'Repetir esse pedido em Python'
+      text: true
+      p: 'Ordena a procura da API escondida.'
+      e: 'Primeiro observa, depois provoca o pedido e só então o repetes.'
+    - fill: |-
+        paginas = [{"ha_mais": True}, {"ha_mais": True}, {"ha_mais": False}]
+        i = 0
+        while paginas[i][___]:
+            i += 1
+        print(i + 1)
+      p: 'Conta as páginas até não haver mais.'
+      a: '"ha_mais"'
+      x: ['"pagina"', '0']
+      r: '3'
+      e: 'O ciclo para na primeira página que diz que não há mais.'
+    - match: { 'requests': 'pedidos simples', 'Beautiful Soup': 'ler o HTML', 'Selenium': 'comandar um navegador', 'painel Rede': 'ver os pedidos da página' }
+      p: 'Liga cada ferramenta à sua função.'
+    - tf: 'O Selenium deve ser a primeira opção.'
+      a: false
+      e: 'É lento e frágil. Procura antes uma API ou o pedido de dados.'
+    - q: 'O site passou a bloquear-te. O que é correto?'
+      a: 'Parar e escrever a quem gere o site'
+      x: ['Mudar de IP', 'Fingir ser um navegador', 'Pedir mais depressa']
+      e: 'Contornar bloqueios quebra regras e confiança.'
+
+  documentar-dados:
+    - learn: 'Dados com memória'
+      md: 'A **ficha de dados** diz quem recolheu, quando, com que pedido, o que falta e que riscos há.'
+    - match: { 'Representação': 'quem ficou de fora', 'Medição': 'o que o número significa', 'Pseudónimo': 'código em vez do nome', 'Licença': 'o que os outros podem fazer' }
+      p: 'Liga cada termo à pergunta.'
+    - q: 'Muitos moradores não têm conta na rede social. Que erro é?'
+      a: 'De representação'
+      x: ['De medição', 'De programação', 'Não é um erro']
+      e: 'O problema é quem está, e quem não está, nos dados.'
+    - out: |-
+        import pandas as pd
+        s = pd.Series(["ana", "rui", "ana"])
+        print(s.nunique())
+      a: '2'
+      x: ['3', '1', 'ana']
+      e: 'nunique conta valores diferentes.'
+    - fill: |-
+        data = "2024-04-07T21:35"
+        print(data[___])
+      p: 'Guarda o dia e deita fora a hora.'
+      a: ':10'
+      x: ['10:', ':4']
+      r: '2024-04-07'
+      e: 'Menos detalhe, menos risco de identificar alguém.'
+    - tf: 'Trocar o nome por um código torna os dados anónimos.'
+      a: false
+      e: 'O texto e a hora podem bastar para chegar à pessoa.'
+    - build: 'Que parte das publicações vem da conta mais ativa?'
+      a: 'max(|contagens.values()|)|/|sum(|contagens.values()|)'
+      x: ['*', 'len(']
+      code: |-
+        contagens = {"ana": 6, "rui": 3, "eva": 1}
+        print(___)
+      e: 'Seis em dez. Poucas contas costumam dominar.'
+`,"/content/micro/15-preparar-dados.yaml":`course: preparar-dados
+lessons:
+  tabelas-pandas:
+    - learn: 'A folha de cálculo escrita'
+      md: 'No **pandas**, uma tabela é um **DataFrame**. Cada passo fica escrito e pode repetir-se.'
+      code: |-
+        import pandas as pd
+        t = pd.DataFrame({"conta": ["ana", "rui"], "gostos": [5, 9]})
+        print(t["gostos"].sum())
+    - match: { 'head()': 'ver as primeiras linhas', 'shape': 'linhas e colunas', 'groupby()': 'resumir por grupo', 'isna()': 'ver o que falta' }
+      p: 'Liga cada comando ao que faz.'
+    - out: |-
+        import pandas as pd
+        t = pd.DataFrame({"bairro": ["Alta", "Centro", "Alta"]})
+        print(len(t[t["bairro"] == "Alta"]))
+      a: '2'
+      x: ['3', '1', 'Alta']
+      e: 'O filtro fica com as linhas em que a condição é verdadeira.'
+    - fill: |-
+        import pandas as pd
+        t = pd.DataFrame({"tipo": ["media", "pessoa", "pessoa"], "n": [900, 10, 30]})
+        print(t.___("tipo")["n"].max()["pessoa"])
+      p: 'Resume por tipo de conta.'
+      a: 'groupby'
+      x: ['filter', 'sort_values']
+      r: '30'
+      e: 'groupby junta as linhas com o mesmo tipo.'
+    - out: |-
+        import statistics as s
+        n = [10, 12, 14, 16, 948]
+        print(s.median(n), s.mean(n))
+      a: '14 200'
+      x: ['200 14', '14 14', '16 200']
+      e: 'Uma conta gigante puxa a média para 200. A mediana fica em 14.'
+    - build: 'Cria a coluna com gostos mais partilhas.'
+      a: 't["total"]|=|t["gostos"]|+|t["partilhas"]'
+      x: ['==', 'total']
+      code: |-
+        import pandas as pd
+        t = pd.DataFrame({"gostos": [3], "partilhas": [2]})
+        ___
+        print(t["total"][0])
+      e: 'A conta faz-se coluna a coluna, sem ciclo.'
+    - tf: 'O pandas trata uma célula vazia como zero.'
+      a: false
+      e: 'Fica NaN, um valor em falta, e as médias ignoram-no.'
+
+  largo-longo:
+    - learn: 'Dois arranjos'
+      md: '**Largo**: uma coluna por ano. **Longo**: uma coluna \`ano\` e uma linha por observação.'
+    - q: 'Colunas: municipio, 2019, 2020, 2021. Que formato é?'
+      a: 'Largo'
+      x: ['Longo', 'Relacional', 'JSON']
+      e: 'O ano está nos nomes das colunas.'
+    - out: |-
+        municipios, anos = 14, 5
+        print(municipios * anos)
+      a: '70'
+      x: ['19', '14', '5']
+      e: 'No formato longo há uma linha por município e ano.'
+    - fill: |-
+        import pandas as pd
+        t = pd.DataFrame({"m": ["Lotelo"], "2019": [40], "2020": [29]})
+        print(t.___(id_vars="m").shape)
+      p: 'Passa de largo a longo.'
+      a: 'melt'
+      x: ['pivot', 'merge']
+      r: '(2, 3)'
+      e: 'melt derrete as colunas dos anos em linhas.'
+    - match: { 'melt': 'largo → longo', 'pivot_table': 'longo → largo', 'dropna': 'tirar o que falta', 'astype': 'mudar o tipo' }
+      p: 'Liga cada comando ao efeito.'
+    - bug: |-
+        gastos = {"2019": None, "2020": 38, "2021": 40}
+        n = [v or 0 for v in gastos.values()]
+        print(sum(n) / len(n))
+      line: 2
+      fix: 'n = [v for v in gastos.values() if v is not None]'
+      e: 'Trocar o que falta por zero baixa a média de 39 para 26.'
+    - tf: 'O formato longo é melhor para agrupar e desenhar.'
+      a: true
+      e: 'Cada variável tem a sua coluna: filtra-se, agrupa-se e desenha-se.'
+
+  cruzar-tabelas:
+    - learn: 'A chave que liga'
+      md: 'Publicações numa tabela, contas noutra. A coluna \`conta\` é a **chave**: única nas contas, repetida nas publicações.'
+    - out: |-
+        import pandas as pd
+        p = pd.DataFrame({"conta": ["ana", "ana", "rui"]})
+        c = pd.DataFrame({"conta": ["ana", "rui"], "bairro": ["Alta", "Centro"]})
+        print(len(p.merge(c, on="conta")))
+      a: '3'
+      x: ['2', '5', '6']
+      e: 'Cada publicação encontra uma só conta: ficam 3 linhas.'
+    - fill: |-
+        import pandas as pd
+        p = pd.DataFrame({"conta": ["ana", "eva"]})
+        c = pd.DataFrame({"conta": ["ana"], "bairro": ["Alta"]})
+        print(len(p.merge(c, on="conta", how=___)))
+      p: 'Mantém todas as publicações, mesmo sem par.'
+      a: '"left"'
+      x: ['"inner"', '"right"']
+      r: '2'
+      e: 'left guarda todas as linhas da esquerda.'
+    - build: 'Cruza publicações e contas em SQL.'
+      a: 'JOIN contas c|ON|c.conta = p.conta'
+      x: ['WHERE', 'GROUP BY']
+      rt: 'text'
+      code: |-
+        SELECT p.conta, c.bairro
+        FROM publicacoes p
+        ___
+      e: 'JOIN diz a tabela e ON diz a chave.'
+    - q: 'Depois do merge tens mais linhas do que antes. O que se passou?'
+      a: 'A chave repete-se na segunda tabela'
+      x: ['Faltavam publicações', 'Usaste left', 'A chave está mal escrita']
+      e: 'Cada linha com dois pares aparece duas vezes.'
+    - match: { 'inner': 'só com par nas duas', 'left': 'todas as da esquerda', 'outer': 'todas as das duas' }
+      p: 'Que linhas ficam em cada cruzamento?'
+    - tf: 'Deves contar as linhas antes e depois de cruzar.'
+      a: true
+      e: 'É a verificação mais barata e a que apanha mais erros.'
+
+  expressoes-regulares:
+    - learn: 'Procurar por forma'
+      md: 'Uma **expressão regular** descreve a forma do que procuras: \`#\\w+\` é um cardinal seguido de letras.'
+      code: |-
+        import re
+        print(re.findall(r"#\\w+", "Vamos! #RuaParaTodos"))
+    - match: { '\\d': 'um algarismo', '\\w': 'letra, algarismo ou _', '+': 'um ou mais', '?': 'zero ou um' }
+      p: 'Liga cada símbolo ao que apanha.'
+    - out: |-
+        import re
+        print(re.findall(r"@(\\w+)", "@ana e @rui"))
+      a: "['ana', 'rui']"
+      x: ["['@ana', '@rui']", '2', "['ana']"]
+      e: 'O grupo entre parênteses guarda só o nome, sem @.'
+    - fill: |-
+        import re
+        t = "Carta de 7 de abril de 1931"
+        print(re.findall(r"___", t))
+      p: 'Encontra só o ano.'
+      a: '\\d{4}'
+      x: ['\\d+', '\\d']
+      r: "['1931']"
+      e: '{4} exige exatamente quatro algarismos.'
+    - q: 'Que texto NÃO é apanhado por #\\w+?'
+      a: '# sozinho'
+      x: ['#centro', '#história', '#7deabril']
+      e: 'Falta pelo menos uma letra logo a seguir ao cardinal.'
+    - type: |-
+        import re
+        t = "ver https://jornal.example/rio hoje"
+        print(re.sub(r"https?://___", "", t))
+      p: 'Apaga o endereço: tudo o que não é espaço.'
+      a: ['\\S+']
+      r: 'ver  hoje'
+      e: '\\S é o contrário de \\s: qualquer carácter que não seja espaço.'
+    - tf: 'Um padrão que funciona em três exemplos está pronto para o corpus todo.'
+      a: false
+      e: 'Testa casos difíceis e revê uma amostra do que apanhou e do que falhou.'
+
+  normalizar-texto:
+    - learn: 'O que conta como igual?'
+      md: 'Minúsculas, palavras vazias, radicais: cada passo junta coisas diferentes. Escolhe os que servem a tua **pergunta**.'
+    - match: { 'token': 'casas', 'radical': 'cas', 'lema': 'casa' }
+      p: 'A palavra é "casas". Liga cada forma.'
+    - out: |-
+        t = ["Rio", "rio", "RIO", "cheia"]
+        print(len({x.lower() for x in t}))
+      a: '2'
+      x: ['4', '3', '1']
+      e: 'Em minúsculas, as três formas de rio são uma só.'
+    - out: |-
+        t = ["zona", "sem", "carros"]
+        print(list(zip(t, t[1:])))
+      a: "[('zona', 'sem'), ('sem', 'carros')]"
+      x: ["[('zona', 'sem', 'carros')]", "[('zona', 'sem')]", '3']
+      e: 'Três palavras dão dois bigramas.'
+    - fill: |-
+        vazias = {"o", "de", "e"}
+        t = "o preço e a falta de casas".split()
+        print([x for x in t if x ___ vazias])
+      p: 'Tira as palavras vazias.'
+      a: 'not in'
+      x: ['in', '!=']
+      r: "['preço', 'a', 'falta', 'casas']"
+      e: 'O "a" ficou, porque não está na lista. A lista é uma decisão tua.'
+    - q: 'Estudas a oposição a uma medida. Que palavra não deves retirar?'
+      a: 'não'
+      x: ['de', 'para', 'o']
+      e: 'Sem a negação, "não quero" e "quero" ficam iguais.'
+    - bug: |-
+        def radical(p):
+            for f in ["s", "as", "os"]:
+                if p.endswith(f):
+                    return p[:-len(f)]
+            return p
+        print(radical("casas"))
+      line: 2
+      fix: '    for f in ["as", "os", "s"]:'
+      e: 'A terminação mais longa tem de vir primeiro, senão corta-se só o s.'
+    - tf: 'O radical é sempre uma palavra que existe.'
+      a: false
+      e: '"cas" não existe. O lema, esse sim, é uma palavra do dicionário.'
+
+  tfidf-semelhanca:
+    - learn: 'O que distingue um texto'
+      md: 'O **TF-IDF** dá peso às palavras frequentes num texto e raras nos outros. As que estão em todos valem zero.'
+    - out: |-
+        import math
+        print(math.log(24 / 24))
+      a: '0.0'
+      x: ['1.0', '24.0', '0.5']
+      e: 'Uma palavra que está nos 24 textos não distingue nenhum.'
+    - q: 'Que palavra terá o TF-IDF mais alto numa notícia sobre cheias?'
+      a: 'caves'
+      x: ['centro', 'cidade', 'de']
+      e: 'Aparece nessa notícia e quase em mais nenhuma.'
+    - out: |-
+        a, b = {"rio", "obras"}, {"rio", "água"}
+        print(round(len(a & b) / len(a | b), 2))
+      a: '0.33'
+      x: ['0.5', '1.0', '0.25']
+      e: 'Uma palavra em comum, três diferentes no total.'
+    - fill: |-
+        import numpy as np
+        u, v = np.array([1, 0]), np.array([0, 5])
+        print(int(u ___ v))
+      p: 'Calcula o produto interno dos vetores.'
+      a: '@'
+      x: ['+', '/']
+      r: '0'
+      e: 'Sem palavras em comum, o produto é zero, e o cosseno também.'
+    - match: { 'TF': 'peso dentro do texto', 'IDF': 'raridade no conjunto', 'Jaccard': 'palavras em comum', 'Cosseno': 'ângulo entre vetores' }
+      p: 'Liga cada medida à ideia.'
+    - tf: 'Dois textos com cosseno alto defendem a mesma opinião.'
+      a: false
+      e: 'Falam do mesmo com as mesmas palavras. Podem estar em lados opostos.'
+
+  texto-para-rede:
+    - learn: 'Uma rede constrói-se'
+      md: 'Decide o que é um **nó** e o que é uma **ligação**. Aqui, a conta A liga-se à B quando a menciona.'
+    - out: |-
+        import networkx as nx
+        G = nx.DiGraph()
+        G.add_edge("ana", "rui")
+        G.add_edge("ana", "eva")
+        print(G.number_of_nodes(), G.number_of_edges())
+      a: '3 2'
+      x: ['2 3', '2 2', '4 2']
+      e: 'Os nós são criados quando se acrescenta a ligação.'
+    - fill: |-
+        import re
+        texto = "@rui vamos? @eva"
+        print([("ana", m) for m in re.findall(r"@(\\w+)", ___)])
+      p: 'Cria as ligações de ana a quem ela menciona.'
+      a: 'texto'
+      x: ['"ana"', 'm']
+      r: "[('ana', 'rui'), ('ana', 'eva')]"
+      e: 'Cada menção é uma ligação dirigida.'
+    - out: |-
+        from collections import Counter
+        m = [("ana", "rui"), ("ana", "rui"), ("rui", "ana")]
+        print(Counter(m)[("ana", "rui")])
+      a: '2'
+      x: ['3', '1', '0']
+      e: 'O peso conta as menções de ana a rui. A volta é outra ligação.'
+    - match: { 'nó': 'uma conta', 'aresta': 'uma menção', 'peso': 'quantas menções', 'atributo': 'a posição no debate' }
+      p: 'Liga cada peça ao que representa.'
+    - tf: 'Mencionar alguém é concordar com essa pessoa.'
+      a: false
+      e: 'Pode ser uma crítica. A rede de menções mostra atenção.'
+    - q: 'Na matriz de coocorrência de hashtags, o que está na diagonal?'
+      a: 'Quantas publicações usam essa hashtag'
+      x: ['Sempre zero', 'O número de contas', 'A hashtag mais usada']
+      e: 'Cada hashtag "coocorre" consigo mesma em todas as suas publicações.'
+`,"/content/micro/16-redes-estrutura-social.yaml":`course: redes-estrutura-social
+lessons:
+  centralidades:
+    - learn: 'Importante, como?'
+      md: 'Cada **centralidade** é uma definição de importância: quem tem mais ligações, quem chega depressa, quem faz a ponte.'
+    - match: { 'grau': 'muitas ligações', 'proximidade': 'poucos passos até todos', 'intermediação': 'está no caminho dos outros' }
+      p: 'Liga cada medida à ideia.'
+    - out: |-
+        import networkx as nx
+        G = nx.Graph([("ana", "rui"), ("rui", "eva"), ("rui", "gil")])
+        print(G.degree("rui"))
+      a: '3'
+      x: ['1', '4', '2']
+      e: 'rui liga-se a ana, eva e gil.'
+    - fill: |-
+        import networkx as nx
+        G = nx.path_graph(["ana", "rui", "eva"])
+        b = nx.___(G)
+        print(max(b, key=b.get))
+      p: 'Encontra quem está no meio dos caminhos.'
+      a: 'betweenness_centrality'
+      x: ['betweenness', 'to_undirected']
+      r: 'rui'
+      e: 'O caminho entre ana e eva passa por rui.'
+    - q: 'Quem espalha uma notícia mais depressa por toda a rede?'
+      a: 'Quem tem maior proximidade'
+      x: ['Quem publica mais', 'Quem entrou primeiro', 'Quem tem menor grau']
+      e: 'Está a poucos passos de todos.'
+    - out: |-
+        import networkx as nx
+        G = nx.path_graph(["a", "b", "c", "d"])
+        print(nx.shortest_path_length(G, "a", "d"))
+      a: '3'
+      x: ['4', '2', '1']
+      e: 'De a até d são três passos.'
+    - tf: 'Deves experimentar todas as medidas e escolher a que confirma a tua hipótese.'
+      a: false
+      e: 'A teoria escolhe a medida, antes de veres o resultado.'
+
+  fecho-intermediacao:
+    - learn: 'Apoio ou novidade'
+      md: 'Contactos que se conhecem dão **apoio**. Contactos de mundos separados trazem **novidade**.'
+    - out: |-
+        from itertools import combinations
+        amigos = ["rui", "eva", "gil", "lia"]
+        print(len(list(combinations(amigos, 2))))
+      a: '6'
+      x: ['4', '12', '8']
+      e: 'Com 4 contactos há 6 pares que se podem conhecer.'
+    - q: 'Dos 6 pares, 3 conhecem-se. Qual é o coeficiente de agrupamento?'
+      a: '0,5'
+      x: ['3', '0,33', '2']
+      e: 'Pares que se conhecem a dividir pelos pares possíveis.'
+    - match: { 'Fecho': 'os meus contactos conhecem-se', 'Ponte': 'ligo quem não se conhece', 'Laço fraco': 'um conhecido', 'Buraco estrutural': 'vazio entre grupos' }
+      p: 'Liga cada conceito ao exemplo.'
+    - fill: |-
+        import networkx as nx
+        G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d")])
+        print(sum(nx.___(G).values()) // 3)
+      p: 'Conta os triângulos da rede.'
+      a: 'triangles'
+      x: ['degree', 'nodes']
+      r: '1'
+      e: 'a, b e c formam o único triângulo. Cada um conta-o uma vez.'
+    - tf: 'Segundo Granovetter, um conhecido pode ser mais útil do que um amigo para arranjar emprego.'
+      a: true
+      e: 'Os conhecidos trazem informação de outros círculos.'
+    - q: 'Uma conta tem 8 contactos: 4 de cada lado do debate. Ocupa…'
+      a: 'Um buraco estrutural'
+      x: ['A periferia', 'Um triângulo', 'O núcleo de um grupo']
+      e: 'Liga dois grupos que quase não falam entre si.'
+
+  comunidades:
+    - learn: 'Mais dentro do que fora'
+      md: 'Uma **comunidade** tem mais ligações por dentro do que para fora. O algoritmo encontra-a. O nome dás tu.'
+    - match: { 'Louvain': 'junta nós que somam', 'Girvan-Newman': 'corta as pontes', 'Modularidade': 'compara com o acaso', 'Semente': 'repete o mesmo resultado' }
+      p: 'Liga cada termo ao que faz.'
+    - out: |-
+        import networkx as nx
+        G = nx.Graph([("a", "b"), ("b", "c"), ("x", "y")])
+        print(nx.number_connected_components(G))
+      a: '2'
+      x: ['1', '3', '5']
+      e: 'Não há caminho entre a, b, c e x, y.'
+    - fill: |-
+        import networkx as nx
+        G = nx.barbell_graph(5, 0)
+        g = nx.community.louvain_communities(G, ___=1)
+        print(len(g))
+      p: 'Fixa o acaso para poder repetir.'
+      a: 'seed'
+      x: ['sorte', 'n']
+      r: '2'
+      e: 'Dois grupos completos ligados por uma ponte.'
+    - q: 'A modularidade é 0,02. O que escreves?'
+      a: 'Não há uma divisão clara'
+      x: ['Há grupos fortes', 'O programa falhou', 'Falta aumentar a resolução']
+      e: 'É quase o que se obtém com ligações ao acaso.'
+    - tf: 'Numa rede ao acaso, o Louvain não devolve nenhum grupo.'
+      a: false
+      e: 'Devolve sempre grupos. Por isso se compara a modularidade com a do acaso.'
+    - order:
+        - 'Correr o algoritmo com várias sementes'
+        - 'Comparar a modularidade com redes ao acaso'
+        - 'Ver quem está em cada grupo'
+        - 'Dar um nome aos grupos'
+      text: true
+      p: 'Ordena uma análise de comunidades.'
+      e: 'O nome vem no fim, depois de saberes que os grupos são estáveis.'
+
+  homofilia-segregacao:
+    - learn: 'Cada um com os seus'
+      md: '**Homofilia**: ligar-se mais a semelhantes. Para a medir, compara as ligações reais com as que haveria **ao acaso**.'
+    - out: |-
+        externas, internas = 10, 30
+        print((externas - internas) / (externas + internas))
+      a: '-0.5'
+      x: ['0.5', '0.33', '-20']
+      e: 'O índice E-I é negativo quando dominam as ligações internas.'
+    - match: { '-1': 'só dentro do grupo', '0': 'tantas dentro como fora', '+1': 'só com o outro grupo' }
+      p: 'Lê o índice E-I.'
+    - fill: |-
+        import pandas as pd
+        d = pd.DataFrame({"de": ["A", "A", "B"], "para": ["A", "B", "B"]})
+        print(int(pd.___(d["de"], d["para"]).loc["A", "B"]))
+      p: 'Constrói a matriz de mistura.'
+      a: 'crosstab'
+      x: ['concat', 'merge']
+      r: '1'
+      e: 'Uma ligação vai de A para B.'
+    - q: 'Um grupo tem 90% das pessoas. Quase todas as ligações são internas. É homofilia?'
+      a: 'Pode ser só o tamanho do grupo'
+      x: ['Sim, sem dúvida', 'Não, nunca', 'Só se for uma rede dirigida']
+      e: 'Ao acaso também seria quase tudo interno. Compara com o esperado.'
+    - bug: |-
+        g = {"ana": "A", "rui": "A", "eva": "B"}
+        pares = [("ana", "rui"), ("ana", "eva"), ("rui", "ana")]
+        externas = sum(g[a] == g[b] for a, b in pares)
+        print(externas)
+      line: 3
+      fix: 'externas = sum(g[a] != g[b] for a, b in pares)'
+      e: 'Externas são as que ligam grupos diferentes.'
+    - tf: 'A homofilia prova que as pessoas escolhem semelhantes.'
+      a: false
+      e: 'Pode ser oportunidade, influência ou o algoritmo da plataforma.'
+
+  nucleo-desigualdade:
+    - learn: 'Poucos com muito'
+      md: 'O **Gini** vai de 0 (todos iguais) a perto de 1 (um tem tudo). Serve para rendimentos e para atenção.'
+    - q: 'Quatro contas têm 5 gostos cada. Qual é o Gini?'
+      a: '0'
+      x: ['1', '5', '0,25']
+      e: 'Igualdade perfeita.'
+    - out: |-
+        s = [9200, 300, 250, 150, 100]
+        print(round(max(s) / sum(s), 2))
+      a: '0.92'
+      x: ['0.2', '9200', '0.08']
+      e: 'Uma só conta fica com 92% da atenção.'
+    - match: { 'Núcleo': 'muito ligado entre si', 'Periferia': 'poucas ligações', 'k-core': 'todos com k ou mais', 'Cauda longa': 'poucos com muitíssimo' }
+      p: 'Liga cada termo ao significado.'
+    - fill: |-
+        import networkx as nx
+        G = nx.Graph([("a", "b"), ("b", "c"), ("a", "c"), ("c", "d")])
+        print(sorted(nx.___(G, 2)))
+      p: 'Fica com quem tem pelo menos 2 ligações no grupo.'
+      a: 'k_core'
+      x: ['ego_graph', 'power']
+      check: false
+      e: 'd só tem uma ligação e sai. Sobram a, b e c.'
+    - out: |-
+        import networkx as nx
+        G = nx.star_graph(4)
+        print(sorted(d for _, d in G.degree()))
+      a: '[1, 1, 1, 1, 4]'
+      x: ['[4, 4, 4, 4, 1]', '[0, 1, 2, 3, 4]', '[2, 2, 2, 2]']
+      e: 'Numa estrela, o centro tem todas as ligações.'
+    - tf: 'Quem está na periferia da rede não importa para o estudo.'
+      a: false
+      e: 'Pode ser quem não tem tempo, acesso ou segurança para falar.'
+
+  redes-tempo-camadas:
+    - learn: 'Fotografias e camadas'
+      md: '**Fotografias**: a mesma rede em momentos diferentes. **Camadas**: as mesmas pessoas em relações diferentes.'
+    - out: |-
+        dias = ["2024-03-08", "2024-03-10", "2024-04-02"]
+        print(sum(d >= "2024-03-10" for d in dias))
+      a: '2'
+      x: ['1', '3', '0']
+      e: 'As datas AAAA-MM-DD comparam-se como texto.'
+    - q: 'Antes do anúncio houve 13 menções entre os lados. O que mostras?'
+      a: 'O número, ao lado da percentagem'
+      x: ['Só a percentagem', 'Nada', 'Uma estimativa maior']
+      e: 'Com 13 casos, um a mais muda tudo.'
+    - fill: |-
+        seguir = {("ana", "rui"), ("eva", "gil")}
+        falar = {("ana", "rui"), ("ana", "eva")}
+        print(len(seguir ___ falar))
+      p: 'Conta as ligações presentes nas duas camadas.'
+      a: '&'
+      x: ['|', '^']
+      r: '1'
+      e: 'A interseção guarda o que existe nas duas.'
+    - match: { 'seguir': 'custa um clique', 'mencionar': 'dirigir-se a alguém', 'coletividade': 'encontrar-se todas as semanas' }
+      p: 'Liga cada camada ao que exige.'
+    - build: 'Que pessoas pertencem às duas coletividades?'
+      a: 'banda|&|coro'
+      x: ['|', '+', 'and']
+      rt: 'text'
+      code: |-
+        banda = {"ana", "rui"}
+        coro = {"rui", "eva"}
+        print(___)
+      e: 'rui liga a banda ao coro. É a dualidade entre pessoas e grupos.'
+    - tf: 'Quanto mais curta a janela de tempo, melhor.'
+      a: false
+      e: 'Com poucas ligações por janela, vês sobretudo acaso.'
+
+  modelos-de-rede:
+    - learn: 'Receitas para redes'
+      md: 'Um **modelo** é uma regra que gera redes. Se a regra simples produz o padrão, é uma explicação possível.'
+    - match: { 'Aleatório': 'ligações ao acaso', 'Mundo pequeno': 'vizinhos e atalhos', 'Preferencial': 'quem tem, mais terá' }
+      p: 'Liga cada modelo à regra.'
+    - out: |-
+        import networkx as nx
+        G = nx.gnm_random_graph(10, 15, seed=1)
+        print(G.number_of_nodes(), G.number_of_edges())
+      a: '10 15'
+      x: ['15 10', '10 45', '25 15']
+      e: 'O modelo recebe o número de nós e o de ligações.'
+    - q: 'O que fazem uns poucos atalhos numa rede de vizinhos?'
+      a: 'Encurtam muito as distâncias'
+      x: ['Destroem os triângulos todos', 'Nada', 'Aumentam o número de pessoas']
+      e: 'É o efeito mundo pequeno.'
+    - fill: |-
+        import networkx as nx
+        G = nx.barabasi_albert_graph(200, 2, seed=1)
+        print(___(d for _, d in G.degree()) > 30)
+      p: 'Há alguém com mais de 30 ligações?'
+      a: 'max'
+      x: ['min', 'len']
+      check: false
+      e: 'Com ligação preferencial aparecem nós muito ligados.'
+    - out: |-
+        pontas = [0, 1, 0, 2, 0, 3]
+        print(pontas.count(0) / len(pontas))
+      a: '0.5'
+      x: ['0.25', '3', '1.0']
+      e: 'O nó 0 está em metade das pontas: é o alvo mais provável do próximo nó.'
+    - tf: 'Se um modelo reproduz a rede, foi assim que ela nasceu.'
+      a: false
+      e: 'Regras diferentes podem dar a mesma forma. É preciso observar o processo.'
+`,"/content/micro/17-explicar-prever.yaml":`course: explicar-prever
+lessons:
+  regressao-multipla:
+    - learn: 'Com o resto igual'
+      md: 'A **regressão múltipla** compara casos parecidos no resto e pergunta o que muda quando só **um** fator muda.'
+    - q: 'Sozinha, a idade tem coeficiente 0,46. Com as associações no modelo, quase 0. Porquê?'
+      a: 'As duas andam juntas'
+      x: ['A idade tem erros', 'O modelo falhou', 'Há poucos casos']
+      e: 'O que parecia efeito da idade passava pelas associações.'
+    - out: |-
+        constante, coef = 48, 3
+        associacoes = 2
+        print(constante + coef * associacoes)
+      a: '54'
+      x: ['51', '53', '102']
+      e: 'A previsão é a constante mais o coeficiente vezes o valor.'
+    - match: { 'Coeficiente': 'mudança por unidade', 'Resíduo': 'real menos previsto', 'R²': 'variação descrita', 'Controlo': 'fator mantido constante' }
+      p: 'Liga cada termo ao significado.'
+    - fill: |-
+        real, previsto = 61.0, 56.5
+        print(real ___ previsto)
+      p: 'Calcula o resíduo deste município.'
+      a: '-'
+      x: ['+', '/']
+      r: '4.5'
+      e: 'Votou-se mais 4,5 pontos do que o modelo esperava.'
+    - tf: 'Se nos municípios com mais idosos se vota mais, então os idosos votam mais.'
+      a: false
+      e: 'É a falácia ecológica: dados de municípios não falam de pessoas.'
+    - q: 'O que fazes com os casos de maior resíduo?'
+      a: 'Vou ver o que têm de especial'
+      x: ['Apago-os', 'Ignoro-os', 'Corrijo os valores']
+      e: 'São os que mais ensinam: falta alguma coisa no modelo.'
+
+  regressao-logistica:
+    - learn: 'Sim ou não'
+      md: 'Quando a resposta é 0 ou 1, a **logística** dobra a soma dos fatores para caber entre 0 e 1.'
+    - out: |-
+        import math
+        print(1 / (1 + math.exp(0)))
+      a: '0.5'
+      x: ['0.0', '1.0', '2.0']
+      e: 'Com soma zero, a probabilidade é metade.'
+    - out: |-
+        p = 0.75
+        print(p / (1 - p))
+      a: '3.0'
+      x: ['0.75', '0.25', '4.0']
+      e: 'Três que votam para um que não vota.'
+    - type: |-
+        possibilidades = 3
+        print(possibilidades / (1 + ___))
+      p: 'Volta das possibilidades à probabilidade.'
+      a: ['possibilidades', '3']
+      r: '0.75'
+      e: '3 em cada 4: três para um.'
+    - q: 'Uma razão de possibilidades de 1 quer dizer…'
+      a: 'O fator não muda nada'
+      x: ['O fator duplica o voto', 'Toda a gente vota', 'O modelo falhou']
+      e: 'Multiplicar por 1 deixa tudo igual.'
+    - match: { '> 1': 'aumenta as possibilidades', '= 1': 'sem efeito', '< 1': 'diminui as possibilidades' }
+      p: 'Lê a razão de possibilidades.'
+    - tf: 'Razão de possibilidades 3 significa votar três vezes mais.'
+      a: false
+      e: 'Triplicam as possibilidades. De 0,75 a probabilidade passa a 0,90.'
+
+  explicar-ou-prever:
+    - learn: 'A prova dos casos novos'
+      md: 'Um modelo avalia-se com dados que **não** ajudaram a construí-lo. Senão, medes memória.'
+    - match: { 'Treino': 'para ajustar o modelo', 'Teste': 'para a prova final', 'Validação': 'para escolher o modelo', 'Sobreajuste': 'decorar o ruído' }
+      p: 'Liga cada termo à função.'
+    - out: |-
+        casos = 80
+        teste = round(casos * 0.25)
+        print(casos - teste)
+      a: '60'
+      x: ['20', '80', '25']
+      e: 'Um quarto para teste, o resto para treino.'
+    - q: 'Erro no treino: 0,1. No teste: 7,4. O modelo está…'
+      a: 'Sobreajustado'
+      x: ['Ótimo', 'Demasiado simples', 'Bem validado']
+      e: 'Acerta no que já viu e falha no que é novo.'
+    - out: |-
+        erros = {1: 4.6, 3: 4.9, 8: 5.9}
+        print(min(erros, key=erros.get))
+      a: '1'
+      x: ['4.6', '8', '3']
+      e: 'O modelo mais simples tem o menor erro no teste.'
+    - order:
+        - 'Separar o teste e guardá-lo'
+        - 'Comparar modelos com validação cruzada'
+        - 'Escolher um modelo'
+        - 'Medir o erro no teste, uma só vez'
+      text: true
+      p: 'Ordena uma avaliação honesta.'
+      e: 'O teste só se abre no fim.'
+    - tf: 'Podes escolher o modelo pelo resultado no teste.'
+      a: false
+      e: 'Se o usas para escolher, deixou de ser teste.'
+    - bug: |-
+        import random
+        casos = list(range(100))
+        random.Random(1).shuffle(casos)
+        treino, teste = casos[:80], casos[70:]
+        print(len(set(treino) & set(teste)))
+      line: 4
+      fix: 'treino, teste = casos[:80], casos[80:]'
+      e: 'Dez casos estavam nos dois lados: o teste já não era novo.'
+
+  reduzir-dimensoes:
+    - learn: 'Menos eixos, quase a mesma informação'
+      md: 'A **ACP** junta indicadores que andam juntos em poucos eixos, para se poder ver e comparar.'
+    - q: 'Rendimento em euros, desemprego em %. O que fazes antes da ACP?'
+      a: 'Padronizo as variáveis'
+      x: ['Somo tudo', 'Apago o rendimento', 'Nada']
+      e: 'Senão, a variável com números maiores manda no resultado.'
+    - out: |-
+        import numpy as np
+        x = np.array([10, 20, 30])
+        print((x - x.mean()).tolist())
+      a: '[-10.0, 0.0, 10.0]'
+      x: ['[10.0, 20.0, 30.0]', '[0.0, 10.0, 20.0]', '20.0']
+      e: 'Subtrair a média põe o centro em zero.'
+    - out: |-
+        explicada = [0.55, 0.25, 0.08, 0.12]
+        print(round(sum(explicada[:2]), 2))
+      a: '0.8'
+      x: ['0.55', '1.0', '0.25']
+      e: 'Dois eixos guardam 80% da variação.'
+    - match: { 'Peso': 'quanto conta o indicador', 'Variância explicada': 'quanto guarda o eixo', 'Padronizar': 'pôr na mesma escala' }
+      p: 'Liga cada termo ao significado.'
+    - tf: 'Trocar todos os sinais de um eixo muda o resultado.'
+      a: false
+      e: 'A direção é a mesma. O sinal é arbitrário.'
+    - q: 'O primeiro eixo chama-se "desenvolvimento". Quem o decidiu?'
+      a: 'Quem interpretou os pesos'
+      x: ['O algoritmo', 'Os dados', 'Os municípios']
+      e: 'O nome é uma interpretação, e tem de ser justificado.'
+
+  agrupar-casos:
+    - learn: 'Tipos propostos pelos dados'
+      md: 'O **k-means** escolhe centros, junta cada caso ao mais próximo, muda os centros e repete.'
+    - order:
+        - 'Escolher k centros ao acaso'
+        - 'Juntar cada caso ao centro mais próximo'
+        - 'Mudar cada centro para a média do grupo'
+        - 'Repetir até ninguém mudar de grupo'
+      text: true
+      p: 'Ordena o algoritmo k-means.'
+      e: 'Atribuir e recalcular, até estabilizar.'
+    - out: |-
+        caso, centros = 7, [2, 6, 12]
+        d = [abs(caso - c) for c in centros]
+        print(d.index(min(d)))
+      a: '1'
+      x: ['0', '6', '2']
+      e: 'O centro 6 está à distância 1 e tem o índice 1.'
+    - q: 'A inércia é 560, 298, 151, 136, 124. Quantos grupos sugere o cotovelo?'
+      a: '3'
+      x: ['1', '5', '2']
+      e: 'Até 3 desce muito. A partir daí, ganha-se pouco.'
+    - fill: |-
+        grupo = [2.0, 4.0, 9.0]
+        centro = ___(grupo) / len(grupo)
+        print(centro)
+      p: 'Recalcula o centro do grupo.'
+      a: 'sum'
+      x: ['max', 'min']
+      r: '5.0'
+      e: 'O centro é a média dos casos.'
+    - tf: 'Se pedires 5 grupos, o k-means só os devolve se existirem.'
+      a: false
+      e: 'Devolve sempre 5. A ti cabe verificar se fazem sentido.'
+    - match: { 'k-means': 'grupos redondos', 'Hierárquico': 'tipos dentro de tipos', 'DBSCAN': 'formas irregulares e casos soltos' }
+      p: 'Liga cada método ao que faz melhor.'
+
+  temas-latentes:
+    - learn: 'Palavras que andam juntas'
+      md: 'A **LSA** reduz uma matriz de palavras a poucos eixos. \`rio\`, \`cheia\` e \`margens\` acabam do mesmo lado.'
+    - out: |-
+        pesos = {"rio": -0.6, "ano": 0.0, "carros": 0.7}
+        print(sorted(pesos, key=pesos.get)[0])
+      a: 'rio'
+      x: ['carros', 'ano', '-0.6']
+      e: 'O peso mais baixo está num dos extremos do eixo.'
+    - q: 'Como se lê um eixo da LSA?'
+      a: 'Pelas palavras dos dois extremos'
+      x: ['Só pela palavra mais alta', 'Pela média', 'Pela ordem alfabética']
+      e: 'Um eixo opõe dois conjuntos de palavras.'
+    - match: { 'LSA': 'eixos com sinal', 'LDA': 'probabilidades por tópico', 'Validação': 'comparar com a secção' }
+      p: 'Liga cada termo ao que dá.'
+    - tf: 'Há um número certo de temas para cada corpus.'
+      a: false
+      e: 'Há critérios: estabilidade, utilidade e validação externa.'
+    - fill: |-
+        import numpy as np
+        X = np.ones((4, 3))
+        U, s, Vt = np.linalg.___(X)
+        print(len(s))
+      p: 'Decompõe a matriz.'
+      a: 'svd'
+      x: ['inv', 'det']
+      r: '3'
+      e: 'A mesma decomposição serve para municípios e para notícias.'
+    - q: 'Antes de dar nome a um tema, deves…'
+      a: 'Ler as notícias mais próximas'
+      x: ['Escolher um nome bonito', 'Aumentar os temas', 'Pedir ao programa']
+      e: 'Seis palavras parecem sempre um tema. A leitura confirma.'
+
+  avaliar-justica:
+    - learn: 'Que erros, e em quem?'
+      md: '**Precisão**: dos marcados, quantos eram mesmo? **Cobertura**: dos que eram, quantos foram apanhados?'
+    - out: |-
+        vp, fp = 30, 10
+        print(vp / (vp + fp))
+      a: '0.75'
+      x: ['0.3', '3.0', '0.25']
+      e: 'Dos 40 marcados, 30 eram mesmo ofensivos.'
+    - fill: |-
+        vp, fp, fn = 30, 10, 20
+        print(vp / (vp + ___))
+      p: 'Calcula a cobertura.'
+      a: 'fn'
+      x: ['fp', 'vp']
+      r: '0.6'
+      e: 'A cobertura divide pelos que eram mesmo: apanhados e perdidos.'
+    - match: { 'Falso positivo': 'silenciar por engano', 'Falso negativo': 'deixar passar o insulto', 'Exatidão': 'acertos no total' }
+      p: 'Liga cada termo à consequência.'
+    - q: '95% das publicações são aceitáveis. Um modelo que diz sempre "aceitável" acerta em…'
+      a: '95%, e não serve para nada'
+      x: ['0%', '50%', '5%']
+      e: 'Por isso não basta a exatidão.'
+    - tf: 'Um bom resultado global garante que todos são tratados por igual.'
+      a: false
+      e: 'Calcula as medidas por grupo. O total esconde diferenças.'
+    - out: |-
+        taxas = {"padrão": 0.09, "juvenil": 0.26}
+        print(round(taxas["juvenil"] / taxas["padrão"], 1))
+      a: '2.9'
+      x: ['0.2', '0.3', '1.0']
+      e: 'O registo juvenil é marcado por engano quase três vezes mais.'
 `}))),eg=uh(Object.assign({"/content/projects/01-inquerito-habitacao.yaml":`id: inquerito-habitacao
 order: 1
 status: available
@@ -14339,8 +20544,8 @@ paths:
       - Introdução à estatística
       - Análise de conteúdo
       - Visualização de dados
-      - Processamento de linguagem natural (em preparação)
-      - Web scraping responsável (em preparação)
+      - Processamento de linguagem natural (ver percurso 10)
+      - Web scraping responsável (ver percurso 18)
 
   - id: r-investigacao-social
     number: 3
@@ -14397,7 +20602,7 @@ paths:
       - Automatização de tarefas de investigação
       - Classificação e análise de textos
       - Modelos de linguagem
-      - Limitações, enviesamentos e ética algorítmica
+      - Limitações, enviesamentos e ética algorítmica (ver percurso 21)
       - Reprodutibilidade e transparência científica
 
   - id: edicao-digital
@@ -14544,6 +20749,63 @@ paths:
       - "Data Journalism (Jornalismo de Dados)"
       - "Interactive Storytelling (Narrativa Digital Interativa)"
 
+  # --- Ciências sociais computacionais: da recolha ao modelo (inspirado no curso aberto do GESIS) ---
+  - id: recolha-dados-digitais
+    number: 18
+    title: "Recolher Dados Digitais"
+    course: recolha-dados-digitais
+    summary: "APIs, páginas web e feeds, com limites de pedidos, robots.txt e ética — numa web simulada onde podes errar."
+    modules:
+      - "Web APIs (Interfaces de Acesso a Dados)"
+      - "Data Harvesting (Recolha Sistemática)"
+      - "HTML Parsing (Leitura de Páginas Web)"
+      - "Web Scraping (Raspagem Web Responsável)"
+      - "Web Feeds (Fluxos de Notícias)"
+      - "Dynamic Scraping (Raspagem de Páginas Dinâmicas)"
+      - "Dataset Documentation (Fichas de Dados)"
+
+  - id: preparar-dados
+    number: 19
+    title: "Preparar Dados: Tabelas, Texto e Redes"
+    course: preparar-dados
+    summary: "pandas, expressões regulares e TF-IDF: de ficheiros desarrumados a tabelas, textos e redes prontos a analisar."
+    modules:
+      - "Data Wrangling (Tratamento de Dados em Tabela)"
+      - "Tidy Data (Dados Arrumados)"
+      - "Relational Data (Dados Relacionais)"
+      - "Regular Expressions (Extração por Padrões)"
+      - "Text Preprocessing (Pré-processamento de Texto)"
+      - "Vector Space Models (Textos como Vetores)"
+      - "Network Construction (Construção de Redes)"
+
+  - id: redes-estrutura-social
+    number: 20
+    title: "Redes e Estrutura Social"
+    course: redes-estrutura-social
+    summary: "Posições, pontes, comunidades e segregação com o NetworkX, e a comparação com redes ao acaso."
+    modules:
+      - "Network Centrality (Centralidade em Redes)"
+      - "Brokerage and Closure (Fecho e Intermediação)"
+      - "Community Detection (Deteção de Comunidades)"
+      - "Homophily and Segregation (Homofilia e Segregação)"
+      - "Core–Periphery and Inequality (Núcleo-Periferia e Desigualdade)"
+      - "Temporal and Multilayer Networks (Redes Temporais e Multicamada)"
+      - "Network Models (Modelos Generativos de Redes)"
+
+  - id: explicar-prever
+    number: 21
+    title: "Explicar e Prever: Modelos para as Ciências Sociais"
+    course: explicar-prever
+    summary: "Regressão, validação cruzada, dimensões, tipologias e temas, com as contas à vista e a justiça no fim."
+    modules:
+      - "Multiple Regression (Regressão Linear Múltipla)"
+      - "Logistic Regression (Regressão Logística)"
+      - "Cross-Validation (Validação Cruzada)"
+      - "Principal Component Analysis (Análise em Componentes Principais)"
+      - "Cluster Analysis (Análise de Agrupamentos)"
+      - "Latent Semantic Analysis (Análise Semântica Latente)"
+      - "Fairness Evaluation (Avaliação e Justiça Algorítmica)"
+
 research_questions:
   - Como analisar 500 respostas abertas a um inquérito?
   - Como identificar os temas mais frequentes em entrevistas?
@@ -14557,6 +20819,10 @@ research_questions:
   - Como transformar um mapa antigo em coordenadas?
   - Como avaliar a qualidade de uma transcrição automática de manuscritos?
   - Como publicar os dados de um arquivo como dados abertos ligados?
+  - Como recolher milhares de publicações sem sobrecarregar um site nem expor pessoas?
+  - Dois lados de um debate falam um com o outro ou só entre si?
+  - O que explica a participação eleitoral quando se controlam os outros fatores?
+  - A quem é que um classificador automático falha mais?
 `,"/content/challenges.yaml":`# Desafios curtos. O desafio diário roda por dia do ano; o semanal por semana.
 daily:
   - id: d-iniciais
