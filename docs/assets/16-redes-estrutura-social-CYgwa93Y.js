@@ -307,7 +307,7 @@ lessons:
     codigo:
       titulo: Grupos numa rede sem grupos
       md: |
-        Compara a modularidade da Praça com a de redes baralhadas com os mesmos graus. Depois mede, em cem execuções, com que firmeza cada conta pertence ao seu grupo.
+        Compara a modularidade da Praça com a de redes baralhadas com os mesmos graus. Depois mede, em quarenta execuções, com que firmeza cada conta pertence ao seu grupo.
       code: |
         from collections import Counter
         from itertools import combinations
@@ -324,15 +324,16 @@ lessons:
 
         observada = max(louvain(G, s)[1] for s in range(10))
         acaso = []
-        for s in range(40):
+        for s in range(20):
             B = G.copy()
             nx.double_edge_swap(B, nswap=4 * B.number_of_edges(), max_tries=10**5, seed=s)
-            acaso.append((louvain(B, s)[1], len(louvain(B, s)[0])))
+            grupos, modularidade = louvain(B, s)
+            acaso.append((modularidade, len(grupos)))
         print(f"Modularidade da Praça: {observada:.2f}")
         print(f"Redes baralhadas com os mesmos graus: {min(a for a, _ in acaso):.2f} a {max(a for a, _ in acaso):.2f}")
         print(f"  … e o algoritmo encontra lá {min(n for _, n in acaso)} a {max(n for _, n in acaso)} 'comunidades'")
 
-        juntos, vezes = Counter(), 100
+        juntos, vezes = Counter(), 40
         for s in range(vezes):
             for grupo in louvain(G, s)[0]:
                 juntos.update(combinations(sorted(grupo), 2))
@@ -880,7 +881,7 @@ lessons:
         linhas = {"PRAÇA": medir(G)}
         for nome, f in modelos.items():
             r = []
-            for s in range(20):
+            for s in range(10):
                 g = f(s)
                 nx.set_node_attributes(g, dict(enumerate(grupos)), "lado")
                 r.append(medir(g))
