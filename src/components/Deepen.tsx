@@ -24,10 +24,25 @@ export function Deepen({ courseId, lesson, baseSpec }: { courseId: string; lesso
   }, [courseId]);
 
   const d = data?.lessons[lesson.id];
-  // Quem vem da Biblioteca chega logo à ficha metodológica.
+  // Quem vem da Biblioteca chega logo à ficha metodológica. Os editores e as letras ainda mudam a altura
+  // da página nos primeiros instantes, por isso volta-se a alinhar até a pessoa mexer.
   const { hash } = useLocation();
   useEffect(() => {
-    if (d && hash) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    if (!d || !hash) return;
+    const align = () => document.getElementById(hash.slice(1))?.scrollIntoView();
+    const frame = requestAnimationFrame(align);
+    const resized = new ResizeObserver(align);
+    resized.observe(document.body);
+    const moves = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      resized.disconnect();
+      moves.forEach((m) => removeEventListener(m, stop));
+    };
+    const timer = setTimeout(stop, 2500);
+    moves.forEach((m) => addEventListener(m, stop, { passive: true }));
+    return stop;
   }, [d, hash]);
   const refs = data?.refs ?? {};
   const keys = useMemo(() => (d ? lessonKeys(d) : []), [d]);

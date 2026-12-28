@@ -49,6 +49,13 @@ export default function Lesson() {
   const lesson = course && idx >= 0 ? course.lessons[idx] : null;
   const prev = course && idx > 0 ? course.lessons[idx - 1] : null;
   const next = course && idx >= 0 && idx < course.lessons.length - 1 ? course.lessons[idx + 1] : null;
+  // Em ecrãs estreitos a barra de separadores desliza: o separador aberto fica sempre à vista.
+  const ready = Boolean(lesson);
+  useEffect(() => {
+    const bar = document.getElementById("lesson-tabs");
+    const open = document.getElementById(`tab-${tab}`);
+    if (bar && open) bar.scrollLeft = open.offsetLeft - (bar.clientWidth - open.offsetWidth) / 2;
+  }, [tab, ready]);
   const baseSpec = mergeSpec(course, lesson);
   usePythonStatus(Boolean(course), baseSpec.runtime ?? "python"); // aquece o ambiente em segundo plano
   const lk = lessonKey(courseId, lessonId);
