@@ -60,7 +60,7 @@
     "@fontsource-variable/archivo": "^6.0.0",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/source-serif-4": "^5.3.2",
+    "@fontsource/source-serif-4": "^6.0.2",
     "@uiw/react-codemirror": "^4.25.15",
     "@xmldom/xmldom": "^0.9.12",
     "cookie-parser": "^1.4.7",
