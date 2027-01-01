@@ -61,7 +61,7 @@
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/source-serif-4": "^5.3.2",
-    "@uiw/react-codemirror": "^4.25.15",
+    "@uiw/react-codemirror": "^4.25.18",
     "@xmldom/xmldom": "^0.9.12",
     "cookie-parser": "^1.4.7",
     "dompurify": "^3.5.2",
